@@ -122,23 +122,31 @@ def read_map(root: Path) -> dict[str, bytes]:
     return snapshot
 
 
-def capture_graphify(graph_html: bytes) -> bytes:
-    """Capture the actual interactive Graphify canvas for GitHub README."""
+def capture_map_view(snapshot: dict[str, bytes], source: str) -> bytes:
+    """Capture a rendered public map for a script-free README."""
     chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-    with tempfile.TemporaryDirectory(prefix="graphify-preview-") as temporary:
+    dashboard = source == "index.html"
+    with tempfile.TemporaryDirectory(prefix="map-preview-") as temporary:
         directory = Path(temporary)
-        page = directory / "graph.html"
+        for name in ("index.html", "graphify-out/graph.html"):
+            page = directory / name
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_bytes(snapshot[name])
+        url = (directory / source).as_uri()
+        if dashboard:
+            url += "?view=details"
         screenshot = directory / "preview.png"
-        page.write_bytes(graph_html)
         result = subprocess.run(
             [str(chrome), "--headless", "--disable-gpu", "--no-first-run",
-             f"--user-data-dir={directory / 'profile'}", "--window-size=1250,730",
-             "--force-device-scale-factor=1", "--virtual-time-budget=3300", "--timeout=12000",
-             f"--screenshot={screenshot}", "--dump-dom", page.as_uri()],
+             f"--user-data-dir={directory / 'profile'}", f"--window-size=1250,{1130 if dashboard else 730}",
+             "--force-device-scale-factor=1", "--run-all-compositor-stages-before-draw",
+             "--virtual-time-budget=3300", "--timeout=12000",
+             f"--screenshot={screenshot}", "--dump-dom", url],
             capture_output=True, check=True, timeout=20,
         )
-        if b"<canvas" not in result.stdout:
-            raise ValueError("Graphify canvas did not load")
+        markers = (b'<table class="watch-table"', b'<article class="source') if dashboard else (b"<canvas",)
+        if not all(marker in result.stdout for marker in markers):
+            raise ValueError(f"Map view did not render: {source}")
         return screenshot.read_bytes()
 
 
@@ -153,14 +161,14 @@ def stage_map(checkout: Path, snapshot: dict[str, bytes]) -> list[str]:
         return []
     staged = []
     files = dict(snapshot)
-    graph_name = "graphify-out/graph.html"
-    graph = target / graph_name
-    preview = target / "preview.png"
-    if not preview.exists() or not graph.exists() or graph.read_bytes() != snapshot[graph_name]:
+    for source, preview in (("graphify-out/graph.html", "preview.png"), ("index.html", "dashboard-preview.png")):
+        published = target / source
+        if (target / preview).is_file() and published.is_file() and published.read_bytes() == snapshot[source]:
+            continue
         try:
-            files["preview.png"] = capture_graphify(snapshot[graph_name])
+            files[preview] = capture_map_view(snapshot, source)
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
-            print(f"Graphify preview unavailable ({type(exc).__name__}); retaining published map", flush=True)
+            print(f"Map preview unavailable for {source} ({type(exc).__name__}); retaining published map", flush=True)
             return []
     for name, body in files.items():
         path = target / name

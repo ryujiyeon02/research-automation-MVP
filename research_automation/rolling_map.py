@@ -267,8 +267,17 @@ def build_exports(stage, events, links, windows, stocks, watchlist, template, as
     graph_html = output / "graph.html"
     generate_html(graph, groups, str(graph_html))
     html = graph_html.read_text(encoding="utf-8")
-    graph_html.write_text(re.sub(r"<title>.*?</title>", "<title>경제 연결 지도 · Graphify</title>", html, count=1),
-                          encoding="utf-8")
+    html = re.sub(r"<title>.*?</title>", "<title>경제 연결 지도 · Graphify</title>", html, count=1)
+    html = html.replace("<head>", '<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">', 1)
+    # Keep the graph usable when embedded in the narrow economic-map view.
+    html = html.replace("</style>", """
+  @media (max-width: 650px) {
+    body { flex-direction: column; }
+    #graph { min-height: 56vh; }
+    #sidebar { width: 100%; max-height: 44vh; overflow: auto; border-left: 0; }
+  }
+</style>""", 1)
+    graph_html.write_text(html, encoding="utf-8")
     data = dict(
         refreshed=as_of.astimezone(ZONES["kr"]).isoformat(timespec="minutes"), windows=windows,
         events=sorted(events.values(), key=lambda event: event["day"], reverse=True), stocks=stocks,

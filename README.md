@@ -28,9 +28,9 @@ S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필�
 
 ### 최근 5거래일 경제지도
 
-![최근 5거래일의 주요 사건과 연결된 기사·공시를 보여주는 지도](docs/research-map/preview.svg)
+![최근 5거래일 Graphify 전체 그래프 화면](docs/research-map/preview.png)
 
-[경제지도 열기](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Graphify 전체 지도](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
+[조작 가능한 지도 열기](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Graphify 전체 지도](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
 
 미국과 한국의 실제 정규장 종가가 있는 최근 5거래일을 시장별로 표시합니다. 사건을 선택하면 연결된 기사·공시와 근거를 볼 수 있습니다. 네오클라우드와 데이터센터를 선택하면 관련 종목의 5거래일 종가 등락률과 기간 내 언급 자료가 표시됩니다. 자동으로 연결된 종목은 문서에 언급된 기업입니다.
 
@@ -113,9 +113,9 @@ KOSPI **+4.34%** (2026-11-27), KOSDAQ **+8.13%** (2026-11-27), USD/KRW **+0.04%*
 
 ### Rolling five-session economic map
 
-![Five-session preview of economic events and related news and filings](docs/research-map/preview.svg)
+![Graphify view of the full five-session graph](docs/research-map/preview.png)
 
-[Open the map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Explore the full Graphify graph](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
+[Open the interactive map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Explore the full Graphify graph](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
 
 The US and Korean windows use the five most recent completed regular sessions in each market. Select an event for its news and filing sources, or select a neocloud or data center company for its five-session close-to-close return and linked mentions. The existing Mac briefing jobs refresh both maps, and GitHub publishing updates them at the same URLs.
 

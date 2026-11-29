@@ -8,9 +8,7 @@ import re
 import subprocess
 import tempfile
 from datetime import date, datetime
-from html import escape
 from pathlib import Path
-from unicodedata import east_asian_width
 
 REPORT = re.compile(r"(\d{4}-\d\d-\d\d)_(kr|us)_(auto_)?brief(?:_(\d{6}))?\.md")
 CUTOFF = re.compile(r"^- 정보 마감: \*\*(\d{4}-\d\d-\d\d \d\d:\d\d) KST\*\*$", re.MULTILINE)
@@ -124,79 +122,24 @@ def read_map(root: Path) -> dict[str, bytes]:
     return snapshot
 
 
-def _short_label(value: str, limit: int) -> str:
-    width = 0
-    for index, char in enumerate(value):
-        width += 2 if east_asian_width(char) in {"W", "F"} else 1
-        if width > limit:
-            return value[:index].rstrip() + "…"
-    return value
-
-
-def render_map_preview(data: dict) -> bytes:
-    """Draw a compact, script-free subset of the published graph for GitHub Markdown."""
-    events = data["events"]
-    titles = {event["id"]: event["title"] for event in events}
-    priority = {"네오클라우드": 0, "데이터센터": 1}
-    ranked = sorted(events, key=lambda event: (
-        priority.get(event["category"], 2),
-        not any("공시" in source["kind"] for source in event["sources"]),
-    ))
-    rows = []
-    for event in ranked:
-        if event["category"] in {category for category, _, _ in rows}:
-            continue
-        neighbors = [(source["publisher"], source["kind"]) for source in event["sources"][:2]]
-        if len(neighbors) < 2 and event["links"]:
-            link = event["links"][0]
-            other = link["target"] if link["source"] == event["id"] else link["source"]
-            neighbors.append((titles[other], link["relation"]))
-        if len(neighbors) == 2:
-            rows.append((event["category"], event["title"], neighbors))
-        if len(rows) == 4:
-            break
-    # Keep the preview useful for first runs with a small archive.
-    if not rows:
-        for event in events[:3]:
-            rows.append((event["category"], event["title"], [
-                (source["publisher"], source["kind"]) for source in event["sources"][:2]
-            ]))
-
-    height = 144 + 92 * len(rows)
-    frame = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 {height}" width="760" height="{height}" '
-        'role="img" aria-labelledby="title desc">',
-        '<title id="title">최근 5거래일 경제지도</title>',
-        '<desc id="desc">주요 사건과 연결된 기사, 공시 및 다른 사건의 일부입니다.</desc>',
-        f'<rect x="1" y="1" width="758" height="{height - 2}" rx="17" fill="#f7fafd" stroke="#cbd8e7"/>',
-        '<g font-family="system-ui, Apple SD Gothic Neo, Malgun Gothic, Noto Sans CJK KR, sans-serif">',
-    ]
-
-    def text(x, y, label, size=16, fill="#172b43", bold=False):
-        weight = ' font-weight="700"' if bold else ""
-        frame.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}"{weight}>{escape(label)}</text>')
-
-    text(26, 42, "최근 5거래일 경제지도", 28, bold=True)
-    ranges = []
-    for market, label in (("kr", "한국"), ("us", "미국")):
-        days = data["windows"][market]["days"]
-        ranges.append(f"{label} {days[0][5:].replace('-', '/')}–{days[-1][5:].replace('-', '/')}")
-    text(26, 70, "  ·  ".join(ranges) + f"  ·  전체 사건 {len(events)}건", 16, "#405d79")
-    text(26, 111, "주요 사건", 16, "#405d79", True)
-    text(470, 111, "연결된 출처·사건", 16, "#405d79", True)
-    for index, (category, title, neighbors) in enumerate(rows):
-        top = 126 + index * 92
-        midpoint = top + 39
-        frame.append(f'<rect x="26" y="{top + 6}" width="367" height="66" rx="9" fill="#193a60"/>')
-        text(42, top + 30, category, 13, "#d1e1f3")
-        text(42, top + 55, _short_label(title, 38), 18, "#fff", True)
-        for offset, (label, kind) in enumerate(neighbors):
-            y = top + 2 + offset * 40
-            frame.append(f'<path d="M393 {midpoint} H431 V{y + 17} H470" fill="none" stroke="#84a0bf" stroke-width="2"/>')
-            frame.append(f'<rect x="470" y="{y}" width="264" height="34" rx="7" fill="#fff" stroke="#cbd8e7"/>')
-            text(482, y + 15, _short_label(label, 31), 14)
-            text(482, y + 28, kind, 11, "#405d79")
-    return ("\n".join([*frame, "</g>", "</svg>"]) + "\n").encode("utf-8")
+def capture_graphify(graph_html: bytes) -> bytes:
+    """Capture the actual interactive Graphify canvas for GitHub README."""
+    chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    with tempfile.TemporaryDirectory(prefix="graphify-preview-") as temporary:
+        directory = Path(temporary)
+        page = directory / "graph.html"
+        screenshot = directory / "preview.png"
+        page.write_bytes(graph_html)
+        result = subprocess.run(
+            [str(chrome), "--headless", "--disable-gpu", "--no-first-run",
+             f"--user-data-dir={directory / 'profile'}", "--window-size=1250,730",
+             "--force-device-scale-factor=1", "--virtual-time-budget=3300", "--timeout=12000",
+             f"--screenshot={screenshot}", "--dump-dom", page.as_uri()],
+            capture_output=True, check=True, timeout=20,
+        )
+        if b"<canvas" not in result.stdout:
+            raise ValueError("Graphify canvas did not load")
+        return screenshot.read_bytes()
 
 
 def stage_map(checkout: Path, snapshot: dict[str, bytes]) -> list[str]:
@@ -209,7 +152,16 @@ def stage_map(checkout: Path, snapshot: dict[str, bytes]) -> list[str]:
     if existing.exists() and datetime.fromisoformat(json.loads(existing.read_bytes())["refreshed"]) > stamp:
         return []
     staged = []
-    files = {**snapshot, "preview.svg": render_map_preview(data)}
+    files = dict(snapshot)
+    graph_name = "graphify-out/graph.html"
+    graph = target / graph_name
+    preview = target / "preview.png"
+    if not preview.exists() or not graph.exists() or graph.read_bytes() != snapshot[graph_name]:
+        try:
+            files["preview.png"] = capture_graphify(snapshot[graph_name])
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print(f"Graphify preview unavailable ({type(exc).__name__}); retaining published map", flush=True)
+            return []
     for name, body in files.items():
         path = target / name
         if path.is_symlink():

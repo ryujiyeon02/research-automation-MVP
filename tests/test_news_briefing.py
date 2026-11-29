@@ -1,0 +1,110 @@
+from datetime import datetime, timezone
+
+from research_automation.briefing import BriefDraft, select_news, validate_draft
+from research_automation.collectors.market_snapshot import completed_rows, us_close
+from research_automation.collectors.news import in_window, parse_feed
+
+
+def test_rss_time_window_excludes_later_news_and_undated_items():
+    payload = b'''<rss><channel>
+    <item><title>Before</title><link>https://example.com/before</link>
+      <pubDate>Fri, 27 Nov 2026 06:59:00 GMT</pubDate></item>
+    <item><title>After</title><link>https://example.com/after</link>
+      <pubDate>Fri, 27 Nov 2026 07:01:00 GMT</pubDate></item>
+    <item><title>Undated</title><link>https://example.com/undated</link></item>
+    </channel></rss>'''
+    cutoff = datetime(2026, 11, 27, 7, tzinfo=timezone.utc)  # 16:00 KST
+    start = datetime(2026, 11, 26, 7, tzinfo=timezone.utc)
+    articles = parse_feed(payload, "https://example.com/rss", cutoff)
+    assert len(articles) == 2
+    assert [x["title"] for x in articles if in_window(x, start, cutoff)] == ["Before"]
+
+
+def test_google_rss_is_headline_only_and_deduplicates_publisher_suffix():
+    collected = datetime(2026, 11, 28, tzinfo=timezone.utc)
+    google = b'''<rss><channel><item><title>Market news - Publisher</title>
+      <link>https://news.google.com/rss/articles/opaque</link>
+      <source url="https://example.com">Publisher</source>
+      <description>&lt;a&gt;Market news&lt;/a&gt;</description>
+      <pubDate>Fri, 27 Nov 2026 06:00:00 GMT</pubDate></item></channel></rss>'''
+    direct = google.replace(b"Market news - Publisher", b"Market news").replace(
+        b"https://news.google.com/rss/articles/opaque", b"https://example.com/article")
+    a = parse_feed(google, "https://news.google.com/rss", collected)[0]
+    b = parse_feed(direct, "https://example.com/rss", collected)[0]
+    assert a["content_level"] == "headline_only"
+    assert a["text"] == "Market news - Publisher"
+    assert a["id"] == b["id"]
+
+
+def test_direct_rss_without_description_is_not_article_excerpt():
+    payload = b'''<rss><channel><item><title>Market news</title>
+      <link>https://example.com/news</link>
+      <pubDate>Fri, 27 Nov 2026 06:00:00 GMT</pubDate></item></channel></rss>'''
+    article = parse_feed(payload, "https://example.com/rss", datetime.now(timezone.utc))[0]
+    assert article["content_level"] == "headline_only"
+
+
+def test_us_selection_excludes_parade_and_prioritizes_market_close():
+    titles = ["Photos: Thanksgiving parade", "Wall Street stocks jump to close out week",
+              "Fed interest rate outlook"]
+    articles = [{"title": title, "text": title, "content_level": "headline_only",
+                 "published_at": "2026-11-27T18:00:00+00:00"} for title in titles]
+    selected = select_news({"articles": articles}, "us")
+    assert len(selected) == 2
+    assert selected[0]["title"] == titles[1]
+
+
+def test_korean_close_bar_cannot_enter_before_1530_kst():
+    stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
+    raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}
+    assert not completed_rows(raw, "^KS11", datetime(2026, 11, 27, 6, tzinfo=timezone.utc))
+    assert completed_rows(raw, "^KS11", datetime(2026, 11, 27, 7, tzinfo=timezone.utc))
+
+
+def test_us_black_friday_bar_is_available_after_early_close():
+    stamp = int(datetime(2026, 11, 27, 14, 30, tzinfo=timezone.utc).timestamp())
+    raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [7000.0]}]}}
+    assert us_close(datetime(2026, 11, 27).date()).hour == 13
+    assert not completed_rows(raw, "^GSPC", datetime(2026, 11, 27, 17, tzinfo=timezone.utc))
+    assert completed_rows(raw, "^GSPC", datetime(2026, 11, 27, 19, tzinfo=timezone.utc))
+
+
+def test_fx_current_utc_daily_bar_is_excluded_at_korean_close():
+    stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
+    raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [1400.0]}]}}
+    assert not completed_rows(raw, "KRW=X", datetime(2026, 11, 27, 7, tzinfo=timezone.utc))
+
+
+def test_brief_drops_unknown_sources_invented_quotes_and_new_numbers():
+    source = {"id": "known", "input_text": "Sales rose 7% because demand grew."}
+    draft = BriefDraft.model_validate({"items": [
+        {"source_id": "unknown", "summary_ko": "매출이 증가했습니다.", "evidence_text": "Sales rose 7%"},
+        {"source_id": "known", "summary_ko": "매출이 증가했습니다.", "evidence_text": "Rates caused growth."},
+        {"source_id": "known", "summary_ko": "매출이 17% 증가했습니다.", "evidence_text": "Sales rose 7%"},
+        {"source_id": "known", "summary_ko": "매출이 7% 증가했습니다.", "evidence_text": "Sales rose 7%"},
+    ]})
+    accepted, rejected = validate_draft(draft, [source])
+    assert len(accepted) == 1
+    assert [x["reason"] for x in rejected] == ["unknown_or_duplicate_source",
+                                            "evidence_not_in_actual_input", "new_numeric_expression"]
+
+
+def test_summary_cannot_flip_a_numeric_sign():
+    source = {"id": "known", "input_text": "Return was -5%."}
+    draft = BriefDraft.model_validate({"items": [
+        {"source_id": "known", "summary_ko": "수익률은 +5%였습니다.", "evidence_text": "Return was -5%."},
+    ]})
+    accepted, rejected = validate_draft(draft, [source])
+    assert not accepted
+    assert rejected[0]["reason"] == "new_numeric_expression"
+
+
+def test_best_in_more_than_a_year_cannot_become_unqualified_best():
+    source = {"id": "known", "input_text": "Wall Street's best week in more than a year."}
+    draft = BriefDraft.model_validate({"items": [
+        {"source_id": "known", "summary_ko": "월가가 최고 성과를 냈습니다.",
+         "evidence_text": source["input_text"]},
+    ]})
+    accepted, rejected = validate_draft(draft, [source])
+    assert not accepted
+    assert rejected[0]["reason"] == "comparison_period_omitted"

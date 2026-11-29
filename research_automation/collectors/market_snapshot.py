@@ -1,0 +1,84 @@
+"""Public supplementary daily series, never substitute ETFs or invent missing levels."""
+from __future__ import annotations
+
+import math
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+from urllib.parse import quote
+from zoneinfo import ZoneInfo
+
+import httpx
+
+from research_automation.collectors.rates import collect_rates
+from research_automation.llm.audit import write_json
+
+SYMBOLS = {
+    "us": [("S&P 500", "^GSPC", "points"), ("나스닥 종합", "^IXIC", "points"),
+           ("다우존스", "^DJI", "points"), ("필라델피아 반도체", "^SOX", "points"),
+           ("달러인덱스", "DX-Y.NYB", "points"), ("원/달러", "KRW=X", "KRW/USD")],
+    "kr": [("코스피", "^KS11", "points"), ("코스닥", "^KQ11", "points"),
+           ("원/달러", "KRW=X", "KRW/USD")],
+}
+
+
+def us_close(day: date) -> datetime:
+    thanksgiving = date(day.year, 11, 1)
+    thanksgiving += timedelta(days=(3 - thanksgiving.weekday()) % 7 + 21)
+    early = day == thanksgiving + timedelta(days=1)
+    return datetime.combine(day, time(13 if early else 16), ZoneInfo("America/New_York"))
+
+
+def completed_rows(data: dict, symbol: str, cutoff: datetime) -> list[dict]:
+    quote_data = data["indicators"]["quote"][0]
+    rows = []
+    for stamp, value in zip(data.get("timestamp", []), quote_data.get("close", [])):
+        if value is None or not math.isfinite(value):
+            continue
+        observed = datetime.fromtimestamp(stamp, timezone.utc)
+        if symbol in {"^KS11", "^KQ11"}:
+            day = observed.astimezone(ZoneInfo("Asia/Seoul")).date()
+            available = datetime.combine(day, time(15, 30), ZoneInfo("Asia/Seoul"))
+        elif symbol in {"^GSPC", "^IXIC", "^DJI", "^SOX"}:
+            day = observed.astimezone(ZoneInfo("America/New_York")).date()
+            available = us_close(day)
+        else:
+            # FX/ICE daily bars can include quotes after a KRX cutoff. Use completed UTC days only.
+            day = observed.date()
+            available = datetime.combine(day + timedelta(days=1), time(), timezone.utc)
+        if available <= cutoff:
+            rows.append({"date": day.isoformat(), "close": float(value),
+                         "estimated_available_at": available.isoformat()})
+    return sorted(rows, key=lambda x: x["date"])
+
+
+def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
+    directory.mkdir(parents=True, exist_ok=True)
+    result = {"collected_at": datetime.now(timezone.utc).isoformat(), "cutoff": cutoff.isoformat(),
+              "point_in_time_archive": False, "series": []}
+    start = int((cutoff - timedelta(days=12)).timestamp())
+    end = int((cutoff + timedelta(days=1)).timestamp())
+    with httpx.Client(timeout=12, follow_redirects=True,
+                      headers={"User-Agent": "ResearchClient/1.0"}) as client:
+        for name, symbol, unit in SYMBOLS[region]:
+            url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol, safe='')}"
+            record = {"name": name, "symbol": symbol, "unit": unit, "provider": "Yahoo Finance",
+                      "url": f"https://finance.yahoo.com/quote/{quote(symbol, safe='')}/history/"}
+            try:
+                response = client.get(url, params={"period1": start, "period2": end, "interval": "1d"})
+                response.raise_for_status()
+                raw = response.json()
+                write_json(directory / (symbol.replace("^", "") + ".json"), raw)
+                rows = completed_rows(raw["chart"]["result"][0], symbol, cutoff)
+                if not rows:
+                    raise ValueError("No completed daily bars available before cutoff")
+                last = rows[-1]
+                previous = rows[-2]["close"] if len(rows) > 1 else None
+                record.update(status="ok", **last,
+                              change_pct=(last["close"] / previous - 1) * 100 if previous else None,
+                              status_note="보조 데이터, 과거 시점의 원본 스냅샷 아님")
+            except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
+                record.update(status="missing", error_type=type(exc).__name__)
+            result["series"].append(record)
+    result["series"].extend(collect_rates(cutoff, directory / "rates"))
+    write_json(directory / "market.json", result)
+    return result

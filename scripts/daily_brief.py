@@ -1,0 +1,125 @@
+"""Collect -> time-filter -> local draft -> local Markdown publication, once per invocation."""
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import date, datetime, time, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from research_automation.brief_context import collect_context
+from research_automation.briefing import render_report, select_news, summarize
+from research_automation.collectors.articles import enrich_articles, replay_articles
+from research_automation.collectors.market_snapshot import collect_market
+from research_automation.collectors.news import collect_news, replay_news
+from research_automation.collectors.rates import collect_rates
+from research_automation.llm.audit import write_json
+from research_automation.llm.llama_cpp import LlamaCppClient
+from research_automation.llm.local_runtime import local_server
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--session-date", type=date.fromisoformat, required=True)
+    parser.add_argument("--region", choices=["us", "kr", "both"], default="both")
+    parser.add_argument("--max-news", type=int, choices=range(1, 7), default=4)
+    parser.add_argument("--historical", action="store_true",
+                        help="Acknowledge present-day discovery of past news; never claim point-in-time replay")
+    parser.add_argument("--skip-market", action="store_true")
+    parser.add_argument("--from-run", type=Path, help="Reuse saved RSS/market responses without new collection")
+    parser.add_argument("--refresh-rates", action="store_true")
+    parser.add_argument("--refresh-context", action="store_true", help="Collect flows/DART/calendar even when replaying")
+    parser.add_argument("--headlines-only", action="store_true")
+    parser.add_argument("--collect-only", action="store_true")
+    parser.add_argument("--scheduled", action="store_true", help="Live local scheduled publication")
+    parser.add_argument("--reuse-articles", action="store_true", help="Re-use and hash-check saved article bodies")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    now = datetime.now(timezone.utc)
+    run = root / "data" / "daily_briefs" / args.session_date.isoformat() / now.strftime("%H%M%S")
+    regions = ["kr", "us"] if args.region == "both" else [args.region]
+    collected = []
+    for region in regions:
+        publication_day = args.session_date + timedelta(days=1 if region == "us" else 0)
+        cutoff = datetime.combine(publication_day, time(7 if region == "us" else 16),
+                                  ZoneInfo("Asia/Seoul"))
+        if cutoff > now:
+            raise ValueError("Cannot publish before the information cutoff")
+        if now - cutoff > timedelta(hours=1) and not args.historical:
+            raise ValueError("Past cutoff requires --historical to label late collection")
+        directory = run / region
+        if args.from_run:
+            news = replay_news(args.from_run / region / "news")
+            if datetime.fromisoformat(news["cutoff"]) != cutoff:
+                raise ValueError("Saved news cutoff does not match the requested session")
+            market = json.loads((args.from_run / region / "market" / "market.json").read_text())
+            if market.get("cutoff") and datetime.fromisoformat(market["cutoff"]) != cutoff:
+                raise ValueError("Saved market cutoff does not match the requested session")
+            write_json(directory / "news" / "news.json", news)
+            write_json(directory / "market" / "market.json", market)
+        else:
+            news = collect_news(region, cutoff, directory / "news")
+            market = ({"series": []} if args.skip_market else
+                      collect_market(region, cutoff, directory / "market"))
+        if args.from_run and args.refresh_rates:
+            market["series"] = [x for x in market["series"] if x["symbol"] not in {"DGS10", "DGS3", "DFEDTARU"}]
+            market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
+        if not args.headlines_only:
+            candidates = select_news(news, region, limit=24, diversify=False)
+            if args.reuse_articles and args.from_run:
+                bodies = replay_articles(args.from_run / region / "articles", cutoff)
+                write_json(directory / "articles" / "articles.json", bodies)
+            else:
+                bodies = enrich_articles(candidates, cutoff, directory / "articles")
+            for article in news["articles"]:
+                body = bodies.get(article["id"], {})
+                article["body_status"] = body.get("status", "not_fetched")
+                if body.get("status") == "body_available":
+                    article.update(article_body=body["body"], content_level="article_excerpt",
+                                   article_published_at=body.get("article_published_at"),
+                                   article_modified_at=body.get("article_modified_at"),
+                                   article_time_basis=body.get("time_basis", "published_in_window"),
+                                   version_status=body["version_status"], body_snapshot=body["raw_file"])
+            write_json(directory / "news" / "news.json", news)
+        selected = select_news(news, region, args.max_news)
+        if args.from_run and not args.refresh_context:
+            saved = args.from_run / region / "context" / "context.json"
+            context = json.loads(saved.read_text()) if saved.exists() else None
+            if context is not None:
+                write_json(directory / "context" / "context.json", context)
+        else:
+            context = collect_context(root, region, cutoff, news, market, directory / "context")
+        write_json(directory / "market" / "market.json", market)
+        write_json(directory / "selected.json", selected)
+        collected.append((region, cutoff, directory, news, market, selected, context))
+        print(f"{region}: eligible={len(news['articles'])} selected={len(selected)}", flush=True)
+        print(f"{region}: bodies={sum(x['content_level'] == 'article_excerpt' for x in selected)}", flush=True)
+    if args.collect_only:
+        print(f"collected_run={run}")
+        return
+    with local_server(root, port=0) as url:  # noqa: SIM117 -- endpoint exists only inside this scope
+        with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
+            for region, cutoff, directory, news, market, selected, context in collected:
+                summaries = summarize(client, selected, directory)
+                markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
+                                         market, selected, summaries, datetime.now(timezone.utc),
+                                         historical=args.historical, context=context)
+                suffix = "" if args.scheduled else "_test"
+                destination = root / "reports" / (args.session_date.isoformat() + f"_{region}_auto_brief{suffix}.md")
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                if destination.exists():
+                    destination = destination.with_name(destination.stem + "_" + now.strftime("%H%M%S") + ".md")
+                temporary = destination.with_suffix(".md.tmp")
+                temporary.write_text(markdown, encoding="utf-8")
+                temporary.replace(destination)
+                write_json(directory / "publication.json", {
+                    "output": str(destination), "cutoff": cutoff.isoformat(),
+                    "generated_at": datetime.now(timezone.utc).isoformat(),
+                    "mode": "historical_reconstruction" if args.historical else "same_day_late_draft",
+                    "summary_status": summaries["status"], "raw_run_directory": str(directory),
+                    "body_count": sum(x['content_level'] == 'article_excerpt' for x in selected)})
+                print(f"published={destination} summaries={len(summaries['accepted'])}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

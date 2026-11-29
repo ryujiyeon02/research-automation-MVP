@@ -1,0 +1,45 @@
+{
+  "new_model_calls": 0,
+  "sector_etfs": 5,
+  "representative_stocks": 20,
+  "dynamic_stocks": 8,
+  "prices_ok": 33,
+  "flows_ok": 28,
+  "news_articles": 88,
+  "disclosures_in_window": 115,
+  "time_unknown_disclosures": 59,
+  "original_documents": 5,
+  "source_rows": 58,
+  "ranking_candidates": 28,
+  "mentions_top5": [
+    [
+      "SK하이닉스",
+      2
+    ],
+    [
+      "삼성전자",
+      2
+    ],
+    [
+      "휴림로봇",
+      2
+    ],
+    [
+      "클로봇",
+      2
+    ],
+    [
+      "에이프릴바이오",
+      2
+    ]
+  ],
+  "raw_directory": "data/sector_upgrade/2026-11-27/kr",
+  "validation": {
+    "pytest_passed": 157,
+    "ruff": "passed",
+    "launchd_fresh_healthcheck": "passed",
+    "future_scheduled_run_observed": false
+  },
+  "validation_as_of": "2026-11-29",
+  "collection_observed_on": "2026-11-28"
+}

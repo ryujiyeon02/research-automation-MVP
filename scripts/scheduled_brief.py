@@ -1,0 +1,68 @@
+"""Zero-Codex scheduled entry point: serialized, idempotent, auditable local execution."""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from research_automation.llm.audit import write_json
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--region", choices=["us", "kr"], required=True)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[1]
+    state = root / "data" / "schedule"
+    state.mkdir(parents=True, exist_ok=True)
+    now = datetime.now(ZoneInfo("Asia/Seoul"))
+    if args.self_test:
+        # Verify the newly deployed collection path imports without network/model execution.
+        from research_automation.brief_context import collect_context
+        assert callable(collect_context)
+        assert (root / "config" / "brief_watchlist.json").exists()
+        model = root / "data" / "models" / "krx-finance-4b" / "base.gguf"
+        with model.open("rb") as source:
+            assert source.read(4) == b"GGUF", "Model file is unavailable"
+        write_json(state / "healthcheck.json", {
+            "status": "ok", "checked_at": now.isoformat(), "python": sys.executable,
+            "root": str(root), "network_requests": 0, "model_calls": 0})
+        print("scheduler self-test ok", flush=True)
+        return
+    day = now.date() - timedelta(days=1 if args.region == "us" else 0)
+    key = f"{args.region}-{day.isoformat()}"
+    finished = state / (key + ".done.json")
+    if finished.exists():
+        print(f"already completed: {key}", flush=True)
+        return
+    with (state / "model.lock").open("w") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("another local briefing is running; no concurrent model started", flush=True)
+            return
+        command = [sys.executable, "-m", "scripts.daily_brief", "--session-date", day.isoformat(),
+                   "--region", args.region, "--scheduled"]
+        # launchd can coalesce a missed event when the Mac wakes. Label late capture explicitly.
+        expected = now.replace(hour=7 if args.region == "us" else 16, minute=0, second=0, microsecond=0)
+        if now - expected > timedelta(minutes=5):
+            command.append("--historical")
+        write_json(state / (key + ".running.json"), {"started_at": now.isoformat(), "command": command})
+        completed = subprocess.run(command, cwd=root, check=False)
+        result = {"region": args.region, "session_date": day.isoformat(),
+                  "finished_at": datetime.now(timezone.utc).isoformat(), "returncode": completed.returncode}
+        write_json(state / (key + ".result.json"), result)
+        if completed.returncode == 0:
+            write_json(finished, result)
+            (state / (key + ".running.json")).unlink(missing_ok=True)
+        else:
+            raise SystemExit(completed.returncode)
+
+
+if __name__ == "__main__":
+    main()

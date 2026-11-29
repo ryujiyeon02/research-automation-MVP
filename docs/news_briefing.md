@@ -1,0 +1,49 @@
+# 브리핑 실행 / Briefing operations
+
+## 정보 마감 / Information cutoff
+
+- 한국 거래일 D: D 16:00 KST 기준 직전 24시간. / Korea session D: the 24 hours ending D 16:00 KST.
+- 미국 거래일 D: D+1 07:00 KST 기준 직전 24시간. / US session D: the 24 hours ending D+1 07:00 KST.
+- 시각 없는 기사·마감 이후 게시는 제외합니다. 게시·수정·수집 시각을 구분합니다. / Undated and post-cutoff news is excluded; publication, modification and collection timestamps are distinct.
+- 과거 거래일은 `--historical`로 사후 수집임을 표시합니다. / Use `--historical` to label present-day collection for a past session.
+
+```bash
+uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --historical
+uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --historical --collect-only
+```
+
+본문은 공개된 후보 중 최대 8건을 수집합니다. Google News 불투명 링크는 발견용으로만 둡니다. 모델에는 짧은 발췌와 문장 ID를 주며, 한국어는 선택한 원문 문장을 표시합니다. 영어 번역은 숫자·부호·기간·기업명 검사와 같은 기본 모델의 재검토를 거칩니다. 불확실하면 번역을 보류합니다.
+
+At most eight candidate public article bodies are fetched. Opaque Google links remain discovery-only. The model receives short excerpts and sentence IDs; Korean output uses selected source sentences. English translations undergo numeric/sign/period/company checks and review by the same base model. Uncertain translations are held.
+
+## 추가 항목 / Additional sections
+
+`brief_context.py`가 업종 ETF·대표 종목·현재 상승률 후보·기사 언급·수급·DART·일정을 연결합니다. 수치와 공시 표 행은 LLM 없이 처리합니다. 공시 원문 최대 5건에서 최대 20개 행을 보존하고 긴 행은 숫자를 자르지 않고 기록으로만 남깁니다.
+
+`brief_context.py` joins sector ETFs, representatives, current rise candidates, headline mentions, flows, DART and calendars. Numeric data and filing-table rows need no LLM. Up to five originals yield at most 20 retained rows each; overlong rows stay in the archive rather than being cut mid-value.
+
+## 저장과 재생 / Storage and replay
+
+`data/daily_briefs/<session>/<run>/<region>/`에 RSS XML, 기사 HTML, 시장·추가 항목 JSON, 선택 결과와 모델 감사 기록을 보존합니다. `reports/`에는 발행 Markdown을 씁니다. 같은 이름이 있으면 시각을 붙여 덮어쓰지 않습니다.
+
+RSS XML, article HTML, market/context JSON, selections and model audits are stored under `data/daily_briefs/<session>/<run>/<region>/`. Published Markdown goes to `reports/`; timestamp suffixes prevent overwrites.
+
+`--from-run <run-directory> --reuse-articles`는 저장된 응답과 본문을 사용합니다. 이 옵션만으로 모델 응답까지 재생하는 것은 아니며 모델 호출은 계속될 수 있습니다. `--refresh-context`는 추가 항목을 새로 수집하고, `--refresh-rates`는 금리를 재조회합니다.
+
+`--from-run <run-directory> --reuse-articles` reuses saved collection/body responses, but does not itself replay model outputs: inference may still run. `--refresh-context` collects new additional data; `--refresh-rates` re-fetches rates.
+
+## Mac 예약 / Mac scheduling
+
+```bash
+uv run python -m scripts.install_brief_schedule
+```
+
+- 사용자 launchd: 미국 07:00·한국 16:00 KST. 시스템 시간대 KST를 확인합니다. / User launchd jobs at US 07:00 and Korea 16:00 KST; installation checks the system timezone.
+- 실행 코드·모델·보고서: `~/Library/Application Support/research-automation/`. / Runtime code, model links and reports live outside iCloud under that support directory.
+- 설정: `~/Library/LaunchAgents/com.ryujiyeon.research-brief.{us,kr}.plist`. / Per-user LaunchAgent specifications.
+- DART·메리츠·한투 키 5개만 저장소 밖 `briefing-secrets.env`에 권한 0600으로 복사합니다. `.env` 전체·계좌·DB는 복사하지 않습니다. / Only five allowlisted API secrets are copied into a private 0600 file; no complete `.env`, accounts or database.
+- 단일 실행 잠금과 일자·지역별 완료 기록으로 동시·중복 실행을 막습니다. / Locks and date/region completion markers prevent concurrent/duplicate work.
+- Mac이 꺼지면 실행할 수 없고 부팅 시 누락분 자동 보충은 없습니다. 잠자기 후 늦은 수집은 표시합니다. / Powered-off runs cannot execute and are not automatically backfilled at boot; wake-delayed collection is labelled.
+- 코드 변경 후 설치기를 다시 실행해야 예약 실행본에 반영됩니다. / Re-run the installer after changing code to deploy the worker.
+
+예약 작업의 역할은 로컬 파일 생성입니다. 외부 전송이나 실제 미래 정시 실행의 성공까지 의미하지 않습니다. / Scheduling produces local files; it does not send externally or prove future on-time success.

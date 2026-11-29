@@ -1,0 +1,205 @@
+{
+  "description": "사용자 지정 5개 관심 업종. 대표 종목은 수동 선정 비교 표본이며 시총 순위나 추천이 아님",
+  "sectors": [
+    {
+      "name": "반도체",
+      "etf": {
+        "code": "091160",
+        "name": "KODEX 반도체",
+        "kind": "etf",
+        "group": "반도체",
+        "official_url": "https://www.samsungfund.com/upload/kodex/newsroom/20260427141121713.pdf"
+      }
+    },
+    {
+      "name": "바이오",
+      "etf": {
+        "code": "244580",
+        "name": "KODEX 바이오",
+        "kind": "etf",
+        "group": "바이오",
+        "official_url": "https://m.samsungfund.com/sheet/20261002/2ETF63_20260930.pdf"
+      }
+    },
+    {
+      "name": "로봇",
+      "etf": {
+        "code": "445290",
+        "name": "KODEX 로봇액티브",
+        "kind": "etf",
+        "group": "로봇",
+        "official_url": "https://m.samsungfund.com/sheet/20261002/2ETFH5_20260930.pdf"
+      }
+    },
+    {
+      "name": "화장품",
+      "etf": {
+        "code": "228790",
+        "name": "TIGER 화장품",
+        "kind": "etf",
+        "group": "화장품",
+        "official_url": "https://www.tigeretf.com/upload/etf/20240417082828002410.pdf"
+      }
+    },
+    {
+      "name": "이차전지",
+      "etf": {
+        "code": "305720",
+        "name": "KODEX 2차전지산업",
+        "kind": "etf",
+        "group": "이차전지",
+        "official_url": "https://www.samsungfund.com/etf/product/view.do?id=2ETFB1"
+      }
+    }
+  ],
+  "securities": [
+    {
+      "code": "005930",
+      "name": "삼성전자",
+      "aliases": [],
+      "group": "반도체",
+      "kind": "stock"
+    },
+    {
+      "code": "000660",
+      "name": "SK하이닉스",
+      "aliases": [
+        "하이닉스"
+      ],
+      "group": "반도체",
+      "kind": "stock"
+    },
+    {
+      "code": "042700",
+      "name": "한미반도체",
+      "aliases": [],
+      "group": "반도체",
+      "kind": "stock"
+    },
+    {
+      "code": "403870",
+      "name": "HPSP",
+      "aliases": [],
+      "group": "반도체",
+      "kind": "stock"
+    },
+    {
+      "code": "207940",
+      "name": "삼성바이오로직스",
+      "aliases": [
+        "삼바"
+      ],
+      "group": "바이오",
+      "kind": "stock"
+    },
+    {
+      "code": "068270",
+      "name": "셀트리온",
+      "aliases": [],
+      "group": "바이오",
+      "kind": "stock"
+    },
+    {
+      "code": "196170",
+      "name": "알테오젠",
+      "aliases": [],
+      "group": "바이오",
+      "kind": "stock"
+    },
+    {
+      "code": "237690",
+      "name": "에스티팜",
+      "aliases": [],
+      "group": "바이오",
+      "kind": "stock"
+    },
+    {
+      "code": "277810",
+      "name": "레인보우로보틱스",
+      "aliases": [],
+      "group": "로봇",
+      "kind": "stock"
+    },
+    {
+      "code": "108490",
+      "name": "로보티즈",
+      "aliases": [],
+      "group": "로봇",
+      "kind": "stock"
+    },
+    {
+      "code": "058610",
+      "name": "에스피지",
+      "aliases": [],
+      "group": "로봇",
+      "kind": "stock"
+    },
+    {
+      "code": "454910",
+      "name": "두산로보틱스",
+      "aliases": [],
+      "group": "로봇",
+      "kind": "stock"
+    },
+    {
+      "code": "090430",
+      "name": "아모레퍼시픽",
+      "aliases": [],
+      "group": "화장품",
+      "kind": "stock"
+    },
+    {
+      "code": "192820",
+      "name": "코스맥스",
+      "aliases": [],
+      "group": "화장품",
+      "kind": "stock"
+    },
+    {
+      "code": "161890",
+      "name": "한국콜마",
+      "aliases": [],
+      "group": "화장품",
+      "kind": "stock"
+    },
+    {
+      "code": "257720",
+      "name": "실리콘투",
+      "aliases": [],
+      "group": "화장품",
+      "kind": "stock"
+    },
+    {
+      "code": "373220",
+      "name": "LG에너지솔루션",
+      "aliases": [
+        "LG엔솔"
+      ],
+      "group": "이차전지",
+      "kind": "stock"
+    },
+    {
+      "code": "006400",
+      "name": "삼성SDI",
+      "aliases": [],
+      "group": "이차전지",
+      "kind": "stock"
+    },
+    {
+      "code": "247540",
+      "name": "에코프로비엠",
+      "aliases": [],
+      "group": "이차전지",
+      "kind": "stock"
+    },
+    {
+      "code": "086520",
+      "name": "에코프로",
+      "aliases": [],
+      "group": "이차전지",
+      "kind": "stock"
+    }
+  ],
+  "surge_threshold_pct": 10,
+  "max_dynamic_securities": 8
+}

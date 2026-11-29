@@ -1,0 +1,145 @@
+import json
+from datetime import datetime
+
+import httpx
+
+from research_automation.briefing import canonicalize_translation, summarize, translation_problem
+from research_automation.collectors.articles import enrich_articles, parse_article, source_excerpt
+from research_automation.collectors.rates import parse_rate_page
+from research_automation.llm.llama_cpp import LlamaCppClient
+from scripts.install_brief_schedule import make_plist
+
+
+def article_html(modified="2026-11-27T15:40:00+09:00"):
+    return f'''<meta property="article:published_time" content="2026-11-27T15:35:00+09:00">
+    <meta property="article:modified_time" content="{modified}">
+    <div id="articletxt">코스피가 전 거래일보다 상승하며 거래를 마쳤습니다.
+    외국인 투자자의 매수세가 이어졌고 시장의 거래량도 전날보다 늘었습니다.
+    다만 원문은 이 흐름이 내일도 이어진다고 단정하지 않았습니다.
+    이번 수치는 종가 기준으로 집계한 자료이며 다른 거래 세션의 값과 혼동해서는 안 됩니다.</div>'''
+
+
+def test_body_modified_after_cutoff_is_not_given_to_model(tmp_path):
+    transport = httpx.MockTransport(lambda request: httpx.Response(
+        200, text=article_html("2026-11-27T16:05:00+09:00")))
+    result = enrich_articles([{"id": "one", "url": "https://example.com/news"}],
+                             datetime.fromisoformat("2026-11-27T16:00:00+09:00"),
+                             tmp_path, transport=transport)
+    assert result["one"]["status"] == "excluded_after_cutoff"
+    assert "body" not in result["one"]
+
+
+def test_public_body_retains_metadata_and_not_scripts():
+    parsed = parse_article(article_html().replace("</div>", "<script>invented</script></div>"))
+    assert "invented" not in parsed["body"]
+    assert parsed["article_modified_at"] == "2026-11-27T15:40:00+09:00"
+
+
+def test_excerpt_never_sends_a_cut_sentence():
+    text = source_excerpt("시장 마감", "지수가 올랐습니다. " + "아직 끝나지 않은 문장" * 100, budget=70)
+    assert text == "시장 마감\n지수가 올랐습니다."
+
+
+def test_english_month_abbreviation_does_not_cut_off_the_date():
+    text = source_excerpt("Market update", "Stocks fell on Nov. 20. They rebounded on Friday.")
+    assert "Stocks fell on Nov. 20." in text.split("\n")
+
+
+def test_long_opening_does_not_discard_later_complete_sentences():
+    body = "A very long opening " * 40 + ". A later complete sentence is available."
+    text = source_excerpt("Market update", body, budget=100)
+    assert "A later complete sentence is available." in text
+
+
+def test_equivalent_date_translation_is_allowed_but_changed_date_is_not():
+    source = "The index fell on Nov. 20."
+    assert translation_problem(source, "지수는 11월 20일에 하락했습니다.") is None
+    assert translation_problem(source, "지수는 11월 21일에 하락했습니다.") == "new_numeric_expression"
+    assert translation_problem(source, "지수는 11% 하락했습니다.") == "new_numeric_expression"
+
+
+def test_company_name_cannot_be_swapped_in_translation():
+    assert translation_problem("The Nvidia saga continued.", "Intel의 사건이 이어졌습니다.") == "entity_omitted_or_changed"
+
+
+def test_word_numbers_and_month_names_do_not_cause_false_rejection():
+    assert translation_problem("It was the seventh decline since October 2025.", "2025년 10월 이후 7번째 하락입니다.") is None
+    assert translation_problem("Third-quarter GDP rose.", "3분기 GDP가 늘었습니다.") is None
+    assert translation_problem("It was the seventh decline.", "8번째 하락입니다.") == "new_numeric_expression"
+
+
+def test_index_name_normalization_does_not_rewrite_wrong_companies():
+    assert canonicalize_translation("The S&P 500 fell.", "스탠다드 앤드 페어 500 지수가 하락했다.") == "S&P 500 지수가 하락했다."
+    assert canonicalize_translation("Nvidia fell.", "Intel이 하락했다.") == "Intel이 하락했다."
+
+
+def test_failed_model_can_keep_a_short_source_sentence_without_long_quote(tmp_path):
+    def handler(request):
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "invalid json"}}]})
+
+    long = " ".join(["information"] * 35) + "."
+    short = "The market closed higher on Friday."
+    with LlamaCppClient(transport=httpx.MockTransport(handler), audit_dir=tmp_path / "audit") as client:
+        result = summarize(client, [{"id": "one", "content_level": "article_excerpt",
+                                    "input_text": "A long enough title here.\n" + long + "\n" + short}], tmp_path)
+    assert result["accepted"][0]["evidence_text"] == short
+
+
+def test_fred_observation_is_not_mistaken_for_publication_time():
+    html = "2026-11-25: 4.64 Updated: Nov 27, 2026 3:16 PM CST"
+    korean = parse_rate_page(html, datetime.fromisoformat("2026-11-27T16:00:00+09:00"))
+    american = parse_rate_page(html, datetime.fromisoformat("2026-11-28T07:00:00+09:00"))
+    assert korean["close"] == american["close"] == 4.64
+    assert korean["availability"].startswith("reference_only")
+    assert american["availability"] == "page_updated_before_cutoff"
+
+
+def test_sentence_selection_publishes_exact_korean_source_not_model_rewrite(tmp_path):
+    source = "지수는 전 거래일보다 4% 상승했지만 추가 상승을 장담하기는 어렵습니다."
+
+    def handler(request):
+        payload = json.loads(request.content)
+        assert "evidence_text" not in payload["response_format"]["json_schema"]["schema"]["$defs"]["SentenceSelection"]["properties"]
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {
+            "content": json.dumps({"items": [{"source_id": "one", "sentence_id": 1,
+                                               "translation_ko": "지수는 내일도 40% 오릅니다."}]}, ensure_ascii=False)}}]})
+
+    with LlamaCppClient(transport=httpx.MockTransport(handler), audit_dir=tmp_path / "audit") as client:
+        result = summarize(client, [{"id": "one", "input_text": "지수 마감 뉴스 제목입니다.\n" + source}], tmp_path)
+    assert result["accepted"][0]["summary_ko"] == source
+    assert result["accepted"][0]["rendering_mode"] == "verbatim_source_sentence"
+
+
+def test_english_review_rejection_does_not_publish_bad_translation(tmp_path):
+    count = 0
+
+    def handler(request):
+        nonlocal count
+        if request.url.path == "/lora-adapters":
+            return httpx.Response(200, json=[{"id": 0, "scale": 1}])
+        count += 1
+        output = ({"items": [{"source_id": "one", "sentence_id": 1}]}
+                  if count == 1 else {"items": [{"source_id": "one", "text_ko": "금리 상승이 매출을 늘렸습니다."}]}
+                  if count == 2 else {"items": [{"source_id": "one", "verdict": "contradicted", "reason": "Wrong effect direction."}]})
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": json.dumps(output)}}]})
+
+    with LlamaCppClient(transport=httpx.MockTransport(handler), audit_dir=tmp_path / "audit") as client:
+        result = summarize(client, [{"id": "one", "input_text": "A sufficiently long title.\nHigher rates reduced sales."}], tmp_path)
+    assert result["accepted"][0]["rendering_mode"] == "english_source_translation_held"
+    assert result["accepted"][0]["summary_ko"] == "Higher rates reduced sales."
+    assert result["rejected"][0]["reason"] == "translation_not_supported"
+
+
+def test_translation_retains_negation_possibility_and_comparison():
+    assert translation_problem("Corrections don't always cause recessions.", "조정은 침체를 일으킵니다.")
+    assert translation_problem("Demand may fall.", "수요가 감소했습니다.") == "possibility_omitted"
+    assert translation_problem("Sales rose year-over-year.", "매출이 늘었습니다.") == "comparison_period_omitted"
+    assert translation_problem("Sales rose year-over-year.", "매출이 전년 대비 늘었습니다.") is None
+
+
+def test_schedules_run_local_python_twice_daily_without_codex(tmp_path):
+    for region, hour in (("us", 7), ("kr", 16)):
+        spec = make_plist(region, tmp_path / "python", tmp_path, tmp_path)
+        assert spec["StartCalendarInterval"] == {"Hour": hour, "Minute": 0}
+        assert spec["ProgramArguments"][1:3] == ["-m", "scripts.scheduled_brief"]
+        assert "KeepAlive" not in spec

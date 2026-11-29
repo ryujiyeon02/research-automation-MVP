@@ -15,6 +15,8 @@ from research_automation.collectors.sec_edgar import (
 )
 from research_automation.config import Settings, load_settings
 from research_automation.llm.client import create_client, model_name
+from research_automation.llm.feedback import FEEDBACK_VERSION, review_with_feedback
+from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.ollama import PROMPT_VERSION
 from research_automation.llm.review import REVIEW_VERSION, extract_reviewed_claims
 
@@ -100,19 +102,35 @@ def command_extract_claims(settings: Settings, args: argparse.Namespace) -> None
     if document is None:
         raise RuntimeError(f"document_id={args.document_id} 문서를 찾을 수 없습니다.")
 
+    source_reference = {key: document[key] for key in (
+        "id", "source", "source_document_id", "url", "content_hash",
+    )}
+    review_version = REVIEW_VERSION
     with create_client(settings) as client:
-        result, reviewed = extract_reviewed_claims(
-            client, document["raw_text"], max_chars=args.max_chars,
-            source_reference={key: document[key] for key in (
-                "id", "source", "source_document_id", "url", "content_hash",
-            )},
-        )
+        if getattr(args, "semantic_feedback", False):
+            if not isinstance(client, LlamaCppClient):
+                raise ValueError("--semantic-feedback requires the local llama_cpp backend")
+            result = client.extract_claims(document["raw_text"], max_chars=args.max_chars)
+            previous_adapters = client.use_base_model()
+            try:
+                reviewed = review_with_feedback(
+                    client, result.envelope, result.selected_text,
+                    extraction_audit=result.audit_path, source_reference=source_reference,
+                )
+            finally:
+                client.restore_adapters(previous_adapters)
+            review_version = FEEDBACK_VERSION
+        else:
+            result, reviewed = extract_reviewed_claims(
+                client, document["raw_text"], max_chars=args.max_chars,
+                source_reference=source_reference,
+            )
 
     prompt_version = (
         PROMPT_VERSION if result.output_mode == "json_schema"
         else PROMPT_VERSION + "-validated-json"
     )
-    prompt_version += "-" + REVIEW_VERSION
+    prompt_version += "-" + review_version
     print(f"output_mode={result.output_mode}", file=sys.stderr)
 
     # Pilot evaluation found false acceptance. Model support alone must not publish by default.
@@ -137,7 +155,7 @@ def command_extract_claims(settings: Settings, args: argparse.Namespace) -> None
     db.log_llm_usage(
         settings.database_path, provider=settings.llm_backend, model=model_name(settings),
         operation="review_causal_claims", document_id=args.document_id,
-        prompt_version=REVIEW_VERSION, input_tokens=reviewed.input_tokens,
+        prompt_version=review_version, input_tokens=reviewed.input_tokens,
         output_tokens=reviewed.output_tokens,
     )
     print(json.dumps({
@@ -234,6 +252,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     extract_parser.add_argument("--document-id", type=int, required=True)
     extract_parser.add_argument("--max-chars", type=int, default=12_000)
+    extract_parser.add_argument(
+        "--semantic-feedback", action="store_true",
+        help="실험: 기본 Qwen3가 원문을 검토하고 한 차례 수정 후 다시 판정",
+    )
     extract_parser.add_argument(
         "--store-model-supported", action="store_true",
         help="모델 통과 후보를 미검증 reported_claim으로 DB 저장 (기본: 파일 보존만)",

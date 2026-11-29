@@ -45,19 +45,24 @@
 
 반도체 항목은 금감원의 반도체 펀더멘털 점검 보도와 SK하이닉스의 특수관계인 증여 공시를 함께 표시했습니다. 이 실행에서 모델이 제안한 공통 표현 5건은 원문 대조를 통과하지 못했습니다. 코드 테스트 161개가 통과했습니다.
 
-### LLM 의미 검토 예시
+### LLM 의미 검토와 1회 수정
 
-인과 주장 추출에서는 LLM이 원인, 결과, 방향, 근거를 JSON으로 작성합니다. 검토 단계에서 Python 규칙으로 결론을 내릴 수 없는 경우 LLM이 원문을 다시 읽어 원인과 결과의 역할, 증가·감소, 실제·전망을 응답합니다. Python은 그 응답을 후보와 대조해 통과, 제외, 보류를 기록합니다. [검토 코드](research_automation/llm/review.py)
+인과 주장 추출에서 LLM은 원인, 결과, 변화 방향, 전달 경로, 원문 인용을 JSON으로 작성합니다. **기본 검토**에서는 명시적인 구문을 Python 규칙으로 판정하고, 규칙으로 결론을 내기 어려우면 LLM이 원문의 의미를 읽습니다. **실험 옵션 `--semantic-feedback`**에서는 금융 어댑터를 끈 Qwen3 기본 모델이 아래 절차로 판단합니다. [기본 검토](research_automation/llm/review.py) · [피드백 하네스](research_automation/llm/feedback.py)
 
-11월 29일, 규칙만으로 판정되지 않는 기존 합성 사례 3건을 두 모델 설정으로 로컬에서 다시 돌렸습니다. 별도로 진행한 한국어 ‘때문에’ 규칙 시험에서는 Python만으로 정상 후보 1건을 통과시키고 방향·실제/전망을 바꾼 2건을 제외했습니다.
+1. LLM이 후보를 보기 전에 근거 문장과 주변 문맥을 읽고, 원문에서 확인한 인과관계를 정리합니다.
+2. LLM이 후보를 원문과 대조해 통과·제외·보류를 판단합니다. 근거가 있는 수정점이 있으면 틀린 항목을 지적하고, 수정안을 **한 번** 생성한 뒤 LLM이 다시 검토합니다.
+3. Python은 문장 번호와 인용문, 원래 근거와의 연결, 모델 출력의 일관성을 검사합니다. 최초 후보·피드백·수정안·재검토 결과를 기록합니다.
 
-| 원문과 검토 대상 | 금융 어댑터 활성 | Qwen3 기본 모델 |
-|---|---|---|
-| 운송비 하락으로 유럽 제조 부문의 영업이익률 상승. 같은 관계를 제시한 정상 후보 | 원인의 변화를 ‘상승’, 실제를 ‘전망’으로 읽어 오제외 | 하락과 실제를 읽어 통과 |
-| 에너지 가격 상승 → 제조 비용 증가. 후보에서 원인과 결과를 뒤집음 | 제외했으나, 뒤집힌 역할을 맞다고 보고 실제를 전망으로 잘못 읽음 | 뒤집힌 역할을 찾아 제외 |
-| 배터리 부문과 ESS 부문의 원인이 따로 제시됨. 후보에서 배터리 부문의 원인을 ESS에 연결 | 제외했으나, 잘못 연결한 원인을 맞다고 보고 실제를 전망으로 잘못 읽음 | 추가 전달 경로 검토에서 잘못 연결된 원인을 찾아 제외 |
+**11월 29일 비교.** 동일 후보 6건을 사용했습니다. 기존 검토는 처음부터 맞았던 2건을 포함해 6건 모두 제외했습니다. 새 하네스로 로컬 모델 응답을 재생한 결과, 맞았던 후보 **1건은 통과, 1건은 보류**됐습니다. 틀린 후보 4건은 원래 형태로 통과하지 않았으며, **1건의 수정안**이 재검토를 통과했습니다.
 
-금융 어댑터는 최종 라벨 **2/3**이 일치했고, 두 제외의 근거는 틀렸습니다. 기본 모델은 **3/3**이 일치했습니다. 세 사례 비교이며, 전체 Precision과 Recall은 독립된 문서 표본에서 측정해야 합니다. [운송비·ESS 사례](tests/fixtures/semantic_review_holdout.json) · [원인·결과 역전 사례](tests/fixtures/semantic_review_cases.json)
+| 사례 | 최초 판단과 재검토 |
+|---|---|
+| 운송비 하락 → 유럽 제조 부문 영업이익률 상승 | 원문을 보존한 정상 후보가 통과했습니다. |
+| 에너지 가격과 제조 비용의 원인·결과를 뒤집은 후보 | 최초 후보를 제외했습니다. 수정안의 전달 경로도 여전히 뒤집혀 있었고, 모델이 오류를 지적하면서 통과로 응답해 하네스가 수정안을 보류했습니다. |
+| 원자재 가격 상승을 ESS 부문 마진 상승에 연결한 후보 | 최초 후보를 제외했습니다. 원문에 있는 **원자재 가격 상승 → 배터리 부문 마진 하락**으로 고친 수정안이 통과했습니다. |
+| 조건부 전망을 실제로 표시한 후보 | 모델은 원문을 조건부로 읽었지만 최종 라벨은 통과로 답했습니다. 하네스가 두 답의 충돌을 발견해 보류했습니다. |
+
+금융 어댑터와 기본 모델을 비교한 앞선 3건 시험은 실험용 검토 모델을 선정하는 데 사용했습니다. 이번 6건에서 검토 관련 모델 호출은 기존 **5회**, 피드백 경로 기록상 **17회**였습니다. 이 결과에는 합성 사례와 과거 문서 발췌가 포함되어 있습니다. 전체 Precision과 Recall은 독립 문서 표본에서 확인해야 합니다. [사례 모음](tests/fixtures/semantic_review_cases.json) · [추가 사례](tests/fixtures/semantic_review_holdout.json)
 
 ### 적용 범위와 한계
 
@@ -108,19 +113,24 @@ The saved-data test covered five sectors. Each paragraph combines ETF and stock 
 
 The semiconductor note paired coverage of a regulator's review of sector fundamentals with an SK hynix related-party donation filing for comparison. All five proposed shared phrases failed source validation in this run. The code test suite passed 161 tests.
 
-### LLM semantic review examples
+### LLM semantic review and one-pass revision
 
-The LLM extracts the stated cause, effect, direction, and supporting text as JSON. When Python's rules leave a case unresolved, the LLM rereads the source to identify roles, increases or decreases, and actual versus forecast statements. Python compares those readings with the candidate and records whether it passes, is rejected, or is held. [Review code](research_automation/llm/review.py)
+The extraction model writes the cause, effect, direction, transmission channel, and source quote as JSON. In **standard review**, Python handles explicit constructions and an LLM reads cases the rules leave unresolved. The **experimental `--semantic-feedback` option** uses base Qwen3 with the finance adapter disabled for the following review steps. [Standard review](research_automation/llm/review.py) · [Feedback harness](research_automation/llm/feedback.py)
 
-On November 29, three existing synthetic cases that reached the model fallback were run locally with both model settings. A separate Korean *때문에* (because) regression used only Python rules and retained one valid candidate while rejecting two changes to direction or modality.
+1. The LLM reads the evidence and surrounding context before seeing the candidate and identifies causal links stated in the source.
+2. The LLM compares the candidate with the source and decides whether to pass, reject, or hold it. For a grounded correction, it identifies the error, revises the candidate **once**, and reviews the revision.
+3. Python checks sentence IDs, quotes, overlap with the original evidence, and consistency in the model output. It records the original, feedback, revision, and new verdict.
 
-| Source and candidate | Finance adapter active | Base Qwen3 model |
-|---|---|---|
-| Lower freight costs raised European manufacturing operating margin. The candidate preserved the relationship. | Wrongly rejected after reading a cost decrease as an increase and an observed result as a forecast | Read the decrease and observed result correctly and passed |
-| Higher energy prices raised manufacturing costs. The candidate reversed the roles. | Rejected due to an incorrect forecast reading and treated the reversal as supported | Identified the role reversal and rejected it |
-| A source gave distinct causes for changes in battery and ESS margins. The candidate assigned the battery cause to ESS. | Rejected due to an incorrect forecast reading and treated the link as supported | Identified the unsupported link in the separate transmission-channel check and rejected it |
+**November 29 comparison.** Standard review rejected all six candidates, including the two valid originals. Replaying local model responses through the final harness **passed one valid original and held the other**. All four incorrect originals stayed out of the accepted output in their original form, and **one revision** passed re-review.
 
-Final labels matched in **2/3** cases with the finance adapter, with incorrect grounds for both rejections, and **3/3** with the base model. Overall precision and recall require an independent document sample. [Freight and ESS cases](tests/fixtures/semantic_review_holdout.json) · [Role reversal case](tests/fixtures/semantic_review_cases.json)
+| Case | Initial decision and re-review |
+|---|---|
+| Lower freight costs raised European manufacturing operating margin | The original candidate accurately preserved the source and passed. |
+| A candidate reversed the roles of energy prices and manufacturing costs | The original was rejected. The revision still reversed the transmission channel. The LLM flagged the problem while reporting a pass, so the harness held the revision. |
+| A candidate linked higher raw material prices to higher ESS margins | The original was rejected. The revision **higher raw material prices → lower battery-division margins** matched the source and passed. |
+| A candidate treated an explicit conditional forecast as an observed outcome | The model read the source as conditional and reported a pass. The harness held the candidate because those outputs conflicted. |
+
+The earlier three-case adapter comparison informed the choice of reviewer. In the six-case run, standard review made **5** review calls and the feedback-path replay used **17** recorded model responses. The sample includes synthetic cases and excerpts from earlier documents. Overall precision and recall require an independent document sample. [Review cases](tests/fixtures/semantic_review_cases.json) · [Additional cases](tests/fixtures/semantic_review_holdout.json)
 
 ### Scope and limitations
 
@@ -147,14 +157,20 @@ flowchart TD
     G --> J
     I --> J
     K["별도 명령 · SQLite 원문 / Separate command, stored document"] --> L["LLM · 인과 주장 JSON 추출 / Extract claim JSON"]
-    L --> M["Python · 형식, 원문 근거, 규칙 검사 / Check schema, evidence and rules"]
+    L -->|"기본 검토 / Standard"| M["Python · 형식, 원문 근거, 규칙 검사 / Check schema, evidence and rules"]
     M -->|"규칙으로 판단하기 어려운 경우 / Unresolved cases"| N["LLM · 원문의 의미 속성 읽기 / Read source attributes"]
     M --> O["Python · 후보, 제외, 보류 기록 / Archive candidates and decisions"]
     N --> O
+    L -->|"실험 옵션 / Semantic feedback"| R["기본 Qwen3 · 후보 없이 원문 읽기 / Read source before seeing the claim"]
+    R --> S["기본 Qwen3 · 후보 판단과 피드백 / Review and provide feedback"]
+    S -->|"근거 있는 수정 / Grounded correction"| T["기본 Qwen3 · 한 번 수정 / Revise once"]
+    T --> U["기본 Qwen3 · 재검토 / Re-review"]
+    S --> O
+    U --> O
     O -->|"옵션 지정 / Explicit opt-in"| P["SQLite · reported_claim"]
     P --> Q["SQLite · 문서별 노드와 간선 / Document-scoped nodes and edges"]
     classDef llm fill:#fef3c7,stroke:#b45309,color:#222;
-    class C,D,H,L,N llm;
+    class C,D,H,L,N,R,S,T,U llm;
 ```
 
 ## 실행 / Run
@@ -194,6 +210,8 @@ uv run python -m scripts.install_brief_schedule --publish-github
 uv run python -m scripts.local_krx
 # 두 번째 터미널에서 저장된 문서 ID 지정 / In a second terminal, pass a stored document ID
 uv run python -m research_automation extract-claims --document-id 1
+# LLM 재검토 실험 / Run the LLM feedback experiment
+uv run python -m research_automation extract-claims --document-id 1 --semantic-feedback
 # 명시적으로 저장한 주장 관계 조회 / View edges saved via --store-model-supported
 uv run python -m research_automation claim-graph --document-id 1
 ```
@@ -210,7 +228,7 @@ Mac `launchd` generates the reports. With GitHub publishing enabled, each upload
 | 뉴스·번역 / News and translation | `collectors/news.py`, `collectors/articles.py`, `briefing.py` |
 | 업종 비교·수급·해설 / Sector prices, flows, and commentary | `collectors/sector_board.py`, `collectors/flows.py`, `sector_commentary.py`, `sector_render.py` |
 | 공시와 일정 / Filings and calendar | `collectors/dart.py`, `disclosure_facts.py`, `collectors/calendar.py` |
-| 인과 검토와 SQLite / Claim review and SQLite | `cli.py`, `llm/review.py`, `llm/rules.py`, `db.py` |
+| 인과 검토와 SQLite / Claim review and SQLite | `cli.py`, `llm/review.py`, `llm/rules.py`, [`llm/feedback.py`](research_automation/llm/feedback.py), `db.py` |
 
 모듈 경로는 `research_automation/` 기준입니다. 모델·검사 기록은 실행별 `data/` 아래에, 최종 Markdown은 `reports/`에 저장합니다. / Module paths are relative to `research_automation/`. Run-specific inference and validation logs live under `data/`; final Markdown is saved under `reports/`.
 

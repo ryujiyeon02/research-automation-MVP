@@ -1,10 +1,19 @@
 # 경제 뉴스와 공시 리서치 자동화 / Economic News and Filing Research Automation
 
-[한국어](#한국어) · [English](#english)
+[브리핑 미리보기](#최근-브리핑) · [Briefing previews](#recent-briefings) · [데이터 흐름 / Data flow](#데이터-흐름--data-flow)
 
 ## 한국어
 
 국내외 뉴스, 시장 지표, 수급, 경제 일정, 공시를 모아 **출처와 정보 마감 시각을 확인할 수 있는 일일 브리핑**을 만드는 프로젝트입니다. 문서에 서술된 인과 주장을 원문 근거와 함께 구조화하는 명령도 별도로 제공합니다.
+
+### 최근 브리핑
+
+아래는 저장소에 공개한 **2026-11-27 장 마감 사후 재현 보고서**의 발췌입니다. 수치는 각 보고서에 기록된 직전 관측 대비 등락률입니다.
+
+| 시장 | 주요 지표 | 보고서에서 더 볼 내용 |
+|---|---|---|
+| **한국** · 정보 마감 11월 27일 16:00 KST | 코스피 **+4.34%**, 코스닥 **+8.13%** | KODEX 로봇액티브 **+6.21%**, KODEX 바이오 **+7.99%**. DART 원문에서 제일엠앤에스 전환사채의 운영자금 **20억원**을 확인했습니다. [자세히 보기](reports/2026-11-27_kr_brief.md) |
+| **미국** · 정보 마감 11월 28일 07:00 KST | S&P 500 **+1.60%**, 나스닥 **+2.31%**, 필라델피아 반도체 **+4.69%** | 11월 27일 조기 종료 세션입니다. 미국 GDP 수정 보도와 향후 발표 일정인 시카고 PMI 및 ISM 제조업 PMI를 확인할 수 있습니다. [자세히 보기](reports/2026-11-27_us_brief.md) |
 
 ### 모델과 사용 범위
 
@@ -31,17 +40,38 @@
 
 반도체 항목은 금감원의 반도체 펀더멘털 점검 보도와 SK하이닉스의 특수관계인 증여 공시를 함께 표시했습니다. 이 실행에서 모델이 제안한 공통 표현 5건은 원문 대조를 통과하지 못했습니다. 코드 테스트 161개가 통과했습니다.
 
+### LLM 의미 검토 예시
+
+인과 주장 추출에서는 LLM이 원인, 결과, 방향, 근거를 JSON으로 작성합니다. 검토 단계에서 Python 규칙으로 결론을 내릴 수 없는 경우 LLM이 원문을 다시 읽어 원인과 결과의 역할, 증가·감소, 실제·전망을 응답합니다. Python은 그 응답을 후보와 대조해 통과, 제외, 보류를 기록합니다. [검토 코드](research_automation/llm/review.py)
+
+11월 29일, 규칙만으로 판정되지 않는 기존 합성 사례 3건을 두 모델 설정으로 로컬에서 다시 돌렸습니다. 별도로 진행한 한국어 ‘때문에’ 규칙 시험에서는 Python만으로 정상 후보 1건을 통과시키고 방향·실제/전망을 바꾼 2건을 제외했습니다.
+
+| 원문과 검토 대상 | 금융 어댑터 활성 | Qwen3 기본 모델 |
+|---|---|---|
+| 운송비 하락으로 유럽 제조 부문의 영업이익률 상승. 같은 관계를 제시한 정상 후보 | 원인의 변화를 ‘상승’, 실제를 ‘전망’으로 읽어 오제외 | 하락과 실제를 읽어 통과 |
+| 에너지 가격 상승 → 제조 비용 증가. 후보에서 원인과 결과를 뒤집음 | 제외했으나, 뒤집힌 역할을 맞다고 보고 실제를 전망으로 잘못 읽음 | 뒤집힌 역할을 찾아 제외 |
+| 배터리 부문과 ESS 부문의 원인이 따로 제시됨. 후보에서 배터리 부문의 원인을 ESS에 연결 | 제외했으나, 잘못 연결한 원인을 맞다고 보고 실제를 전망으로 잘못 읽음 | 추가 전달 경로 검토에서 잘못 연결된 원인을 찾아 제외 |
+
+금융 어댑터는 최종 라벨 **2/3**이 일치했고, 두 제외의 근거는 틀렸습니다. 기본 모델은 **3/3**이 일치했습니다. 세 사례 비교이며, 전체 Precision과 Recall은 독립된 문서 표본에서 측정해야 합니다. [운송비·ESS 사례](tests/fixtures/semantic_review_holdout.json) · [원인·결과 역전 사례](tests/fixtures/semantic_review_cases.json)
+
 ### 적용 범위와 한계
 
 수급과 업종 등락률은 선택 표본을 설명합니다. 기사 언급 횟수는 수집한 제목을 기준으로 계산하며, 제목만 확보한 경우 그 사실을 표시합니다. 과거 재현은 현재 조회한 자료를 사용하므로 당시의 기사·순위·시세·일정을 완전히 복원하지 못합니다.
-
-인과 검토는 명시적인 한국어 ‘때문에’ 구문을 코드로 대조해 모델 판정에 맡기는 경우를 줄였습니다. 회귀 시험에서 원문 방향을 보존한 후보는 통과했고, 방향을 뒤집거나 실제를 전망으로 바꾼 후보는 제외됐습니다. 독립 평가 자료가 없어 전체 Precision·Recall의 개선은 측정하지 않았습니다.
 
 기본 실행은 후보와 판정 기록을 파일에 보존합니다. `--store-model-supported`를 지정하면 `reported_claim`과 함께 `claim_nodes`·`claim_edges`를 저장합니다. 같은 문서에서 각각 근거가 있는 두 관계가 동일한 중간 변수명을 쓰면 노드를 공유합니다. `claim-graph`로 노드·간선·근거·출처를 조회할 수 있습니다. 문서 간 변수 통합과 예전 주장 자동 소급은 지원 범위 밖입니다.
 
 ## English
 
 This project creates **daily briefings with traceable sources and information cutoffs** from international and Korean news, market data, investor flows, economic calendars, and filings. A separate command structures causal claims stated in documents and retains source evidence.
+
+### Recent briefings
+
+These previews come from the published **November 27, 2026 session reconstructions**. Returns are relative to the previous observation recorded in each report.
+
+| Market | Benchmarks | Inside the report |
+|---|---|---|
+| **Korea** · Nov 27, 16:00 KST cutoff | KOSPI **+4.34%**, KOSDAQ **+8.13%** | KODEX Robotics Active **+6.21%**, KODEX Bio **+7.99%**. A DART filing lists **KRW 2 billion** in operating funds from Jeil M&S's convertible bond issuance. [Read the full report in Korean](reports/2026-11-27_kr_brief.md) |
+| **US** · Nov 28, 07:00 KST cutoff | S&P 500 **+1.60%**, Nasdaq Composite **+2.31%**, Philadelphia Semiconductor Index **+4.69%** | The November 27 session closed early. The report covers GDP revision news and lists upcoming Chicago PMI and ISM Manufacturing PMI releases. [Read the full report in Korean](reports/2026-11-27_us_brief.md) |
 
 ### Model and roles
 
@@ -68,11 +98,23 @@ The saved-data test covered five sectors. Each paragraph combines ETF and stock 
 
 The semiconductor note paired coverage of a regulator's review of sector fundamentals with an SK hynix related-party donation filing for comparison. All five proposed shared phrases failed source validation in this run. The code test suite passed 161 tests.
 
+### LLM semantic review examples
+
+The LLM extracts the stated cause, effect, direction, and supporting text as JSON. When Python's rules leave a case unresolved, the LLM rereads the source to identify roles, increases or decreases, and actual versus forecast statements. Python compares those readings with the candidate and records whether it passes, is rejected, or is held. [Review code](research_automation/llm/review.py)
+
+On November 29, three existing synthetic cases that reached the model fallback were run locally with both model settings. A separate Korean *때문에* (because) regression used only Python rules and retained one valid candidate while rejecting two changes to direction or modality.
+
+| Source and candidate | Finance adapter active | Base Qwen3 model |
+|---|---|---|
+| Lower freight costs raised European manufacturing operating margin. The candidate preserved the relationship. | Wrongly rejected after reading a cost decrease as an increase and an observed result as a forecast | Read the decrease and observed result correctly and passed |
+| Higher energy prices raised manufacturing costs. The candidate reversed the roles. | Rejected due to an incorrect forecast reading and treated the reversal as supported | Identified the role reversal and rejected it |
+| A source gave distinct causes for changes in battery and ESS margins. The candidate assigned the battery cause to ESS. | Rejected due to an incorrect forecast reading and treated the link as supported | Identified the unsupported link in the separate transmission-channel check and rejected it |
+
+Final labels matched in **2/3** cases with the finance adapter, with incorrect grounds for both rejections, and **3/3** with the base model. Overall precision and recall require an independent document sample. [Freight and ESS cases](tests/fixtures/semantic_review_holdout.json) · [Role reversal case](tests/fixtures/semantic_review_cases.json)
+
 ### Scope and limitations
 
 Sector returns and investor flows cover the selected sample. Mention counts use collected headlines, and headline-only stories are labelled. Historical reconstruction uses records collected after the session, so it cannot fully recover what news, rankings, prices, and calendars showed at the original cutoff.
-
-Explicit Korean clauses using *때문에* (because) can now be checked by rules. A regression case retained the source-supported candidate and rejected direction and modality reversals. Overall precision and recall have yet to be measured on an independent dataset.
 
 The default saves candidates and decisions as files. Opt-in `--store-model-supported` stores the unverified `reported_claim` and populates `claim_nodes` and `claim_edges`. Separately evidenced links share an intermediate node when its label matches within the same document. `claim-graph` returns nodes, edges, evidence, and source URLs. Cross-document entity resolution and automatic backfills of old claims are outside this scope.
 

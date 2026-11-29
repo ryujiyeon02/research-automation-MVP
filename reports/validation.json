@@ -35,11 +35,38 @@
   ],
   "raw_directory": "data/sector_upgrade/2026-11-27/kr",
   "validation": {
-    "pytest_passed": 157,
+    "pytest_passed": 161,
     "ruff": "passed",
     "launchd_fresh_healthcheck": "passed",
     "future_scheduled_run_observed": false
   },
   "validation_as_of": "2026-11-29",
-  "collection_observed_on": "2026-11-28"
+  "collection_observed_on": "2026-11-28",
+  "sector_commentary_replay": {
+    "session": "2026-11-27",
+    "model_calls_for_this_replay": 1,
+    "sectors_with_model_selection": 5,
+    "rejected_unanchored_shared_phrases": 5,
+    "accepted_shared_phrases": 0,
+    "selected_original_filing_rows": 1,
+    "news_snapshot_reused": true
+  },
+  "korean_direct_clause_regression": {
+    "cases": 3,
+    "previous_with_model_unavailable": [
+      "held",
+      "held",
+      "held"
+    ],
+    "updated_without_model": [
+      "supported",
+      "rejected",
+      "rejected"
+    ]
+  },
+  "claim_graph_test": {
+    "nodes": 3,
+    "edges": 2,
+    "scope": "synthetic_document_test_db"
+  }
 }

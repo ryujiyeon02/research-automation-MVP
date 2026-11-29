@@ -16,6 +16,7 @@ from research_automation.collectors.rates import collect_rates
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
+from research_automation.sector_commentary import draft_commentary
 
 
 def main() -> None:
@@ -101,6 +102,8 @@ def main() -> None:
         with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
             for region, cutoff, directory, news, market, selected, context in collected:
                 summaries = summarize(client, selected, directory)
+                if region == "kr" and context and "sector_board" in context:
+                    context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
                 markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
                                          market, selected, summaries, datetime.now(timezone.utc),
                                          historical=args.historical, context=context)
@@ -117,6 +120,7 @@ def main() -> None:
                     "generated_at": datetime.now(timezone.utc).isoformat(),
                     "mode": "historical_reconstruction" if args.historical else "same_day_late_draft",
                     "summary_status": summaries["status"], "raw_run_directory": str(directory),
+                    "sector_commentary_status": (context or {}).get("sector_commentary", {}).get("status"),
                     "body_count": sum(x['content_level'] == 'article_excerpt' for x in selected)})
                 print(f"published={destination} summaries={len(summaries['accepted'])}", flush=True)
 

@@ -32,6 +32,10 @@ Retries for format/connection failures are bounded; rejected claims are not repe
 
 The default is `candidate_only`. Only explicit `--store-model-supported` writes supported candidates as `reported_claim`. A quotation or model pass is not human review or verified economic causality.
 
+선택 저장 시 `claim_nodes`와 `claim_edges`도 함께 반영합니다. 같은 문서의 같은 표기만 노드를 공유하며, 설명 문구 하나를 자동으로 잘라 확인되지 않은 간선을 만들지 않습니다. `claim-graph --document-id <ID>`가 노드, 관계, 원문 근거, 출처를 JSON으로 출력합니다.
+
+Opt-in storage writes `claim_nodes` and `claim_edges` in the same transaction. A shared label within one document shares a node. Free-text transmission descriptions do not create additional edges. `claim-graph --document-id <ID>` returns nodes, relationships, evidence, and sources as JSON.
+
 동일 기반 모델은 같은 오해를 반복할 수 있고, 규칙은 정상 주장도 과도하게 제외할 수 있습니다. 독립 정답 집합 없이 Precision·Recall이나 전체 오류 차단률을 주장하지 않습니다.
 
 The same base model can repeat an error, and strict rules can reject valid claims. No general Precision/Recall or complete-error-filtering claim is made without independent labels.

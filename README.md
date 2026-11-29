@@ -1,90 +1,163 @@
-# 경제 뉴스와 공시 리서치 자동화
+# 경제 뉴스와 공시 리서치 자동화 / Economic News and Filing Research Automation
 
-[English](README.en.md)
+[한국어](#한국어) · [English](#english)
 
-뉴스·시장 지표·업종별 종목·공시를 모아 **출처와 정보 시각을 확인할 수 있는 브리핑**을 만드는 읽기 전용 프로젝트입니다. 문서에 명시된 인과 주장은 별도 경로에서 원문 근거와 함께 구조화합니다.
+## 한국어
 
-**실험 단계입니다.** 원문에 문장이 존재해도 내용의 진실성이나 경제적 인과가 입증되는 것은 아닙니다. 의미 검토에는 오판과 과도한 제외가 남아 있어 주장 DB 자동 반영은 기본적으로 꺼져 있습니다.
+국내외 뉴스, 시장 지표, 수급, 경제 일정, 공시를 모아 **출처와 정보 마감 시각을 확인할 수 있는 일일 브리핑**을 만드는 프로젝트입니다. 문서에 서술된 인과 주장을 원문 근거와 함께 구조화하는 명령도 별도로 제공합니다.
 
-## 현재 기능
+### 모델과 사용 범위
 
-| 영역 | 구현 내용 |
+**한국어 금융·경제 질의응답에 맞춰 파인튜닝된 `Qwen3-4B-KRX-Finance` 어댑터를 사용합니다.** 공개 모델 설명에 따르면 금리·채권·거시경제·금융 개념을 다루는 한국어 QA를 대상으로 SFT(지도 미세조정)와 DPO(선호도 최적화)를 적용했습니다. 프로젝트에서는 공개 어댑터를 Qwen3-4B-Instruct-2507 Q4_K_M에 붙여 llama.cpp로 로컬 실행합니다. 어댑터 학습은 공개 모델 제작자가 수행했습니다. [공개 모델 설명](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
+
+한국장 업종 해설과 뉴스의 핵심 문장 선택에 금융 어댑터를 사용합니다. 영어 기사의 한국어 번역과 번역 검토는 같은 Qwen3 기본 모델에서 어댑터를 끄고 진행합니다. 별도의 인과 주장 추출 명령은 설정된 로컬 모델을 사용합니다.
+
+| 항목 | 하는 일 |
 |---|---|
-| 미국 브리핑 | 한국 시간 07:00 기준 전날 미국장 지표와 직전 24시간 뉴스 |
-| 한국 브리핑 | 한국 시간 16:00 기준 국내 시장 지표와 직전 24시간 뉴스 |
-| 관심 업종 | 반도체, 바이오, 로봇, 화장품, 이차전지 |
-| 업종 비교 | ETF 5개와 지정 대표 종목 20개의 전일·5거래일 등락률 |
-| 동적 종목 | 한투 상승률 순위와 수집 뉴스 제목의 언급 횟수로 최대 8종목 추가 |
-| 수급 | 대표·동적 종목의 개인·외국인·기관 일별 순매수 |
-| DART | 접수 시각 대조와 중요 공시 최대 5건의 원문 표 행 추출 |
-| 경제 일정 | Investing.com 미국·한국 향후 14일 일정과 BEA 공식 일정 |
-| 인과 주장 | 원인·결과·방향·범위·조건·전망 여부·전달 경로 추출과 별도 검토 |
-| 감사 기록 | URL, 게시·접수·수집 시각, 해시, 문장·표 행 ID, 원시 응답과 제외 이유 |
+| 미국 07:00 · 한국 16:00 KST | 정해진 마감 시각까지의 직전 24시간 뉴스와 시장 지표 정리 |
+| 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
+| 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
+| 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
+| DART·경제 일정 | 접수 시각을 대조하고 중요 공시 최대 5건의 원문 표 행 확보. Investing.com과 BEA에서 향후 14일 발표 일정 확인 |
+| 인과 주장 | 문서의 원인·결과·방향·전달 경로와 근거 추출. 저장 옵션을 지정하면 SQLite에 문서별 노드와 근거가 연결된 간선 보존 |
 
-급등의 초기 기준은 요청 거래일 정규장 종가 대비 **+10% 이상**입니다. 대표 종목은 시총 순위가 아닌 지정 비교 표본이며, 뉴스 언급량은 수집한 기사 제목 안에서만 집계합니다. 시장 전체 수급이나 전체 언론·SNS 언급량을 뜻하지 않습니다.
+### 실제 실행 예시
 
-## 데이터 흐름
+2026-11-27 한국장 자료를 사후 수집한 시험에서 ETF 5개, 주식 28종목의 가격과 수급을 확보했습니다. 기사 제목 88개에서 종목 언급을 집계했고 DART 공시 115건을 정보창에 포함했습니다. 접수 시각을 확인하지 못한 59건은 참고로 분리했으며, 공시 원문 5건에서 표 행 58개를 보존했습니다.
+
+**로봇 업종 예시.** KODEX 로봇액티브는 전일 대비 **+6.21%**, 대표주 4개는 모두 상승했습니다. 모델은 **레인보우로보틱스 +13.92%**와 비교주 **로보티즈 +8.38%**를 골랐습니다. Python은 레인보우로보틱스의 외국인 **53.49억원**, 기관 **342.78억원** 순매수를 원자료에서 확인해 표시했습니다. 함께 고른 기사는 로봇 수요 확대 기대를 다뤘으며, 상승 원인 판단은 보류했습니다.
+
+저장된 자료를 재사용한 해설 시험에서는 업종 5개를 다뤘습니다. 보고서 단락에는 ETF·종목의 종가 등락률, 수급, 매체의 설명, 확보된 경우 당일 공시 원문 행을 함께 표시합니다. 기사 본문과 공시 원문 행에서 공통 표현을 확인할 수 없으면 사건 연결을 보류합니다.
+
+반도체 항목은 금감원의 반도체 펀더멘털 점검 보도와 SK하이닉스의 특수관계인 증여 공시를 함께 표시했습니다. 이 실행에서 모델이 제안한 공통 표현 5건은 원문 대조를 통과하지 못했습니다. 코드 테스트 161개가 통과했습니다.
+
+### 적용 범위와 한계
+
+수급과 업종 등락률은 선택 표본을 설명합니다. 기사 언급 횟수는 수집한 제목을 기준으로 계산하며, 제목만 확보한 경우 그 사실을 표시합니다. 과거 재현은 현재 조회한 자료를 사용하므로 당시의 기사·순위·시세·일정을 완전히 복원하지 못합니다.
+
+인과 검토는 명시적인 한국어 ‘때문에’ 구문을 코드로 대조해 모델 판정에 맡기는 경우를 줄였습니다. 회귀 시험에서 원문 방향을 보존한 후보는 통과했고, 방향을 뒤집거나 실제를 전망으로 바꾼 후보는 제외됐습니다. 독립 평가 자료가 없어 전체 Precision·Recall의 개선은 측정하지 않았습니다.
+
+기본 실행은 후보와 판정 기록을 파일에 보존합니다. `--store-model-supported`를 지정하면 `reported_claim`과 함께 `claim_nodes`·`claim_edges`를 저장합니다. 같은 문서에서 각각 근거가 있는 두 관계가 동일한 중간 변수명을 쓰면 노드를 공유합니다. `claim-graph`로 노드·간선·근거·출처를 조회할 수 있습니다. 문서 간 변수 통합과 예전 주장 자동 소급은 지원 범위 밖입니다.
+
+## English
+
+This project creates **daily briefings with traceable sources and information cutoffs** from international and Korean news, market data, investor flows, economic calendars, and filings. A separate command structures causal claims stated in documents and retains source evidence.
+
+### Model and roles
+
+**The project uses `Qwen3-4B-KRX-Finance`, a public adapter fine-tuned for Korean financial and economic question answering.** Its model card describes supervised fine-tuning (SFT) and direct preference optimization (DPO) for Korean QA about interest rates, bonds, macroeconomics, and financial concepts. The project loads the existing adapter onto Qwen3-4B-Instruct-2507 Q4_K_M and runs inference locally with llama.cpp. The adapter publisher performed the fine-tuning. [Model card](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
+
+The adapter is active for Korean sector commentary and news sentence selection. English-to-Korean translation and translation review use the same Qwen3 base model with the adapter disabled. The separate causal-claim command uses the configured local model.
+
+| Area | What the project does |
+|---|---|
+| US 07:00 · Korea 16:00 KST | Summarizes market indicators and news from the 24 hours ending at each cutoff |
+| Korean sectors | Compares daily and five-session returns for five ETFs and 20 curated stocks across semiconductors, biotech, robotics, cosmetics, and batteries |
+| Movers, mentions, and flows | Adds up to eight candidates from KIS rankings and headline mentions. Flags examined stocks up at least 10% versus the previous close and reports net buying by individuals, foreigners, and institutions |
+| Sector commentary | The model selects a stock and peer and identifies an explanation in the news and a filing to compare. Python checks dates, stock codes, and evidence and assembles one paragraph |
+| DART and calendars | Checks filing receipt times, retains source-table rows from up to five priority filings, and collects upcoming 14-day events from Investing.com and BEA |
+| Causal claims | Extracts stated causal links with evidence and decision logs. Opt-in storage writes per-document nodes and evidence-linked edges to SQLite |
+
+### Observed example
+
+A reconstruction for the November 27, 2026 Korean session collected prices for five ETFs and 28 stocks, investor flows for those 28 stocks, and mention counts from 88 headlines. It included 115 DART filings, kept 59 with unconfirmed receipt times as references, and retained 58 table rows from five originals.
+
+**Robotics example.** KODEX Robotics Active gained **6.21%** and all four selected stocks rose. The model selected **Rainbow Robotics (+13.92%)** and **ROBOTIS (+8.38%)** for comparison. Python verified Rainbow Robotics' net purchases of **KRW 5.349 billion** by foreign investors and **KRW 34.278 billion** by institutions. The accompanying article discussed expected demand growth. The briefing withheld judgment on what caused the move.
+
+The saved-data test covered five sectors. Each paragraph combines ETF and stock returns, flows, the news outlet's explanation, and a source-table row where available. An event link is held unless its shared wording is anchored in both the article body and the filing row.
+
+The semiconductor note paired coverage of a regulator's review of sector fundamentals with an SK hynix related-party donation filing for comparison. All five proposed shared phrases failed source validation in this run. The code test suite passed 161 tests.
+
+### Scope and limitations
+
+Sector returns and investor flows cover the selected sample. Mention counts use collected headlines, and headline-only stories are labelled. Historical reconstruction uses records collected after the session, so it cannot fully recover what news, rankings, prices, and calendars showed at the original cutoff.
+
+Explicit Korean clauses using *때문에* (because) can now be checked by rules. A regression case retained the source-supported candidate and rejected direction and modality reversals. Overall precision and recall have yet to be measured on an independent dataset.
+
+The default saves candidates and decisions as files. Opt-in `--store-model-supported` stores the unverified `reported_claim` and populates `claim_nodes` and `claim_edges`. Separately evidenced links share an intermediate node when its label matches within the same document. `claim-graph` returns nodes, edges, evidence, and source URLs. Cross-document entity resolution and automatic backfills of old claims are outside this scope.
+
+## 데이터 흐름 / Data flow
+
+노란색은 LLM 호출입니다. / Yellow marks LLM calls.
 
 ```mermaid
 flowchart TD
-    A[RSS / 시장 API / DART / 발표 일정] --> B[Python 수집·시각 필터·중복 제거·원문 보존]
-    B --> C[공개 기사 본문·짧은 발췌]
-    C --> D[로컬 LLM 문장 선택·영문 번역]
-    D --> E[근거·숫자·부호·기간·기업명 검사]
-    B --> F[업종·가격·수급·일정·공시 표 행]
-    E --> G[Markdown 브리핑]
-    F --> G
-    C --> H[별도 인과 주장 추출·의미 검토]
-    H --> I[후보와 판정 기록 보존 / DB 반영은 명시적 선택]
+    A["뉴스 RSS · 공개 기사 / News feeds and articles"] --> B["Python · 시각 검사, 중복 제거, 발췌 / Filter, deduplicate, excerpt"]
+    B --> C["LLM · 핵심 문장 ID 선택 / Select source sentence IDs"]
+    C -->|"영문 기사 / English articles"| D["LLM · 한국어 번역 및 검토 / Translate and review"]
+    C -->|"한국어 기사 / Korean articles"| E["Python · 원문과 번역 규칙 검사 / Validate and render"]
+    D --> E
+    F["시세 · 수급 · DART · 일정 / Market, flows, filings, calendar"] --> G["Python · 수치 계산, 공시 표 추출 / Calculate and extract rows"]
+    G --> H["LLM · 한국장 대표주, 비교주, 근거 ID 선택 / Select KR stocks, peers and source IDs"]
+    B --> H
+    H --> I["Python · 거래일, 종목코드, ID 대조 / Check dates, codes and IDs"]
+    E --> J["Markdown 일일 브리핑 / Daily briefing"]
+    G --> J
+    I --> J
+    K["별도 명령 · SQLite 원문 / Separate command, stored document"] --> L["LLM · 인과 주장 JSON 추출 / Extract claim JSON"]
+    L --> M["Python · 형식, 원문 근거, 규칙 검사 / Check schema, evidence and rules"]
+    M -->|"규칙으로 판단하기 어려운 경우 / Unresolved cases"| N["LLM · 원문의 의미 속성 읽기 / Read source attributes"]
+    M --> O["Python · 후보, 제외, 보류 기록 / Archive candidates and decisions"]
+    N --> O
+    O -->|"옵션 지정 / Explicit opt-in"| P["SQLite · reported_claim"]
+    P --> Q["SQLite · 문서별 노드와 간선 / Document-scoped nodes and edges"]
+    classDef llm fill:#fef3c7,stroke:#b45309,color:#222;
+    class C,D,H,L,N llm;
 ```
 
-수치 계산과 공시 표 추출은 Python이 수행합니다. 로컬 모델은 llama.cpp에서 Qwen3 4B와 한국어 금융 LoRA로 실행합니다. 영문 번역·검토 시에는 같은 기본 모델에서 어댑터를 끕니다. 추가 학습이나 유료 LLM API 호출은 없습니다.
+## 실행 / Run
 
-## 실행
+Python 3.11과 `uv`로 환경을 준비합니다. `.env`에 DART·메리츠·한투 조회 키를 넣고, SEC 사용 시 실제 연락처를 넣은 `SEC_USER_AGENT`를 설정합니다. 키·계좌·DB·모델·원시 응답은 로컬에 보관합니다.
 
-Python 3.11과 `uv`를 사용한 예시입니다. 추론 전 [모델 준비](docs/local_krx_model.md)가 필요합니다.
+Set up Python 3.11 and `uv`. Fill in your DART, Meritz, and KIS read credentials in `.env`. For SEC, configure `SEC_USER_AGENT` with a real contact. Credentials, account details, databases, weights, and raw responses stay local.
 
 ```bash
 uv sync --extra dev
-cp .env.example .env
+cp -n .env.example .env
 uv run python -m research_automation init-db
 uv run python -m research_automation doctor
 uv run pytest -q
-uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --historical
-uv run python -m scripts.install_brief_schedule
 ```
 
-`.env`에 본인의 DART·메리츠·한투 키를 넣습니다. SEC 사용 시 실제 연락처를 포함한 `SEC_USER_AGENT`도 설정합니다. 키·계좌·DB·모델·원시 응답은 Git에서 제외합니다.
+macOS 모델 준비 명령입니다. 다운로드 경로와 SHA256은 `scripts/prepare_krx_model.py`에 고정돼 있습니다. / Model setup on macOS. Download revisions and SHA256 hashes are pinned in `scripts/prepare_krx_model.py`.
 
-예약은 Mac 사용자 `launchd`에서 07:00·16:00 KST에 실행합니다. Mac이 꺼져 있으면 실행되지 않으며 부팅 후 누락분 자동 보충은 없습니다. 잠자기에서 늦게 깨어나면 사후 수집으로 표시합니다. 발행은 로컬 파일 생성이며 GitHub·메일·메신저 전송을 뜻하지 않습니다.
+```bash
+brew install llama.cpp
+uv run python -m scripts.prepare_krx_model
+git clone --filter=blob:none --no-checkout https://github.com/ggml-org/llama.cpp.git data/model_tools/llama.cpp
+git -C data/model_tools/llama.cpp checkout 786da85942d22520a5384a7a8f447422a6b4994e
+uv venv --python python3.11 data/model_tools/venv
+uv pip install --python data/model_tools/venv/bin/python -r data/model_tools/llama.cpp/requirements/requirements-convert_lora_to_gguf.txt
+data/model_tools/venv/bin/python data/model_tools/llama.cpp/convert_lora_to_gguf.py \
+  data/models/krx-finance-4b/adapter --base-model-id Qwen/Qwen3-4B-Instruct-2507 \
+  --outtype f16 --outfile data/models/krx-finance-4b/adapter.gguf
+```
 
-## 실행으로 확인한 범위
+```bash
+# 과거 장 브리핑 / Reconstruct a past session
+uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --historical
+# Mac 예약 / Install the Mac schedules
+uv run python -m scripts.install_brief_schedule
+# 첫 터미널 / First terminal
+uv run python -m scripts.local_krx
+# 두 번째 터미널에서 저장된 문서 ID 지정 / In a second terminal, pass a stored document ID
+uv run python -m research_automation extract-claims --document-id 1
+# 명시적으로 저장한 주장 관계 조회 / View edges saved via --store-model-supported
+uv run python -m research_automation claim-graph --document-id 1
+```
 
-2026-11-27 거래일의 사후 재현 결과입니다. 운영 정확도나 투자 성과를 나타내는 수치는 아닙니다.
+예약은 Mac의 `launchd`로 실행하고 Markdown을 로컬에 저장합니다. 전원이 꺼져 누락된 실행은 부팅 후 자동 보충하지 않습니다. / Mac `launchd` writes Markdown locally. Runs missed while the machine is powered off are not backfilled at boot.
 
-- ETF 5개·대표 20종목·동적 후보 8개에서 가격 33개와 수급 28종목 확보.
-- 수집 기사 제목 88개 내 종목 언급 집계.
-- DART 정보창 내 공시 115건 분류. 접수 시각 미확인 59건은 참고로 분리.
-- 공시 원문 5건에서 표 행 58개 보존. 전부 표시되거나 의미 검증을 통과한 것은 아님.
-- 저장된 뉴스 요약 응답을 사용한 보고서 조립의 추가 모델 호출 0회.
-- 테스트 157개 통과와 예약 실행 환경·코드 로딩 확인. 미래 정시 발행의 지속적인 성공은 별도 관찰 필요.
+## 코드와 결과 / Code and results
 
-[한국장 예시](reports/2026-11-27_kr_brief.md) · [미국장 예시](reports/2026-11-27_us_brief.md) · [실행 수치](reports/validation.json)
+| 역할 / Role | 파일 / Files |
+|---|---|
+| 브리핑 진입·예약 / Briefing entry and schedule | `scripts/daily_brief.py`, `scripts/install_brief_schedule.py` |
+| 뉴스·번역 / News and translation | `collectors/news.py`, `collectors/articles.py`, `briefing.py` |
+| 업종 비교·수급·해설 / Sector prices, flows, and commentary | `collectors/sector_board.py`, `collectors/flows.py`, `sector_commentary.py`, `sector_render.py` |
+| 공시와 일정 / Filings and calendar | `collectors/dart.py`, `disclosure_facts.py`, `collectors/calendar.py` |
+| 인과 검토와 SQLite / Claim review and SQLite | `cli.py`, `llm/review.py`, `llm/rules.py`, `db.py` |
 
-## 한계
+모듈 경로는 `research_automation/` 기준입니다. 모델·검사 기록은 실행별 `data/` 아래에, 최종 Markdown은 `reports/`에 저장합니다. / Module paths are relative to `research_automation/`. Run-specific inference and validation logs live under `data/`; final Markdown is saved under `reports/`.
 
-RSS·검색은 전체 뉴스를 포괄하지 않으며 제목만 확보한 기사를 본문 분석으로 표시하지 않습니다. 현재 조회한 과거 기사·시세·일정은 당시의 수정 전 상태를 보증하지 않습니다. 현재 상승률 순위도 과거 마감 순위와 분리합니다.
-
-공시 표 추출은 비정형 서술 전체의 해석이나 주가 영향 예측이 아닙니다. 같은 모델의 재검토는 독립 검증이 아니며, Precision·Recall을 일반화할 독립 정답 집합이 없습니다. 전체 KRX 수급, 인과 주장 전체의 ECOS/FRED 교차검증, 완성된 지식그래프 탐색 화면은 포함하지 않습니다. 주문·자동매매 기능은 없습니다.
-
-## 문서
-
-각 안내는 한국어와 영어 설명을 포함합니다.
-
-- [아키텍처와 파일 역할](docs/ARCHITECTURE.md)
-- [브리핑 실행·예약·재생](docs/news_briefing.md)
-- [데이터 소스와 범위](docs/DATA_SOURCES.md)
-- [인과 주장 검토](docs/CLAIM_REVIEW.md)
-- [로컬 모델](docs/local_krx_model.md)
-- [SEC 접근](docs/SEC_ACCESS.md)
-- [시세·수급 기준](docs/PRICE_SESSIONS.md)
+[한국장 예시 / Korean example](reports/2026-11-27_kr_brief.md) · [미국장 예시 / US example](reports/2026-11-27_us_brief.md) · [세부 실행 안내 / Operations](docs/news_briefing.md) · [인과 검토 / Claim review](docs/CLAIM_REVIEW.md)

@@ -59,7 +59,7 @@ def main() -> None:
     for package in ("research_automation", "research_automation/collectors", "research_automation/llm"):
         (app / package).mkdir(parents=True, exist_ok=True)
         (app / package / "__init__.py").write_text("", encoding="utf-8")
-    modules = ["briefing.py", "brief_context.py", "credentials.py", "issues.py", "sector_render.py", "disclosure_facts.py", "models.py", "collectors/news.py", "collectors/articles.py",
+    modules = ["briefing.py", "brief_context.py", "credentials.py", "issues.py", "sector_render.py", "sector_commentary.py", "disclosure_facts.py", "models.py", "collectors/news.py", "collectors/articles.py",
                "collectors/market_snapshot.py", "collectors/rates.py", "llm/audit.py",
                "collectors/meritz.py", "collectors/flows.py", "collectors/dart.py", "collectors/calendar.py",
                "collectors/stock_discovery.py", "collectors/sector_board.py",

@@ -160,6 +160,12 @@ def command_extract_claims(settings: Settings, args: argparse.Namespace) -> None
         )
 
 
+def command_claim_graph(settings: Settings, args: argparse.Namespace) -> None:
+    db.init_db(settings.database_path)
+    graph = db.read_claim_graph(settings.database_path, args.document_id)
+    print(json.dumps(graph, ensure_ascii=False, indent=2))
+
+
 def command_meritz_daily(settings: Settings, args: argparse.Namespace) -> None:
     start, end = date_range_args(args.start, args.end)
     db.init_db(settings.database_path)
@@ -233,6 +239,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="모델 통과 후보를 미검증 reported_claim으로 DB 저장 (기본: 파일 보존만)",
     )
     extract_parser.set_defaults(handler=command_extract_claims)
+
+    graph_parser = subparsers.add_parser("claim-graph", help="문서별로 보존된 인과 주장 노드와 관계 조회")
+    graph_parser.add_argument("--document-id", type=int, required=True)
+    graph_parser.set_defaults(handler=command_claim_graph)
 
     meritz_daily_parser = subparsers.add_parser(
         "meritz-daily", help="메리츠 일봉 저장 (국내 KRX 또는 해외 거래소)"

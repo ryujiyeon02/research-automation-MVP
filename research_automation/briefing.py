@@ -457,7 +457,7 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
               f"선택·번역 검사 제외 기록: {len(summary['rejected'])}개."),
               f"- 선택 기사 중 본문 확보: {sum(x['content_level'] == 'article_excerpt' for x in selected)}개.",
               "- RSS는 최신 일부 기사만 제공합니다. Google News 검색 결과도 전체 기사를 보장하지 않습니다.",
-              "- 제목만 확보한 기사를 본문 분석으로 표시하지 않았습니다. 과거 기사 수정·검색 색인 지연은 남은 한계입니다.",
+              "- 제목만 확보한 기사는 제목으로 표시합니다. 지금 다시 조회한 기사는 당시 마감 시각 뒤에 수정됐거나, 검색 서비스가 마감 뒤에야 목록에 반영했을 수 있습니다.",
               ("- 추가 자료는 위 항목별 수집 상태와 시간 확인 여부를 따릅니다." if context is not None else
                "- 수급·DART 공시·경제 발표 일정은 이 시험본의 자동 수집 범위에 포함되지 않았습니다."), ""]
     if failures:

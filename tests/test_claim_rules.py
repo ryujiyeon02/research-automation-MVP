@@ -89,6 +89,21 @@ def test_korean_forecast_is_a_stated_claim_without_becoming_an_observed_event(tm
     assert result.decisions[0]["status"] == expected
 
 
+def test_korean_because_clause_checks_decrease_without_model(tmp_path):
+    source = "원자재 가격 상승 때문에 배터리 부문의 영업이익률이 감소했다."
+    item = candidate(source, "원자재 가격 상승", "배터리 부문의 영업이익률",
+                     transmission_channel="원자재 가격 상승 때문에 배터리 부문 영업이익률 감소")
+    variants = [item, item.model_copy(update={"direction": "increase"}),
+                item.model_copy(update={"modality": "forecast"})]
+
+    def unexpected_request(request):
+        pytest.fail("Declared direct clause should use deterministic proof")
+
+    with OllamaClient("test-model", audit_dir=tmp_path, transport=httpx.MockTransport(unexpected_request)) as client:
+        result = review_claims(client, ClaimsEnvelope(claims=variants), source)
+    assert [row["status"] for row in result.decisions] == ["supported", "rejected", "rejected"]
+
+
 def test_scope_matching_allows_inserted_specificity_but_not_opposite_scope():
     assert scope_matches("government consumption expenditures", "Government nondefense consumption expenditures")
     assert not scope_matches("government", "nongovernment consumption expenditures")

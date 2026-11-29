@@ -36,6 +36,9 @@ def safe_cell(value) -> str:
 
 def render_context(context: dict) -> list[str]:
     lines = []
+    if "sector_commentary" in context:
+        from research_automation.sector_render import render_sector_commentary
+        lines += render_sector_commentary(context["sector_commentary"])
     if "sector_board" in context:
         from research_automation.sector_render import render_sector_board
         lines += render_sector_board(context["sector_board"])

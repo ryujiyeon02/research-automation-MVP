@@ -1,6 +1,6 @@
 # 아키텍처 / Architecture
 
-[한국어 소개](../README.md) · [English overview](../README.en.md)
+[한국어 소개](../README.md) · [English overview](../README.md#english)
 
 ## 실행 경로 / Execution paths
 

@@ -2,6 +2,8 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+KST = ZoneInfo("Asia/Seoul")
+
 
 def cell(value):
     return str(value).replace("|", "\\|").replace("\n", " ")
@@ -9,6 +11,51 @@ def cell(value):
 
 def pct(value):
     return f"{value:+.2f}%" if value is not None else "미확보"
+
+
+def render_sector_commentary(audit: dict) -> list[str]:
+    lines = ["## 오늘의 업종 흐름", "",
+             "요청 거래일 종가와 대표 종목 수급을 비교했습니다. 기사와 공시는 함께 볼 출처이며 가격 변동 원인은 판단을 보류합니다.", ""]
+    if not audit["notes"]:
+        return lines + ["- 요청 거래일 ETF 종가를 확보하지 못해 해설을 보류했습니다.", ""]
+    for note in audit["notes"]:
+        group, stock, peer = note["sector"], note["stock"], note["peer"]
+        changes = [row["change_pct"] for row in group["stocks"]]
+        etf = f"{group['etf']} {pct(group['etf_change_pct'])}"
+        if group.get("etf_url"):
+            etf = f"[{etf}]({group['etf_url']})"
+        breadth = (f" 대표주 {len(changes)}개 중 {sum(v > 0 for v in changes)}개 상승, "
+                   f"{sum(v < 0 for v in changes)}개 하락, {sum(v == 0 for v in changes)}개 보합.") if changes else ""
+        mode = "" if note["selection_mode"] == "local_model" else " · 규칙으로 선택"
+        parts = [f"**{group['name']}{mode}** — {etf}.{breadth}"]
+        if stock:
+            focus = f"{stock['name']} {pct(stock['change_pct'])}"
+            if stock.get("url"):
+                focus = f"[{focus}]({stock['url']})"
+            flow = ", ".join(f"{label} {abs(value):,.2f}억원 "
+                             f"{'순매수' if value > 0 else '순매도' if value < 0 else '순매수·순매도 없음'}"
+                             for label, value in stock["flows_eok"].items())
+            comparison = f" 비교주 {peer['name']} {pct(peer['change_pct'])}." if peer else ""
+            parts.append(f"주목 종목 {focus}. {flow + '.' if flow else '외국인·기관 수급 미확보.'}{comparison}")
+        if note.get("news_reason"):
+            parts.append(f"보도는 ‘{cell(note['news_reason'])}’라고 설명했습니다.")
+        if fact := (note.get("filing") or {}).get("fact"):
+            units = note["filing"].get("units", [])
+            unit_note = f" {' / '.join(map(cell, units))}" if units and any(c.isdigit() for c in fact['cells'][-1]) else ""
+            parts.append(f"공시 원문 표의 기재 내용은 ‘{cell(fact['evidence_text'])}’입니다.{unit_note}")
+        if note.get("shared_phrase"):
+            parts.append(f"두 자료의 공통 표현 후보는 ‘{cell(note['shared_phrase'])}’입니다. 가격에 미친 영향은 보류합니다.")
+        elif note.get("news") or note.get("filing"):
+            parts.append("기사와 공시를 같은 사건으로 연결할 근거가 부족해 가격 변동 원인은 판단을 보류합니다.")
+        lines.append(" ".join(parts))
+        for key, label, time_key in (("news", "업종 관련 보도 제목", "published_at"),
+                                     ("filing", "해당 기업 공시 제목", "received_at")):
+            if record := note[key]:
+                title = cell(record["title"]).replace("[", "\\[").replace("]", "\\]")
+                stamp = datetime.fromisoformat(record[time_key]).astimezone(KST)
+                lines.append(f"- {label} ({stamp:%m-%d %H:%M} KST) [{title}]({record['url']})")
+        lines.append("")
+    return lines
 
 
 def render_sector_board(board: dict) -> list[str]:
@@ -35,7 +82,7 @@ def render_sector_board(board: dict) -> list[str]:
     if not board["surges"]:
         lines += ["- 이번에 가격을 확보한 후보 중 기준에 해당하는 종목이 없습니다."]
     ranking = board["ranking"]
-    stamp = datetime.fromisoformat(ranking["collected_at"]).astimezone(ZoneInfo("Asia/Seoul"))
+    stamp = datetime.fromisoformat(ranking["collected_at"]).astimezone(KST)
     lines += ["", f"**조회 시점 상승률 상위 목록** — 한투 API 조회 {stamp:%m-%d %H:%M} KST. 최소 거래량 10만 주 조건의 현재 응답이며 과거 정보 마감 시점의 순위로 사용하지 않습니다.", ""]
     for row in ranking["securities"][:10]:
         lines.append(f"- {row['name']}({row['code']}) {pct(row['current_change_pct'])}")

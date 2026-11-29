@@ -90,6 +90,22 @@ CREATE INDEX IF NOT EXISTS idx_claims_document_id ON causal_claims(document_id);
 CREATE INDEX IF NOT EXISTS idx_claims_cause_effect ON causal_claims(cause_variable, effect_variable);
 """
 
+CLAIM_GRAPH_SCHEMA = """
+CREATE TABLE IF NOT EXISTS claim_nodes (
+    id INTEGER PRIMARY KEY,
+    document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
+    label TEXT NOT NULL,
+    label_key TEXT NOT NULL,
+    UNIQUE(document_id, label_key)
+);
+CREATE TABLE IF NOT EXISTS claim_edges (
+    claim_id INTEGER PRIMARY KEY REFERENCES causal_claims(id) ON DELETE CASCADE,
+    cause_node_id INTEGER NOT NULL REFERENCES claim_nodes(id) ON DELETE CASCADE,
+    effect_node_id INTEGER NOT NULL REFERENCES claim_nodes(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_claim_edges_cause ON claim_edges(cause_node_id);
+"""
+
 
 def connect(path: Path) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -102,6 +118,7 @@ def connect(path: Path) -> sqlite3.Connection:
 def init_db(path: Path) -> None:
     with connect(path) as connection:
         connection.executescript(SCHEMA)
+        connection.executescript(CLAIM_GRAPH_SCHEMA)
 
 
 def upsert_document(path: Path, document: Dict[str, Any]) -> int:
@@ -159,6 +176,7 @@ def insert_claims(
 ) -> int:
     inserted = 0
     with connect(path) as connection:
+        connection.executescript(CLAIM_GRAPH_SCHEMA)
         for claim in claims:
             cursor = connection.execute(
                 """
@@ -183,7 +201,36 @@ def insert_claims(
                 ),
             )
             inserted += cursor.rowcount
+            if cursor.rowcount:
+                cause, effect = [claim_node(connection, document_id, label)
+                                 for label in (claim.cause_variable, claim.effect_variable)]
+                connection.execute("INSERT INTO claim_edges VALUES (?, ?, ?)", (cursor.lastrowid, cause, effect))
     return inserted
+
+
+def claim_node(connection: sqlite3.Connection, document_id: int, label: str) -> int:
+    key = " ".join(label.casefold().split())
+    connection.execute("INSERT OR IGNORE INTO claim_nodes(document_id, label, label_key) VALUES (?, ?, ?)",
+                       (document_id, label, key))
+    return connection.execute("SELECT id FROM claim_nodes WHERE document_id=? AND label_key=?",
+                              (document_id, key)).fetchone()["id"]
+
+
+def read_claim_graph(path: Path, document_id: int) -> dict:
+    with connect(path) as connection:
+        connection.executescript(CLAIM_GRAPH_SCHEMA)
+        edges = [dict(row) for row in connection.execute("""
+            SELECT c.id AS claim_id, e.cause_node_id, e.effect_node_id, c.direction, c.modality,
+                   c.evidence_text, c.transmission_channel, c.verification_status, d.url
+            FROM claim_edges e JOIN causal_claims c ON c.id = e.claim_id
+            JOIN documents d ON d.id = c.document_id
+            WHERE c.document_id = ? AND c.verification_status != 'rejected' ORDER BY c.id
+        """, (document_id,))]
+        used_ids = {edge[key] for edge in edges for key in ("cause_node_id", "effect_node_id")}
+        nodes = [dict(row) for row in connection.execute(
+            "SELECT id, label FROM claim_nodes WHERE document_id=? ORDER BY id", (document_id,))
+                 if row["id"] in used_ids]
+    return {"document_id": document_id, "nodes": nodes, "edges": edges}
 
 
 def log_llm_usage(

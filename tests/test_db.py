@@ -38,3 +38,20 @@ def test_document_upsert_and_claim_deduplication(tmp_path: Path) -> None:
     )
     assert db.insert_claims(database_path, first_id, [claim], "test-model", "v1") == 1
     assert db.insert_claims(database_path, first_id, [claim], "test-model", "v1") == 0
+
+
+def test_shared_node_records_two_separately_evidenced_edges(tmp_path: Path) -> None:
+    database_path = tmp_path / "research.db"
+    db.init_db(database_path)
+    document_id = db.upsert_document(database_path, sample_document())
+    first = CausalClaim(cause_variable="금리 상승", effect_variable="이자비용 증가", direction="increase",
+                        evidence_text="금리 상승으로 이자비용이 늘었다.", transmission_channel="비용 증가",
+                        horizon="unknown", modality="observed", confidence=.9)
+    second = first.model_copy(update={"cause_variable": "이자비용 증가", "effect_variable": "순이익 감소",
+                                     "direction": "decrease", "evidence_text": "이자비용이 늘어 순이익이 줄었다."})
+    assert db.insert_claims(database_path, document_id, [first, second], "test", "test") == 2
+    graph = db.read_claim_graph(database_path, document_id)
+    assert len(graph["nodes"]) == 3
+    assert graph["edges"][0]["effect_node_id"] == graph["edges"][1]["cause_node_id"]
+    assert all(edge["verification_status"] == "reported_claim" for edge in graph["edges"])
+    assert [edge["evidence_text"] for edge in graph["edges"]] == [first.evidence_text, second.evidence_text]

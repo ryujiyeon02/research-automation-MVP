@@ -30,7 +30,7 @@ from research_automation.llm.rules import (
 )
 from research_automation.models import ClaimsEnvelope
 
-REVIEW_VERSION = "causal-review-v16"
+REVIEW_VERSION = "causal-review-v17"
 QWEN35_REVIEW_SAMPLING = {
     # Structured fields often repeat the same enum/term; do not penalize those repetitions.
     "temperature": 0.6, "top_p": 0.95, "top_k": 20, "min_p": 0.0,

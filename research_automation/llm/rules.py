@@ -101,7 +101,7 @@ CONDITIONAL = re.compile(
     r"(?P<effect>.+?)\s+to\s+(?P<verb>improve|increase|decrease|fall|rise)\s*[.!]?\s*$", re.IGNORECASE,
 )
 KOREAN_DIRECT = re.compile(
-    r"^(?:(?P<topic>.+?)(?:은|는)\s+)?(?P<cause>.+?)(?:으로|로)\s+"
+    r"^(?:(?P<topic>.+?)(?:은|는)\s+)?(?P<cause>.+?)(?:으로|로|\s+때문에)\s+"
     r"(?P<effect>.+?)(?:이|가)\s+(?P<verb>상승|하락|증가|감소)"
     r"(?:했다|하였다|했으나|하였으나|했지만|하였지만)[.!]?\s*$"
 )
@@ -111,8 +111,8 @@ KOREAN_FORECAST = re.compile(
     r"것으로\s+(?:전망했다|예상했다)[.!]?\s*$"
 )
 KOREAN_CHANNEL = re.compile(
-    r"^(?P<cause>.+?)(?:으로|로)\s+(?P<effect>.+?)(?:이|가)?\s+"
-    r"(?P<verb>낮아짐|낮아질|낮춤|하락함|하락|높아짐|높아질|높임|상승함|상승)"
+    r"^(?P<cause>.+?)(?:으로|로|\s+때문에)\s+(?P<effect>.+?)(?:이|가)?\s+"
+    r"(?P<verb>낮아짐|낮아질|낮춤|하락함|하락|감소|높아짐|높아질|높임|상승함|상승|증가)"
     r"(?:\s+전망)?[.!]?\s*$"
 )
 
@@ -233,7 +233,7 @@ def direct_channel_relation(claim):
                 and compact(korean["effect"]) == compact(claim.effect_variable)):
             return {
                 "cause": korean["cause"], "effect": korean["effect"],
-                "direction": "increase" if korean["verb"] in {"높아짐", "높아질", "높임", "상승함", "상승"} else "decrease",
+                "direction": "increase" if korean["verb"] in {"높아짐", "높아질", "높임", "상승함", "상승", "증가"} else "decrease",
             }
     for relation in relations:
         if (entity(relation["cause"]) == entity(claim.cause_variable)

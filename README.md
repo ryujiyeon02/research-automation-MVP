@@ -14,7 +14,7 @@
 
 | 시장 | 정보 마감 (KST) | 주요 지표 | 전체 보고서 |
 |---|---|---|---|
-| **미국** | 2026-11-28 07:00 | S&P 500 **+1.60%**, 나스닥 종합 **+2.31%**, 필라델피아 반도체 **+4.69%**, 미국 10년물 **4.85%** (2026-11-25) · 사후 재현 | [자세히 보기](reports/2026-11-27_us_brief.md) |
+| **미국** | 2026-11-29 07:00 | S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필라델피아 반도체 **+4.69%** (2026-11-27), 미국 10년물 **4.85%** (2026-11-25) · 당일 종가 자료 없음 | [자세히 보기](reports/2026-11-28_us_auto_brief.md) |
 | **한국** | 2026-11-27 16:00 | 코스피 **+4.34%**, 코스닥 **+8.13%**, 원/달러 **+0.02%** (2026-11-26) · 사후 재현 | [자세히 보기](reports/2026-11-27_kr_brief.md) |
 
 <!-- brief-preview:ko:end -->
@@ -77,7 +77,7 @@ Latest published issues by market. Dates in parentheses are observation dates.
 
 | Market | Cutoff (KST) | Key indicators | Full issue |
 |---|---|---|---|
-| **US** | 2026-11-28 07:00 | S&P 500 **+1.60%**, Nasdaq Composite **+2.31%**, Philadelphia Semiconductor **+4.69%**, US 10-year yield **4.85%** (2026-11-25) · Historical reconstruction | [Read the full report in Korean](reports/2026-11-27_us_brief.md) |
+| **US** | 2026-11-29 07:00 | S&P 500 **+1.60%** (2026-11-27), Nasdaq Composite **+2.31%** (2026-11-27), Philadelphia Semiconductor **+4.69%** (2026-11-27), US 10-year yield **4.85%** (2026-11-25) · No same-session closing data | [Read the full report in Korean](reports/2026-11-28_us_auto_brief.md) |
 | **Korea** | 2026-11-27 16:00 | KOSPI **+4.34%**, KOSDAQ **+8.13%**, USD/KRW **+0.02%** (2026-11-26) · Historical reconstruction | [Read the full report in Korean](reports/2026-11-27_kr_brief.md) |
 
 <!-- brief-preview:en:end -->

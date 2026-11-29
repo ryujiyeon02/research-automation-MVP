@@ -16,6 +16,7 @@ from research_automation.collectors.rates import collect_rates
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
+from research_automation.macro_brief import macro_snapshot, render_macro, select_macro_topics
 from research_automation.sector_commentary import draft_commentary
 
 
@@ -104,9 +105,14 @@ def main() -> None:
                 summaries = summarize(client, selected, directory)
                 if region == "kr" and context and "sector_board" in context:
                     context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
+                macro, macro_lines = None, None
+                if region == "us":
+                    snapshot = macro_snapshot(market, args.session_date.isoformat())
+                    macro = select_macro_topics(client, snapshot, directory)
+                    macro_lines = render_macro(snapshot, macro)
                 markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
                                          market, selected, summaries, datetime.now(timezone.utc),
-                                         historical=args.historical, context=context)
+                                         historical=args.historical, context=context, macro_lines=macro_lines)
                 suffix = "" if args.scheduled else "_test"
                 destination = root / "reports" / (args.session_date.isoformat() + f"_{region}_auto_brief{suffix}.md")
                 destination.parent.mkdir(parents=True, exist_ok=True)
@@ -120,6 +126,7 @@ def main() -> None:
                     "generated_at": datetime.now(timezone.utc).isoformat(),
                     "mode": "historical_reconstruction" if args.historical else "same_day_late_draft",
                     "summary_status": summaries["status"], "raw_run_directory": str(directory),
+                    "macro_topics_status": macro["status"] if macro else None,
                     "sector_commentary_status": (context or {}).get("sector_commentary", {}).get("status"),
                     "body_count": sum(x['content_level'] == 'article_excerpt' for x in selected)})
                 print(f"published={destination} summaries={len(summaries['accepted'])}", flush=True)

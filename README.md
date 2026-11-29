@@ -8,22 +8,27 @@
 
 ### 최근 브리핑
 
-아래는 저장소에 공개한 **2026-11-27 장 마감 사후 재현 보고서**의 발췌입니다. 수치는 각 보고서에 기록된 직전 관측 대비 등락률입니다.
+<!-- brief-preview:ko:start -->
 
-| 시장 | 주요 지표 | 보고서에서 더 볼 내용 |
-|---|---|---|
-| **한국** · 정보 마감 11월 27일 16:00 KST | 코스피 **+4.34%**, 코스닥 **+8.13%** | KODEX 로봇액티브 **+6.21%**, KODEX 바이오 **+7.99%**. DART 원문에서 제일엠앤에스 전환사채의 운영자금 **20억원**을 확인했습니다. [자세히 보기](reports/2026-11-27_kr_brief.md) |
-| **미국** · 정보 마감 11월 28일 07:00 KST | S&P 500 **+1.60%**, 나스닥 **+2.31%**, 필라델피아 반도체 **+4.69%** | 11월 27일 조기 종료 세션입니다. 미국 GDP 수정 보도와 향후 발표 일정인 시카고 PMI 및 ISM 제조업 PMI를 확인할 수 있습니다. [자세히 보기](reports/2026-11-27_us_brief.md) |
+공개 저장된 미국·한국 최신호입니다. 괄호는 지표 관측일입니다.
+
+| 시장 | 정보 마감 (KST) | 주요 지표 | 전체 보고서 |
+|---|---|---|---|
+| **미국** | 2026-11-28 07:00 | S&P 500 **+1.60%**, 나스닥 종합 **+2.31%**, 필라델피아 반도체 **+4.69%**, 미국 10년물 **4.85%** (2026-11-25) · 사후 재현 | [자세히 보기](reports/2026-11-27_us_brief.md) |
+| **한국** | 2026-11-27 16:00 | 코스피 **+4.34%**, 코스닥 **+8.13%**, 원/달러 **+0.02%** (2026-11-26) · 사후 재현 | [자세히 보기](reports/2026-11-27_kr_brief.md) |
+
+<!-- brief-preview:ko:end -->
 
 ### 모델과 사용 범위
 
 **한국어 금융·경제 질의응답에 맞춰 파인튜닝된 `Qwen3-4B-KRX-Finance` 어댑터를 사용합니다.** 공개 모델 설명에 따르면 금리·채권·거시경제·금융 개념을 다루는 한국어 QA를 대상으로 SFT(지도 미세조정)와 DPO(선호도 최적화)를 적용했습니다. 프로젝트에서는 공개 어댑터를 Qwen3-4B-Instruct-2507 Q4_K_M에 붙여 llama.cpp로 로컬 실행합니다. 어댑터 학습은 공개 모델 제작자가 수행했습니다. [공개 모델 설명](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
 
-한국장 업종 해설과 뉴스의 핵심 문장 선택에 금융 어댑터를 사용합니다. 영어 기사의 한국어 번역과 번역 검토는 같은 Qwen3 기본 모델에서 어댑터를 끄고 진행합니다. 별도의 인과 주장 추출 명령은 설정된 로컬 모델을 사용합니다.
+미국장 금리·채권 해설 주제 선택, 한국장 업종 해설, 뉴스 핵심 문장 선택에 금융 어댑터를 사용합니다. 영어 기사의 한국어 번역과 번역 검토는 같은 Qwen3 기본 모델에서 어댑터를 끄고 진행합니다. 별도의 인과 주장 추출 명령은 설정된 로컬 모델을 사용합니다.
 
 | 항목 | 하는 일 |
 |---|---|
 | 미국 07:00 · 한국 16:00 KST | 정해진 마감 시각까지의 직전 24시간 뉴스와 시장 지표 정리 |
+| 미국 시장 해설 | 지수 등락률과 금리 관측일을 구분하고, 동일 관측일 10년물과 3년물의 차이를 bp로 표시합니다. 금융 어댑터가 출처가 있는 한국어 해설을 골라 붙입니다. |
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
 | 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
@@ -66,22 +71,27 @@ This project creates **daily briefings with traceable sources and information cu
 
 ### Recent briefings
 
-These previews come from the published **November 27, 2026 session reconstructions**. Returns are relative to the previous observation recorded in each report.
+<!-- brief-preview:en:start -->
 
-| Market | Benchmarks | Inside the report |
-|---|---|---|
-| **Korea** · Nov 27, 16:00 KST cutoff | KOSPI **+4.34%**, KOSDAQ **+8.13%** | KODEX Robotics Active **+6.21%**, KODEX Bio **+7.99%**. A DART filing lists **KRW 2 billion** in operating funds from Jeil M&S's convertible bond issuance. [Read the full report in Korean](reports/2026-11-27_kr_brief.md) |
-| **US** · Nov 28, 07:00 KST cutoff | S&P 500 **+1.60%**, Nasdaq Composite **+2.31%**, Philadelphia Semiconductor Index **+4.69%** | The November 27 session closed early. The report covers GDP revision news and lists upcoming Chicago PMI and ISM Manufacturing PMI releases. [Read the full report in Korean](reports/2026-11-27_us_brief.md) |
+Latest published issues by market. Dates in parentheses are observation dates.
+
+| Market | Cutoff (KST) | Key indicators | Full issue |
+|---|---|---|---|
+| **US** | 2026-11-28 07:00 | S&P 500 **+1.60%**, Nasdaq Composite **+2.31%**, Philadelphia Semiconductor **+4.69%**, US 10-year yield **4.85%** (2026-11-25) · Historical reconstruction | [Read the full report in Korean](reports/2026-11-27_us_brief.md) |
+| **Korea** | 2026-11-27 16:00 | KOSPI **+4.34%**, KOSDAQ **+8.13%**, USD/KRW **+0.02%** (2026-11-26) · Historical reconstruction | [Read the full report in Korean](reports/2026-11-27_kr_brief.md) |
+
+<!-- brief-preview:en:end -->
 
 ### Model and roles
 
 **The project uses `Qwen3-4B-KRX-Finance`, a public adapter fine-tuned for Korean financial and economic question answering.** Its model card describes supervised fine-tuning (SFT) and direct preference optimization (DPO) for Korean QA about interest rates, bonds, macroeconomics, and financial concepts. The project loads the existing adapter onto Qwen3-4B-Instruct-2507 Q4_K_M and runs inference locally with llama.cpp. The adapter publisher performed the fine-tuning. [Model card](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
 
-The adapter is active for Korean sector commentary and news sentence selection. English-to-Korean translation and translation review use the same Qwen3 base model with the adapter disabled. The separate causal-claim command uses the configured local model.
+The adapter selects source-linked explanations for US rates, drafts Korean sector commentary, and selects key news sentences. English-to-Korean translation and translation review use the same Qwen3 base model with the adapter disabled. The separate causal-claim command uses the configured local model.
 
 | Area | What the project does |
 |---|---|
 | US 07:00 · Korea 16:00 KST | Summarizes market indicators and news from the 24 hours ending at each cutoff |
+| US market context | Shows index returns and dated rate observations, computes same-date 10-year minus 3-year yields in basis points, and selects source-linked Korean explanations. |
 | Korean sectors | Compares daily and five-session returns for five ETFs and 20 curated stocks across semiconductors, biotech, robotics, cosmetics, and batteries |
 | Movers, mentions, and flows | Adds up to eight candidates from KIS rankings and headline mentions. Flags examined stocks up at least 10% versus the previous close and reports net buying by individuals, foreigners, and institutions |
 | Sector commentary | The model selects a stock and peer and identifies an explanation in the news and a filing to compare. Python checks dates, stock codes, and evidence and assembles one paragraph |
@@ -179,7 +189,7 @@ data/model_tools/venv/bin/python data/model_tools/llama.cpp/convert_lora_to_gguf
 # 과거 장 브리핑 / Reconstruct a past session
 uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --historical
 # Mac 예약 / Install the Mac schedules
-uv run python -m scripts.install_brief_schedule
+uv run python -m scripts.install_brief_schedule --publish-github
 # 첫 터미널 / First terminal
 uv run python -m scripts.local_krx
 # 두 번째 터미널에서 저장된 문서 ID 지정 / In a second terminal, pass a stored document ID
@@ -188,7 +198,9 @@ uv run python -m research_automation extract-claims --document-id 1
 uv run python -m research_automation claim-graph --document-id 1
 ```
 
-예약은 Mac의 `launchd`로 실행하고 Markdown을 로컬에 저장합니다. 전원이 꺼져 누락된 실행은 부팅 후 자동 보충하지 않습니다. / Mac `launchd` writes Markdown locally. Runs missed while the machine is powered off are not backfilled at boot.
+Mac의 `launchd`가 보고서를 생성합니다. GitHub 업로드를 켜면 보고서 Markdown과 한·영 README 최신호 미리보기를 같은 커밋으로 올립니다. 전원이 꺼져 누락된 실행은 부팅 후 자동 보충하지 않습니다.
+
+Mac `launchd` generates the reports. With GitHub publishing enabled, each upload updates its Markdown and the bilingual README previews in one commit. Runs missed while the machine is powered off are not backfilled at boot.
 
 ## 코드와 결과 / Code and results
 

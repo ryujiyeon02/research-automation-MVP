@@ -1,0 +1,57 @@
+from datetime import datetime
+
+from research_automation.collectors.rates import parse_rate_page
+from research_automation.macro_brief import macro_snapshot, render_macro
+from scripts.publish_briefs import refresh_preview
+
+
+def test_readme_follows_latest_issue_per_market(tmp_path):
+    path = tmp_path / "README.md"
+    path.write_text(
+        "keep this title\n\n<!-- brief-preview:ko:start -->\nold\n<!-- brief-preview:ko:end -->\n"
+        "\n<!-- brief-preview:en:start -->\nold\n<!-- brief-preview:en:end -->\n",
+        encoding="utf-8",
+    )
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    for filename, cutoff, line in (
+        ("2026-11-27_kr_brief.md", "2026-11-27 16:00", "코스피 | 2026-11-27 | 4915 | +4.34%"),
+        ("2026-11-26_us_brief.md", "2026-11-27 07:00", "S&P 500 | 2026-11-26 | 7100 | +1.01%"),
+        ("2026-11-28_us_auto_brief.md", "2026-11-29 07:00", "S&P 500 | 2026-11-27 | 7297 | +1.60%"),
+        ("2026-11-29_us_auto_brief_test.md", "2026-11-30 07:00", "S&P 500 | 2026-11-29 | 7500 | +2.0%"),
+    ):
+        (reports / filename).write_text(
+            f"# {filename[:10]} report\n"
+            f"- 정보 마감: **{cutoff} KST**\n- 실제 수집·생성: {cutoff} KST\n"
+            f"\n## 시장 데이터\n\n| {line} | Provider |\n",
+            encoding="utf-8",
+        )
+    refresh_preview(tmp_path)
+    first = path.read_text(encoding="utf-8")
+    assert first.startswith("keep this title")
+    assert first.count("reports/2026-11-27_kr_brief.md") == 2
+    assert first.count("reports/2026-11-28_us_auto_brief.md") == 2
+    assert "auto_brief_test" not in first and "+1.01%" not in first
+    assert "**+1.60%** (2026-11-27)" in first
+    refresh_preview(tmp_path)
+    assert path.read_text(encoding="utf-8") == first
+
+
+def test_macro_keeps_rate_observation_dates_and_uses_basis_points():
+    cutoff = datetime.fromisoformat("2026-11-28T07:00:00+09:00")
+    observation = parse_rate_page(
+        "2026-11-25: 4.85 2026-11-24: 4.80 Updated: Nov 27, 2026 3:16 PM CST", cutoff,
+    )
+    observation.update(symbol="DGS10", status="ok", name="미국 10년물", url="https://fred.test/10")
+    shorter = {**observation, "symbol": "DGS3", "date": "2026-11-24", "close": 4.5}
+    late = {**observation, "symbol": "DFEDTARU", "availability": "reference_only_late"}
+    snapshot = macro_snapshot({"series": [observation, shorter, late]}, "2026-11-27")
+    assert snapshot["spread"] is None
+    assert snapshot["available_symbols"] == ["DGS10", "DGS3"]
+    text = "\n".join(render_macro(snapshot, {"topic_ids": []}))
+    assert "2026-11-24 대비 +5bp" in text
+    assert "10년물 − 3년물" not in text
+
+    shorter["date"] = "2026-11-25"
+    same_date = macro_snapshot({"series": [observation, shorter]}, "2026-11-27")
+    assert same_date["spread"] == {"date": "2026-11-25", "bp": 35.0}

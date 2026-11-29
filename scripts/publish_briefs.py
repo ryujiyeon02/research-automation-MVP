@@ -1,0 +1,155 @@
+"""Publish scheduled Markdown and refresh both README previews in the same Git commit."""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import subprocess
+import tempfile
+from datetime import date, datetime
+from pathlib import Path
+
+REPORT = re.compile(r"(\d{4}-\d\d-\d\d)_(kr|us)_(auto_)?brief(?:_(\d{6}))?\.md")
+CUTOFF = re.compile(r"^- 정보 마감: \*\*(\d{4}-\d\d-\d\d \d\d:\d\d) KST\*\*$", re.MULTILINE)
+GENERATED = re.compile(r"^- 실제 수집·생성: (\d{4}-\d\d-\d\d \d\d:\d\d) KST$", re.MULTILINE)
+MARKET_TABLE = re.compile(r"^## 시장 데이터\s*\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
+NUMBER = re.compile(r"[+-]?[\d,.]+(?:%|bp)?")
+METRICS = {
+    "kr": (("코스피", "KOSPI"), ("코스닥", "KOSDAQ"), ("원/달러", "USD/KRW")),
+    "us": (("S&P 500", "S&P 500"), ("나스닥 종합", "Nasdaq Composite"),
+           ("필라델피아 반도체", "Philadelphia Semiconductor"), ("미국 10년물", "US 10-year yield")),
+}
+
+
+def report_info(path: Path):
+    match = REPORT.fullmatch(path.name)
+    if match is None or path.is_symlink() or not path.is_file():
+        return None
+    session, region, auto, _ = match.groups()
+    body = path.read_text(encoding="utf-8")
+    cutoff, generated = CUTOFF.search(body), GENERATED.search(body)
+    if not body.startswith(f"# {session} ") or not cutoff or not generated:
+        return None
+    try:
+        date.fromisoformat(session)
+        datetime.fromisoformat(cutoff[1])
+        datetime.fromisoformat(generated[1])
+    except ValueError:
+        return None
+    return session, region, bool(auto), cutoff[1], generated[1], body
+
+
+def _market_metrics(body: str, session: str, region: str, language: str) -> str:
+    table = MARKET_TABLE.search(body)
+    rows = {}
+    if table:
+        for line in table[1].splitlines():
+            parts = [part.strip() for part in line.strip("|").split("|")]
+            if len(parts) == 5 and re.fullmatch(r"\d{4}-\d\d-\d\d", parts[1]):
+                rows[parts[0]] = parts[1:4]
+    metrics = []
+    for ko, en in METRICS[region]:
+        if ko not in rows:
+            continue  # Exclude reference-only rows and invalid observations.
+        observed, value, change = rows[ko]
+        label = ko if language == "ko" else en
+        if ko == "미국 10년물":
+            level = value.replace(" ", "")
+            if NUMBER.fullmatch(level):
+                metrics.append(f"{label} **{level}** ({observed})")
+        elif NUMBER.fullmatch(change) and change.endswith("%"):
+            observed_label = f" ({observed})" if observed != session else ""
+            metrics.append(f"{label} **{change}**{observed_label}")
+    return ", ".join(metrics) or ("확인 가능한 지표 없음" if language == "ko" else "No available metrics")
+
+
+def refresh_preview(root: Path) -> None:
+    latest = {}
+    for path in sorted((root / "reports").glob("*.md")):
+        info = report_info(path)
+        if info is not None:
+            _, region, auto, cutoff, generated, _ = info
+            rank = (cutoff, auto, generated, path.name)
+            if region not in latest or rank > latest[region][0]:
+                latest[region] = (rank, info, path.name)
+
+    readme = root / "README.md"
+    original = readme.read_text(encoding="utf-8")
+    updated = original
+    for language in ("ko", "en"):
+        korean = language == "ko"
+        lines = [
+            "공개 저장된 미국·한국 최신호입니다. 괄호는 지표 관측일입니다." if korean
+            else "Latest published issues by market. Dates in parentheses are observation dates.", "",
+            "| 시장 | 정보 마감 (KST) | 주요 지표 | 전체 보고서 |" if korean
+            else "| Market | Cutoff (KST) | Key indicators | Full issue |",
+            "|---|---|---|---|",
+        ]
+        for region, ko, en in (("us", "미국", "US"), ("kr", "한국", "Korea")):
+            if region not in latest:
+                continue
+            _, (session, _, _, cutoff, _, body), name = latest[region]
+            indicator = _market_metrics(body, session, region, language)
+            detail = "자세히 보기" if korean else "Read the full report in Korean"
+            if "당일 종가 자료 없음" in body.splitlines()[0]:
+                indicator += " · 당일 종가 자료 없음" if korean else " · No same-session closing data"
+            elif "사후 재현" in body.splitlines()[0]:
+                indicator += " · 사후 재현" if korean else " · Historical reconstruction"
+            lines.append(f"| **{ko if korean else en}** | {cutoff} | {indicator} "
+                         f"| [{detail}](reports/{name}) |")
+        start = f"<!-- brief-preview:{language}:start -->"
+        end = f"<!-- brief-preview:{language}:end -->"
+        if updated.count(start) != 1 or updated.count(end) != 1 or updated.index(start) > updated.index(end):
+            raise ValueError(f"Expected one README preview block for {language}")
+        before, _, remaining = updated.partition(start)
+        _, _, after = remaining.partition(end)
+        updated = before + "\n".join([start, "", *lines, "", end]) + after
+    if updated != original:
+        readme.write_text(updated, encoding="utf-8")
+
+
+def publish(root: Path, config: dict) -> None:
+    remote, name, email = (config[key] for key in ("remote", "name", "email"))
+    if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+(?:\.git)?", remote):
+        raise ValueError("Expected a public GitHub URL without embedded credentials")
+    sources = []
+    for path in sorted((root / "reports").glob("*_auto_brief*.md")):
+        info = report_info(path)
+        if info and info[2]:
+            sources.append((path.name, info[-1].encode("utf-8")))
+    if not sources:
+        return
+    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+
+    def git(cwd, *args, check=True):
+        return subprocess.run(["git", *args], cwd=cwd, env=env, check=check, timeout=40)
+
+    for attempt in range(2):
+        with tempfile.TemporaryDirectory(prefix="brief-publish-") as temporary:
+            checkout = Path(temporary) / "repository"
+            git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
+            files = ["README.md"]
+            for filename, body in sources:
+                destination = checkout / "reports" / filename
+                if destination.is_symlink() or (destination.exists() and destination.read_bytes() != body):
+                    raise ValueError(f"Report filename already exists with different content: {filename}")
+                if not destination.exists():
+                    destination.parent.mkdir(exist_ok=True)
+                    destination.write_bytes(body)
+                    files.append(f"reports/{filename}")
+            refresh_preview(checkout)
+            git(checkout, "add", "--", *files)
+            if git(checkout, "diff", "--cached", "--quiet", check=False).returncode == 0:
+                return
+            git(checkout, "-c", f"user.name={name}", "-c", f"user.email={email}",
+                "commit", "-qm", "Publish latest market briefings")
+            if git(checkout, "push", "origin", "HEAD:main", check=False).returncode == 0:
+                return
+            if attempt:
+                raise RuntimeError("GitHub publication failed after retry")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Refresh README from locally checked-out reports")
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    refresh_preview(parser.parse_args().root)

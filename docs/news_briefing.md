@@ -40,6 +40,8 @@ RSS XML, article HTML, market/context JSON, selections and model audits are stor
 
 ```bash
 uv run python -m scripts.install_brief_schedule
+# 같은 예약에 GitHub 발행 추가 / Enable GitHub publishing on the same schedules
+uv run python -m scripts.install_brief_schedule --publish-github
 ```
 
 - 사용자 launchd: 미국 07:00·한국 16:00 KST. 시스템 시간대 KST를 확인합니다. / User launchd jobs at US 07:00 and Korea 16:00 KST; installation checks the system timezone.
@@ -50,4 +52,6 @@ uv run python -m scripts.install_brief_schedule
 - Mac이 꺼지면 실행할 수 없고 부팅 시 누락분 자동 보충은 없습니다. 잠자기 후 늦은 수집은 표시합니다. / Powered-off runs cannot execute and are not automatically backfilled at boot; wake-delayed collection is labelled.
 - 코드 변경 후 설치기를 다시 실행해야 예약 실행본에 반영됩니다. / Re-run the installer after changing code to deploy the worker.
 
-예약 작업의 역할은 로컬 파일 생성입니다. 외부 전송이나 실제 미래 정시 실행의 성공까지 의미하지 않습니다. / Scheduling produces local files; it does not send externally or prove future on-time success.
+GitHub 발행을 켜면 예약 작업이 완성된 보고서 Markdown만 저장소에 추가하고, 각 시장의 최신호 링크와 주요 지표를 한국어·영어 README에 같은 커밋으로 반영합니다. 별도 임시 체크아웃과 Mac의 기존 Git 인증을 사용합니다. 업로드에 실패한 파일은 다음 예약 실행에서 다시 시도합니다. 수동으로 보고서를 추가할 때는 `python -m scripts.publish_briefs`로 README를 갱신할 수 있습니다.
+
+With GitHub publishing enabled, the scheduler adds completed report Markdown and refreshes the latest issue for each market in both README languages in the same commit. It uses a temporary checkout and the Mac's existing Git credentials. A future scheduled run retries failed uploads. For manually added reports, run `python -m scripts.publish_briefs` before committing them.

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import fcntl
+import json
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -10,6 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from research_automation.llm.audit import write_json
+from scripts.publish_briefs import publish
 
 
 def main() -> None:
@@ -37,31 +39,33 @@ def main() -> None:
     day = now.date() - timedelta(days=1 if args.region == "us" else 0)
     key = f"{args.region}-{day.isoformat()}"
     finished = state / (key + ".done.json")
-    if finished.exists():
-        print(f"already completed: {key}", flush=True)
-        return
     with (state / "model.lock").open("w") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             print("another local briefing is running; no concurrent model started", flush=True)
             return
-        command = [sys.executable, "-m", "scripts.daily_brief", "--session-date", day.isoformat(),
-                   "--region", args.region, "--scheduled"]
-        # launchd can coalesce a missed event when the Mac wakes. Label late capture explicitly.
-        expected = now.replace(hour=7 if args.region == "us" else 16, minute=0, second=0, microsecond=0)
-        if now - expected > timedelta(minutes=5):
-            command.append("--historical")
-        write_json(state / (key + ".running.json"), {"started_at": now.isoformat(), "command": command})
-        completed = subprocess.run(command, cwd=root, check=False)
-        result = {"region": args.region, "session_date": day.isoformat(),
-                  "finished_at": datetime.now(timezone.utc).isoformat(), "returncode": completed.returncode}
-        write_json(state / (key + ".result.json"), result)
-        if completed.returncode == 0:
+        if finished.exists():
+            print(f"already completed: {key}", flush=True)
+        else:
+            command = [sys.executable, "-m", "scripts.daily_brief", "--session-date", day.isoformat(),
+                       "--region", args.region, "--scheduled"]
+            # launchd can coalesce a missed event when the Mac wakes. Label late capture explicitly.
+            expected = now.replace(hour=7 if args.region == "us" else 16, minute=0, second=0, microsecond=0)
+            if now - expected > timedelta(minutes=5):
+                command.append("--historical")
+            write_json(state / (key + ".running.json"), {"started_at": now.isoformat(), "command": command})
+            completed = subprocess.run(command, cwd=root, check=False)
+            result = {"region": args.region, "session_date": day.isoformat(),
+                      "finished_at": datetime.now(timezone.utc).isoformat(), "returncode": completed.returncode}
+            write_json(state / (key + ".result.json"), result)
+            if completed.returncode != 0:
+                raise SystemExit(completed.returncode)
             write_json(finished, result)
             (state / (key + ".running.json")).unlink(missing_ok=True)
-        else:
-            raise SystemExit(completed.returncode)
+        publishing = root / "config" / "github_publication.json"
+        if publishing.exists():
+            publish(root, json.loads(publishing.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

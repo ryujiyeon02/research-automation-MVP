@@ -28,7 +28,10 @@ def parse_rate_page(html: str, cutoff: datetime) -> dict:
     updated = (datetime.strptime(update[1], "%b %d, %Y %I:%M %p")
                .replace(tzinfo=ZoneInfo("America/Chicago"))) if update else None
     day, value = eligible[-1]
+    previous = eligible[-2] if len(eligible) > 1 else None
     return {"date": day, "close": value, "change_pct": None,
+            "previous_date": previous[0] if previous else None,
+            "change_bp": round((value - previous[1]) * 100, 1) if previous else None,
             "source_updated_at": updated.isoformat() if updated else None,
             "availability": "page_updated_before_cutoff" if updated and updated <= cutoff
                             else "reference_only_update_time_not_before_cutoff"}

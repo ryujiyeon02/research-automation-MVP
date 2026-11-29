@@ -370,7 +370,8 @@ Return one item per source_id as JSON."""
 
 def render_report(region: str, session_date: str, cutoff: datetime, news: dict, market: dict,
                   selected: list[dict], summary: dict, generated_at: datetime,
-                  historical: bool = True, context: dict | None = None) -> str:
+                  historical: bool = True, context: dict | None = None,
+                  macro_lines: list[str] | None = None) -> str:
     title = "한국 장 마감" if region == "kr" else "미국 장 마감"
     main_symbols = {"^KS11", "^KQ11"} if region == "kr" else {"^GSPC", "^IXIC", "^DJI"}
     main_rows = [x for x in market["series"] if x.get("symbol") in main_symbols and x.get("status") == "ok"]
@@ -383,7 +384,9 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
              ("- 실행 성격: 현재 조회한 과거 기사를 게시 시각으로 거른 **사후 재현**. 당시 저장된 원본으로 재생한 결과가 아닙니다."
               if historical else "- 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다."),
              "- 한국어는 원문 문장을 선택해 그대로 표시합니다. 영어 번역은 숫자·부호·비교기간 검사와 로컬 모델 재검토를 거칩니다. 보도의 사실성이나 인과관계를 입증한 것은 아닙니다.", "",
-             "## 시장 데이터", "",
+             ]
+    lines += macro_lines or []
+    lines += ["## 시장 데이터", "",
              "수치는 Python으로 정리했습니다. 보조 제공자의 현재 역사 데이터이며 수정 전 자료·당시 이용 가능 시각을 보증하지 않습니다.", "",
              "| 지표 | 관측일 | 값 | 직전 관측 대비 | 출처 |", "|---|---|---:|---:|---|"]
     for series in market["series"]:
@@ -392,6 +395,8 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
             continue
         change = series.get("change_pct")
         change_text = f"{change:+.2f}%" if change is not None else "—"
+        if series.get("change_bp") is not None and series.get("previous_date"):
+            change_text = f"{series['change_bp']:+g}bp ({series['previous_date']})"
         label = series['name'] + (" **[참고만]**" if str(series.get("availability", "")).startswith("reference_only") else "")
         lines.append(f"| {label} | {series['date']} | {series['close']:,.2f} {series['unit']} | "
                      f"{change_text} | [{series['provider']}]({series['url']}) |")

@@ -33,6 +33,9 @@ def test_readme_follows_latest_issue_per_market(tmp_path):
     assert first.count("reports/2026-11-28_us_auto_brief.md") == 2
     assert "auto_brief_test" not in first and "+1.01%" not in first
     assert "**+1.60%** (2026-11-27)" in first
+    assert "\n[미국 브리핑 자세히 보기](reports/2026-11-28_us_auto_brief.md)\n" in first
+    assert "\n[Read the Korea briefing (Korean)](reports/2026-11-27_kr_brief.md)\n" in first
+    assert "| 시장 |" not in first
     refresh_preview(tmp_path)
     assert path.read_text(encoding="utf-8") == first
 

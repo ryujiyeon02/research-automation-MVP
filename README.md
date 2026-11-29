@@ -12,14 +12,23 @@
 
 공개 저장된 미국·한국 최신호입니다. 괄호는 지표 관측일입니다.
 
-| 시장 | 정보 마감 (KST) | 주요 지표 | 전체 보고서 |
-|---|---|---|---|
-| **미국** | 2026-11-29 07:00 | S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필라델피아 반도체 **+4.69%** (2026-11-27), 미국 10년물 **4.85%** (2026-11-25) · 당일 종가 자료 없음 | [자세히 보기](reports/2026-11-28_us_auto_brief.md) |
-| **한국** | 2026-11-29 16:00 | 코스피 **+4.34%** (2026-11-27), 코스닥 **+8.13%** (2026-11-27), 원/달러 **+0.04%** (2026-11-27) · 당일 종가 자료 없음 | [자세히 보기](reports/2026-11-29_kr_auto_brief.md) |
+**미국** · 2026-11-29 07:00 KST
+
+S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필라델피아 반도체 **+4.69%** (2026-11-27), 미국 10년물 **4.85%** (2026-11-25) · 당일 종가 자료 없음
+
+[미국 브리핑 자세히 보기](reports/2026-11-28_us_auto_brief.md)
+
+**한국** · 2026-11-29 16:00 KST
+
+코스피 **+4.34%** (2026-11-27), 코스닥 **+8.13%** (2026-11-27), 원/달러 **+0.04%** (2026-11-27) · 당일 종가 자료 없음
+
+[한국 브리핑 자세히 보기](reports/2026-11-29_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
 ### 최근 5거래일 경제지도
+
+![최근 5거래일의 주요 사건과 연결된 기사·공시를 보여주는 지도](docs/research-map/preview.svg)
 
 [경제지도 열기](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Graphify 전체 지도](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
 
@@ -88,14 +97,23 @@ This project creates **daily briefings with traceable sources and information cu
 
 Latest published issues by market. Dates in parentheses are observation dates.
 
-| Market | Cutoff (KST) | Key indicators | Full issue |
-|---|---|---|---|
-| **US** | 2026-11-29 07:00 | S&P 500 **+1.60%** (2026-11-27), Nasdaq Composite **+2.31%** (2026-11-27), Philadelphia Semiconductor **+4.69%** (2026-11-27), US 10-year yield **4.85%** (2026-11-25) · No same-session closing data | [Read the full report in Korean](reports/2026-11-28_us_auto_brief.md) |
-| **Korea** | 2026-11-29 16:00 | KOSPI **+4.34%** (2026-11-27), KOSDAQ **+8.13%** (2026-11-27), USD/KRW **+0.04%** (2026-11-27) · No same-session closing data | [Read the full report in Korean](reports/2026-11-29_kr_auto_brief.md) |
+**US** · 2026-11-29 07:00 KST
+
+S&P 500 **+1.60%** (2026-11-27), Nasdaq Composite **+2.31%** (2026-11-27), Philadelphia Semiconductor **+4.69%** (2026-11-27), US 10-year yield **4.85%** (2026-11-25) · No same-session closing data
+
+[Read the US briefing (Korean)](reports/2026-11-28_us_auto_brief.md)
+
+**Korea** · 2026-11-29 16:00 KST
+
+KOSPI **+4.34%** (2026-11-27), KOSDAQ **+8.13%** (2026-11-27), USD/KRW **+0.04%** (2026-11-27) · No same-session closing data
+
+[Read the Korea briefing (Korean)](reports/2026-11-29_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 
 ### Rolling five-session economic map
+
+![Five-session preview of economic events and related news and filings](docs/research-map/preview.svg)
 
 [Open the map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Explore the full Graphify graph](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
 

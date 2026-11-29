@@ -95,6 +95,9 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
                     "q": query, "hl": "ko", "gl": "KR", "ceid": "KR:ko"}),
                 "https://news.google.com/rss/search?" + urlencode({
                     "q": f"(반도체 OR 바이오 OR 로봇 OR 화장품 OR 이차전지) (주가 OR 종목 OR 실적) after:{after} before:{before}",
+                    "hl": "ko", "gl": "KR", "ceid": "KR:ko"}),
+                "https://news.google.com/rss/search?" + urlencode({
+                    "q": f'(데이터센터 OR "데이터 센터" OR 네오클라우드 OR 코어위브 OR 네비우스 OR 아이렌) (전력 OR 냉각 OR 투자 OR 계약 OR 수주 OR GPU OR 주가 OR 실적) after:{after} before:{before}',
                     "hl": "ko", "gl": "KR", "ceid": "KR:ko"})]
     if region != "us":
         raise ValueError("region must be kr or us")
@@ -106,7 +109,10 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
             "https://www.hankyung.com/feed/international",
             "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=07&plink=RSSREADER",
             "https://news.google.com/rss/search?" + urlencode({
-                "q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"})]
+                "q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"}),
+            "https://news.google.com/rss/search?" + urlencode({
+                "q": f'(neocloud OR CoreWeave OR Nebius OR IREN OR "Applied Digital" OR "data center" OR Vertiv) (contract OR earnings OR financing OR power OR cooling OR capacity OR shares) after:{after} before:{before}',
+                "hl": "en-US", "gl": "US", "ceid": "US:en"})]
 
 
 def collect_news(region: str, cutoff: datetime, directory: Path) -> dict:

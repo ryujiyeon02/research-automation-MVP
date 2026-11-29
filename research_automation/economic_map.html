@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최근 5거래일 경제 연결 지도</title>
+<style>
+:root{color-scheme:light;--paper:#f6f8fb;--ink:#16243a;--muted:#485970;--line:#d8e0eb;--blue:#1454a3;--pale:#edf4ff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header,main{max-width:1320px;margin:auto;padding:24px 34px}header{padding-bottom:6px}header p{margin:3px 0;color:var(--muted)}h1{margin:4px 0 0;font-size:clamp(28px,4.5vw,45px);letter-spacing:-.045em;line-height:1.2}h2{font-size:22px;margin:0 0 7px;letter-spacing:-.035em}h3{font-size:17px;margin:0 0 10px}a{color:var(--blue);text-underline-offset:3px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3181e6;outline-offset:3px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted)}.mast a{font-weight:650}.grid{display:grid;grid-template-columns:minmax(238px,.93fr) minmax(0,2.5fr);gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.pad{padding:19px 21px}
+label{display:block;font-weight:650;margin-bottom:5px}input{width:100%;border:1px solid #a9b8cb;border-radius:8px;padding:7px 10px;color:var(--ink);background:white}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.filter{background:white;color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:12px;padding:3px 9px}.filter[aria-pressed=true]{background:#123b72;color:white;border-color:#123b72}
+.event-list{max-height:610px;overflow:auto}.event-btn{display:block;text-align:left;width:100%;padding:8px 18px;background:white;border:0;border-bottom:1px solid #edf0f5;color:var(--ink)}.event-btn:hover,.event-btn[aria-current=true]{background:var(--pale);color:#123b72}.event-btn[aria-current=true]{box-shadow:inset 3px 0 #2169ba}.event-btn small{display:block;color:var(--muted);font-size:11px;letter-spacing:.025em}.event-btn strong{display:block;line-height:1.35;font-size:14px}.empty{margin:10px 18px}
+.overline{font-size:12px;color:var(--muted);margin:0 0 3px}.note{margin:0;color:var(--muted)}.diagram{padding:17px 20px;border-block:1px solid var(--line);background:#f9fbff}
+.flow{display:grid;grid-template-columns:minmax(135px,1fr) minmax(70px,.48fr) minmax(135px,1fr);align-items:center;max-width:690px;gap:0;margin:auto}.flow-node{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;line-height:1.4;min-height:42px;display:flex;align-items:center;justify-content:center;text-align:center;margin:4px 0}.flow-claim{display:block;text-align:left;background:#fff;color:var(--ink);width:100%;height:100%}.flow-claim:hover,.flow-claim[aria-pressed=true]{border-color:#467cc6;background:var(--pale)}.flow-target{grid-column:3;grid-row:1/-1;background:#163c6d;border-color:#163c6d;color:white;font-weight:700;align-self:stretch}
+.flow-edge{height:1px;background:#5985bf;position:relative}.flow-edge::after{content:"";position:absolute;right:0;top:-4px;border-left:7px solid #5985bf;border-top:4px solid transparent;border-bottom:4px solid transparent}.flow-edge span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;padding:0 4px;background:#f9fbff;font-size:10px;color:#365c8f}
+.columns{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:19px}.list{display:grid;gap:8px}.source,.connection{border:1px solid var(--line);border-radius:8px;padding:9px 11px}.source.selected{border-color:#6c9bd6;background:#f4f8ff}.row{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.row strong{font-size:13px}.sub{color:var(--muted);font-size:11px}.source p,.connection p{margin:3px 0 0;font-size:13px}.connection button{border:0;background:none;padding:0;color:var(--blue);font-size:13px;text-decoration:underline;text-align:left}.connection a{font-size:12px}.no-link{font-size:13px;color:var(--muted);margin:0}.watch{padding:12px 17px;margin-bottom:18px}.watch summary{font-size:17px;font-weight:700;cursor:pointer}.watch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:8px 16px;margin-top:8px}.watch-table{width:100%;border-collapse:collapse;font-size:12px}.watch-table caption{text-align:left;font-size:14px;font-weight:700}.watch-table th,.watch-table td{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left}.watch-table button{border:0;background:none;color:var(--blue);padding:0;text-decoration:underline;font-weight:650;text-align:left}.watch-table a{white-space:nowrap}.watch-table th:last-child,.watch-table td:last-child{text-align:right}.positive{color:#a22c26}.negative{color:#174d99}.match-summary{font-size:12px;color:var(--muted);margin-left:5px}
+.footer{font-size:12px;color:var(--muted);margin:16px 0 0}noscript{display:block;padding:23px}
+@media(max-width:930px){.columns{grid-template-columns:1fr}}@media(max-width:690px){header,main{padding-inline:14px}.grid{grid-template-columns:1fr;gap:12px}.event-list{max-height:172px}.mast{align-items:flex-start}.mast a{font-size:12px}.flow{grid-template-columns:minmax(104px,1fr) minmax(38px,.4fr) minmax(99px,1fr)}.flow-node{font-size:11px;padding:7px}.flow-edge span{display:none}.pad{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mast"><span id="updated"></span><a href="graphify-out/graph.html" target="_blank" rel="noopener">Graphify 전체 지도 ↗</a></div>
+  <h1>최근 5거래일 경제 연결 지도</h1>
+  <p id="counts"></p>
+  <p id="windows"></p>
+</header>
+<main>
+  <details class="panel watch" open>
+    <summary>네오클라우드·데이터센터 동향</summary>
+    <p class="note">시장별 마지막 5개 정규장 종가 기준입니다. 종목을 고르면 이 기간에 연결된 기사와 공시를 볼 수 있습니다.</p>
+    <div id="watchlist" class="watch-list"></div>
+  </details>
+  <div class="grid">
+    <nav class="panel" aria-label="사건">
+      <div class="pad"><label for="search">사건 또는 출처 검색</label><input id="search" type="search" placeholder="예: 삼성SDI, 금리, 나스닥"><div class="filters" id="filters" aria-label="분야"></div></div>
+      <div class="event-list" id="event-list"></div>
+    </nav>
+    <section class="panel" aria-label="선택한 사건">
+      <div class="pad"><p class="overline" id="event-date"></p><h2 id="event-title"></h2><p class="note" id="event-note"></p><p class="footer" id="model-note" hidden></p></div>
+      <div class="diagram"><div class="flow" id="flow" aria-label="동일 사건으로 연결된 출처"></div></div>
+      <div class="pad columns">
+        <div><h3>연결된 출처</h3><div id="sources" class="list"></div></div>
+        <div><h3>연결된 다른 사건</h3><div id="links" class="list"></div></div>
+      </div>
+    </section>
+  </div>
+  <p class="footer">검토한 주요 사건과 저장된 브리핑에서 수집한 자료를 보여줍니다. 자동으로 붙는 종목 연결은 문서의 언급을 뜻합니다.</p>
+  <noscript>이 화면의 사건 선택에는 JavaScript가 필요합니다. <a href="window.json">자료와 거래일 열기</a></noscript>
+</main>
+<script type="application/json" id="graph-data">__GRAPH_DATA__</script>
+<script>
+const dataset=JSON.parse(document.querySelector('#graph-data').textContent);
+const events=dataset.events;
+const byId=new Map(events.map(event=>[event.id,event]));
+const search=document.querySelector('#search');
+const filters=document.querySelector('#filters');
+const listing=document.querySelector('#event-list');
+const sourceList=document.querySelector('#sources');
+const related=document.querySelector('#links');
+const flow=document.querySelector('#flow');
+let active=events.some(event=>event.id==='sdi')?'sdi':events[0].id;
+let stockFilter=null;
+let category='전체';
+let highlighted=null;
+const kst=dataset.refreshed.replace('T',' ').slice(0,16);
+document.querySelector('#updated').textContent=`정보 기준 ${kst} KST`;
+document.querySelector('#windows').textContent=['kr','us'].map(market=>{
+  const days=dataset.windows[market].days.map(day=>day.slice(5).replace('-','/')).join(', ');
+  return `${market==='kr'?'한국':'미국'} 현지 거래일 ${days}`;
+}).join(' · ');
+document.querySelector('#counts').textContent=`주요 사건 ${events.length}건 · 원문 출처 ${dataset.source_count}개 · 사건 간 연결 ${dataset.comparison_links}건`;
+function el(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text) node.textContent=text;
+  if(cls) node.className=cls;
+  return node;
+}
+function citation(url,label='원문 ↗'){
+  const node=el('a',label);
+  node.href=url;node.target='_blank';node.rel='noopener noreferrer';
+  return node;
+}
+function openEvent(id, reset=false){
+  active=id;highlighted=null;
+  if(reset){category='전체';search.value='';stockFilter=null;}
+  update();
+}
+function renderList(){
+  const keyword=search.value.trim().toLowerCase();
+  filters.replaceChildren();
+  for(const group of ['전체',...new Set(events.map(event=>event.category))]){
+    const pill=el('button',group,'filter');pill.type='button';
+    pill.setAttribute('aria-pressed',group===category);
+    pill.onclick=()=>{category=group;stockFilter=null;search.value='';update();};filters.append(pill);
+  }
+  const candidates=events.filter(event=>(category==='전체'||event.category===category)&&
+    (!stockFilter||event.stocks.includes(stockFilter))&&
+    [event.title,event.note,event.day,event.category,...event.stocks,...event.sources.flatMap(source=>[source.publisher,source.note])].join(' ').toLowerCase().includes(keyword));
+  listing.replaceChildren();
+  if(candidates.length===0){
+    listing.append(el('p',stockFilter?'이 종목이 언급된 자료가 없습니다.':'검색 결과가 없습니다.','empty'));
+    return false;
+  }
+  if(!candidates.some(event=>event.id===active)){active=candidates[0].id;highlighted=null;}
+  for(const event of candidates){
+    const button=el('button',null,'event-btn');button.type='button';button.dataset.event=event.id;
+    button.setAttribute('aria-current',event.id===active);
+    button.append(el('small',`${event.day.slice(5)} · ${event.category} · ${event.sources.length}개 출처`),el('strong',event.title));
+    button.onclick=()=>openEvent(event.id);listing.append(button);
+  }
+  return true;
+}
+function renderEvent(){
+  const event=byId.get(active);
+  document.querySelector('#event-date').textContent=`${event.day} · ${event.category}`;
+  document.querySelector('#event-title').textContent=event.title;
+  document.querySelector('#event-note').textContent=event.note;
+  const modelNote=document.querySelector('#model-note');
+  modelNote.hidden=!event.stocks.length;
+  modelNote.textContent=event.stocks.join(' · ');
+
+  flow.replaceChildren();sourceList.replaceChildren();related.replaceChildren();
+  const target=el('div',event.title,'flow-node flow-target');
+  target.style.gridRow=`1 / ${event.sources.length+1}`;flow.append(target);
+  event.sources.forEach((source,index)=>{
+    const control=el('button',`${source.publisher} · ${source.kind}`,'flow-node flow-claim');
+    control.type='button';control.style.gridRow=index+1;control.style.gridColumn=1;
+    control.setAttribute('aria-pressed',highlighted===source.id);
+    control.onclick=()=>{
+      highlighted=source.id;
+      flow.querySelectorAll('button').forEach((item,i)=>item.setAttribute('aria-pressed',i===index));
+      sourceList.querySelectorAll('.source').forEach((item,i)=>item.classList.toggle('selected',i===index));
+      sourceList.querySelectorAll('.source a')[index].focus({preventScroll:true});
+    };
+    const edge=el('div',null,'flow-edge');edge.style.gridColumn=2;edge.style.gridRow=index+1;
+    edge.append(el('span','같은 사건'));flow.append(control,edge);
+    const card=el('article',null,'source'),line=el('div',null,'row'),origin=el('div');
+    card.classList.toggle('selected',highlighted===source.id);
+    origin.append(el('strong',source.publisher),el('div',`${source.kind} · ${source.day}`,'sub'));
+    line.append(origin,citation(source.url));card.append(line,el('p',source.note));sourceList.append(card);
+  });
+  for(const link of event.links){
+    const next=byId.get(link.source===event.id?link.target:link.source);
+    const card=el('article',null,'connection');
+    const control=el('button',next.title);
+    control.type='button';control.onclick=()=>openEvent(next.id,true);
+    card.append(el('div',link.relation,'sub'),control,el('p',link.note),citation(link.url,'연결 근거 ↗'));
+    related.append(card);
+  }
+  if(!event.links.length) related.append(el('p','이 사건에는 위 출처들이 연결되어 있습니다.','no-link'));
+}
+function update(){
+  const hasResults=renderList();
+  document.querySelector('section[aria-label="선택한 사건"]').hidden=!hasResults;
+  if(hasResults) renderEvent();
+}
+const watch=document.querySelector('#watchlist');
+for(const group of new Set(dataset.stocks.map(stock=>stock.category))){
+  const table=el('table',null,'watch-table');
+  table.append(el('caption',group));
+  const head=el('tr');
+  for(const caption of ['종목','사업','5거래일']) head.append(el('th',caption));
+  const header=el('thead');header.append(head);table.append(header);
+  const body=el('tbody');table.append(body);
+  for(const stock of dataset.stocks.filter(item=>item.category===group)){
+    const row=el('tr'), symbol=el('td'), button=el('button',stock.name), business=el('td'), value=el('td');
+    button.type='button';button.title=stock.symbol;
+    button.onclick=()=>{stockFilter=stock.symbol;category='전체';search.value='';update();};
+    symbol.append(button,el('span',stock.symbol,'match-summary'));
+    business.append(citation(stock.source,stock.role));
+    const change=stock.return_pct;
+    const formatted=change===null?'미확인':`${change>0?'+':''}${change.toFixed(2)}%`;
+    const quote=citation(stock.quote_url,formatted);
+    quote.className=change>0?'positive':change<0?'negative':'';
+    quote.title=Object.entries(stock.daily).map(([day,value])=>`${day} ${value===null?'미확인':value+'%'}`).join(' · ');
+    value.append(quote);
+    row.append(symbol,business,value);body.append(row);
+  }
+  watch.append(table);
+}
+search.addEventListener('input',()=>{stockFilter=null;update();});
+update();
+</script>
+</body>
+</html>

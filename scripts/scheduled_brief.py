@@ -14,6 +14,25 @@ from research_automation.llm.audit import write_json
 from scripts.publish_briefs import publish
 
 
+
+def refresh_map(root: Path) -> None:
+    launcher = Path.home() / ".local" / "bin" / "graphify"
+    if not launcher.is_file():
+        print("Graphify is unavailable; retaining the previous maps", flush=True)
+        return
+    with launcher.open("rb") as source:
+        shebang = source.readline(512).decode().strip()
+    interpreter = Path(shebang.removeprefix("#!"))
+    if not shebang.startswith("#!") or not interpreter.is_absolute() or not interpreter.is_file():
+        print("Graphify interpreter is unavailable; retaining the previous maps", flush=True)
+        return
+    try:
+        subprocess.run([str(interpreter), "-m", "research_automation.rolling_map"],
+                       cwd=root, timeout=95, check=True)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"Map refresh failed ({type(exc).__name__}); retaining the previous maps", flush=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--region", choices=["us", "kr"], required=True)
@@ -45,6 +64,7 @@ def main() -> None:
         except BlockingIOError:
             print("another local briefing is running; no concurrent model started", flush=True)
             return
+        returncode = 0
         if finished.exists():
             print(f"already completed: {key}", flush=True)
         else:
@@ -59,13 +79,16 @@ def main() -> None:
             result = {"region": args.region, "session_date": day.isoformat(),
                       "finished_at": datetime.now(timezone.utc).isoformat(), "returncode": completed.returncode}
             write_json(state / (key + ".result.json"), result)
-            if completed.returncode != 0:
-                raise SystemExit(completed.returncode)
-            write_json(finished, result)
+            returncode = completed.returncode
+            if returncode == 0:
+                write_json(finished, result)
             (state / (key + ".running.json")).unlink(missing_ok=True)
+        refresh_map(root)
         publishing = root / "config" / "github_publication.json"
         if publishing.exists():
             publish(root, json.loads(publishing.read_text(encoding="utf-8")))
+        if returncode != 0:
+            raise SystemExit(returncode)
 
 
 if __name__ == "__main__":

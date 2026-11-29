@@ -1,0 +1,19 @@
+{
+  "네오클라우드": [
+    {"symbol":"CRWV","name":"CoreWeave","market":"us","role":"GPU 클라우드","aliases":["코어위브"],"source":"https://investors.coreweave.com/overview/default.aspx"},
+    {"symbol":"NBIS","name":"Nebius","market":"us","role":"GPU 클라우드","aliases":["네비우스","네비어스"],"source":"https://nebius.com/"},
+    {"symbol":"IREN","name":"IREN","market":"us","role":"GPU 클라우드와 자체 데이터센터","aliases":["아이렌"],"source":"https://iren.com/solutions/gpu-cloud/ai-cloud"}
+  ],
+  "데이터센터": [
+    {"symbol":"APLD","name":"Applied Digital","market":"us","role":"시설 개발·장기 임대","aliases":["어플라이드 디지털","어플라이드디지털"],"source":"https://ir.applieddigital.com/"},
+    {"symbol":"DLR","name":"Digital Realty","market":"us","role":"데이터센터 리츠","aliases":["디지털 리얼티","디지털리얼티"],"source":"https://www.digitalrealty.com/"},
+    {"symbol":"EQIX","name":"Equinix","market":"us","role":"코로케이션·상호연결","aliases":["에퀴닉스"],"source":"https://www.equinix.com/"},
+    {"symbol":"VRT","name":"Vertiv","market":"us","role":"전력·냉각","aliases":["버티브"],"source":"https://www.vertiv.com/en-asia/about/news-and-events/news-releases/2026/vertiv-advances-800-vdc-power-architectures-to-support-growing-ai-data-center-demands/"},
+    {"symbol":"ETN","name":"Eaton","market":"us","role":"전력 분배·UPS","aliases":["이튼"],"source":"https://www.eaton.com/us/en-us/markets/data-centers.html"},
+    {"symbol":"GEV","name":"GE Vernova","market":"us","role":"발전·전력망 장비","aliases":["GE 버노바","GE버노바"],"source":"https://www.gevernova.com/"},
+    {"symbol":"ANET","name":"Arista Networks","market":"us","role":"AI 이더넷 네트워크","aliases":["아리스타","Arista"],"source":"https://www.arista.com/company/news/press-release/24818-pr-20261007"},
+    {"symbol":"267260.KS","name":"HD현대일렉트릭","market":"kr","role":"변압기·배전","aliases":["HD 현대일렉트릭","현대일렉트릭"],"source":"https://www.hd-hyundaielectric.com/upload/elec/presentation/2026_10_27_133124_1.pdf"},
+    {"symbol":"010120.KS","name":"LS ELECTRIC","market":"kr","role":"배전·차단기","aliases":["LS일렉트릭","LS 일렉트릭"],"source":"https://en.sedaily.com/business/2026/07/02/korean-power-equipment-makers-ride-ai-data-center-boom-to"},
+    {"symbol":"298040.KS","name":"효성중공업","market":"kr","role":"변압기·전력설비","aliases":["효성 중공업"],"source":"https://en.sedaily.com/business/2026/07/02/korean-power-equipment-makers-ride-ai-data-center-boom-to"}
+  ]
+}

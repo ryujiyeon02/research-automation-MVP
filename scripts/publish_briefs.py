@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -108,6 +109,42 @@ def refresh_preview(root: Path) -> None:
         readme.write_text(updated, encoding="utf-8")
 
 
+
+MAP_FILES = ("index.html", "graphify-out/graph.html", "window.json")
+
+
+def read_map(root: Path) -> dict[str, bytes]:
+    directory = root / "data" / "rolling_economic_map"
+    files = [directory / name for name in MAP_FILES]
+    if not all(path.is_file() and not path.is_symlink() for path in files):
+        return {}
+    snapshot = {name: path.read_bytes() for name, path in zip(MAP_FILES, files, strict=True)}
+    stamp = json.loads(snapshot["window.json"])["refreshed"]
+    if stamp.encode() not in snapshot["index.html"] or snapshot["window.json"] != files[-1].read_bytes():
+        return {}
+    return snapshot
+
+
+def stage_map(checkout: Path, snapshot: dict[str, bytes]) -> list[str]:
+    if not snapshot:
+        return []
+    target = checkout / "docs" / "research-map"
+    existing = target / "window.json"
+    stamp = datetime.fromisoformat(json.loads(snapshot["window.json"])["refreshed"])
+    if existing.exists() and datetime.fromisoformat(json.loads(existing.read_bytes())["refreshed"]) > stamp:
+        return []
+    staged = []
+    for name, body in snapshot.items():
+        path = target / name
+        if path.is_symlink():
+            raise ValueError(f"Unexpected symlink in public map: {path}")
+        if not path.exists() or path.read_bytes() != body:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(body)
+            staged.append(path.relative_to(checkout).as_posix())
+    return staged
+
+
 def publish(root: Path, config: dict) -> None:
     remote, name, email = (config[key] for key in ("remote", "name", "email"))
     if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+(?:\.git)?", remote):
@@ -117,7 +154,8 @@ def publish(root: Path, config: dict) -> None:
         info = report_info(path)
         if info and info[2]:
             sources.append((path.name, info[-1].encode("utf-8")))
-    if not sources:
+    snapshot = read_map(root)
+    if not sources and not snapshot:
         return
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
 
@@ -128,7 +166,7 @@ def publish(root: Path, config: dict) -> None:
         with tempfile.TemporaryDirectory(prefix="brief-publish-") as temporary:
             checkout = Path(temporary) / "repository"
             git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
-            files = ["README.md"]
+            files = ["README.md", *stage_map(checkout, snapshot)]
             for filename, body in sources:
                 destination = checkout / "reports" / filename
                 if destination.is_symlink() or (destination.exists() and destination.read_bytes() != body):
@@ -142,7 +180,7 @@ def publish(root: Path, config: dict) -> None:
             if git(checkout, "diff", "--cached", "--quiet", check=False).returncode == 0:
                 return
             git(checkout, "-c", f"user.name={name}", "-c", f"user.email={email}",
-                "commit", "-qm", "Publish latest market briefings")
+                "commit", "-qm", "Publish latest briefings and economic map")
             if git(checkout, "push", "origin", "HEAD:main", check=False).returncode == 0:
                 return
             if attempt:

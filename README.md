@@ -1,6 +1,6 @@
 # 경제 뉴스와 공시 리서치 자동화 / Economic News and Filing Research Automation
 
-[브리핑 미리보기](#최근-브리핑) · [Briefing previews](#recent-briefings) · [데이터 흐름 / Data flow](#데이터-흐름--data-flow)
+[브리핑 미리보기](#최근-브리핑) · [Briefing previews](#recent-briefings) · [데이터 흐름 / Data flow](#데이터-흐름--data-flow) · [5거래일 경제지도 / 5-Session Map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/)
 
 ## 한국어
 
@@ -18,6 +18,14 @@
 | **한국** | 2026-11-29 16:00 | 코스피 **+4.34%** (2026-11-27), 코스닥 **+8.13%** (2026-11-27), 원/달러 **+0.04%** (2026-11-27) · 당일 종가 자료 없음 | [자세히 보기](reports/2026-11-29_kr_auto_brief.md) |
 
 <!-- brief-preview:ko:end -->
+
+### 최근 5거래일 경제지도
+
+[경제지도 열기](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Graphify 전체 지도](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
+
+미국과 한국의 실제 정규장 종가가 있는 최근 5거래일을 시장별로 표시합니다. 사건을 선택하면 연결된 기사·공시와 근거를 볼 수 있습니다. 네오클라우드와 데이터센터를 선택하면 관련 종목의 5거래일 종가 등락률과 기간 내 언급 자료가 표시됩니다. 자동으로 연결된 종목은 문서에 언급된 기업입니다.
+
+기존 Mac 브리핑 실행에서 지도를 함께 갱신합니다. GitHub 게시를 켜면 같은 주소의 두 지도가 업데이트됩니다.
 
 ### 모델과 사용 범위
 
@@ -47,7 +55,7 @@
 
 ### LLM 의미 검토와 1회 수정
 
-인과 주장 추출에서 LLM은 원인, 결과, 변화 방향, 전달 경로, 원문 인용을 JSON으로 작성합니다. **기본 검토**에서는 명시적인 구문을 Python 규칙으로 판정하고, 규칙으로 결론을 내기 어려우면 LLM이 원문의 의미를 읽습니다. **실험 옵션 `--semantic-feedback`**에서는 금융 어댑터를 끈 Qwen3 기본 모델이 아래 절차로 판단합니다. [기본 검토](research_automation/llm/review.py) · [피드백 하네스](research_automation/llm/feedback.py)
+인과 주장 추출에서 LLM은 원인, 결과, 변화 방향, 전달 경로, 원문 인용을 JSON으로 작성합니다. **기본 검토**에서는 명시적인 구문을 Python 규칙으로 판정하고, 규칙으로 결론을 내기 어려우면 LLM이 원문의 의미를 읽습니다. **선택형 재검토 `--semantic-feedback`**에서는 금융 어댑터를 끈 Qwen3 기본 모델이 아래 절차로 판단합니다. [기본 검토](research_automation/llm/review.py) · [피드백 하네스](research_automation/llm/feedback.py)
 
 1. LLM이 후보를 보기 전에 근거 문장과 주변 문맥을 읽고, 원문에서 확인한 인과관계를 정리합니다.
 2. LLM이 후보를 원문과 대조해 통과·제외·보류를 판단합니다. 근거가 있는 수정점이 있으면 틀린 항목을 지적하고, 수정안을 **한 번** 생성한 뒤 LLM이 다시 검토합니다.
@@ -62,7 +70,7 @@
 | 원자재 가격 상승을 ESS 부문 마진 상승에 연결한 후보 | 최초 후보를 제외했습니다. 원문에 있는 **원자재 가격 상승 → 배터리 부문 마진 하락**으로 고친 수정안이 통과했습니다. |
 | 조건부 전망을 실제로 표시한 후보 | 모델은 원문을 조건부로 읽었지만 최종 라벨은 통과로 답했습니다. 하네스가 두 답의 충돌을 발견해 보류했습니다. |
 
-금융 어댑터와 기본 모델을 비교한 앞선 3건 시험은 실험용 검토 모델을 선정하는 데 사용했습니다. 이번 6건에서 검토 관련 모델 호출은 기존 **5회**, 피드백 경로 기록상 **17회**였습니다. 이 결과에는 합성 사례와 과거 문서 발췌가 포함되어 있습니다. 전체 Precision과 Recall은 독립 문서 표본에서 확인해야 합니다. [사례 모음](tests/fixtures/semantic_review_cases.json) · [추가 사례](tests/fixtures/semantic_review_holdout.json)
+금융 어댑터와 기본 모델을 비교한 앞선 3건 시험은 재검토에 사용할 모델을 선정하는 데 사용했습니다. 이번 6건에서 검토 관련 모델 호출은 기존 **5회**, 피드백 경로 기록상 **17회**였습니다. 이 결과에는 합성 사례와 과거 문서 발췌가 포함되어 있습니다. 전체 Precision과 Recall은 독립 문서 표본에서 확인해야 합니다. [사례 모음](tests/fixtures/semantic_review_cases.json) · [추가 사례](tests/fixtures/semantic_review_holdout.json)
 
 ### 적용 범위와 한계
 
@@ -86,6 +94,12 @@ Latest published issues by market. Dates in parentheses are observation dates.
 | **Korea** | 2026-11-29 16:00 | KOSPI **+4.34%** (2026-11-27), KOSDAQ **+8.13%** (2026-11-27), USD/KRW **+0.04%** (2026-11-27) · No same-session closing data | [Read the full report in Korean](reports/2026-11-29_kr_auto_brief.md) |
 
 <!-- brief-preview:en:end -->
+
+### Rolling five-session economic map
+
+[Open the map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/) · [Explore the full Graphify graph](https://ryujiyeon02.github.io/research-automation-MVP/research-map/graphify-out/graph.html)
+
+The US and Korean windows use the five most recent completed regular sessions in each market. Select an event for its news and filing sources, or select a neocloud or data center company for its five-session close-to-close return and linked mentions. The existing Mac briefing jobs refresh both maps, and GitHub publishing updates them at the same URLs.
 
 ### Model and roles
 
@@ -115,7 +129,7 @@ The semiconductor note paired coverage of a regulator's review of sector fundame
 
 ### LLM semantic review and one-pass revision
 
-The extraction model writes the cause, effect, direction, transmission channel, and source quote as JSON. In **standard review**, Python handles explicit constructions and an LLM reads cases the rules leave unresolved. The **experimental `--semantic-feedback` option** uses base Qwen3 with the finance adapter disabled for the following review steps. [Standard review](research_automation/llm/review.py) · [Feedback harness](research_automation/llm/feedback.py)
+The extraction model writes the cause, effect, direction, transmission channel, and source quote as JSON. In **standard review**, Python handles explicit constructions and an LLM reads cases the rules leave unresolved. The **optional `--semantic-feedback` review** uses base Qwen3 with the finance adapter disabled for the following review steps. [Standard review](research_automation/llm/review.py) · [Feedback harness](research_automation/llm/feedback.py)
 
 1. The LLM reads the evidence and surrounding context before seeing the candidate and identifies causal links stated in the source.
 2. The LLM compares the candidate with the source and decides whether to pass, reject, or hold it. For a grounded correction, it identifies the error, revises the candidate **once**, and reviews the revision.
@@ -161,7 +175,7 @@ flowchart TD
     M -->|"규칙으로 판단하기 어려운 경우 / Unresolved cases"| N["LLM · 원문의 의미 속성 읽기 / Read source attributes"]
     M --> O["Python · 후보, 제외, 보류 기록 / Archive candidates and decisions"]
     N --> O
-    L -->|"실험 옵션 / Semantic feedback"| R["기본 Qwen3 · 후보 없이 원문 읽기 / Read source before seeing the claim"]
+    L -->|"선택형 재검토 / Semantic feedback"| R["기본 Qwen3 · 후보 없이 원문 읽기 / Read source before seeing the claim"]
     R --> S["기본 Qwen3 · 후보 판단과 피드백 / Review and provide feedback"]
     S -->|"근거 있는 수정 / Grounded correction"| T["기본 Qwen3 · 한 번 수정 / Revise once"]
     T --> U["기본 Qwen3 · 재검토 / Re-review"]
@@ -205,12 +219,13 @@ data/model_tools/venv/bin/python data/model_tools/llama.cpp/convert_lora_to_gguf
 # 과거 장 브리핑 / Reconstruct a past session
 uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --historical
 # Mac 예약 / Install the Mac schedules
+uv tool install graphifyy
 uv run python -m scripts.install_brief_schedule --publish-github
 # 첫 터미널 / First terminal
 uv run python -m scripts.local_krx
 # 두 번째 터미널에서 저장된 문서 ID 지정 / In a second terminal, pass a stored document ID
 uv run python -m research_automation extract-claims --document-id 1
-# LLM 재검토 실험 / Run the LLM feedback experiment
+# LLM 재검토 / Run LLM feedback review
 uv run python -m research_automation extract-claims --document-id 1 --semantic-feedback
 # 명시적으로 저장한 주장 관계 조회 / View edges saved via --store-model-supported
 uv run python -m research_automation claim-graph --document-id 1

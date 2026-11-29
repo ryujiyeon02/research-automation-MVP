@@ -68,13 +68,15 @@ def main() -> None:
                "collectors/market_snapshot.py", "collectors/rates.py", "llm/audit.py",
                "collectors/meritz.py", "collectors/flows.py", "collectors/dart.py", "collectors/calendar.py",
                "collectors/stock_discovery.py", "collectors/sector_board.py",
-               "llm/ollama.py", "llm/llama_cpp.py", "llm/local_runtime.py"]
+               "llm/ollama.py", "llm/llama_cpp.py", "llm/local_runtime.py",
+               "rolling_map.py", "economic_map.html"]
     for filename in modules:
         shutil.copy2(root / "research_automation" / filename, app / "research_automation" / filename)
     for filename in ("daily_brief.py", "scheduled_brief.py", "publish_briefs.py"):
         shutil.copy2(root / "scripts" / filename, app / "scripts" / filename)
     (app / "config").mkdir(exist_ok=True)
-    shutil.copy2(root / "config" / "brief_watchlist.json", app / "config" / "brief_watchlist.json")
+    for filename in ("brief_watchlist.json", "economic_map_watchlist.json"):
+        shutil.copy2(root / "config" / filename, app / "config" / filename)
     publishing = app / "config" / "github_publication.json"
     if args.publish_github:
         def get_git(*arguments):

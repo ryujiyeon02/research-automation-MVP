@@ -108,6 +108,7 @@ def refresh_preview(root: Path) -> None:
 
 
 MAP_FILES = ("index.html", "graphify-out/graph.html", "window.json")
+PUBLIC_GRAPH = "docs/research-map/graphify-out/graph.html"
 
 
 def read_map(root: Path) -> dict[str, bytes]:
@@ -212,6 +213,10 @@ def publish(root: Path, config: dict) -> None:
                     destination.write_bytes(body)
                     files.append(f"reports/{filename}")
             refresh_preview(checkout)
+            if PUBLIC_GRAPH in files:
+                # The repository ignores Graphify outputs except this explicitly published HTML.
+                git(checkout, "add", "--force", "--", PUBLIC_GRAPH)
+                files.remove(PUBLIC_GRAPH)
             git(checkout, "add", "--", *files)
             if git(checkout, "diff", "--cached", "--quiet", check=False).returncode == 0:
                 return

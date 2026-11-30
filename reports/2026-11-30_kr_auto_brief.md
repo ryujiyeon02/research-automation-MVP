@@ -5,6 +5,8 @@
 - 실행 성격: 현재 조회한 과거 기사를 게시 시각으로 거른 **사후 재현**. 당시 저장된 원본으로 재생한 결과가 아닙니다.
 - 한국어는 원문 문장을 선택해 그대로 표시합니다. 영어 번역은 숫자·부호·비교기간 검사와 로컬 모델 재검토를 거칩니다. 보도의 사실성이나 인과관계를 입증한 것은 아닙니다.
 
+> **2026-11-30 국채금리 정정** 최초 게시본의 11월 25일 FRED 관측치를 11월 27일 미 재무부 관측치로 교체했습니다. 재무부 원본의 갱신 시각은 11월 29일 10:01 KST로 이 호의 정보 마감 전입니다.
+
 ## 시장 데이터
 
 수치는 Python으로 정리했습니다. 보조 제공자의 현재 역사 데이터이며 수정 전 자료·당시 이용 가능 시각을 보증하지 않습니다.
@@ -14,19 +16,16 @@
 | 코스피 | 2026-11-30 | 5,221.17 points | +6.21% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EKS11/history/) |
 | 코스닥 | 2026-11-30 | 736.55 points | +3.89% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EKQ11/history/) |
 | 원/달러 | 2026-11-27 | 1,343.53 KRW/USD | +0.04% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
-| 미국 10년물 | 2026-11-25 | 4.85 % | -6bp (2026-11-24) | [FRED](https://fred.stlouisfed.org/series/DGS10) |
-| 미국 3년물 | 2026-11-25 | 4.64 % | -3bp (2026-11-24) | [FRED](https://fred.stlouisfed.org/series/DGS3) |
-| 미국 2년물 | 2026-11-25 | 4.61 % | -2bp (2026-11-24) | [FRED](https://fred.stlouisfed.org/series/DGS2) |
-| 미국 30년물 | 2026-11-25 | 5.24 % | -6bp (2026-11-24) | [FRED](https://fred.stlouisfed.org/series/DGS30) |
+| 미국 10년물 | 2026-11-27 | 4.94 % | +9bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
+| 미국 3년물 | 2026-11-27 | 4.72 % | +8bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
+| 미국 2년물 | 2026-11-27 | 4.69 % | +8bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
+| 미국 30년물 | 2026-11-27 | 5.33 % | +9bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
 | 연방기금 목표금리 상단 | 2026-11-29 | 4.00 % | +0bp (2026-11-28) | [FRED](https://fred.stlouisfed.org/series/DFEDTARU) |
 
 원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.
 미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.
 
-- 미국 10년물 공식 페이지 갱신: 2026-11-28 06:16 KST
-- 미국 3년물 공식 페이지 갱신: 2026-11-28 06:16 KST
-- 미국 2년물 공식 페이지 갱신: 2026-11-28 06:16 KST
-- 미국 30년물 공식 페이지 갱신: 2026-11-28 06:16 KST
+- 미 재무부 국채금리 원본 갱신: 2026-11-29 10:01 KST
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-11-29 22:01 KST
 ## 뉴스
 

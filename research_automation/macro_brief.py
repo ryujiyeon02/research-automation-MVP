@@ -13,7 +13,7 @@ from research_automation.llm.llama_cpp import LlamaCppClient
 
 POLICY = "https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm"
 MARKETS = ("^GSPC", "^IXIC", "^DJI", "^SOX")
-RATES = ("DFEDTARU", "DGS3", "DGS10")
+RATES = ("DFEDTARU", "DGS2", "DGS3", "DGS10", "DGS30")
 CONCEPTS = {
     "policy_vs_treasury": (
         {"DFEDTARU", "DGS10"}, "기준금리와 장기금리",
@@ -99,7 +99,7 @@ def render_macro(snapshot: dict, selection: dict) -> list[str]:
     for row in snapshot["rates"]:
         change = (f", {row['previous_date']} 대비 {row['change_bp']:+g}bp"
                   if row.get("change_bp") is not None and row.get("previous_date") else "")
-        lines.append(f"- **{row['name']}** {row['close']:.2f}% ({row['date']}{change}). [FRED]({row['url']})")
+        lines.append(f"- **{row['name']}** {row['close']:.2f}% ({row['date']}{change}). [{row.get('provider', 'FRED')}]({row['url']})")
     if snapshot["spread"] is not None:
         spread = snapshot["spread"]
         lines.append(f"- **10년물 − 3년물** {spread['bp']:+g}bp ({spread['date']} 동일 관측일).")

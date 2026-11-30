@@ -12,7 +12,7 @@ from research_automation.briefing import render_report, select_news, summarize
 from research_automation.collectors.articles import enrich_articles, replay_articles
 from research_automation.collectors.market_snapshot import collect_market
 from research_automation.collectors.news import collect_news, replay_news
-from research_automation.collectors.rates import collect_rates
+from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
@@ -64,15 +64,16 @@ def main() -> None:
             market = ({"series": []} if args.skip_market else
                       collect_market(region, cutoff, directory / "market"))
         if args.from_run and args.refresh_rates:
-            market["series"] = [x for x in market["series"] if x["symbol"] not in {"DGS10", "DGS3", "DFEDTARU"}]
+            market["series"] = [x for x in market["series"] if x["symbol"] not in RATE_SYMBOLS]
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
         if not args.headlines_only:
-            candidates = select_news(news, region, limit=24, diversify=False)
+            window_start = datetime.fromisoformat(news["window_start"])
+            candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True)
             if args.reuse_articles and args.from_run:
-                bodies = replay_articles(args.from_run / region / "articles", cutoff)
+                bodies = replay_articles(args.from_run / region / "articles", cutoff, window_start)
                 write_json(directory / "articles" / "articles.json", bodies)
             else:
-                bodies = enrich_articles(candidates, cutoff, directory / "articles")
+                bodies = enrich_articles(candidates, cutoff, directory / "articles", window_start=window_start)
             for article in news["articles"]:
                 body = bodies.get(article["id"], {})
                 article["body_status"] = body.get("status", "not_fetched")

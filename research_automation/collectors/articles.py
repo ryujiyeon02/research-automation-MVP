@@ -85,29 +85,31 @@ def parse_article(html: str) -> dict:
             "article_modified_at": modified.isoformat() if modified else None}
 
 
-def article_time_status(parsed: dict, cutoff: datetime) -> str:
+def article_time_status(parsed: dict, cutoff: datetime, window_start: datetime | None = None) -> str:
+    start = window_start or cutoff - timedelta(hours=24)
     published = parse_datetime(parsed.get("article_published_at"))
     modified = parse_datetime(parsed.get("article_modified_at"))
     if published and published > cutoff or modified and modified > cutoff:
         return "excluded_after_cutoff"
-    if (published and published <= cutoff - timedelta(hours=24)
-            and not (modified and cutoff - timedelta(hours=24) < modified <= cutoff)):
+    if (published and published <= start
+            and not (modified and start < modified <= cutoff)):
         return "excluded_outside_window"
     return "body_available"
 
 
-def attach_body(record: dict, parsed: dict, cutoff: datetime) -> None:
+def attach_body(record: dict, parsed: dict, cutoff: datetime, window_start: datetime | None = None) -> None:
+    start = window_start or cutoff - timedelta(hours=24)
     record.pop("body", None)
-    record["status"] = article_time_status(parsed, cutoff)
+    record["status"] = article_time_status(parsed, cutoff, start)
     record.update({k: v for k, v in parsed.items() if k != "body"})
     if record["status"] == "body_available":
         published = parse_datetime(parsed.get("article_published_at"))
         record.update(body=parsed["body"],
-                      time_basis="updated_in_window" if published and published <= cutoff - timedelta(hours=24) else "published_in_window",
+                      time_basis="updated_in_window" if published and published <= start else "published_in_window",
                       version_status="updated_before_cutoff" if parsed.get("article_modified_at") else "modification_time_unknown")
 
 
-def replay_articles(directory: Path, cutoff: datetime) -> dict[str, dict]:
+def replay_articles(directory: Path, cutoff: datetime, window_start: datetime | None = None) -> dict[str, dict]:
     records = json.loads((directory / "articles.json").read_text(encoding="utf-8"))
     for record in records.values():
         if not record.get("raw_file"):
@@ -116,7 +118,7 @@ def replay_articles(directory: Path, cutoff: datetime) -> dict[str, dict]:
         if hashlib.sha256(raw).hexdigest() != record["raw_sha256"]:
             raise ValueError("Saved article snapshot hash mismatch")
         try:
-            attach_body(record, parse_article(raw.decode("utf-8")), cutoff)
+            attach_body(record, parse_article(raw.decode("utf-8")), cutoff, window_start)
         except ValueError as exc:
             record.pop("body", None)
             record.update(status="body_unavailable", reason=str(exc))
@@ -125,7 +127,8 @@ def replay_articles(directory: Path, cutoff: datetime) -> dict[str, dict]:
 
 def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
                     max_requests: int = 8,
-                    transport: Optional[httpx.BaseTransport] = None) -> dict[str, dict]:
+                    transport: Optional[httpx.BaseTransport] = None,
+                    *, window_start: datetime | None = None) -> dict[str, dict]:
     directory.mkdir(parents=True, exist_ok=True)
     result = {}
     count = 0
@@ -150,7 +153,7 @@ def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
                 path.write_bytes(response.content)
                 record.update(raw_file=str(path), raw_sha256=hashlib.sha256(response.content).hexdigest())
                 parsed = parse_article(response.text)
-                attach_body(record, parsed, cutoff)
+                attach_body(record, parsed, cutoff, window_start)
             except (httpx.HTTPError, ValueError) as exc:
                 record.update(status="body_unavailable", error_type=type(exc).__name__)
                 if isinstance(exc, ValueError):

@@ -3,7 +3,7 @@
 ## 정보 마감 / Information cutoff
 
 - 한국 거래일 D: D 16:00 KST 기준 직전 24시간. / Korea session D: the 24 hours ending D 16:00 KST.
-- 미국 거래일 D: D+1 07:00 KST 기준 직전 24시간. / US session D: the 24 hours ending D+1 07:00 KST.
+- 미국 거래일 D: D+1 07:00 KST 기준 직전 24시간. 월요일 발행분은 주말을 포함해 72시간. / US session D: the 24 hours ending D+1 07:00 KST, extended to 72 hours for Monday issues.
 - 시각 없는 기사·마감 이후 게시는 제외합니다. 게시·수정·수집 시각을 구분합니다. / Undated and post-cutoff news is excluded; publication, modification and collection timestamps are distinct.
 - 과거 거래일은 `--historical`로 사후 수집임을 표시합니다. / Use `--historical` to label present-day collection for a past session.
 

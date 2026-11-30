@@ -58,3 +58,25 @@ def test_macro_keeps_rate_observation_dates_and_uses_basis_points():
     shorter["date"] = "2026-11-25"
     same_date = macro_snapshot({"series": [observation, shorter]}, "2026-11-27")
     assert same_date["spread"] == {"date": "2026-11-25", "bp": 35.0}
+
+
+def test_treasury_observation_and_publication_both_respect_cutoff():
+    from research_automation.collectors.rates import parse_treasury_curve
+
+    xml = b"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="urn:metadata" xmlns:d="urn:data">
+      <entry><updated>2026-11-28T01:00:00Z</updated><content><m:properties>
+        <d:NEW_DATE>2026-11-25T00:00:00</d:NEW_DATE><d:BC_10YEAR>4.85</d:BC_10YEAR>
+      </m:properties></content></entry>
+      <entry><updated>2026-11-29T01:01:10Z</updated><content><m:properties>
+        <d:NEW_DATE>2026-11-27T00:00:00</d:NEW_DATE><d:BC_2YEAR>4.69</d:BC_2YEAR>
+        <d:BC_10YEAR>4.94</d:BC_10YEAR><d:BC_30YEAR>5.33</d:BC_30YEAR>
+      </m:properties></content></entry>
+    </feed>"""
+    cutoff = datetime.fromisoformat("2026-11-30T07:00:00+09:00")
+    available = parse_treasury_curve(xml, cutoff)
+    assert {key: row["close"] for key, row in available.items()} == {
+        "DGS2": 4.69, "DGS10": 4.94, "DGS30": 5.33,
+    }
+    assert available["DGS10"]["change_bp"] == 9
+    earlier = parse_treasury_curve(xml, datetime.fromisoformat("2026-11-29T07:00:00+09:00"))
+    assert earlier["DGS10"]["date"] == "2026-11-25"

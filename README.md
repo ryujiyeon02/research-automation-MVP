@@ -50,7 +50,7 @@ S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필�
 
 | 항목 | 하는 일 |
 |---|---|
-| 미국 07:00 · 한국 16:00 KST | 정해진 마감 시각까지의 직전 24시간 뉴스와 시장 지표 정리 |
+| 미국 07:00 · 한국 16:00 KST | 마감 시각까지의 뉴스와 시장 지표 정리. 평소 24시간, 월요일 미국판 72시간 |
 | 미국 시장 해설 | 지수 등락률과 금리 관측일을 구분하고, 동일 관측일 10년물과 3년물의 차이를 bp로 표시합니다. 금융 어댑터가 출처가 있는 한국어 해설을 골라 붙입니다. |
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
@@ -139,7 +139,7 @@ The adapter selects source-linked explanations for US rates, drafts Korean secto
 
 | Area | What the project does |
 |---|---|
-| US 07:00 · Korea 16:00 KST | Summarizes market indicators and news from the 24 hours ending at each cutoff |
+| US 07:00 · Korea 16:00 KST | Summarizes market indicators and news from the last 24 hours, extended to 72 hours for Monday US editions |
 | US market context | Shows index returns and dated rate observations, computes same-date 10-year minus 3-year yields in basis points, and selects source-linked Korean explanations. |
 | Korean sectors | Compares daily and five-session returns for five ETFs and 20 curated stocks across semiconductors, biotech, robotics, cosmetics, and batteries |
 | Movers, mentions, and flows | Adds up to eight candidates from KIS rankings and headline mentions. Flags examined stocks up at least 10% versus the previous close and reports net buying by individuals, foreigners, and institutions |

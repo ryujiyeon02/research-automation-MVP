@@ -1,6 +1,43 @@
 """Topic discovery over headlines, not a claim of causal analysis or completeness."""
 import re
 
+# Families used for coverage and for keeping multiple rewrites out of the lead news list.
+LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
+    ("은행 건전성", r"(?:bank|은행).{0,50}(?:failur|closed|seized|receivership|폐쇄|파산)|fdic.{0,35}receiver|bank failure"),
+    ("기업 소송", r"countersu|counterclaim|맞소송|영업비밀.{0,18}소송|trade secrets.{0,30}lawsuit"),
+    ("소비·유통", r"black friday|cyber monday|블랙프라이데이|사이버먼데이|retail sales|소매판매"),
+    ("시장 안정 발언", r"대통령.{0,30}(?:증시|증안펀드|시장 안정)|(?:증시|시장) 변동성이 비정상"),
+    ("증시 안정 정책", r"증안펀드|증권시장안정펀드|시장안정.{0,5}점검회의"),
+    ("정책금융", r"국민성장펀드|새만금.{0,15}(?:ai|인공지능|gpu)"),
+    ("거래소·상장제도", r"(?:시총|시가총액|동전주|관리종목).{0,35}(?:상폐|상장폐지|퇴출)|상장규정.{0,6}개정|상장폐지.{0,10}(?:기준|요건)|delisting"),
+    ("휴머노이드", r"휴머노이드|humanoid"),
+    ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
+    ("미국 국채금리", r"미국 국채|미 국채|美국채|미국채|treasury yields?"),
+    ("미 의회·규제", r"(?:의회|청문회|congress).{0,24}(?:증언|출석|testify|hearing)|(?:젠슨 황|엔비디아).{0,24}(?:의회|청문회)"),
+    ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
+))
+
+KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "정책금융", "거래소·상장제도"}
+
+DETAIL_SIGNALS = re.compile(
+    r"소비.{0,16}(?:억|최대)|(?:online sales|online spend)[^.!?]{0,55}\d|spend[s]? \$|"
+    r"캐피탈콜|납입.{0,8}(?:결정|개시)|지원.{0,6}승인|\d조.{0,12}지원|"
+    r"현장 투입|처음 공개|첫 공개|첫 휴머노이드|관리종목.{0,8}(?:면제|제외)|"
+    r"counterclaim|countersu|은행.{0,30}(?:폐쇄|파산)|(?:bank|regulators).{0,35}(?:seized|shut|failure|receiver)|appoints receiver", re.I,
+)
+
+
+def news_topic(title: str) -> str | None:
+    for label, pattern in LEAD_TOPICS:
+        if pattern.search(title):
+            return label
+    return None
+
+
+def news_detail(title: str) -> bool:
+    return DETAIL_SIGNALS.search(title) is not None
+
+
 TOPICS = {
     "중앙은행·물가·고용": ("금리", "한국은행", "연준", "물가", "고용", "inflation", "cpi", "fed ", "payroll", "jobs", "gdp"),
     "정책·관세": ("관세", "세제", "규제", "정책", "tariff", "trade deal", "regulation"),
@@ -26,6 +63,16 @@ def scan_issues(news: dict, market: dict) -> dict:
         matches = [x for x in news["articles"] if any(matches_word(x["title"].casefold(), w) for w in words)]
         matches.sort(key=lambda x: x["published_at"], reverse=True)
         groups[topic] = [{k: x[k] for k in ("title", "url", "publisher", "published_at")} for x in matches[:2]]
+    lead = {}
+    for article in news["articles"]:
+        topic = news_topic(article["title"])
+        if topic is None or (news.get("region") == "us" and topic in KOREAN_POLICY_TOPICS):
+            continue
+        rank = (news_detail(article["title"]), article["published_at"])
+        if topic not in lead or rank > lead[topic][0]:
+            lead[topic] = (rank, article)
+    for label, (_, article) in lead.items():
+        groups[label] = [{key: article[key] for key in ("title", "url", "publisher", "published_at")}]
     alerts = []
     for x in market.get("series", []):
         if x.get("status") != "ok" or x.get("change_pct") is None:

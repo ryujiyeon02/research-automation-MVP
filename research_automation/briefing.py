@@ -12,6 +12,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from research_automation.collectors.articles import source_excerpt
+from research_automation.issues import KOREAN_POLICY_TOPICS, news_detail, news_topic
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.ollama import evidence_is_present
@@ -127,15 +128,21 @@ def translation_problem(source: str, translation: str):
     return None
 
 
-def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True) -> list[dict]:
+def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
+                *, body_candidates: bool = False) -> list[dict]:
     def score(article):
         text = article["text"].casefold()
         points = sum(term in text for term in TERMS[region])
+        topic = news_topic(article["title"])
+        if topic:
+            points += 8 + (13 if news_detail(article["title"]) else 0)
         if region == "us":
+            if topic in KOREAN_POLICY_TOPICS:
+                return 0
             economic = ("stock", "market", "wall street", "nasdaq", "s&p", "gdp", "inflation",
                         "federal reserve", "interest rate", "treasury", "economic",
                         "뉴욕증시", "미국 증시", "연준", "미국", "월가", "나스닥")
-            if not any(term in text for term in economic):
+            if not topic and not any(term in text for term in economic):
                 return 0
             if any(term in text for term in ("close out", "ends higher", "stocks jump", "stocks rise")):
                 points += 6
@@ -147,6 +154,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True)
 
     def category(article):
         title = article["title"].casefold()
+        if topic := news_topic(title):
+            return topic
         if region == "kr":
             if "환율" in title or "원/달러" in title:
                 return "fx"
@@ -160,14 +169,16 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True)
         return "market"
 
     candidates = [x for x in news["articles"] if score(x)]
-    if diversify and any(x.get("content_level") == "article_excerpt" for x in candidates):
-        candidates = [x for x in candidates if x.get("content_level") == "article_excerpt"]
+    if body_candidates:
+        # Google search RSS links are discovery-only in the existing body fetcher.
+        candidates = [x for x in candidates if not x["url"].startswith("https://news.google.com/")]
     candidates.sort(key=lambda x: (-score(x), x["content_level"] != "rss_excerpt",
                                     -datetime.fromisoformat(x["published_at"]).timestamp()))
     chosen, counts = [], {}
     for article in candidates:
         bucket = category(article)
-        if diversify and counts.get(bucket, 0) >= 2:
+        cap = 1 if news_topic(article["title"]) else 2
+        if (diversify or body_candidates) and counts.get(bucket, 0) >= cap:
             continue
         chosen.append(article)
         counts[bucket] = counts.get(bucket, 0) + 1
@@ -401,7 +412,7 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         lines.append(f"| {label} | {series['date']} | {series['close']:,.2f} {series['unit']} | "
                      f"{change_text} | [{series['provider']}]({series['url']}) |")
     lines += ["", "원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.",
-              "FRED 금리는 관측일과 페이지 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.", ""]
+              "미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.", ""]
     for series in market["series"]:
         if series.get("source_updated_at"):
             updated = datetime.fromisoformat(series["source_updated_at"]).astimezone(KST)
@@ -420,11 +431,11 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
                  "article_excerpt": "기사 본문 수집·문장 발췌"}[article["content_level"]]
         if article.get("version_status") == "modification_time_unknown":
             level += " · 본문 수정시각 미제공"
-        topic = "경제 뉴스"
+        topic = news_topic(article["title"]) or "경제 뉴스"
         title_text = article['title'].casefold()
         for token, label in (("gdp", "미국 GDP"), ("s&p", "S&P 500"), ("nvidia", "엔비디아·AI"),
                              ("코스피", "국내 증시"), ("코스닥", "국내 증시"), ("한국은행", "한국은행"), ("금리", "금리 동향")):
-            if token in title_text:
+            if token in title_text and topic == "경제 뉴스":
                 topic = label
                 break
         lines += [f"### {index}. [{topic} — {article['publisher']}]({article['url']})", "",
@@ -453,8 +464,10 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         lines += render_context(context)
     failures = [x for x in news["feeds"] if "error_type" in x]
     excluded = sum(x.get("excluded_outside_window", 0) for x in news["feeds"])
+    window_start = news.get("window_start")
+    hours = (cutoff - datetime.fromisoformat(window_start)).total_seconds() / 3600 if window_start else 24
     lines += ["## 수집 범위와 누락", "",
-              f"- 24시간 창 안의 중복 제거 기사: {len(news['articles'])}개. 키워드로 선택한 기사: {len(selected)}개.",
+              f"- {hours:g}시간 창 안의 중복 제거 기사: {len(news['articles'])}개. 키워드로 선택한 기사: {len(selected)}개.",
               f"- 시간창 밖에서 제외한 RSS 항목: {excluded}개. 수집 실패 피드: {len(failures)}개.",
               (f"- 원문 문장 표시: {sum(x.get('rendering_mode') != 'reviewed_model_translation' for x in summary['accepted'])}개. "
               f"자동 번역 검토 통과: {sum(x.get('rendering_mode') == 'reviewed_model_translation' for x in summary['accepted'])}개. "

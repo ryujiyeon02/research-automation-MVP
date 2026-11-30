@@ -108,3 +108,35 @@ def test_best_in_more_than_a_year_cannot_become_unqualified_best():
     accepted, rejected = validate_draft(draft, [source])
     assert not accepted
     assert rejected[0]["reason"] == "comparison_period_omitted"
+
+
+def test_monday_window_retains_weekend_news_and_still_excludes_after_cutoff():
+    from research_automation.collectors.articles import article_time_status
+    from research_automation.collectors.news import news_window_start
+
+    cutoff = datetime.fromisoformat("2026-11-30T07:00:00+09:00")
+    start = news_window_start("us", cutoff)
+    assert start.isoformat() == "2026-11-27T07:00:00+09:00"
+    assert news_window_start("kr", cutoff).date().isoformat() == "2026-11-29"
+    release = {"article_published_at": "2026-11-28T08:00:00+09:00"}
+    assert article_time_status(release, cutoff, start) == "body_available"
+    release["article_modified_at"] = "2026-11-30T07:01:00+09:00"
+    assert article_time_status(release, cutoff, start) == "excluded_after_cutoff"
+
+
+def test_lead_selection_deduplicates_event_and_keeps_relevant_headlines():
+    titles = [
+        ("10조 원대 증안펀드 가동 채비", "article_excerpt"),
+        ("증안펀드 약정사 회동 예정", "article_excerpt"),
+        ("삼성전자 첫 휴머노이드 CES 공개", "headline_only"),
+        ("시총 미달해도 관리종목 지정 제외 검토…상장폐지 요건 완화", "headline_only"),
+        ("국민성장펀드 4.3조원 지원 승인", "headline_only"),
+    ]
+    articles = [{"title": title, "text": title + "\n기사 본문." if level == "article_excerpt" else title,
+                 "content_level": level, "published_at": "2026-11-29T05:00:00+00:00"}
+                for title, level in titles]
+    selection = select_news({"articles": articles}, "kr", limit=4)
+    assert len(selection) == 4
+    assert sum("증안펀드" in item["title"] for item in selection) == 1
+    assert all(any(subject in item["title"] for item in selection)
+               for subject in ("휴머노이드", "상장폐지", "국민성장펀드"))

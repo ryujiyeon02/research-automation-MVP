@@ -18,11 +18,11 @@ S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필�
 
 [미국 브리핑 자세히 보기](reports/2026-11-29_us_auto_brief.md)
 
-**한국** · 2026-11-29 16:00 KST
+**한국** · 2026-11-30 16:00 KST
 
-코스피 **+4.34%** (2026-11-27), 코스닥 **+8.13%** (2026-11-27), 원/달러 **+0.04%** (2026-11-27) · 당일 종가 자료 없음
+코스피 **+6.21%**, 코스닥 **+3.89%**, 원/달러 **+0.04%** (2026-11-27) · 사후 재현
 
-[한국 브리핑 자세히 보기](reports/2026-11-29_kr_auto_brief.md)
+[한국 브리핑 자세히 보기](reports/2026-11-30_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
@@ -109,11 +109,11 @@ S&P 500 **+1.60%** (2026-11-27), Nasdaq Composite **+2.31%** (2026-11-27), Phila
 
 [Read the US briefing (Korean)](reports/2026-11-29_us_auto_brief.md)
 
-**Korea** · 2026-11-29 16:00 KST
+**Korea** · 2026-11-30 16:00 KST
 
-KOSPI **+4.34%** (2026-11-27), KOSDAQ **+8.13%** (2026-11-27), USD/KRW **+0.04%** (2026-11-27) · No same-session closing data
+KOSPI **+6.21%**, KOSDAQ **+3.89%**, USD/KRW **+0.04%** (2026-11-27) · Historical reconstruction
 
-[Read the Korea briefing (Korean)](reports/2026-11-29_kr_auto_brief.md)
+[Read the Korea briefing (Korean)](reports/2026-11-30_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 

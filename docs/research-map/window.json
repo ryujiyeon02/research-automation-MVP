@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-11-29T23:11+09:00",
+  "refreshed": "2026-11-30T07:00+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -23,6 +23,48 @@
     }
   },
   "events": [
+    {
+      "id": "news_6471ddca0a06f964",
+      "day": "2026-11-30",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "젠슨 황, 이번 주 잇따라 의회에…발언 '촉각'",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-11-30",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "젠슨 황, 이번 주 잇따라 의회에…발언 '촉각'",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869017&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_6471ddca0a06f964"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_df9cba2c591db14f",
+      "day": "2026-11-30",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "How New Tariffs Could Hit Arista, HPE, And Super Micro Stock - Yahoo Finance",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-11-30",
+          "publisher": "Yahoo Finance",
+          "kind": "기사",
+          "note": "How New Tariffs Could Hit Arista, HPE, And Super Micro Stock - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcmRadkp2d05WVkZyQU5ncmwzRnJ0WDRMTGV2YXd5bmxjeTg0bW5qR2hjQjI2T2luek9xTWFOOGhyLW5YZjZLSm5tcnhaR1ZPX09YT3RvWDR4bVFTTENMV214ZVlFNTJmTnQtanNZX2VhM3UybU5YM0cyaHFybVVOcmdjT3VIdnpmZ0RuMDU0VmMxYlJNMk9jLQ?oc=5",
+          "id": "source_df9cba2c591db14f"
+        }
+      ],
+      "stocks": [
+        "ANET"
+      ],
+      "links": []
+    },
     {
       "id": "news_513d6e3870819f71",
       "day": "2026-11-29",
@@ -98,6 +140,26 @@
           "note": "코스피 42% 떨어졌는데…두 자릿수 수익률 낸 ETF는",
           "url": "https://www.hankyung.com/article/2026112968207",
           "id": "source_64c52f9b05a60d18"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_9b2e1c7088572a41",
+      "day": "2026-11-29",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "젠슨 황, 이번 주 미 의회 증언…'트럼프 개입'도 도마 위",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-11-29",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "젠슨 황, 이번 주 미 의회 증언…'트럼프 개입'도 도마 위",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008868627&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_9b2e1c7088572a41"
         }
       ],
       "stocks": [],
@@ -1140,7 +1202,7 @@
     "2026-11-28",
     "2026-11-29"
   ],
-  "source_count": 43,
-  "edge_count": 76,
+  "source_count": 46,
+  "edge_count": 81,
   "comparison_links": 10
 }

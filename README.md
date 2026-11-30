@@ -14,7 +14,7 @@
 
 **미국** · 2026-11-30 07:00 KST
 
-S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필라델피아 반도체 **+4.69%** (2026-11-27), 미국 10년물 **4.85%** (2026-11-25) · 당일 종가 자료 없음
+S&P 500 **+1.60%** (2026-11-27), 나스닥 종합 **+2.31%** (2026-11-27), 필라델피아 반도체 **+4.69%** (2026-11-27), 미국 10년물 **4.94%** (2026-11-27) · 당일 종가 자료 없음
 
 [미국 브리핑 자세히 보기](reports/2026-11-29_us_auto_brief.md)
 
@@ -105,7 +105,7 @@ Latest published issues by market. Dates in parentheses are observation dates.
 
 **US** · 2026-11-30 07:00 KST
 
-S&P 500 **+1.60%** (2026-11-27), Nasdaq Composite **+2.31%** (2026-11-27), Philadelphia Semiconductor **+4.69%** (2026-11-27), US 10-year yield **4.85%** (2026-11-25) · No same-session closing data
+S&P 500 **+1.60%** (2026-11-27), Nasdaq Composite **+2.31%** (2026-11-27), Philadelphia Semiconductor **+4.69%** (2026-11-27), US 10-year yield **4.94%** (2026-11-27) · No same-session closing data
 
 [Read the US briefing (Korean)](reports/2026-11-29_us_auto_brief.md)
 

@@ -5,20 +5,22 @@
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
 - 한국어는 원문 문장을 선택해 그대로 표시합니다. 영어 번역은 숫자·부호·비교기간 검사와 로컬 모델 재검토를 거칩니다. 보도의 사실성이나 인과관계를 입증한 것은 아닙니다.
 
+> **2026-11-30 국채금리 정정** 최초 발행본의 11월 25일 FRED 관측치를 11월 27일 미 재무부 관측치로 교체했습니다. 재무부 원본의 갱신 시각은 11월 29일 10:01 KST로 이 호의 정보 마감 전입니다.
+
 ## 미국 시장 한눈에 보기
 
 - **직전 확인 세션 등락률 (2026-11-27)** S&P 500 +1.60%, 나스닥 종합 +2.31%, 다우존스 +1.18%, 필라델피아 반도체 +4.69%
 - **연방기금 목표금리 상단** 4.00% (2026-11-29, 2026-11-28 대비 +0bp). [FRED](https://fred.stlouisfed.org/series/DFEDTARU)
-- **미국 3년물** 4.64% (2026-11-25, 2026-11-24 대비 -3bp). [FRED](https://fred.stlouisfed.org/series/DGS3)
-- **미국 10년물** 4.85% (2026-11-25, 2026-11-24 대비 -6bp). [FRED](https://fred.stlouisfed.org/series/DGS10)
-- **10년물 − 3년물** +21bp (2026-11-25 동일 관측일).
+- **미국 3년물** 4.72% (2026-11-27, 2026-11-25 대비 +8bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611)
+- **미국 10년물** 4.94% (2026-11-27, 2026-11-25 대비 +9bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611)
+- **10년물 − 3년물** +22bp (2026-11-27 동일 관측일).
 
 ### 지표 해설
 
 금융 어댑터가 시장 지표와 함께 읽을 설명을 골랐습니다.
 
 - **기준금리와 장기금리** 연준은 연방기금금리의 목표 범위를 정합니다. 장기금리에는 향후 통화정책과 경제에 대한 시장 기대가 반영되므로 두 금리는 같은 방향이나 폭으로 움직일 필요가 없습니다. [출처](https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm)
-- **3년물과 10년물의 차이** 두 금리의 차이는 같은 날 만기별로 시장에서 형성된 금리 수준을 비교한 값입니다. 어느 쪽 금리가 움직였는지는 각각의 직전 관측치와 대조해야 알 수 있습니다. [출처](https://fred.stlouisfed.org/graph/?id=DGS10,DGS3)
+- **3년물과 10년물의 차이** 두 금리의 차이는 같은 날 만기별로 시장에서 형성된 금리 수준을 비교한 값입니다. 어느 쪽 금리가 움직였는지는 각각의 직전 관측치와 대조해야 알 수 있습니다. [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611)
 
 ## 시장 데이터
 
@@ -32,15 +34,16 @@
 | 필라델피아 반도체 | 2026-11-27 | 9,186.71 points | +4.69% | [Yahoo Finance](https://finance.yahoo.com/quote/%5ESOX/history/) |
 | 달러인덱스 | 2026-11-27 | 104.01 points | +0.33% | [Yahoo Finance](https://finance.yahoo.com/quote/DX-Y.NYB/history/) |
 | 원/달러 | 2026-11-27 | 1,343.53 KRW/USD | +0.04% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
-| 미국 10년물 | 2026-11-25 | 4.85 % | -6bp (2026-11-24) | [FRED](https://fred.stlouisfed.org/series/DGS10) |
-| 미국 3년물 | 2026-11-25 | 4.64 % | -3bp (2026-11-24) | [FRED](https://fred.stlouisfed.org/series/DGS3) |
+| 미국 2년물 | 2026-11-27 | 4.69 % | +8bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
+| 미국 3년물 | 2026-11-27 | 4.72 % | +8bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
+| 미국 10년물 | 2026-11-27 | 4.94 % | +9bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
+| 미국 30년물 | 2026-11-27 | 5.33 % | +9bp (2026-11-25) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202611) |
 | 연방기금 목표금리 상단 | 2026-11-29 | 4.00 % | +0bp (2026-11-28) | [FRED](https://fred.stlouisfed.org/series/DFEDTARU) |
 
 원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.
-FRED 금리는 관측일과 페이지 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.
+미 재무부와 FRED의 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.
 
-- 미국 10년물 공식 페이지 갱신: 2026-11-28 06:16 KST
-- 미국 3년물 공식 페이지 갱신: 2026-11-28 06:16 KST
+- 미 재무부 국채금리 원본 갱신: 2026-11-29 10:01 KST
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-11-29 22:01 KST
 ## 뉴스
 

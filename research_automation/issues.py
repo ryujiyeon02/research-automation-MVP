@@ -10,7 +10,9 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("소비·유통", r"black friday|cyber monday|블랙프라이데이|사이버먼데이|retail sales|소매판매"),
     ("시장 안정 발언", r"대통령.{0,30}(?:증시|증안펀드|시장 안정)|(?:증시|시장) 변동성이 비정상"),
     ("증시 안정 정책", r"증안펀드|증권시장안정펀드|시장안정.{0,5}점검회의"),
+    ("채권·자금시장 안정", r"시장\s*안정\s*프로그램|채권.{0,10}자금시장.{0,12}안정"),
     ("정책금융", r"국민성장펀드|새만금.{0,15}(?:ai|인공지능|gpu)"),
+    ("데이터센터 공급 계약", r"데이터센터.{0,60}(?:수주|공급|본계약)|(?:수주|공급|본계약).{0,46}데이터센터"),
     ("거래소·상장제도", r"(?:시총|시가총액|동전주|관리종목).{0,35}(?:상폐|상장폐지|퇴출)|상장규정.{0,6}개정|상장폐지.{0,10}(?:기준|요건)|delisting"),
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
@@ -21,7 +23,11 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
 ))
 
-KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "정책금융", "거래소·상장제도"}
+KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "채권·자금시장 안정", "정책금융", "거래소·상장제도"}
+SNAPSHOT_TOPICS = {"수출입 지표", "물가 지표", "고용·경기 지표", "지수 마감", "미국 국채금리"}
+ISSUE_ACTION = re.compile(
+    r"체결|본계약|수주|승인|집행|연장|결성|선임|공급(?:한다|하기로| 계약)|"
+    r"approved|signed|awarded|agreed|acqui[rs]|orders?\b|contracts?\b", re.I)
 
 DETAIL_SIGNALS = re.compile(
     r"소비.{0,16}(?:억|최대)|(?:online sales|online spend)[^.!?]{0,55}\d|spend[s]? \$|"
@@ -64,6 +70,8 @@ def lead_exclusion(article: dict) -> str | None:
     title = article["title"]
     if re.search(r"^\[(?:포토|마켓뷰)\]|장\s*전\s*(?:시황|전망)", title):
         return "photo_or_market_preview"
+    if re.search(r"\[머니닥터 시장진단\]|\[증권사.{0,10}(?:전망|추천)\]|\bmarket outlook\b", title, re.I):
+        return "market_opinion"
     if ROUTINE_DIVIDEND.search(title) and not material_dividend(article):
         return "routine_dividend_without_comparison"
     if article.get("body_status") in {"excluded_after_cutoff", "excluded_outside_window"}:
@@ -88,6 +96,11 @@ def news_event(article: dict, region: str) -> str | None:
         return None
     if topic == "고용·경기 지표":
         return "jolts" if re.search(r"jolts|job openings|구인 건수", title, re.I) else "ism_manufacturing"
+    if topic == "데이터센터 공급 계약":
+        for issuer in ("오텍", "가온전선", "효성중공업", "LS ELECTRIC", "CoreWeave", "Vertiv"):
+            if issuer.casefold() in title.casefold():
+                return f"data_center_contract:{issuer}"
+        return None
     return topic
 
 

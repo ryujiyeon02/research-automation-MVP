@@ -14,9 +14,13 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 직접 뉴스는 언론사 RSS, 연합뉴스 경제 기사 목록, 한국경제 뉴스 사이트맵에서 수집합니다. Google News 제목이 직접 자료와 일치하면 언론사 원문을 우선 사용합니다. 한국 수출입 동향은 산업통상부 첨부 자료의 보도시점을 검사합니다. 미국은 BEA, 연준, 일부 기업 IR을 별도로 확인합니다. SEC EDGAR는 지정 6개 기업의 공시 접수 시각을 조회합니다. 국내 DART는 이미 수집한 관련 공시의 원문 표 행을 사용합니다.
 
-브리핑은 공개 기사 본문을 최대 8건 조회합니다. 제목만 확보한 언론사 기사는 탐색 후보에 두고, 같은 사건의 확인된 출처는 한 항목에 묶습니다. 정기 배당은 전년·전기·예상 대비 20% 이상 차이, 첫 배당 또는 새 주주환원 정책이 자료에 있을 때 주요 뉴스 후보로 둡니다. 후보별 선정 이유는 실행 폴더의 `news/selection.json`에 기록합니다. 로컬 모델은 선택된 자료에서 핵심 사실과 별도 수치, 비교 기준 또는 관련 배경을 문장 단위로 선택합니다. 영어 번역은 문장마다 숫자, 부호, 기간, 기업명 검사와 같은 기본 모델의 재검토를 거칩니다.
+브리핑은 공개 기사 본문을 최대 8건 조회합니다. 제목만 확보한 언론사 기사는 탐색 후보에 두고, 같은 사건의 확인된 출처는 한 항목에 묶습니다. 정기 배당은 전년·전기·예상 대비 20% 이상 차이, 첫 배당 또는 새 주주환원 정책이 자료에 있을 때 주요 뉴스 후보로 둡니다. 후보별 선정 이유는 실행 폴더의 `news/selection.json`에 기록합니다.
 
-Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief fetches up to eight public article bodies and records selection decisions in `news/selection.json`. Routine dividend items without evidence of a material change stay out of the lead news. The local model selects source sentences for the main fact and a comparison or distinct detail. English translations are reviewed sentence by sentence.
+상단 ‘한눈에 보기’는 지수 종가와 주요 지표 수치를 모아 보여줍니다. ‘주요 이슈’는 본문에서 확인할 수 있는 새 조치와 규모, 대상, 비교 기준을 두세 문장으로 정리합니다. 로컬 Qwen이 문장마다 근거 번호를 붙이고, Python의 숫자·한정 표현 검사 뒤 별도 모델 호출에서 원문 의미를 다시 확인합니다. 근거가 서로 다른 두 문장을 통과시킨 이슈에 요약을 붙입니다.
+
+Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief fetches up to eight public article bodies and records selection decisions in `news/selection.json`. Routine dividend items without evidence of a material change stay out of the lead news.
+
+The report opens with a compact market and release snapshot, followed by two to three source-checked sentences per lead issue. Each sentence has its own source passage and undergoes both a numeric/qualifier check and a second local model call for semantic review. Issues with fewer than two supported facts appear as source links.
 
 ## 추가 항목 / Additional sections
 

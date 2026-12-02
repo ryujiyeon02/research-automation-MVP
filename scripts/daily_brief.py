@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from research_automation.brief_context import collect_context
-from research_automation.briefing import render_report, select_news, summarize
+from research_automation.briefing import render_report, select_news, summarize_issues
 from research_automation.collectors.articles import enrich_articles, replay_articles
 from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
 from research_automation.collectors.news import collect_news, replay_news
@@ -79,7 +79,7 @@ def main() -> None:
             require_publishable_inputs(news, market)
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
-            candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True)
+            candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True, lead_only=True)
             if args.reuse_articles and args.from_run:
                 bodies = replay_articles(args.from_run / region / "articles", cutoff, window_start)
                 write_json(directory / "articles" / "articles.json", bodies)
@@ -111,7 +111,8 @@ def main() -> None:
         news["official"] = {key: value for key, value in official.items() if key != "articles"}
         write_json(directory / "news" / "news.json", news)
         decisions = []
-        selected = select_news(news, region, args.max_news, require_evidence=not args.headlines_only, audit=decisions)
+        selected = select_news(news, region, args.max_news, require_evidence=not args.headlines_only,
+                               audit=decisions, lead_only=True)
         write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)
         write_json(directory / "selected.json", selected)
@@ -124,7 +125,7 @@ def main() -> None:
     with local_server(root, port=0) as url:  # noqa: SIM117 -- endpoint exists only inside this scope
         with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
             for region, cutoff, directory, news, market, selected, context in collected:
-                summaries = summarize(client, selected, directory)
+                summaries = summarize_issues(client, selected, directory)
                 if region == "kr" and context and "sector_board" in context:
                     context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
                 macro, macro_lines = None, None

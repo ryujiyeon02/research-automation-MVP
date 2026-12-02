@@ -256,3 +256,73 @@ def test_trade_release_uses_embargo_clock_and_original_summary():
     stamp, evidence = trade_release(raw.getvalue())
     assert stamp.isoformat() == "2026-12-01T11:00:00+09:00"
     assert evidence == "【총괄】 11월 수출은 전년 동월 대비 늘었습니다."
+
+
+def test_issue_opening_keeps_market_snapshot_out_of_lead_slots():
+    from research_automation.briefing import render_issue_opening
+
+    topics = ["코스피, 상승 마감", "11월 소비자물가 상승률 2.7%",
+              "금융위, 100조 시장안정프로그램 연장",
+              "오텍, 구미 데이터센터 냉동기 공급 본계약"]
+    articles = [{"id": str(i), "title": title, "text": title, "publisher": "원문",
+                 "content_level": "article_excerpt", "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-02T06:30:00+00:00"} for i, title in enumerate(topics)]
+    decisions = []
+    selected = select_news({"articles": articles}, "kr", lead_only=True, audit=decisions)
+    assert {a["id"] for a in selected} == {"2", "3"}
+    assert sum(x["reason"] == "market_snapshot" for x in decisions) == 2
+    market = {"series": [{"name": "코스피", "symbol": "^KS11", "status": "ok", "date": "2026-12-02",
+                         "close": 5348.86, "change_pct": 1.22}]}
+    summary = {"accepted": [{"source_id": "2", "summary_ko": "프로그램을 연장했습니다. 올해는 회사채를 매입했습니다."}]}
+    text = "\n".join(render_issue_opening("kr", "2026-12-02", market, {}, selected, summary))
+    assert text.index("5,348.86") < text.index("## 주요 이슈")
+    assert "### 1. 금융위, " in text
+    assert "원문으로 확인할 이슈" in text and "### 2." not in text
+
+
+def test_issue_editor_holds_invented_causality_and_preserves_qualified_facts(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import summarize_issues
+
+    selected = [{"id": "fund", "title": "금융위, 정책성 펀드 결성",
+                 "article_body": "금융위는 정책성 펀드를 약 7조원 규모로 결성했습니다. "
+                                 "펀드는 중소·중견기업에 투자할 예정입니다. "
+                                 "정책성 펀드는 총 17개입니다."},
+                {"id": "stock", "title": "데이터센터 부품 공급",
+                 "article_body": "기업이 데이터센터 부품을 공급하기로 했습니다. "
+                                 "이 기업의 주가는 전날보다 5% 상승했습니다."}]
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
+            if operation == "issue_draft":
+                return SimpleNamespace(parsed=schema.model_validate({"items": [
+                    {"source_id": "fund", "facts": [
+                        {"evidence_id": 1, "text_ko": "정책성 펀드 약 7조원이 결성됐습니다."},
+                        {"evidence_id": 2, "text_ko": "중소·중견기업에 투자할 예정입니다."},
+                        {"evidence_id": 3, "text_ko": "총 99개의 정책성 펀드가 있습니다."},
+                    ]},
+                    {"source_id": "stock", "facts": [
+                        {"evidence_id": 1, "text_ko": "기업은 데이터센터 부품을 공급하기로 했습니다."},
+                        {"evidence_id": 2, "text_ko": "공급 계약 때문에 주가가 5% 올랐습니다."},
+                    ]},
+                ]}))
+            assert "99개" not in payload and "때문에" not in payload
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"source_id": source, "verdict": "supported"}
+                for source in ("fund:1", "fund:2", "stock:1")
+            ]}))
+
+    draft = summarize_issues(Client(), selected, tmp_path)
+    accepted, = draft["accepted"]
+    assert accepted["source_id"] == "fund" and len(accepted["facts"]) == 2
+    assert "약 7조원" in accepted["summary_ko"] and "예정" in accepted["summary_ko"]
+    assert len(draft["rejected"]) == 2

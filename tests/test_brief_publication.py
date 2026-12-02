@@ -119,3 +119,43 @@ def test_treasury_observation_and_publication_both_respect_cutoff():
     assert available["DGS10"]["change_bp"] == 9
     earlier = parse_treasury_curve(xml, datetime.fromisoformat("2026-11-29T07:00:00+09:00"))
     assert earlier["DGS10"]["date"] == "2026-11-25"
+
+
+def test_treasury_archive_keeps_previous_month_and_checks_official_publish_time(tmp_path):
+    import httpx
+
+    from research_automation.collectors.rates import collect_rates
+
+    xml = b"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:m="urn:metadata" xmlns:d="urn:data">
+      <entry><updated>2026-11-30T21:08:19Z</updated><content><m:properties>
+        <d:NEW_DATE>2026-11-30T00:00:00</d:NEW_DATE><d:BC_10YEAR>4.93</d:BC_10YEAR>
+      </m:properties></content></entry>
+      <entry><updated>2026-12-01T20:44:54Z</updated><content><m:properties>
+        <d:NEW_DATE>2026-12-01T00:00:00</d:NEW_DATE><d:BC_10YEAR>5.06</d:BC_10YEAR>
+      </m:properties></content></entry>
+    </feed>"""
+
+    def respond(request):
+        if request.url.path.endswith("/current.json"):
+            return httpx.Response(200, json={"effective_date": "2026-12-01", "published_at": "2026-12-01T20:46:43.083Z",
+                                             "legacy_type": "daily_treasury_yield_curve", "complete": True,
+                                             "current": {"Date": "12/01/2026", "10 Yr": "5.06", "2 Yr": "4.84"}})
+        if request.url.host == "home.treasury.gov":
+            assert request.url.path.endswith("/daily-treasury-rate-archives/par-yield-curve-rates-2026.xml")
+            return httpx.Response(200, content=xml)
+        return httpx.Response(404)
+
+    before, after = (
+        next(r for r in collect_rates(datetime.fromisoformat(f"2026-12-02T{time}:00+09:00"),
+                                      tmp_path / time.replace(":", ""), transport=httpx.MockTransport(respond))
+             if r["symbol"] == "DGS10")
+        for time in ("05:45", "07:00")
+    )
+    assert before["date"] == "2026-11-30"
+    assert after["date"] == "2026-12-01" and after["previous_date"] == "2026-11-30"
+    assert after["close"] == 5.06 and after["change_bp"] == 13
+    fallback = collect_rates(datetime.fromisoformat("2026-12-02T07:00:00+09:00"), tmp_path / "current_only",
+                             transport=httpx.MockTransport(respond))
+    two_year = next(row for row in fallback if row["symbol"] == "DGS2")
+    assert two_year["transport"] == "official_treasury_current_json" and two_year["close"] == 4.84
+    assert two_year["change_bp"] is None

@@ -7,6 +7,8 @@
 
 > **12월 2일 편집 보완** 기존 브리핑의 지수·물가·수출 수치를 한곳에 모으고, 오늘 확인된 정책 결정과 공급 계약을 주요 이슈에 반영했습니다.
 
+> **12월 2일 국채금리 정정** 미 재무부 공개 자료로 2년·3년·10년·30년물의 12월 1일 관측값을 반영했습니다. 해당 자료는 12월 2일 05:46 KST에 공개됐습니다. 종목 기사 집계에서 의견을 제공한 증권사를 제외하고, 유진투자증권의 다올투자증권 지분 취득 결정을 별도 이슈로 정리했습니다.
+
 ## 한눈에 보기
 
 - **증시** 코스피 **5,348.86 (+1.22%)**, 코스닥 **732.20 (+0.07%)**. 코스피는 5거래일 연속 올랐습니다. [연합뉴스 마감 보도](https://www.yna.co.kr/view/AKR20261202142300008)
@@ -31,6 +33,10 @@
 
 **오텍캐리어**는 구미 **200MW급** AI 데이터센터에 공랭식 냉동기 **160대**를 공급하는 약 **1,000억 원** 규모의 본계약을 11월 30일 체결했다고 오늘 밝혔습니다. 10월 우선협상대상자 선정에서 실제 공급계약으로 진전됐고, 회사가 앞서 수주한 인천 부평 **48MW급** 프로젝트보다 큰 규모입니다. 이후에는 납품 일정과 매출 반영 시점을 확인할 필요가 있습니다. [아시아경제 12월 2일 보도](https://view.asiae.co.kr/article/2026120208100646982) · [10월 우선협상대상자 선정 보도](https://www.fnnews.com/news/202610141111333694)
 
+### 4. 유진투자증권, 다올투자증권 경영권 인수 결정
+
+**유진투자증권**은 12월 1일 이사회에서 **다올투자증권** 주식 **3,064만 7,436주**를 약 **3,002억 원**에 현금 취득하기로 결정했습니다. 유진이 공시한 취득 후 보유 지분율은 **52.26%**입니다. 공시에 취득 예정일은 기재되지 않았으며, 인수 이후 합병은 유진이 밝힌 취득 목적입니다. 12월 1일 15:55 KST 공시 이후 16시가 지나 관련 보도가 이어졌습니다. [유진투자증권 공시](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261201800509) · [연합뉴스](https://www.yna.co.kr/view/AKR20261201152100008)
+
 ## 시장 데이터
 
 수치는 Python으로 정리했습니다. 보조 제공자의 현재 역사 데이터이며 수정 전 자료·당시 이용 가능 시각을 보증하지 않습니다.
@@ -40,19 +46,19 @@
 | 코스피 | 2026-12-02 | 5,348.86 points | +1.22% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EKS11/history/) |
 | 코스닥 | 2026-12-02 | 732.20 points | +0.07% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EKQ11/history/) |
 | 원/달러 | 2026-12-01 | 1,323.98 KRW/USD | -0.56% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
-| 미국 10년물 | 2026-11-30 | 4.93 % | -1bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS10) |
-| 미국 3년물 | 2026-11-30 | 4.74 % | +2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS3) |
-| 미국 2년물 | 2026-11-30 | 4.74 % | +5bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS2) |
-| 미국 30년물 | 2026-11-30 | 5.31 % | -2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS30) |
+| 미국 10년물 | 2026-12-01 | 5.06 % | +13bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 3년물 | 2026-12-01 | 4.85 % | +11bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 2년물 | 2026-12-01 | 4.84 % | +10bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 30년물 | 2026-12-01 | 5.41 % | +10bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
 | 연방기금 목표금리 상단 | 2026-12-01 | 4.00 % | +0bp (2026-11-30) | [FRED](https://fred.stlouisfed.org/series/DFEDTARU) |
 
 원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.
 미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.
 
-- 미국 10년물 공식 페이지 갱신: 2026-12-02 06:16 KST
-- 미국 3년물 공식 페이지 갱신: 2026-12-02 06:16 KST
-- 미국 2년물 공식 페이지 갱신: 2026-12-02 06:16 KST
-- 미국 30년물 공식 페이지 갱신: 2026-12-02 06:16 KST
+- 미국 10년물 재무부 공개: 2026-12-02 05:46 KST
+- 미국 3년물 재무부 공개: 2026-12-02 05:46 KST
+- 미국 2년물 재무부 공개: 2026-12-02 05:46 KST
+- 미국 30년물 재무부 공개: 2026-12-02 05:46 KST
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-12-01 22:01 KST
 
 ## 발표된 경제지표
@@ -156,22 +162,22 @@
 - 서남(294630) +26.01%
 - 비츠로테크(042370) +24.81%
 
-### 수집 뉴스에서 많이 언급된 종목
+### 수집 뉴스의 주요 종목
 
-정보창 안의 기사 제목과 확보한 본문에서 회사명이나 지정 별칭을 찾았습니다. 같은 기사에서는 한 번만 셉니다.
+정보창 안의 기사 제목과 확보한 본문에서 종목명을 찾았습니다. 제목이나 본문에 의견 출처로 표시된 증권사는 집계에서 제외하며, 같은 기사에서는 한 번만 셉니다.
 
 | 종목 | 기사 수 | 매체 수 | 예시 기사 |
 |---|---:|---:|---|
-| **삼성전자** | 15 | 14 | [삼성전자 장 초반 3.1% 급등…SK하이닉스 5.1% '껑충'](https://news.sbs.co.kr/news/endPage.do?news_id=N1008873448&plink=RSSLINK&cooper=RSSREADER) |
+| **삼성전자** | 15 | 14 | [삼성전자 '2만원'에 샀다가 판 버핏…얼마 벌었나 했더니 [분석+]](https://www.hankyung.com/article/2026120246916) |
 | **LG전자** | 12 | 12 | [초고수, 오후들어 닉스·셀트리온·LG전자 집중매수 [주식 초고수는 지금]](https://www.mk.co.kr/news/stock/12224002) |
 | **LS머트리얼즈** | 12 | 12 | [LS머트리얼즈, 美 최대 연료전지 기업에 커패시터 공급](https://www.thelec.kr/news/articleView.html?idxno=66205) |
-| **SK하이닉스** | 11 | 11 | [삼성전자 장 초반 3.1% 급등…SK하이닉스 5.1% '껑충'](https://news.sbs.co.kr/news/endPage.do?news_id=N1008873448&plink=RSSLINK&cooper=RSSREADER) |
-| **현대차** | 7 | 6 | [현대차그룹, '한미 비즈니스 얼라이언스 어워드'…경제협력 공로](https://www.yna.co.kr/view/AKR20261202063000003) |
-| **GS건설** | 7 | 6 | [iM증권 "GS건설, 본업 정상화·AIDC 건설로 실적 개선"…목표가↑](https://www.yna.co.kr/view/AKR20261202028700008) |
+| **SK하이닉스** | 11 | 11 | [초고수들, 삼전닉스 엇갈린 선택…삼성전자 '팔자', SK하이닉스 '사자'](https://www.hankyung.com/article/202612024087i) |
+| **현대차** | 7 | 6 | [현대차그룹, '한·미 비즈니스 얼라이언스 어워드' 수상…경제협력 기여 공로](https://www.hankyung.com/article/202612024933g) |
+| **GS건설** | 7 | 6 | [설계부터 입주 이후까지…GS건설, 주택 품질관리 강화](https://www.hankyung.com/article/202612024962i) |
 | **아이엘** | 7 | 6 | [[로봇주 옥석가리기] 아이엘, CB 재매각 '알토란'…휴머노이드 캐파업 속도 - 녹색경제신문](https://news.google.com/rss/articles/CBMiaEFVX3lxTE1sUHVkRjItejNRbjZicWgzalFKY2RXd0dnck8yMmQ1enJPaEg1ZU9OWmpjNDNaUVdPaVo2TDVZci10VU9waXBlQV9VSjY0SmROQkVNZTdiWHpuRjhFX3AwN0h5aU04cThM?oc=5) |
 | **크래프톤** | 7 | 5 | [2대 주주 텐센트가 롤 모델?... 크래프톤, 10년 전 전략 판박이 '눈길'](https://www.thelec.kr/news/articleView.html?idxno=66237) |
-| **다올투자증권** | 5 | 3 | [다올투자증권 "현대차 판매 부진 지속…주가에 상당 부분 반영"](https://www.yna.co.kr/view/AKR20261202034400008) |
-| **삼성바이오로직스** | 4 | 4 | [삼성바이오로직스 주가 5,000원 상승 후 장마감 - 아시아뉴스통신](https://news.google.com/rss/articles/CBMiXEFVX3lxTE1VX1lOUzJNekg1Sk5pYXRaTldoMWdWLVp3alN4MHFFNnpjQk9ONGt5TkpIRFlqTlJjTVB4bFRSS2pPdGQxVng1dFFEYlVvajJCc3p2XzdrczVwYmdj?oc=5) |
+| **삼성바이오로직스** | 4 | 4 | [삼성바이오로직스, 수자원 재활용 '엄지 척'…2년 연속 최고 등급](https://www.hankyung.com/article/202612024335i) |
+| **가온전선** | 4 | 3 | [가온전선·산일전기 두자릿수 급등, 왜?…"美 인허가 빗장 풀린다"](https://www.hankyung.com/article/202612023861i) |
 
 가격 수집 상태: collected. 종목명 탐색 대상 3970개 · 종목 목록 실패 0건.
 
@@ -466,7 +472,7 @@ Investing.com 일정과 BEA 공식 일정을 함께 확인합니다. 별점 2~3 
 
 ## 수집 범위와 누락
 
-- 24시간 창 안의 기사·공식 발표 후보: 1284개. 최초 자동 선정: 4건. 편집 보완한 주요 이슈: 3건.
+- 24시간 창 안의 기사·공식 발표 후보: 1284개. 최초 자동 선정: 4건. 편집 보완한 주요 이슈: 4건.
 - 시간창 밖에서 제외한 RSS 항목: 763개. 수집 실패 피드: 0개.
 - 최초 자동 선정 기사 4건의 본문을 확보했습니다. 상단 주요 이슈는 해당 마감 전에 공개된 원문을 추가 대조해 보완했습니다.
 - RSS는 최신 일부 기사만 제공합니다. Google News 검색 결과도 전체 기사를 보장하지 않습니다.

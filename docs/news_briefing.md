@@ -32,6 +32,10 @@ The report opens with a compact market and release snapshot, followed by two to 
 
 The “발표된 경제지표” table shows the actual, forecast, and previous values available from Investing.com for key releases in the 24 hours ending at the cutoff. Values are snapshots at collection and may include revisions. The 14-day schedule stays in a separate table.
 
+미국 고정만기 국채금리는 미 재무부 연도별 XML과 최신 공개 JSON을 사용합니다. 유효일과 공개 시각이 마감에 맞는 관측값을 고르고, 직전 관측값이 확인될 때 bp 변화를 계산합니다. 재무부 값을 확보하지 못하면 FRED를 사용합니다. 한국판 뉴스 종목 집계에서는 증권사가 다른 기업에 대한 의견 출처로만 등장한 경우 해당 증권사를 제외합니다.
+
+US constant-maturity yields use the Treasury's annual XML archive and current publication JSON, with FRED as a fallback. The cutoff is checked against the observation and publication times. Korean stock mentions exclude clearly attributed broker commentary on another company.
+
 [주간 리서치 캘린더 / Weekly Research Calendar](https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/)는 일요일 시작 주간 시간표입니다. Nasdaq 추정 실적 일정은 미국 현지 날짜별 시가총액 상위 3개를 표시합니다. 한국은 OpenDART 결산실적공시 예고의 발표 예정일과 이미 공개된 영업실적 공시의 접수일을 표시합니다. 한국 브리핑의 발표된 실적 목록은 접수 시각이 정보창 안에 있는 원문 공시를 연결합니다. 07시·16시 예약 실행은 최신 일정과 발표값, README 미리보기를 갱신합니다.
 
 Korean calendar entries distinguish issuer-announced dates from filing dates of released operating results. The Korean briefing links source filings with verified receipt times inside its cutoff window. Stock names mentioned at least once in collected headlines or available article bodies appear in bold in the news excerpts and stock tables.

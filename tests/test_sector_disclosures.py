@@ -127,3 +127,23 @@ def test_watchlist_has_five_user_sectors_and_twenty_named_representatives():
     assert len(config["securities"]) == 20
     assert len({x["code"] for x in config["securities"]}) == 20
     assert filing_priority({"report_nm": "주요사항보고서(전환사채발행결정)", "watchlist": True}) > filing_priority({"report_nm": "대규모기업집단현황공시", "watchlist": True})
+
+
+def test_broker_opinion_counts_the_subject_but_acquisition_counts_both_parties():
+    securities = [
+        {"code": "030210", "name": "다올투자증권"},
+        {"code": "001200", "name": "유진증권"},
+        {"code": "005380", "name": "현대차"},
+    ]
+    rows = [
+        {"title": '다올투자증권 "현대차 판매 부진 지속…주가에 상당 부분 반영"',
+         "article_body": "다올투자증권[030210] 연구원은 현대차의 판매 흐름을 전망했다."},
+        {"title": "유진투자증권, 다올투자증권 경영권 인수 결정"},
+        {"title": "현대차, 실적 반등은 언제", "article_body": "다올투자증권 유지웅 연구원은 판매를 분석했다."},
+        {"title": '유진증권 "다올투자증권 경영권 인수 계약 체결"'},
+    ]
+    articles = [{**row, "id": str(i), "url": f"https://example.com/{i}", "publisher": "P",
+                 "published_at": "2026-12-01T23:50:00+00:00"} for i, row in enumerate(rows)]
+    result = {x["code"]: x for x in count_mentions({"articles": articles}, securities)}
+    assert {key: row["article_count"] for key, row in result.items()} == {"001200": 2, "030210": 2, "005380": 2}
+    assert all("인수" in a["title"] for a in result["030210"]["articles"])

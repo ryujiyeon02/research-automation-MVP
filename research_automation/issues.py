@@ -7,6 +7,8 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("물가 지표", r"(?:소비자물가|근원물가).{0,32}(?:\d\s*%|상승률|둔화)|consumer price index|\bcpi\b"),
     ("은행 건전성", r"(?:bank|은행).{0,50}(?:failur|closed|seized|receivership|폐쇄|파산)|fdic.{0,35}receiver|bank failure"),
     ("기업 소송", r"countersu|counterclaim|맞소송|영업비밀.{0,18}소송|trade secrets.{0,30}lawsuit"),
+    ("기업 인수·합병", r"경영권.{0,12}인수|인수[·\s]*(?:합병|결정)|타법인주식.{0,12}취득결정|"
+     r"\b(?:acquires?|acquisition|merger)\b"),
     ("소비·유통", r"black friday|cyber monday|블랙프라이데이|사이버먼데이|retail sales|소매판매"),
     ("시장 안정 발언", r"대통령.{0,30}(?:증시|증안펀드|시장 안정)|(?:증시|시장) 변동성이 비정상"),
     ("증시 안정 정책", r"증안펀드|증권시장안정펀드|시장안정.{0,5}점검회의"),
@@ -72,6 +74,9 @@ def lead_exclusion(article: dict) -> str | None:
         return "photo_or_market_preview"
     if re.search(r"\[머니닥터 시장진단\]|\[증권사.{0,10}(?:전망|추천)\]|\bmarket outlook\b", title, re.I):
         return "market_opinion"
+    if (re.search(r"^\s*(?:\[[^\]]+\]\s*)?[^\s,:\"“]{1,15}증권\s*[\"“:]", title)
+            and news_topic(title) != "기업 인수·합병"):
+        return "broker_attributed_opinion"
     if ROUTINE_DIVIDEND.search(title) and not material_dividend(article):
         return "routine_dividend_without_comparison"
     if article.get("body_status") in {"excluded_after_cutoff", "excluded_outside_window"}:
@@ -93,6 +98,10 @@ def news_event(article: dict, region: str) -> str | None:
             return "earnings:nvidia"
         if issuer := article.get("issuer"):
             return f"earnings:{issuer.casefold()}"
+        return None
+    if topic == "기업 인수·합병":
+        if "다올투자증권" in title and re.search(r"유진(?:투자)?증권|유진그룹", title):
+            return "acquisition:001200:030210"
         return None
     if topic == "고용·경기 지표":
         return "jolts" if re.search(r"jolts|job openings|구인 건수", title, re.I) else "ism_manufacturing"

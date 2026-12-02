@@ -16,6 +16,8 @@ from research_automation.llm.audit import write_json
 
 MASTER_BASE = "https://new.real.download.dws.co.kr/common/master/"
 KIS_BASE = "https://openapi.koreainvestment.com:9443"
+ISSUER_ALIASES = {"001200": ("유진투자증권", "유진증권")}
+BROKER_OPINION = re.compile(r"목표\s*(?:주가|가)|투자\s*의견|매수\s*유지|업황.{0,8}전망|주가에.{0,10}반영")
 
 
 def parse_master(raw: bytes, market: str) -> list[dict]:
@@ -56,7 +58,9 @@ def collect_master(directory: Path) -> dict:
 def company_patterns(securities: list[dict]) -> list[tuple[re.Pattern, str]]:
     aliases = []
     for security in securities:
-        names = {re.sub(r"\s+", "", name) for name in [security["name"], *security.get("aliases", [])]}
+        names = {re.sub(r"\s+", "", name) for name in (
+            security["name"], *security.get("aliases", []), *ISSUER_ALIASES.get(security["code"], ()),
+        )}
         aliases.extend((name, security["code"]) for name in names if len(name) >= 3)
     patterns = []
     for name, code in sorted(aliases, key=lambda item: (-len(item[0]), item)):
@@ -86,8 +90,32 @@ def count_mentions(news: dict, securities: list[dict]) -> list[dict]:
         headline = article["title"]
         suffix = " - " + article["publisher"]
         headline = headline.removesuffix(suffix)
-        text = headline + "\n" + (article.get("article_body") or "")
-        mentioned = {code for _, _, code in company_spans(text, patterns)}
+        title_spans = company_spans(headline, patterns)
+        quoted_sources = set()
+        if title_spans:
+            start, end, code = title_spans[0]
+            prefix = headline[:start].strip()
+            remainder = headline[end:].lstrip()
+            other_subject = any(other != code for _, _, other in title_spans[1:])
+            starts_with_broker = by_code[code]["name"].endswith("증권") and (
+                not prefix or re.fullmatch(r"(?:\[[^\]]+\]\s*)+", prefix))
+            if starts_with_broker and other_subject and (
+                (remainder.startswith(('"', "“", "‘", "「", ":"))
+                 and not re.search(r"인수.{0,8}(?:결정|계약|완료)|인수합병|지분.{0,10}취득", remainder))
+                or (remainder.startswith(",") and BROKER_OPINION.search(remainder))
+            ):
+                quoted_sources.add(code)
+        mentioned = {code for _, _, code in title_spans} - quoted_sources
+        body = article.get("article_body") or ""
+        for _, end, code in company_spans(body, patterns):
+            if code in quoted_sources:
+                continue
+            if by_code[code]["name"].endswith("증권") and re.match(
+                r"(?:\[\d{6}\])?\s*(?:의\s+|소속\s+)?(?:[가-힣]{2,5}\s+)?(?:연구원|애널리스트)",
+                body[end:],
+            ):
+                continue
+            mentioned.add(code)
         for code in mentioned:
             row = counts.setdefault(code, {**by_code[code], "article_count": 0, "publishers": set(), "articles": [], "seen": set()})
             identity = article.get("id") or article["url"]
@@ -100,6 +128,12 @@ def count_mentions(news: dict, securities: list[dict]) -> list[dict]:
     for row in counts.values():
         row["publisher_count"] = len(row.pop("publishers"))
         row.pop("seen")
+        row["articles"].sort(key=lambda item: (
+            "news.google.com/" not in item["url"],
+            any(alias in item["title"] for alias in (row["name"], *row.get("aliases", []),
+                                                       *ISSUER_ALIASES.get(row["code"], ()))),
+            item["published_at"],
+        ), reverse=True)
     return sorted(counts.values(), key=lambda x: (-x["article_count"], -x["publisher_count"], x["code"]))
 
 

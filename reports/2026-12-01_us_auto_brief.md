@@ -15,11 +15,11 @@
 - **미국 10년물 시장 시세** 5.054% (2026-12-01, 직전 관측 대비 +13.1bp). [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/)
 - **WTI 근월 연속선물** 86.41 USD/bbl (2026-12-01, 직전 관측 대비 +4.87%). [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/)
 - **연방기금 목표금리 상단** 4.00% (2026-12-01, 2026-11-30 대비 +0bp). [FRED](https://fred.stlouisfed.org/series/DFEDTARU)
-- **미국 2년물** 4.74% (2026-11-30, 2026-11-27 대비 +5bp). [FRED](https://fred.stlouisfed.org/series/DGS2)
-- **미국 3년물** 4.74% (2026-11-30, 2026-11-27 대비 +2bp). [FRED](https://fred.stlouisfed.org/series/DGS3)
-- **미국 10년물** 4.93% (2026-11-30, 2026-11-27 대비 -1bp). [FRED](https://fred.stlouisfed.org/series/DGS10)
-- **미국 30년물** 5.31% (2026-11-30, 2026-11-27 대비 -2bp). [FRED](https://fred.stlouisfed.org/series/DGS30)
-- **10년물 − 3년물** +19bp (2026-11-30 동일 관측일).
+- **미국 2년물** 4.84% (2026-12-01, 2026-11-30 대비 +10bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
+- **미국 3년물** 4.85% (2026-12-01, 2026-11-30 대비 +11bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
+- **미국 10년물** 5.06% (2026-12-01, 2026-11-30 대비 +13bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
+- **미국 30년물** 5.41% (2026-12-01, 2026-11-30 대비 +10bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
+- **10년물 − 3년물** +21bp (2026-12-01 동일 관측일).
 
 ### 지표 해설
 
@@ -27,6 +27,8 @@
 
 - **기준금리와 장기금리** 연준은 연방기금금리의 목표 범위를 정합니다. 장기금리에는 향후 통화정책과 경제에 대한 시장 기대가 반영되므로 두 금리는 같은 방향이나 폭으로 움직일 필요가 없습니다. [출처](https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm)
 - **3년물과 10년물의 차이** 두 금리의 차이는 같은 날 만기별로 시장에서 형성된 금리 수준을 비교한 값입니다. 어느 쪽 금리가 움직였는지는 각각의 직전 관측치와 대조해야 알 수 있습니다. [출처](https://fred.stlouisfed.org/graph/?id=DGS10,DGS3)
+
+> **12월 2일 국채금리 정정** 미 재무부 공개 자료로 2년·3년·10년·30년물의 12월 1일 관측값을 반영했습니다. 해당 자료는 12월 2일 05:46 KST에 공개됐습니다.
 
 ## 시장 데이터
 
@@ -42,10 +44,10 @@
 | 원/달러 | 2026-11-30 | 1,331.47 KRW/USD | -0.90% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
 | 미국 10년물 시장 시세 | 2026-12-01 | 5.054 % | +13.1bp (2026-11-30) | [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/) |
 | WTI 근월 연속선물 | 2026-12-01 | 86.41 USD/bbl | +4.87% | [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/) |
-| 미국 10년물 | 2026-11-30 | 4.93 % | -1bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS10) |
-| 미국 3년물 | 2026-11-30 | 4.74 % | +2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS3) |
-| 미국 2년물 | 2026-11-30 | 4.74 % | +5bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS2) |
-| 미국 30년물 | 2026-11-30 | 5.31 % | -2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS30) |
+| 미국 10년물 | 2026-12-01 | 5.06 % | +13bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 3년물 | 2026-12-01 | 4.85 % | +11bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 2년물 | 2026-12-01 | 4.84 % | +10bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 30년물 | 2026-12-01 | 5.41 % | +10bp (2026-11-30) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
 | 연방기금 목표금리 상단 | 2026-12-01 | 4.00 % | +0bp (2026-11-30) | [FRED](https://fred.stlouisfed.org/series/DFEDTARU) |
 
 원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.
@@ -53,10 +55,10 @@
 
 시장 시세(^TNX)와 재무부·FRED 고정만기 금리는 관측 기준이 다릅니다. WTI는 공급자가 제공하는 근월 연속선물 일봉입니다.
 
-- 미국 10년물 공식 페이지 갱신: 2026-12-02 06:16 KST
-- 미국 3년물 공식 페이지 갱신: 2026-12-02 06:16 KST
-- 미국 2년물 공식 페이지 갱신: 2026-12-02 06:16 KST
-- 미국 30년물 공식 페이지 갱신: 2026-12-02 06:16 KST
+- 미국 10년물 재무부 공개: 2026-12-02 05:46 KST
+- 미국 3년물 재무부 공개: 2026-12-02 05:46 KST
+- 미국 2년물 재무부 공개: 2026-12-02 05:46 KST
+- 미국 30년물 재무부 공개: 2026-12-02 05:46 KST
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-12-01 22:01 KST
 
 

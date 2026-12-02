@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-11-30T18:09+09:00",
+  "refreshed": "2026-12-02T09:58+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -13,16 +13,444 @@
     },
     "us": {
       "days": [
-        "2026-11-20",
-        "2026-11-23",
         "2026-11-24",
         "2026-11-25",
-        "2026-11-27"
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01"
       ],
-      "baseline": "2026-11-19"
+      "baseline": "2026-11-23"
     }
   },
   "events": [
+    {
+      "id": "news_2ecaaceb7d782aeb",
+      "day": "2026-12-02",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "Evansville's United Fidelity Bank seized in biggest U.S. bank failure since 2024 - Terre Haute Tribune-Star",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-02",
+          "publisher": "Terre Haute Tribune-Star",
+          "kind": "기사",
+          "note": "Evansville's United Fidelity Bank seized in biggest U.S. bank failure since 2024 - Terre Haute Tribune-Star",
+          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxPVG5seHR4SE9Od19lem1HeGNZeG93bTN2aFV3MzkyVm9xa1NQeEdiNkRHSDZod0REVUJFZ0ZSS0hCUTgyOXJrc0U1T2xmM0QyQXVmdHhjdkVTTTZHR0t5LUszSUtGV0p1M2VRMDJXR3N2OEh4YmI1cmFSRWlJLWlGUW93MUNyYlJLekNkdGVlMWsxUFgtMzZ3RHozSTcwcEN3S3R4NmJiZ0Utd2FqYUY2alZ6N3ZLTXdEZUpCWHJhaGo0cW5WaEN2blJLUG5JeDktOHRmZTEwZFdwSGhkbDl3a2EzaE83dW82b3N2TGIxbk5QbUlQM1BteUhCUGJyZw?oc=5",
+          "id": "source_2ecaaceb7d782aeb"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_88c91882d20de271",
+      "day": "2026-12-02",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "Black Friday and Cyber Monday spending stays strong despite inflation",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-02",
+          "publisher": "www.cnbc.com",
+          "kind": "기사",
+          "note": "Black Friday and Cyber Monday spending stays strong despite inflation",
+          "url": "https://www.cnbc.com/2026/12/01/black-friday-cyber-monday-spending.html",
+          "id": "source_88c91882d20de271"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_8f33bbf436972fc1",
+      "day": "2026-12-02",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "U.S. Stocks Rise on Continued AI Strength - WSJ",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-02",
+          "publisher": "WSJ",
+          "kind": "기사",
+          "note": "U.S. Stocks Rise on Continued AI Strength - WSJ",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOZXZIS3BYYkNMOENvVkJxTEJhdU9UckptVUxXdU1vdHBQOVFYTjk0Vk9mMXRGMXFpR3NfMVZxZlU4MDRaMGt5Tk5EbEpDRzJhcE9KYV9yNXp3VlI0UUV3MjdQYUNRYUIyallmQ1c0bjZuR0NnY2VILXd3ZDJxVTlLWFBMMjdDeFU2ckJKSQ?oc=5",
+          "id": "source_8f33bbf436972fc1"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_1073148a19ae26e8",
+      "day": "2026-12-02",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-02",
+          "publisher": "www.cnbc.com",
+          "kind": "기사",
+          "note": "SpaceX, CoreWeave tap structured deals as AI financing shifts beyond bonds",
+          "url": "https://www.cnbc.com/2026/12/01/spacex-coreweave-ai-financing.html",
+          "id": "source_1073148a19ae26e8"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_1073148a19ae26e8",
+          "target": "news_e04e2ee880f3c90d",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTnQtd3R6ajR0MzR1b3VNRk9xQlVFejNiU3BhelhQTXhodDlGRm91cUdSbE9YdVhWRFIybGNJYkM3V3Q3Mm9HZ2Q2X3ZKNVdGczRtOEpYYUlESEZjNGNtMGg1VzNzOEdEU2xsMzdzSHpHbldFSXNnVXk0eXFlZ0xQQ2JZRl9qbWM?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_e04e2ee880f3c90d",
+      "day": "2026-12-02",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Nvidia CFO’s Endorsement Sends CoreWeave and Nebius Stocks Soaring - Barron's",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-02",
+          "publisher": "Barron's",
+          "kind": "기사",
+          "note": "Nvidia CFO’s Endorsement Sends CoreWeave and Nebius Stocks Soaring - Barron's",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTnQtd3R6ajR0MzR1b3VNRk9xQlVFejNiU3BhelhQTXhodDlGRm91cUdSbE9YdVhWRFIybGNJYkM3V3Q3Mm9HZ2Q2X3ZKNVdGczRtOEpYYUlESEZjNGNtMGg1VzNzOEdEU2xsMzdzSHpHbldFSXNnVXk0eXFlZ0xQQ2JZRl9qbWM?oc=5",
+          "id": "source_e04e2ee880f3c90d"
+        }
+      ],
+      "stocks": [
+        "CRWV",
+        "NBIS"
+      ],
+      "links": [
+        {
+          "source": "news_1073148a19ae26e8",
+          "target": "news_e04e2ee880f3c90d",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPTnQtd3R6ajR0MzR1b3VNRk9xQlVFejNiU3BhelhQTXhodDlGRm91cUdSbE9YdVhWRFIybGNJYkM3V3Q3Mm9HZ2Q2X3ZKNVdGczRtOEpYYUlESEZjNGNtMGg1VzNzOEdEU2xsMzdzSHpHbldFSXNnVXk0eXFlZ0xQQ2JZRl9qbWM?oc=5"
+        },
+        {
+          "source": "news_e04e2ee880f3c90d",
+          "target": "news_967e63bb278f8c66",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOFhmOFZvVmNiWmJnQzZBaW1wV1BhUUNhZTdyd2R0d2xwajlNNXFlMXRFRnA4ZHhNNC04U1d6SEJiSW1sWnZySG5LMUdyS2JLb3FGWGZDRS1vb1ZxdHBTTllxLUtyNHk5MFllOHdYUmlDSjQ2TS05cndGdV9zSVYtQURUTUI1aS00WlUxTG55dkJmZVVueTItLTBUb2dCQVlURy1tQklRSEgwcV9SQkFN?oc=5"
+        },
+        {
+          "source": "news_e04e2ee880f3c90d",
+          "target": "news_7f2c91001ae81abb",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNX05UMXhsV3VKYUVtemtXbXN5TEtNekFISXgwclZ4T01TV05CbVV6RGlCUTM0RTduZ3NMRlp2NVg5QTJkWllBTHoyZEd5UDdaSXRpcDlBQV9Ba1dPMFl3OXZfcE4tRjZuRjU5cTR4S014RWhtS1NJeXhFdUNnb25kVEFNWXVxRHdfMjFyRmtBYkFOdkE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_c64951a697080d6c",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "A $5.9 Billion Bank Failed on Black Friday, the Biggest U.S. Bank Failure Since 2024 - 24/7 Wall St.",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "24/7 Wall St.",
+          "kind": "기사",
+          "note": "A $5.9 Billion Bank Failed on Black Friday, the Biggest U.S. Bank Failure Since 2024 - 24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbklMd3RPRWN5OUNLUjQ4QV9TWUZ6ZlpySXczeldJdmprY0phVnhjWExoQUFLcGZnbVFWQnEtb05CdnNXQ0FhcGR2V2Q4aXl3Z1NTNndyeUdUTlVKS3RCZkJDMnlERUpXc2Ntc29NaWpYZzM1Zm9mSGl3N3h0T0xidkpTRWQ5TlhsMTd5QzJYY0ZrdHFtTlZEWGgzZ3FRakE1S0VoVVFRQlpZR196WjhKN1AzSTVMTTNTZ0hmdnZaNzgydkE?oc=5",
+          "id": "source_c64951a697080d6c"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_8a0637a8b048da34",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "Cyber Monday expected to set record with $15 billion in online spending - 6abc Philadelphia",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "6abc Philadelphia",
+          "kind": "기사",
+          "note": "Cyber Monday expected to set record with $15 billion in online spending - 6abc Philadelphia",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOaE1uejdUQkVpRF81aGc1NWVsZlNVaGtST3o3OV9yUENqdzBwUlN5TmtXcEhESV9MVms2eXk5Z1NHWDZ5R1RONmdIWGhFNFVxQzB3ZlRJVWhJaGZTeGZGMHA1UjZSUVhzR1pPUHNhdkFqN0gxbGlPWGpOeEhxS3UtTElrdGduS1BiY1ZfNzBwNkExQ1B2cENPYmxYc9IBmwFBVV95cUxOaE1uejdUQkVpRF81aGc1NWVsZlNVaGtST3o3OV9yUENqdzBwUlN5TmtXcEhESV9MVms2eXk5Z1NHWDZ5R1RONmdIWGhFNFVxQzB3ZlRJVWhJaGZTeGZGMHA1UjZSUVhzR1pPUHNhdkFqN0gxbGlPWGpOeEhxS3UtTElrdGduS1BiY1ZfNzBwNkExQ1B2cENPYmxYcw?oc=5",
+          "id": "source_8a0637a8b048da34"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_24817926685aff07",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "OpenAI countersues Apple for allegedly stealing trade secrets - The Verge",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "The Verge",
+          "kind": "기사",
+          "note": "OpenAI countersues Apple for allegedly stealing trade secrets - The Verge",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWFg3eUpFZldnVXl0XzRhbFRSWVFKYVp5VV8zRWw0U0ViZGxpUzROUS1Gc2gyS2ZzcGJETTlIVVlDUUZqV2FyNU9SU3VwdzJ5djRFX2hvcE5ZS0pQTjhKZ3M3VEljZTZYS0lZSHpTeDRrZ1daYk43eUloTUN5dHhTcUZnQUxkY3VLV1Y5UzJ0REtzX1A4MTZpVHVhSWxxbTQ?oc=5",
+          "id": "source_24817926685aff07"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_cbc220278149bd2d",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "뉴욕증시, AI 관련주 반등에 상승 출발…엔비디아는 소폭 내려",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "뉴욕증시, AI 관련주 반등에 상승 출발…엔비디아는 소폭 내려",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008870873&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_cbc220278149bd2d"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_24219f659263a84c",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "이란 안보수장 \"미 전쟁 재개시 데이터센터 타격…최악 대공항 올 것\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "이란 안보수장 \"미 전쟁 재개시 데이터센터 타격…최악 대공항 올 것\"",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008870875&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_24219f659263a84c"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_25a56724ebdd9199",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "SpaceX Taps Bloom Energy for $24 Billion Texas Data Center, Shares Soar - Benzinga",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "Benzinga",
+          "kind": "기사",
+          "note": "SpaceX Taps Bloom Energy for $24 Billion Texas Data Center, Shares Soar - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPeE1jQjI2alBXUVdlTVM1WVhqVXZNZjZHT1NFZ3NjNTlTaFBLWUFLSzJfcDJQRFl5YXJsRklFNnMzb3JERS1iWjdfUjA4V0FwMUF2MGNEelU2VzBtVlRkRTRma08xaWJPUGxWRExMbkZobEFnbTFRcHoxaklENmFtY21PVkc0cm52NTg1OEFWM3hkQVA3UnNxWFIxU0UtZ2pER29GRDlfckI5a2pJckRHWEpMS2R5OV9vUDl0TzlqTGFJRjMtSlVpWUNB?oc=5",
+          "id": "source_25a56724ebdd9199"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_53f021aff34f0da3",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "Vertiv Expands 800-VDC Power Architectures for AI Data Centers - EnergyTech",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "EnergyTech",
+          "kind": "기사",
+          "note": "Vertiv Expands 800-VDC Power Architectures for AI Data Centers - EnergyTech",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPNzA4UmJxUk12TENLWW9XeU4tLS1yTGN5aEFsbFppQktES0pxUWRKbXYtTThtVldUSUhoSHNDUTZFemVTZU9jV056bFJGNVluUldvdVRFNjZ2T0w5LTVCQ1BhV2FWaGY0cWNKN09qYm4wNkZZNVVzRFZ2WHRvMS0yR1BUT210dVVnNEpsS2JvUzdiMGN5Z1loZTIxRVJoSmVudjgyOW56dVZQekg3ZFJYSS1Iako0WExic1pOOU1R?oc=5",
+          "id": "source_53f021aff34f0da3"
+        }
+      ],
+      "stocks": [
+        "VRT"
+      ],
+      "links": []
+    },
+    {
+      "id": "news_7f2c91001ae81abb",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "JPMorgan Chase, Nebius and the Changing Economics of Enterprise AI - Yahoo Finance Singapore",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "Yahoo Finance Singapore",
+          "kind": "기사",
+          "note": "JPMorgan Chase, Nebius and the Changing Economics of Enterprise AI - Yahoo Finance Singapore",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNX05UMXhsV3VKYUVtemtXbXN5TEtNekFISXgwclZ4T01TV05CbVV6RGlCUTM0RTduZ3NMRlp2NVg5QTJkWllBTHoyZEd5UDdaSXRpcDlBQV9Ba1dPMFl3OXZfcE4tRjZuRjU5cTR4S014RWhtS1NJeXhFdUNnb25kVEFNWXVxRHdfMjFyRmtBYkFOdkE?oc=5",
+          "id": "source_7f2c91001ae81abb"
+        }
+      ],
+      "stocks": [
+        "NBIS"
+      ],
+      "links": [
+        {
+          "source": "news_e04e2ee880f3c90d",
+          "target": "news_7f2c91001ae81abb",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNX05UMXhsV3VKYUVtemtXbXN5TEtNekFISXgwclZ4T01TV05CbVV6RGlCUTM0RTduZ3NMRlp2NVg5QTJkWllBTHoyZEd5UDdaSXRpcDlBQV9Ba1dPMFl3OXZfcE4tRjZuRjU5cTR4S014RWhtS1NJeXhFdUNnb25kVEFNWXVxRHdfMjFyRmtBYkFOdkE?oc=5"
+        },
+        {
+          "source": "news_7f2c91001ae81abb",
+          "target": "neocloud",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://www.axios.com/2026/11/24/nvidia-orbit-stocks-ai-bank"
+        }
+      ]
+    },
+    {
+      "id": "news_967e63bb278f8c66",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "CoreWeave seeks $4.3 billion loan tied to Meta contract - Yahoo Finance",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "Yahoo Finance",
+          "kind": "기사",
+          "note": "CoreWeave seeks $4.3 billion loan tied to Meta contract - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOFhmOFZvVmNiWmJnQzZBaW1wV1BhUUNhZTdyd2R0d2xwajlNNXFlMXRFRnA4ZHhNNC04U1d6SEJiSW1sWnZySG5LMUdyS2JLb3FGWGZDRS1vb1ZxdHBTTllxLUtyNHk5MFllOHdYUmlDSjQ2TS05cndGdV9zSVYtQURUTUI1aS00WlUxTG55dkJmZVVueTItLTBUb2dCQVlURy1tQklRSEgwcV9SQkFN?oc=5",
+          "id": "source_967e63bb278f8c66"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_e04e2ee880f3c90d",
+          "target": "news_967e63bb278f8c66",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOFhmOFZvVmNiWmJnQzZBaW1wV1BhUUNhZTdyd2R0d2xwajlNNXFlMXRFRnA4ZHhNNC04U1d6SEJiSW1sWnZySG5LMUdyS2JLb3FGWGZDRS1vb1ZxdHBTTllxLUtyNHk5MFllOHdYUmlDSjQ2TS05cndGdV9zSVYtQURUTUI1aS00WlUxTG55dkJmZVVueTItLTBUb2dCQVlURy1tQklRSEgwcV9SQkFN?oc=5"
+        },
+        {
+          "source": "news_967e63bb278f8c66",
+          "target": "news_507827676d668dbb",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSnlWMkR4dmU4MEZSYUZOUlROa3h5ZTdLSW9zMVB6YmdwQzA2c3lvZGJMeVJfX3RPMklpOHJSNTkwQ1JxeER6bWU5Vmhza2tTRFRlUlhoS2NXSk5JZWI4TFZ1WHowc1Ntbll1Rnc3LXdXdzNkWG5LemRLbEdnSmdzbG93R0VLSjlFRkdaeFRUMlNRZw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_507827676d668dbb",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "CoreWeave shares gain more than 7% after Meta partnership drives new $4.3 billion secured loan - Traders Union",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "Traders Union",
+          "kind": "기사",
+          "note": "CoreWeave shares gain more than 7% after Meta partnership drives new $4.3 billion secured loan - Traders Union",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSnlWMkR4dmU4MEZSYUZOUlROa3h5ZTdLSW9zMVB6YmdwQzA2c3lvZGJMeVJfX3RPMklpOHJSNTkwQ1JxeER6bWU5Vmhza2tTRFRlUlhoS2NXSk5JZWI4TFZ1WHowc1Ntbll1Rnc3LXdXdzNkWG5LemRLbEdnSmdzbG93R0VLSjlFRkdaeFRUMlNRZw?oc=5",
+          "id": "source_507827676d668dbb"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_967e63bb278f8c66",
+          "target": "news_507827676d668dbb",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSnlWMkR4dmU4MEZSYUZOUlROa3h5ZTdLSW9zMVB6YmdwQzA2c3lvZGJMeVJfX3RPMklpOHJSNTkwQ1JxeER6bWU5Vmhza2tTRFRlUlhoS2NXSk5JZWI4TFZ1WHowc1Ntbll1Rnc3LXdXdzNkWG5LemRLbEdnSmdzbG93R0VLSjlFRkdaeFRUMlNRZw?oc=5"
+        },
+        {
+          "source": "news_507827676d668dbb",
+          "target": "neocloud",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://www.axios.com/2026/11/24/nvidia-orbit-stocks-ai-bank"
+        }
+      ]
+    },
+    {
+      "id": "news_8382269802ac29cc",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "젠슨 황, 미 의회 비공개 증언…\"앨리스 황, 스파이라 생각 안 해\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "젠슨 황, 미 의회 비공개 증언…\"앨리스 황, 스파이라 생각 안 해\"",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008872944&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_8382269802ac29cc"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_d3d36b0d78d60c08",
+      "day": "2026-12-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "스페이스X에 AI 데이터센터 전력 공급하나…블룸에너지 18% 급등",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-01",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "스페이스X에 AI 데이터센터 전력 공급하나…블룸에너지 18% 급등",
+          "url": "https://www.hankyung.com/article/202612011073i",
+          "id": "source_d3d36b0d78d60c08"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
     {
       "id": "news_6471ddca0a06f964",
       "day": "2026-11-30",
@@ -933,13 +1361,6 @@
       "stocks": [],
       "links": [
         {
-          "source": "us23",
-          "target": "kr24",
-          "relation": "기사의 설명",
-          "note": "AP는 11월 23일 미국장 급등이 24일 코스피 반등에 이어졌다고 설명했습니다.",
-          "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-feec0e25b9994b1c86b16329cf770192"
-        },
-        {
           "source": "kr24",
           "target": "kr25",
           "relation": "시장 흐름",
@@ -971,10 +1392,17 @@
       ],
       "links": [
         {
-          "source": "us23",
+          "source": "news_507827676d668dbb",
           "target": "neocloud",
-          "relation": "같은 거래일",
-          "note": "11월 23일 미국장 반등 중 Axios는 CoreWeave와 Nebius의 주가 움직임을 별도로 다뤘습니다.",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://www.axios.com/2026/11/24/nvidia-orbit-stocks-ai-bank"
+        },
+        {
+          "source": "news_7f2c91001ae81abb",
+          "target": "neocloud",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
           "url": "https://www.axios.com/2026/11/24/nvidia-orbit-stocks-ai-bank"
         }
       ]
@@ -1008,49 +1436,6 @@
         "APLD"
       ],
       "links": []
-    },
-    {
-      "id": "us23",
-      "day": "2026-11-23",
-      "market": "us",
-      "category": "미국 증시",
-      "title": "11/23 뉴욕증시 반등",
-      "note": "미국 현지 11월 23일 정규장. AP와 Axios는 이 거래일의 미국 AI주 반등을 다뤘습니다.",
-      "sources": [
-        {
-          "day": "2026-11-24",
-          "publisher": "Axios",
-          "kind": "기사",
-          "note": "젠슨 황 복귀 소식 뒤 엔비디아와 AI 관련 기업 주가가 크게 상승했다고 설명했습니다.",
-          "url": "https://www.axios.com/2026/11/24/nvidia-orbit-stocks-ai-bank",
-          "id": "source_622e57cfc55314f0"
-        },
-        {
-          "day": "2026-11-24",
-          "publisher": "AP",
-          "kind": "기사",
-          "note": "11월 24일 아시아 증시가 23일 미국장 급등을 따라 반등했다고 전했습니다.",
-          "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-feec0e25b9994b1c86b16329cf770192",
-          "id": "source_d9e3d3d835351e1a"
-        }
-      ],
-      "stocks": [],
-      "links": [
-        {
-          "source": "us23",
-          "target": "kr24",
-          "relation": "기사의 설명",
-          "note": "AP는 11월 23일 미국장 급등이 24일 코스피 반등에 이어졌다고 설명했습니다.",
-          "url": "https://apnews.com/article/stock-markets-ai-earnings-oil-feec0e25b9994b1c86b16329cf770192"
-        },
-        {
-          "source": "us23",
-          "target": "neocloud",
-          "relation": "같은 거래일",
-          "note": "11월 23일 미국장 반등 중 Axios는 CoreWeave와 Nebius의 주가 움직임을 별도로 다뤘습니다.",
-          "url": "https://www.axios.com/2026/11/24/nvidia-orbit-stocks-ai-bank"
-        }
-      ]
     }
   ],
   "stocks": [
@@ -1065,14 +1450,14 @@
       "source": "https://investors.coreweave.com/overview/default.aspx",
       "category": "네오클라우드",
       "daily": {
-        "2026-11-20": -12.02,
-        "2026-11-23": 22.32,
         "2026-11-24": -11.85,
         "2026-11-25": -0.08,
-        "2026-11-27": 3.71
+        "2026-11-27": 3.71,
+        "2026-11-30": 8.63,
+        "2026-12-01": 6.4
       },
-      "return_pct": -1.69,
-      "close": 44.150001525878906,
+      "return_pct": 5.59,
+      "close": 51.029998779296875,
       "quote_url": "https://finance.yahoo.com/quote/CRWV/history/"
     },
     {
@@ -1087,14 +1472,14 @@
       "source": "https://nebius.com/",
       "category": "네오클라우드",
       "daily": {
-        "2026-11-20": -16.11,
-        "2026-11-23": 20.28,
         "2026-11-24": -10.73,
         "2026-11-25": -2.66,
-        "2026-11-27": 5.26
+        "2026-11-27": 5.26,
+        "2026-11-30": 6.56,
+        "2026-12-01": 8.72
       },
-      "return_pct": -7.7,
-      "close": 89.45999908447266,
+      "return_pct": 5.97,
+      "close": 103.63999938964844,
       "quote_url": "https://finance.yahoo.com/quote/NBIS/history/"
     },
     {
@@ -1108,14 +1493,14 @@
       "source": "https://iren.com/solutions/gpu-cloud/ai-cloud",
       "category": "네오클라우드",
       "daily": {
-        "2026-11-20": -17.97,
-        "2026-11-23": 23.86,
         "2026-11-24": -11.54,
         "2026-11-25": -0.77,
-        "2026-11-27": 5.91
+        "2026-11-27": 5.91,
+        "2026-11-30": 9.4,
+        "2026-12-01": 5.98
       },
-      "return_pct": -5.55,
-      "close": 13.609999656677246,
+      "return_pct": 7.79,
+      "close": 15.779999732971191,
       "quote_url": "https://finance.yahoo.com/quote/IREN/history/"
     },
     {
@@ -1130,14 +1515,14 @@
       "source": "https://ir.applieddigital.com/",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -17.81,
-        "2026-11-23": 20.28,
         "2026-11-24": -11.58,
         "2026-11-25": 0.57,
-        "2026-11-27": 5.7
+        "2026-11-27": 5.7,
+        "2026-11-30": 6.85,
+        "2026-12-01": 10.16
       },
-      "return_pct": -7.08,
-      "close": 12.989999771118164,
+      "return_pct": 10.64,
+      "close": 15.289999961853027,
       "quote_url": "https://finance.yahoo.com/quote/APLD/history/"
     },
     {
@@ -1152,14 +1537,14 @@
       "source": "https://www.digitalrealty.com/",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -6.64,
-        "2026-11-23": 3.05,
         "2026-11-24": -1.25,
         "2026-11-25": 0.67,
-        "2026-11-27": 0.44
+        "2026-11-27": 0.44,
+        "2026-11-30": -1.84,
+        "2026-12-01": 3.57
       },
-      "return_pct": -3.94,
-      "close": 167.16000366210938,
+      "return_pct": 1.51,
+      "close": 169.92999267578125,
       "quote_url": "https://finance.yahoo.com/quote/DLR/history/"
     },
     {
@@ -1173,14 +1558,14 @@
       "source": "https://www.equinix.com/",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -4.89,
-        "2026-11-23": 3.22,
         "2026-11-24": -1.66,
         "2026-11-25": -0.46,
-        "2026-11-27": 0.68
+        "2026-11-27": 0.68,
+        "2026-11-30": -0.16,
+        "2026-12-01": 2.71
       },
-      "return_pct": -3.26,
-      "close": 984.8699951171875,
+      "return_pct": 1.05,
+      "close": 1009.9199829101562,
       "quote_url": "https://finance.yahoo.com/quote/EQIX/history/"
     },
     {
@@ -1194,14 +1579,14 @@
       "source": "https://www.vertiv.com/en-asia/about/news-and-events/news-releases/2026/vertiv-advances-800-vdc-power-architectures-to-support-growing-ai-data-center-demands/",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -10.14,
-        "2026-11-23": 12.1,
         "2026-11-24": -6.72,
         "2026-11-25": -0.26,
-        "2026-11-27": 3.08
+        "2026-11-27": 3.08,
+        "2026-11-30": 5.05,
+        "2026-12-01": 7.94
       },
-      "return_pct": -3.39,
-      "close": 178.7100067138672,
+      "return_pct": 8.75,
+      "close": 202.64999389648438,
       "quote_url": "https://finance.yahoo.com/quote/VRT/history/"
     },
     {
@@ -1215,14 +1600,14 @@
       "source": "https://www.eaton.com/us/en-us/markets/data-centers.html",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -5.82,
-        "2026-11-23": 8.03,
         "2026-11-24": -5.08,
         "2026-11-25": -0.46,
-        "2026-11-27": 2.55
+        "2026-11-27": 2.55,
+        "2026-11-30": 1.39,
+        "2026-12-01": 6.32
       },
-      "return_pct": -1.41,
-      "close": 325.9200134277344,
+      "return_pct": 4.47,
+      "close": 351.3599853515625,
       "quote_url": "https://finance.yahoo.com/quote/ETN/history/"
     },
     {
@@ -1237,14 +1622,14 @@
       "source": "https://www.gevernova.com/",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -7.53,
-        "2026-11-23": 8.2,
         "2026-11-24": -4.77,
         "2026-11-25": -0.78,
-        "2026-11-27": 2.84
+        "2026-11-27": 2.84,
+        "2026-11-30": 5.57,
+        "2026-12-01": 3.41
       },
-      "return_pct": -2.77,
-      "close": 735.3099975585938,
+      "return_pct": 6.08,
+      "close": 802.719970703125,
       "quote_url": "https://finance.yahoo.com/quote/GEV/history/"
     },
     {
@@ -1259,14 +1644,14 @@
       "source": "https://www.arista.com/company/news/press-release/24818-pr-20261007",
       "category": "데이터센터",
       "daily": {
-        "2026-11-20": -11.59,
-        "2026-11-23": 6.38,
         "2026-11-24": -5.47,
         "2026-11-25": -2.71,
-        "2026-11-27": 6.55
+        "2026-11-27": 6.55,
+        "2026-11-30": 4.24,
+        "2026-12-01": 7.46
       },
-      "return_pct": -7.84,
-      "close": 174.72999572753906,
+      "return_pct": 9.76,
+      "close": 195.7100067138672,
       "quote_url": "https://finance.yahoo.com/quote/ANET/history/"
     },
     {
@@ -1338,9 +1723,10 @@
   "archive_days": [
     "2026-11-28",
     "2026-11-29",
-    "2026-11-30"
+    "2026-11-30",
+    "2026-12-01"
   ],
-  "source_count": 53,
-  "edge_count": 88,
-  "comparison_links": 9
+  "source_count": 70,
+  "edge_count": 123,
+  "comparison_links": 13
 }

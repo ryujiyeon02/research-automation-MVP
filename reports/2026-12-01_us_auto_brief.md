@@ -1,0 +1,226 @@
+# 2026-12-01 미국 장 마감 — 자동 브리핑
+
+- 정보 마감: **2026-12-02 07:00 KST**
+- 실제 수집·생성: 2026-12-02 09:58 KST
+- 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
+- 한국어는 원문 문장을 선택해 그대로 표시합니다. 영어 번역은 숫자·부호·비교기간 검사와 로컬 모델 재검토를 거칩니다. 보도의 사실성이나 인과관계를 입증한 것은 아닙니다.
+
+## 미국 시장 한눈에 보기
+
+- **세션 등락률 (2026-12-01)** 나스닥 종합 +1.31%, 다우존스 +0.22%, 필라델피아 반도체 +4.71%
+- **연방기금 목표금리 상단** 4.00% (2026-12-01, 2026-11-30 대비 +0bp). [FRED](https://fred.stlouisfed.org/series/DFEDTARU)
+- **미국 2년물** 4.74% (2026-11-30, 2026-11-27 대비 +5bp). [FRED](https://fred.stlouisfed.org/series/DGS2)
+- **미국 3년물** 4.74% (2026-11-30, 2026-11-27 대비 +2bp). [FRED](https://fred.stlouisfed.org/series/DGS3)
+- **미국 10년물** 4.93% (2026-11-30, 2026-11-27 대비 -1bp). [FRED](https://fred.stlouisfed.org/series/DGS10)
+- **미국 30년물** 5.31% (2026-11-30, 2026-11-27 대비 -2bp). [FRED](https://fred.stlouisfed.org/series/DGS30)
+- **10년물 − 3년물** +19bp (2026-11-30 동일 관측일).
+
+### 지표 해설
+
+금융 어댑터가 시장 지표와 함께 읽을 설명을 골랐습니다.
+
+- **기준금리와 장기금리** 연준은 연방기금금리의 목표 범위를 정합니다. 장기금리에는 향후 통화정책과 경제에 대한 시장 기대가 반영되므로 두 금리는 같은 방향이나 폭으로 움직일 필요가 없습니다. [출처](https://www.federalreserve.gov/monetarypolicy/monetary-policy-what-are-its-goals-how-does-it-work.htm)
+- **3년물과 10년물의 차이** 두 금리의 차이는 같은 날 만기별로 시장에서 형성된 금리 수준을 비교한 값입니다. 어느 쪽 금리가 움직였는지는 각각의 직전 관측치와 대조해야 알 수 있습니다. [출처](https://fred.stlouisfed.org/graph/?id=DGS10,DGS3)
+
+## 시장 데이터
+
+수치는 Python으로 정리했습니다. 보조 제공자의 현재 역사 데이터이며 수정 전 자료·당시 이용 가능 시각을 보증하지 않습니다.
+
+| 지표 | 관측일 | 값 | 직전 관측 대비 | 출처 |
+|---|---|---:|---:|---|
+| S&P 500 | — | 수집 실패 | — | Yahoo Finance |
+| 나스닥 종합 | 2026-12-01 | 24,800.05 points | +1.31% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EIXIC/history/) |
+| 다우존스 | 2026-12-01 | 50,935.33 points | +0.22% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EDJI/history/) |
+| 필라델피아 반도체 | 2026-12-01 | 9,883.19 points | +4.71% | [Yahoo Finance](https://finance.yahoo.com/quote/%5ESOX/history/) |
+| 달러인덱스 | 2026-11-30 | 104.39 points | +0.37% | [Yahoo Finance](https://finance.yahoo.com/quote/DX-Y.NYB/history/) |
+| 원/달러 | 2026-11-30 | 1,331.47 KRW/USD | -0.90% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
+| 미국 10년물 | 2026-11-30 | 4.93 % | -1bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS10) |
+| 미국 3년물 | 2026-11-30 | 4.74 % | +2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS3) |
+| 미국 2년물 | 2026-11-30 | 4.74 % | +5bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS2) |
+| 미국 30년물 | 2026-11-30 | 5.31 % | -2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS30) |
+| 연방기금 목표금리 상단 | 2026-12-01 | 4.00 % | +0bp (2026-11-30) | [FRED](https://fred.stlouisfed.org/series/DFEDTARU) |
+
+원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.
+미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.
+
+- 미국 10년물 공식 페이지 갱신: 2026-12-02 06:16 KST
+- 미국 3년물 공식 페이지 갱신: 2026-12-02 06:16 KST
+- 미국 2년물 공식 페이지 갱신: 2026-12-02 06:16 KST
+- 미국 30년물 공식 페이지 갱신: 2026-12-02 06:16 KST
+- 연방기금 목표금리 상단 공식 페이지 갱신: 2026-12-01 22:01 KST
+## 뉴스
+
+### 1. [은행 건전성 — Terre Haute Tribune-Star](https://news.google.com/rss/articles/CBMi_gFBVV95cUxPVG5seHR4SE9Od19lem1HeGNZeG93bTN2aFV3MzkyVm9xa1NQeEdiNkRHSDZod0REVUJFZ0ZSS0hCUTgyOXJrc0U1T2xmM0QyQXVmdHhjdkVTTTZHR0t5LUszSUtGV0p1M2VRMDJXR3N2OEh4YmI1cmFSRWlJLWlGUW93MUNyYlJLekNkdGVlMWsxUFgtMzZ3RHozSTcwcEN3S3R4NmJiZ0Utd2FqYUY2alZ6N3ZLTXdEZUpCWHJhaGo0cW5WaEN2blJLUG5JeDktOHRmZTEwZFdwSGhkbDl3a2EzaE83dW82b3N2TGIxbk5QbUlQM1BteUhCUGJyZw?oc=5)
+
+Terre Haute Tribune-Star · 게시 12-02 02:30 KST · 제목만 확보
+
+**한국어 번역 초안(자동 검토 통과):** 이브닝의 유나이티드 필리티 은행이 2024년 이후 최대의 미국 은행 위기로 압수됨 - 테레 헤이트 트리비스트어
+
+> Evansville's United Fidelity Bank seized in biggest U.S. bank failure since 2024 - Terre Haute Tribune-Star
+
+### 2. [소비·유통 — www.cnbc.com](https://www.cnbc.com/2026/12/01/black-friday-cyber-monday-spending.html)
+
+www.cnbc.com · 게시 12-02 01:04 KST · 기사 본문 수집·문장 발췌
+
+본문 수정: 12-02 03:16 KST
+
+**한국어 번역 초안(자동 검토 통과):** 블랙프라이데이와 사이버머니데이 소비가 인플레이션에도 불구하고 계속 강세를 보임
+
+> Black Friday and Cyber Monday spending stays strong despite inflation
+
+### 3. [미 의회·규제 — news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008872944&plink=RSSLINK&cooper=RSSREADER)
+
+news.sbs.co.kr · 게시 12-01 23:58 KST · 기사 본문 수집·문장 발췌
+
+본문 수정: 12-01 23:58 KST
+
+**원문에서 선택한 문장:** 황 CEO는 증언에 앞서 공개한 모두발언문에서 싱가포르 업체 메가스피드 임원 출신인 앨리스 황과 교류할 당시 그가 중국 정보기관의 스파이라고 생각하지 않았다고 밝혔습니다.
+
+### 4. [지수 마감 — WSJ](https://news.google.com/rss/articles/CBMijAFBVV95cUxOZXZIS3BYYkNMOENvVkJxTEJhdU9UckptVUxXdU1vdHBQOVFYTjk0Vk9mMXRGMXFpR3NfMVZxZlU4MDRaMGt5Tk5EbEpDRzJhcE9KYV9yNXp3VlI0UUV3MjdQYUNRYUIyallmQ1c0bjZuR0NnY2VILXd3ZDJxVTlLWFBMMjdDeFU2ckJKSQ?oc=5)
+
+WSJ · 게시 12-02 06:20 KST · 제목만 확보
+
+**한국어 번역 초안(자동 검토 통과):** 미국 주식, 지속적인 AI 강세에 상승 - 월스트리트 저널
+
+> U.S. Stocks Rise on Continued AI Strength - WSJ
+
+## 앞으로의 경제 발표 일정
+
+향후 14일 미국·한국 일정입니다. 모두 한국 시간(KST)이며 발표된 실제 수치는 이 표에 사용하지 않습니다.
+Investing.com 일정과 BEA 공식 일정을 함께 확인합니다. 별점 2~3 일정 및 BEA를 우선 표시합니다.
+현재 조회한 일정이므로 과거 정보 마감 당시의 예정일과 일치한다고 보증할 수 없습니다.
+
+| 예정 시각(KST) | 국가 | 발표 | 출처 |
+|---|---|---|---|
+| 12-02 08:00 | 한국 | 한국 소비자물가지수 (YoY)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/south-korean-cpi-467) |
+| 12-02 08:00 | 한국 | 한국 소비자물가지수 (MoM)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/south-korean-cpi-744) |
+| 12-02 22:15 | 미국 | ADP 비농업부문 고용 변화  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/adp-nonfarm-employment-change-1) |
+| 12-02 22:30 | 미국 | GDP by County and Personal Income by County, 2025 | [BEA 공식 일정](https://www.bea.gov/news/schedule) |
+| 12-03 00:30 | 미국 | 원유재고 | [Investing.com](https://kr.investing.com/economic-calendar/eia-crude-oil-inventories-75) |
+| 12-03 00:30 | 미국 | 쿠싱 원유 재고 | [Investing.com](https://kr.investing.com/economic-calendar/eia-weekly-cushing-oil-inventories-1657) |
+| 12-03 22:30 | 미국 | 신규 실업수당청구건수 | [Investing.com](https://kr.investing.com/economic-calendar/initial-jobless-claims-294) |
+| 12-03 22:30 | 미국 | 연속 실업수당청구건수 | [Investing.com](https://kr.investing.com/economic-calendar/continuing-jobless-claims-522) |
+| 12-03 23:45 | 미국 | 서비스 구매관리자지수  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/services-pmi-1062) |
+| 12-03 23:45 | 미국 | 마킷 종합 구매관리자지수  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/s-p-global-composite-pmi-1492) |
+| 12-04 00:00 | 미국 | ISM 비제조업구매자지수  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/ism-non-manufacturing-pmi-176) |
+| 12-04 00:00 | 미국 | 공장수주 (MoM)  (10월) | [Investing.com](https://kr.investing.com/economic-calendar/factory-orders-100) |
+| 12-04 00:00 | 미국 | ISM 비제조업고용지수  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/ism-non-manufacturing-employment-1048) |
+| 12-04 00:00 | 미국 | ISM 비제조업물가지수  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/ism-non-manufacturing-prices-1049) |
+| 12-04 22:30 | 미국 | 미국 평균 시간당 임금 (MoM)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/average-hourly-earnings-8) |
+| 12-04 22:30 | 미국 | 비농업고용지수  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/nonfarm-payrolls-227) |
+| 12-04 22:30 | 미국 | 실업률  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/unemployment-rate-300) |
+| 12-08 22:30 | 미국 | U.S. International Trade in Goods and Services, October 2026 | [BEA 공식 일정](https://www.bea.gov/news/schedule) |
+| 12-09 08:00 | 한국 | 한국 GDP (QoQ)  (3분기) | [Investing.com](https://kr.investing.com/economic-calendar/south-korean-gdp-471) |
+| 12-09 08:00 | 한국 | 한국 GDP (YoY)  (3분기) | [Investing.com](https://kr.investing.com/economic-calendar/south-korean-gdp-745) |
+| 12-10 00:00 | 미국 | 기존주택판매  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/existing-home-sales-99) |
+| 12-10 04:00 | 미국 | 연방공개시장위원회 성명서 | [Investing.com](https://kr.investing.com/economic-calendar/fomc-statement-398) |
+| 12-10 04:00 | 미국 | 금리결정 | [Investing.com](https://kr.investing.com/economic-calendar/interest-rate-decision-168) |
+| 12-10 04:30 | 미국 | FOMC 기자 회견 | [Investing.com](https://kr.investing.com/economic-calendar/fomc-press-conference-1692) |
+| 12-10 22:30 | 미국 | 근원 소비자물가지수 (MoM)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/core-cpi-56) |
+| 12-10 22:30 | 미국 | 소비자물가지수 (MoM)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/cpi-69) |
+| 12-10 22:30 | 미국 | 소비자물가지수 (YoY)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/cpi-733) |
+| 12-10 22:30 | 미국 | 신규 실업수당청구건수 | [Investing.com](https://kr.investing.com/economic-calendar/initial-jobless-claims-294) |
+| 12-10 22:30 | 미국 | Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025 | [BEA 공식 일정](https://www.bea.gov/news/schedule) |
+| 12-15 22:30 | 미국 | 생산자물가지수 (MoM)  (11월) | [Investing.com](https://kr.investing.com/economic-calendar/ppi-238) |
+
+총 140건 확보 · 시간대 교차검사 True · 실패 출처 0개 · 수집 제한 도달 False.
+일정은 변경될 수 있으며 공식기관 전체 일정을 모두 수집한 것은 아닙니다.
+
+일정 조회 시각: 2026-12-02 07:34 KST. 표에는 최대 30건을 표시하고 전체 응답은 별도로 보존합니다.
+
+### 기업 실적 발표 예정 (Upcoming Earnings)
+
+Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시간(ET) 기준입니다. 하루 최대 2개 종목을 시가총액 순으로 표시합니다. EPS는 발표 전 시장 예상치입니다.
+
+| 예정일(ET) | 종목 | 발표 구분(ET) | 예상 EPS | 출처 |
+|---|---|---|---:|---|
+| 2026-12-04 | KT Corporation (KT) | 미정 | — | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-04 | KNOT Offshore Partners LP (KNOP) | 장 시작 전 | $0.06 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-07 | Toll Brothers, Inc. (TOL) | 장 마감 후 | $4.88 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-07 | Oil-Dri Corporation Of America (ODC) | 장 마감 후 | — | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-08 | Synopsys, Inc. (SNPS) | 장 마감 후 | $3.09 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-08 | AutoZone, Inc. (AZO) | 장 시작 전 | $36.04 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-09 | Broadcom Inc. (AVGO) | 장 마감 후 | $3.45 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-09 | Adobe Inc. (ADBE) | 장 마감 후 | $5.11 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-10 | Costco Wholesale Corporation (COST) | 장 마감 후 | $4.89 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-10 | Ciena Corporation (CIEN) | 장 시작 전 | $1.77 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-11 | Johnson Outdoors Inc. (JOUT) | 장 시작 전 | ($0.74) | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-11 | Mesabi Trust (MSB) | 미정 | — | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-14 | Oracle Corporation (ORCL) | 장 마감 후 | $1.56 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-14 | Abivax SA (ABVX) | 장 마감 후 | ($1.27) | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-15 | Lennar Corporation (LEN) | 미정 | $1.44 | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+| 2026-12-15 | Lennar Corporation (LEN.B) | 미정 | — | [Nasdaq](https://www.nasdaq.com/market-activity/earnings) |
+
+일정 128건 확보 · 표에 16건 표시.
+일부 자료만 수집했습니다. 실패 3건 · 수집 제한 도달 False.
+
+일정 조회 시각 2026-12-02 07:34 KST. 당일 일정은 이미 발표됐을 수 있습니다.
+
+## 그밖의 주요 이슈 탐색
+
+시간창 안의 RSS 제목을 주제별로 최대 2건씩 표시합니다. 제목 분류이며 본문 검증·인과 판단은 아닙니다.
+
+**중앙은행·물가·고용**
+- 12-02 06:52 [Americans Hold a Record 48% of Their Financial Assets in Stocks, Fed Data Show. A 68-Year-Old Who Split $500,000 60/40 in 2016 and Never Rebalanced Is at 83% - 24/7 Wall St.](https://news.google.com/rss/articles/CBMioAJBVV95cUxPeUNHV2lhX1ZGb3hLd0xyNEZ2NkFsLXRLNFhEcmxYeEJWZXVXSHJESnRDYUxDTHhENHJncG5zZHlqM0p6S0VvN0hwekFIQ1NEQmo5ZGIwaFJNTzdEYXd2ZjE2TG9mbndIYTgyM3RqTEs0UVA0Y0xRcjRleVdJOVJLSE4tV0gzZFVqajdQVm5BenlyY2l5OVpfbzNKeWYxdGEzMi1lRHN0dExvcVdMTFFlZk9IVmZUcUlRWWl6VE95UkQ4XzZSNU81dHZjOTZHMTNjQzlwbnV1RENnWTRlNVpxcTRKODRIRzJJX0RIRmwwQ29sZTFYdlU3Ym9VbG5xazQ0QXBFV01pdzJNV2RDcm1HQnlYZkI3enR0VEdjM3ZzMUE?oc=5) (24/7 Wall St.)
+- 12-02 06:47 [RBA’s Bullock Says Biggest Worry is People Believing Inflation Here to Stay - Bloomberg.com](https://news.google.com/rss/articles/CBMixwFBVV95cUxQM0FzWkxhUXA1QzZEWVJLT0UyNEdENU1Tb01SM1UyNzNKWGpvak92TnpPNGZjcGRuQlVPdW5kZ1NYUGJDM2NqWnFDVjdMTXBJSTZMZGlTZHlvWTFMYVYxamhBaFJra1NaN2JtWkpDMWVneHh1T25GbmtrOHluR2RUbW9mWnRaZUs2RGk0UjhIV082eHVVNXZ4X1JDU1c5VzN6WW1RMlJQSXFKbERvWEJRbThqVU5qcl9ad2tReC1RWWdpM1l1NTVr?oc=5) (Bloomberg.com)
+
+**정책·관세**
+- 12-02 06:44 [Vance Defends Tariffs, Links American Industrial Revival to Upward Mobility - Coalition For A Prosperous America](https://news.google.com/rss/articles/CBMiqAFBVV95cUxNejBGVWdsc1FaWG5neGRfeEpBTVRxN0U3a2t2SDE2VjNOLTIxcjNyNkdRV1lxOGtFR205WGVUX2VkYXc0azlYbWlaVFVKOUZ4NVlsWjhnSjk0eWxkNm03RkstVU5QUFUxME1VR25jQk1KRkhRZzUyTklCOHo3d29raTR5WksteE9KcmlKcWpIclVOZ0U4SDBwTDhGWGc2SlZSVVppUS1XVEc?oc=5) (Coalition For A Prosperous America)
+- 12-02 06:09 [US Dairy Output Rises as Industry Warns Against New Tariffs - www.czapp.com](https://news.google.com/rss/articles/CBMioAFBVV95cUxNTXR0LXlIT0pPeTdTZ1FSWUxldWpaeW82TWViQjhvZ1ZVa25WZ3B6SkdMZjZLcGd0Z25QVXpIZFdvVWxhUkR5S01PWUdiLUVVOVBaRXhxQ1gzWHhmaTBYazlSdmZBTW5sOFFFMVVlX0JNS1RaUk1EMnhfcUVPanVmN21mZ3pCTzB6TlBfUW1wZ1Z0ZEIxZHNDQ2gzbEtsUjVH?oc=5) (www.czapp.com)
+
+**주요 기업 실적·AI**
+- 12-02 06:58 [ONE Gas expects earnings growth and more system investments in 2027 - Oklahoma Energy Today](https://news.google.com/rss/articles/CBMipAFBVV95cUxQUUNWVGd4SGs2dTZlTGVVaTFnVjF0WEx5eXpYQWpEY01qVGFkbDJ4eHhBMmpZNnR6MnBvTEczb1VWWFpsQmFOWDJRemlIQVYyQW9ybGdfdmc0X3kxNVE0UTBtX1JaSUx3a3VkYUlETF9DVHBKU1QtVzhyOWRfVXdRX2F6dHI0Xzk2ZUxKbWZsa01ma3JtRnNPMTJLWXkycUFtMmJuUQ?oc=5) (Oklahoma Energy Today)
+- 12-02 06:55 [It's a new era for Nvidia as Jensen Huang testifies during the chipmaker's splashy conference](https://www.cnbc.com/investingclub/2026/12/01/its-a-new-era-for-nvidia-as-jensen-huang-testifies-during-the-chipmakers-splashy-conference.html) (www.cnbc.com)
+
+**반도체**
+- 12-02 06:55 [It's a new era for Nvidia as Jensen Huang testifies during the chipmaker's splashy conference](https://www.cnbc.com/investingclub/2026/12/01/its-a-new-era-for-nvidia-as-jensen-huang-testifies-during-the-chipmakers-splashy-conference.html) (www.cnbc.com)
+- 12-02 06:28 [Stocks Climb Buoyed By AI Trade as Nvidia Gains on Report of Trump Admin Considering a Stake in the Company - Yahoo Finance](https://news.google.com/rss/articles/CBMimAFBVV95cUxQMTFQbWhEUWJrbHJJTGZrRWZhY1k4d0M5ZlpKcnVsRGJWaVg5UEJ1Q2kxeGlqekI2b1c3eW1PbldfV092TVJNdEhUclRXMUlxdEpNaDg2R19DdHMzUVA2bTlwS1JONVAwUWxjSG1MVU10X0p6bEFxQWVOOElTQ3VXX1JqOVhmOGtQekQzSjVGNmRpLURXY0dJYQ?oc=5) (Yahoo Finance)
+
+**바이오**
+- 12-01 14:52 [임상시험도 안 했는데 기업가치 500억달러…AI 신약 거품론](https://www.hankyung.com/article/202612011933i) (www.hankyung.com)
+
+**로봇**
+- 해당 키워드로 확보한 기사가 없습니다.
+
+**화장품**
+- 12-01 11:04 ['K뷰티 랠리' 소외됐던 LG생활건강…내년 실적 개선 기대](https://www.hankyung.com/article/202612011321i) (www.hankyung.com)
+
+**이차전지**
+- 해당 키워드로 확보한 기사가 없습니다.
+
+**지정학·원자재**
+- 12-02 06:45 [Asia Seaborne Crude Oil Imports Hit Record High, but Fuel Remains Tight: Russell - EnergyNow.com](https://news.google.com/rss/articles/CBMirgFBVV95cUxPdkpMVHhMMXk4cjVSTVZMbFRZQjZqdHJwX2d1aXFWbjZHcDlSLVJuMFdQeDlXNTdVTEdwMEFBdXlBZGllNU1ZMGt2UDFuVzMzanJYbUpIX1Vtc1hfVW9Bc0FQWExPVVhucnpjZTdBOGVjNXQ2UGtqa1VFVE1JdkkyQ0FKU0V1THF5dGhmaXpDSnNhUUl3V0JZMnA4UVROS3JCQXd6TlVZNWRaUE5JNVE?oc=5) (EnergyNow.com)
+- 12-02 06:24 [Tuberville taps former Shell Oil president to lead ALDOT - WSFA](https://news.google.com/rss/articles/CBMijwFBVV95cUxPU2FnTndhQ3JGeXE3ZkVReXhNMWFBeXBrekVxSWFnU0hybUJrVXJZeHZ5d2JNMHUzU1dNY0dCUDRGdEthWE5pWVFYU2hzYWtjVUtqYTRHYXYxdzBEQl9qMUJaTlc0OG5NRmduNWVZeDQwd0tyd0NrVEtpODc2ZnVaajktVDVua0JqVjdha0loQQ?oc=5) (WSFA)
+
+**금융 불안**
+- 12-02 00:05 [Google has an AI problem Wall Street can't ignore: Rising credit risk and falling profit estimates - Yahoo Finance](https://news.google.com/rss/articles/CBMi8gFBVV95cUxQdEJ2WnVJSmFzbDZZN3hpcl9uY3dGamgyVFBqYlJaRGZybFFnTmdjZ2VTQmVqYmdKRWtFVm12TUNwQl9KNUVrQ0xyaE1tb1d0T1lsZWFQa2pYZnZMVEM3Wjh1eFVOMExfUmgtaXF6SGs0VDNRZjlFVnBpWTVFXzl6MEVXbkxMZms4QlFmVC1PdTM2NmNnUGp0djJRM0N6Qk9PWXNHb19yOHk0RksxY1RBSjNWaFphMThxZHBQNjhTNEd1VkEtc3RpVGJoM1dkUENaR0JadGJMTkhDMTJMR3BvOUF1TjhEVEZ1TDlLN0JHWkNXZw?oc=5) (Yahoo Finance)
+- 12-01 22:32 [Bidding for commercial real estate weakens, despite ample credit. Here's why](https://www.cnbc.com/2026/12/01/bidding-for-commercial-real-estate-weakens-despite-ample-credit.html) (www.cnbc.com)
+
+**소비·유통**
+- 12-02 06:36 [Pizza Stocks Are Getting Crushed. Black Friday Weekend Spending Was Weak, Too. - Barron's](https://news.google.com/rss/articles/CBMioAFBVV95cUxQdjNack9oYXR5TDAwWm40YmdNTmgwWU8wTktVYW5yLVpaRnRnd3dKOGZvMlpaY1V5eWp0Nmo1SGlkQXNfMURBWGFjcnJFN3Z4ZmZIUkZhaUJTLUlRN0I5T0l0OEd1RDhaaGZCajNSS0N1aGtkckFDVHV3OHVqS2lCNlNnMTFyM1lVYVdyRWpDTFhBbjQ2ekNudnBUVDVVaDJU?oc=5) (Barron's)
+
+**미 의회·규제**
+- 12-02 00:35 [[포토] 美 하원 청문회 출석한 젠슨 황](https://www.hankyung.com/article/2026120130531) (www.hankyung.com)
+
+**지수 마감**
+- 12-02 06:47 [Marvell’s stock falls as pending Lumentum deal clouds over upbeat earnings - MarketWatch](https://news.google.com/rss/articles/CBMitwFBVV95cUxOUUJrU1dfQ25femZiZWlfUGZYaklmRVFwVmEtLThNa1VFQi1lWXVJZXI1N20xQXQtZWw2NFA4RG1XV1dLYmpsQ1U4eENFVzlqSG5fUlZ4NzV5VENfb2tuczlXRHVmQ1dOdHNfOEJIU0RVMFgtd0xFZ2w2UnZ6SUxVYWtMWGVrMTJ5UGUzRUZfWVY4a2FJZEV1ZnczMzluTmJsQnJlblRaYk1DUnllNUU0SmZTS195RHc?oc=5) (MarketWatch)
+
+**미국 국채금리**
+- 12-02 05:54 [Bitcoin Price Holds Near $60,500 as Treasury Yields Top 5% - Bitcoin Magazine](https://news.google.com/rss/articles/CBMie0FVX3lxTE5TYmp0N21LMUZWWU9selk3bGo4MHR4MTNaZ3NlVDNoMDVWRnF1UEtxZVpOYmdjQl9mNmw0R0o4VmpuZ3BIWHNQV0VoLVZIblBoN0EtQ1p0V3NrRnlsTzB4TmRvTFJ2LVNHcWZnTXVXb1lQRDZXaVlHYTMxYw?oc=5) (Bitcoin Magazine)
+
+**은행 건전성**
+- 12-02 05:51 [Paraguay Bank Failure - Washington Times](https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZUNKZFp2TV9fTFZYSUxuY3hUUDAtYVVJaHlieFFYMUNJZl9wQVpIMzhrNTNlU2JsaFdfTnBrckJDUTNKbUh3TDNzNExhR3JiMEdMX3ZjNWtqNERaQlNlYnU3a2dLd1BjZ3pXZ3NqRTV5a0V5V1dqRnhWd2dNR0hkX3FvSGlJNTJhSllR?oc=5) (Washington Times)
+
+- 변동 점검: [필라델피아 반도체](https://finance.yahoo.com/quote/%5ESOX/history/) 2026-12-01 +4.71% (초기 알림 기준 ±2%). 원인 설명을 자동으로 붙이지 않았습니다.
+
+## 수집 범위와 누락
+
+- 24시간 창 안의 중복 제거 기사: 320개. 키워드로 선택한 기사: 4개.
+- 시간창 밖에서 제외한 RSS 항목: 125개. 수집 실패 피드: 2개.
+- 원문 문장 표시: 1개. 자동 번역 검토 통과: 3개. 번역 보류: 0개. 선택·번역 검사 제외 기록: 0개.
+- 선택 기사 중 본문 확보: 2개.
+- RSS는 최신 일부 기사만 제공합니다. Google News 검색 결과도 전체 기사를 보장하지 않습니다.
+- 제목만 확보한 기사는 제목으로 표시합니다. 지금 다시 조회한 기사는 당시 마감 시각 뒤에 수정됐거나, 검색 서비스가 마감 뒤에야 목록에 반영했을 수 있습니다.
+- 추가 자료는 위 항목별 수집 상태와 시간 확인 여부를 따릅니다.
+
+실패 피드: https://news.google.com/rss/search, https://news.google.com/rss/search

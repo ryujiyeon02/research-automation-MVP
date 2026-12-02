@@ -16,11 +16,11 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 브리핑은 공개 기사 본문을 최대 8건 조회합니다. 제목만 확보한 언론사 기사는 탐색 후보에 두고, 같은 사건의 확인된 출처는 한 항목에 묶습니다. 정기 배당은 전년·전기·예상 대비 20% 이상 차이, 첫 배당 또는 새 주주환원 정책이 자료에 있을 때 주요 뉴스 후보로 둡니다. 후보별 선정 이유는 실행 폴더의 `news/selection.json`에 기록합니다.
 
-상단 ‘한눈에 보기’는 지수 종가와 주요 지표 수치를 모아 보여줍니다. ‘주요 이슈’는 본문에서 확인할 수 있는 새 조치와 규모, 대상, 비교 기준을 두세 문장으로 정리합니다. 로컬 Qwen이 문장마다 근거 번호를 붙이고, Python의 숫자·한정 표현 검사 뒤 별도 모델 호출에서 원문 의미를 다시 확인합니다. 근거가 서로 다른 두 문장을 통과시킨 이슈에 요약을 붙입니다.
+상단 ‘한눈에 보기’는 지수 종가와 주요 지표 수치를 모아 보여줍니다. ‘주요 이슈’는 본문에서 확인할 수 있는 새 조치와 규모, 대상, 비교 기준을 두세 문장으로 정리합니다. 로컬 Qwen이 문장마다 근거 번호를 붙이고, Python의 숫자·한정 표현 검사 뒤 별도 모델 호출에서 원문 의미를 다시 확인합니다. 요약이 충분히 검증되지 않으면 한국어 원문을 인용 한도 안에서 보완합니다.
 
 Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief fetches up to eight public article bodies and records selection decisions in `news/selection.json`. Routine dividend items without evidence of a material change stay out of the lead news.
 
-The report opens with a compact market and release snapshot, followed by two to three source-checked sentences per lead issue. Each sentence has its own source passage and undergoes both a numeric/qualifier check and a second local model call for semantic review. Issues with fewer than two supported facts appear as source links.
+The report opens with a compact market and release snapshot, followed by two to three source-checked sentences per lead issue. Paraphrases pass numeric and qualifier checks and a second local model call for semantic review. Bounded Korean source quotations can supplement the summary. Issues with fewer than two supported facts appear as source links.
 
 ## 추가 항목 / Additional sections
 

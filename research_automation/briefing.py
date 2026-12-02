@@ -527,6 +527,8 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
         write_json(directory / "summaries.json", result)
         return result
     previous_adapters = None
+    preferred: dict[str, list[int]] = {}
+    confirmed: dict[str, list[dict]] = {}
     try:
         previous_adapters = client.use_base_model()
         draft = client.generate_json(
@@ -551,6 +553,8 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                 evidence = excerpts.get(row.source_id, {}).get(fact.evidence_id)
                 key = f"{row.source_id}:{fact.evidence_id}"
                 statement = fact.text_ko.strip()
+                if evidence and fact.evidence_id not in preferred.setdefault(row.source_id, []):
+                    preferred[row.source_id].append(fact.evidence_id)
                 if (not evidence or key in to_review or fact.evidence_id in seen_ids or statement in seen_text
                         or not numbers(statement) <= numbers(evidence)):
                     result["rejected"].append({"id": key, "reason": "unmatched_or_duplicate_evidence"})
@@ -564,8 +568,8 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                 if (re.search(r"\b이는\b|\b즉\b|보여주|의미한다|시사한다|때문에|(?:으?로)\s*인해|자극했|나타낸다", statement)
                         or "\n" in statement
                         or dropped_estimate or rounded_comparison
-                        or ("구성된다" in statement and "구성된다" in evidence
-                            and numbers(statement) < numbers(evidence))
+                        or ("으로 구성된다" in evidence and re.search(
+                            r"(?:은|는|이|가)\s+\d[^,.]{1,22}(?:으로|로)\s*구성되", statement))
                         or (re.search(estimated, evidence) and not re.search(estimated, statement))):
                     result["rejected"].append({"id": key, "reason": "unsupported_framing_or_qualifier"})
                     continue
@@ -585,24 +589,42 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                 IssueReviews, "issue_review", "issue-review-v2", max_output_tokens=900,
             )
             result["review_audit_path"] = str(client.last_audit_path)
-            confirmed: dict[str, list[dict]] = {}
             for key, fact in to_review.items():
                 matches = [v for v in review.parsed.items if v.source_id == key]
                 if len(matches) == 1 and matches[0].verdict == "supported":
+                    if fact["text_ko"] == fact["evidence_text"]:
+                        continue  # Exact copies use the quotation budget below.
                     confirmed.setdefault(fact["source_id"], []).append(fact)
                 else:
                     result["rejected"].append({"id": key, "reason": "paraphrase_not_supported"})
-            for source_id, facts in confirmed.items():
-                if len(facts) >= 2:
-                    result["accepted"].append({"source_id": source_id, "facts": facts,
-                                               "summary_ko": " ".join(fact["text_ko"] for fact in facts),
-                                               "rendering_mode": "reviewed_issue_paragraph"})
         result["status"] = "draft_generated"
     except (httpx.HTTPError, ValueError, RuntimeError, OSError) as exc:
         result.update(status="model_failed", error_type=type(exc).__name__)
     finally:
         if previous_adapters is not None:
             client.restore_adapters(previous_adapters)
+    for source_id, sentence_ids in preferred.items():
+        facts = confirmed.get(source_id, [])
+        if len(facts) < 2:
+            # Keep only bounded Korean quotations if rewrite or review failed.
+            ranked = list(dict.fromkeys([*sentence_ids, *excerpts[source_id]]))
+            for sentence_id in ranked:
+                evidence = excerpts[source_id][sentence_id]
+                if (sentence_id == 0 or len(re.findall(r"[가-힣]", evidence)) < 8
+                        or any(f["sentence_id"] == sentence_id or f["evidence_text"] == evidence for f in facts)):
+                    continue
+                used = sum(len(f["evidence_text"].split()) for f in facts if f.get("mode") == "quote")
+                if used + len(evidence.split()) > QUOTE_WORD_LIMIT:
+                    continue
+                facts.append({"evidence_text": evidence, "sentence_id": sentence_id,
+                              "text_ko": f"“{evidence}”", "mode": "quote"})
+                if len(facts) == 2:
+                    break
+        if len(facts) >= 2:
+            facts.sort(key=lambda fact: fact["sentence_id"])
+            result["accepted"].append({"source_id": source_id, "facts": facts,
+                                       "summary_ko": " ".join(fact["text_ko"] for fact in facts),
+                                       "rendering_mode": "reviewed_issue_paragraph"})
     write_json(directory / "summaries.json", result)
     return result
 

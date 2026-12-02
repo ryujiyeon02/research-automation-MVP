@@ -322,7 +322,11 @@ def test_issue_editor_holds_invented_causality_and_preserves_qualified_facts(tmp
             ]}))
 
     draft = summarize_issues(Client(), selected, tmp_path)
-    accepted, = draft["accepted"]
+    accepted, stock = draft["accepted"]
     assert accepted["source_id"] == "fund" and len(accepted["facts"]) == 2
     assert "약 7조원" in accepted["summary_ko"] and "예정" in accepted["summary_ko"]
     assert len(draft["rejected"]) == 2
+    assert stock["source_id"] == "stock"
+    assert "때문에" not in stock["summary_ko"]
+    quote, = [fact for fact in stock["facts"] if fact.get("mode") == "quote"]
+    assert quote["evidence_text"] == "이 기업의 주가는 전날보다 5% 상승했습니다."

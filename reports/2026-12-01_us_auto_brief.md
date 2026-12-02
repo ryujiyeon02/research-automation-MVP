@@ -50,41 +50,26 @@
 - 미국 2년물 공식 페이지 갱신: 2026-12-02 06:16 KST
 - 미국 30년물 공식 페이지 갱신: 2026-12-02 06:16 KST
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-12-01 22:01 KST
+
 ## 뉴스
 
-### 1. [은행 건전성 — Terre Haute Tribune-Star](https://news.google.com/rss/articles/CBMi_gFBVV95cUxPVG5seHR4SE9Od19lem1HeGNZeG93bTN2aFV3MzkyVm9xa1NQeEdiNkRHSDZod0REVUJFZ0ZSS0hCUTgyOXJrc0U1T2xmM0QyQXVmdHhjdkVTTTZHR0t5LUszSUtGV0p1M2VRMDJXR3N2OEh4YmI1cmFSRWlJLWlGUW93MUNyYlJLekNkdGVlMWsxUFgtMzZ3RHozSTcwcEN3S3R4NmJiZ0Utd2FqYUY2alZ6N3ZLTXdEZUpCWHJhaGo0cW5WaEN2blJLUG5JeDktOHRmZTEwZFdwSGhkbDl3a2EzaE83dW82b3N2TGIxbk5QbUlQM1BteUhCUGJyZw?oc=5)
+> **2026-12-02 뉴스 정정** 12월 1일 미국 장 마감과 당시 공개된 자료를 다시 확인해 주요 뉴스를 정리했습니다. 초기 목록의 은행 기사는 11월 27일 발생한 폐쇄 사건의 후속 보도였습니다. 자동 번역의 지명·은행명 오류도 확인했습니다. [미 통화감독청 폐쇄 발표](https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-106.html)
 
-Terre Haute Tribune-Star · 게시 12-02 02:30 KST · 제목만 확보
+### 1. 미국 증시 상승 마감
 
-**한국어 번역 초안(자동 검토 통과):** 이브닝의 유나이티드 필리티 은행이 2024년 이후 최대의 미국 은행 위기로 압수됨 - 테레 헤이트 트리비스트어
+S&P 500은 **+0.81%**, 나스닥 종합은 **+1.31%**, 다우존스는 **+0.22%**로 마감했습니다. AP는 엔비디아 등 AI 관련주 강세가 나스닥 상승을 이끌었다고 보도했습니다. [AP 마감 보도](https://apnews.com/article/75aba9fb5759b3e8046092cf4f69f3f3)
 
-> Evansville's United Fidelity Bank seized in biggest U.S. bank failure since 2024 - Terre Haute Tribune-Star
+### 2. 사이버먼데이 미국 온라인 지출 156억 달러
 
-### 2. [소비·유통 — www.cnbc.com](https://www.cnbc.com/2026/12/01/black-friday-cyber-monday-spending.html)
+Adobe Analytics에 따르면 11월 30일 사이버먼데이 온라인 지출은 **156억 달러**로 전년 대비 **9.5%** 늘었습니다. Adobe의 기존 전망치 **151억 달러**도 웃돌았습니다. [Adobe 집계](https://news.adobe.com/news/downloads/pdfs/2026/12/adobe-cyber-week-recap.pdf) · [CNBC 보도](https://www.cnbc.com/2026/12/01/black-friday-cyber-monday-spending.html)
 
-www.cnbc.com · 게시 12-02 01:04 KST · 기사 본문 수집·문장 발췌
+### 3. 미국 10월 구인 건수 770만 건
 
-본문 수정: 12-02 03:16 KST
+미 노동통계국은 10월 구인 건수가 **770만 건**, 신규 채용은 **540만 건**이라고 발표했습니다. 두 수치 모두 전월과 큰 변화가 없었다고 설명했습니다. [미 노동통계국 JOLTS](https://www.bls.gov/news.release/archives/jolts_12012026.htm)
 
-**한국어 번역 초안(자동 검토 통과):** 블랙프라이데이와 사이버머니데이 소비가 인플레이션에도 불구하고 계속 강세를 보임
+### 4. 마벨, 분기 매출 31.55억 달러 발표
 
-> Black Friday and Cyber Monday spending stays strong despite inflation
-
-### 3. [미 의회·규제 — news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008872944&plink=RSSLINK&cooper=RSSREADER)
-
-news.sbs.co.kr · 게시 12-01 23:58 KST · 기사 본문 수집·문장 발췌
-
-본문 수정: 12-01 23:58 KST
-
-**원문에서 선택한 문장:** 황 CEO는 증언에 앞서 공개한 모두발언문에서 싱가포르 업체 메가스피드 임원 출신인 앨리스 황과 교류할 당시 그가 중국 정보기관의 스파이라고 생각하지 않았다고 밝혔습니다.
-
-### 4. [지수 마감 — WSJ](https://news.google.com/rss/articles/CBMijAFBVV95cUxOZXZIS3BYYkNMOENvVkJxTEJhdU9UckptVUxXdU1vdHBQOVFYTjk0Vk9mMXRGMXFpR3NfMVZxZlU4MDRaMGt5Tk5EbEpDRzJhcE9KYV9yNXp3VlI0UUV3MjdQYUNRYUIyallmQ1c0bjZuR0NnY2VILXd3ZDJxVTlLWFBMMjdDeFU2ckJKSQ?oc=5)
-
-WSJ · 게시 12-02 06:20 KST · 제목만 확보
-
-**한국어 번역 초안(자동 검토 통과):** 미국 주식, 지속적인 AI 강세에 상승 - 월스트리트 저널
-
-> U.S. Stocks Rise on Continued AI Strength - WSJ
+마벨의 2027회계연도 3분기 매출은 **31억 5,500만 달러**로 전년 동기 대비 **52%** 늘었습니다. 희석 EPS는 **0.75달러(GAAP)**, **1.11달러(비GAAP)**였습니다. [마벨 실적 발표](https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction)
 
 ## 앞으로의 경제 발표 일정
 
@@ -215,7 +200,7 @@ Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시�
 
 - 변동 점검: [필라델피아 반도체](https://finance.yahoo.com/quote/%5ESOX/history/) 2026-12-01 +4.71% (초기 알림 기준 ±2%). 원인 설명을 자동으로 붙이지 않았습니다.
 
-## 수집 범위와 누락
+## 최초 자동 실행의 수집 범위와 누락
 
 - 24시간 창 안의 중복 제거 기사: 320개. 키워드로 선택한 기사: 4개.
 - 시간창 밖에서 제외한 RSS 항목: 125개. 수집 실패 피드: 2개.

@@ -58,6 +58,23 @@ def test_us_selection_excludes_parade_and_prioritizes_market_close():
     assert selected[0]["title"] == titles[1]
 
 
+def test_us_leads_prefer_closing_and_new_data_over_headline_only_bank_followup():
+    headlines = [
+        ("Evansville's United Fidelity Bank seized in biggest U.S. bank failure since 2024", 17),
+        ("U.S. Stocks Rise on Continued AI Strength", 21),
+        ("Job openings rose in October to highest level in more than two years", 17),
+        ("Marvell's stock falls despite upbeat earnings", 21),
+    ]
+    news = {"articles": [
+        {"title": title, "text": title, "content_level": "headline_only",
+         "published_at": f"2026-12-01T{hour}:30:00+00:00"}
+        for title, hour in headlines
+    ]}
+    selected = select_news(news, "us", limit=3)
+    assert selected[0]["title"] == headlines[1][0]
+    assert {x["title"] for x in selected} == {title for title, _ in headlines[1:]}
+
+
 def test_korean_close_bar_cannot_enter_before_1530_kst():
     stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
     raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}

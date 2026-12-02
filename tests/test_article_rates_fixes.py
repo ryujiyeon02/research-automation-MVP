@@ -3,7 +3,7 @@ from datetime import datetime
 
 import httpx
 
-from research_automation.briefing import canonicalize_translation, summarize, translation_problem
+from research_automation.briefing import canonicalize_translation, sentence_catalog, summarize, translation_problem
 from research_automation.collectors.articles import enrich_articles, parse_article, source_excerpt
 from research_automation.collectors.rates import parse_rate_page
 from research_automation.llm.llama_cpp import LlamaCppClient
@@ -60,6 +60,21 @@ def test_equivalent_date_translation_is_allowed_but_changed_date_is_not():
 
 def test_company_name_cannot_be_swapped_in_translation():
     assert translation_problem("The Nvidia saga continued.", "Intel의 사건이 이어졌습니다.") == "entity_omitted_or_changed"
+
+
+def test_news_translation_preserves_place_bank_and_event_names():
+    headline = "Evansville's United Fidelity Bank seized in biggest U.S. bank failure since 2024"
+    assert translation_problem(headline, "이브닝의 유나이티드 필리티 은행이 폐쇄됐다.") == "entity_omitted_or_changed"
+    assert translation_problem(headline, "에번즈빌의 유나이티드 피델리티은행이 폐쇄됐다.") is None
+    assert translation_problem("Cyber Monday spending held up.", "사이버머니데이 소비가 견조했다.") == "entity_omitted_or_changed"
+
+
+def test_long_numeric_body_sentence_is_available_for_translation():
+    body_sentence = ("And on Cyber Monday, Adobe said shoppers spent $15.6 billion this year, making it the "
+                     "first single online shopping day to eclipse $15 billion in U.S. spending.")
+    assert len(body_sentence.split()) > 25
+    catalog = sentence_catalog({"input_text": "Spending stays strong\n" + body_sentence})
+    assert catalog[1] == body_sentence
 
 
 def test_word_numbers_and_month_names_do_not_cause_false_rejection():

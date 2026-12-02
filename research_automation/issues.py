@@ -12,6 +12,8 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("거래소·상장제도", r"(?:시총|시가총액|동전주|관리종목).{0,35}(?:상폐|상장폐지|퇴출)|상장규정.{0,6}개정|상장폐지.{0,10}(?:기준|요건)|delisting"),
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
+    ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
+    ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,45}earnings|earnings.{0,16}(?:beat|miss)|(?:upbeat|record) earnings|(?:실적 발표|실적 공개|실적 상회)"),
     ("미국 국채금리", r"미국 국채|미 국채|美국채|미국채|treasury yields?"),
     ("미 의회·규제", r"(?:의회|청문회|congress).{0,24}(?:증언|출석|testify|hearing)|(?:젠슨 황|엔비디아).{0,24}(?:의회|청문회)"),
     ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
@@ -23,7 +25,9 @@ DETAIL_SIGNALS = re.compile(
     r"소비.{0,16}(?:억|최대)|(?:online sales|online spend)[^.!?]{0,55}\d|spend[s]? \$|"
     r"캐피탈콜|납입.{0,8}(?:결정|개시)|지원.{0,6}승인|\d조.{0,12}지원|"
     r"현장 투입|처음 공개|첫 공개|첫 휴머노이드|관리종목.{0,8}(?:면제|제외)|"
-    r"counterclaim|countersu|은행.{0,30}(?:폐쇄|파산)|(?:bank|regulators).{0,35}(?:seized|shut|failure|receiver)|appoints receiver", re.I,
+    r"counterclaim|countersu|은행.{0,30}(?:폐쇄|파산)|(?:bank|regulators).{0,35}(?:seized|shut|failure|receiver)|appoints receiver|"
+    r"job openings.{0,22}(?:rose|fell|reach|stood|little changed|\d)|"
+    r"(?:upbeat|record) earnings|earnings.{0,16}(?:beat|miss)|(?:beats?|misses?).{0,20}earnings", re.I,
 )
 
 

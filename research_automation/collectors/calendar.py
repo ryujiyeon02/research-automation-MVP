@@ -1,4 +1,4 @@
-"""Bounded public calendar collection. Released actuals never enter event records."""
+"""Collect upcoming schedules and recently published economic indicator values."""
 from __future__ import annotations
 
 import re
@@ -14,9 +14,13 @@ from research_automation.llm.audit import write_json
 KST = ZoneInfo("Asia/Seoul")
 INVESTING = "https://kr.investing.com/economic-calendar/Service/getCalendarFilteredData"
 BEA = "https://www.bea.gov/news/schedule/ics/online-calendar-subscription.ics"
+RELEASE_FIELDS = {"actual": "act", "forecast": "fore", "previous": "prev"}
+EMPTY_VALUES = {"", "-", "--", "—", "–", "n/a"}
+RELEASE_LOOKBACK = timedelta(hours=24)
 
 
-def parse_investing(html: str, zone=KST) -> list[dict]:
+def parse_investing(html: str, zone=KST, *,
+                    release_window: tuple[datetime, datetime] | None = None) -> list[dict]:
     events = []
     for row in BeautifulSoup(html, "html.parser").select("tr[data-event-datetime]"):
         try:
@@ -35,9 +39,15 @@ def parse_investing(html: str, zone=KST) -> list[dict]:
             importance = 3 if "높은" in label else 2 if "보통" in label else 1
         href = link.get("href", "") if link else "/economic-calendar"
         url = href if href.startswith("https://") else "https://kr.investing.com" + href
-        events.append({"id": row.get("id", ""), "name": name.get_text(" ", strip=True),
-                       "country": country["title"], "scheduled_at": when.isoformat(),
-                       "importance": importance, "url": url, "provider": "Investing.com"})
+        event = {"id": row.get("id", ""), "name": name.get_text(" ", strip=True),
+                 "country": country["title"], "scheduled_at": when.isoformat(),
+                 "importance": importance, "url": url, "provider": "Investing.com"}
+        if release_window and release_window[0] < when <= release_window[1]:
+            for field, css_class in RELEASE_FIELDS.items():
+                cell = row.select_one(f"td.{css_class}")
+                value = cell.get_text(" ", strip=True) if cell else ""
+                event[field] = None if value.casefold() in EMPTY_VALUES else value
+        events.append(event)
     return events
 
 
@@ -78,23 +88,34 @@ def timezone_verified(korean: list[dict], utc: list[dict]) -> bool:
                                datetime.fromisoformat(b["scheduled_at"]) for a, b in pairs)
 
 
+def release_rows(events: list[dict]) -> list[dict]:
+    unique = {event["id"] or (event["url"], event["scheduled_at"]): event
+              for event in events if "actual" in event}
+    return sorted(unique.values(), key=lambda x: x["scheduled_at"])
+
+
 def collect_calendar(cutoff: datetime, directory: Path) -> dict:
+    start = cutoff - RELEASE_LOOKBACK
     result = {"collected_at": datetime.now(timezone.utc).isoformat(), "cutoff": cutoff.isoformat(),
               "point_in_time_archive": False, "events": [], "errors": [], "timezone_verified": False,
-              "coverage_truncated": False, "horizon_days": 14}
+              "coverage_truncated": False, "horizon_days": 14,
+              "release_window_start": start.isoformat(), "releases": []}
     end = cutoff + timedelta(days=14)
     directory.mkdir(parents=True, exist_ok=True)
     with httpx.Client(timeout=15, follow_redirects=True,
                       headers={"User-Agent": "ResearchCalendarReader/1.0"}) as client:
         def request(zone: int, offset: int = 0):
+            zone_info = KST if zone == 88 else timezone.utc
             response = client.post(INVESTING, headers={"X-Requested-With": "XMLHttpRequest"}, data={
-                "dateFrom": cutoff.date().isoformat(), "dateTo": end.date().isoformat(),
+                "dateFrom": start.astimezone(zone_info).date().isoformat(),
+                "dateTo": end.astimezone(zone_info).date().isoformat(),
                 "timeZone": str(zone), "timeFilter": "timeRemain", "currentTab": "custom",
                 "limit_from": str(offset), "country[]": ["5", "11"]})
             response.raise_for_status()
             payload = response.json()
             write_json(directory / f"investing-{zone}-{offset}.json", payload)
-            return parse_investing(payload["data"], KST if zone == 88 else timezone.utc)
+            return parse_investing(payload["data"], zone_info,
+                                   release_window=(start, cutoff) if zone == 88 else None)
         try:
             first = request(88)
             utc = request(15)
@@ -116,6 +137,7 @@ def collect_calendar(cutoff: datetime, directory: Path) -> dict:
             result["events"].extend(parse_bea_ics(response.text))
         except (httpx.HTTPError, ValueError) as exc:
             result["errors"].append({"source": "BEA", "error_type": type(exc).__name__})
+    result["releases"] = release_rows(result["events"])
     unique = {(x["provider"], x["id"]): x for x in result["events"]
               if cutoff < datetime.fromisoformat(x["scheduled_at"]) <= end}
     result["events"] = sorted(unique.values(), key=lambda x: x["scheduled_at"])

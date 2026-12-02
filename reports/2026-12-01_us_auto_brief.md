@@ -51,6 +51,25 @@
 - 미국 30년물 공식 페이지 갱신: 2026-12-02 06:16 KST
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-12-01 22:01 KST
 
+
+## 발표된 경제지표
+
+직전 24시간의 주요 한국·미국 지표입니다. 시각은 캘린더 기준이며, 실제·예상·이전 값은 조회 당시 표시된 값입니다. 사후 수정값이 포함될 수 있습니다.
+
+| 일정 시각(KST) | 국가 | 지표 | 실제 | 예상 | 이전 | 출처 |
+|---|---|---|---:|---:|---:|---|
+| 12-01 09:00 | 한국 | 한국 무역수지 (11월) | 48.61B | 48.03B | 42.65B | [Investing.com](https://kr.investing.com/economic-calendar/south-korean-trade-balance-470) |
+| 12-01 23:45 | 미국 | 제조업 구매관리자지수 (11월) | 53.8 | 54.5 | 54.9 | [Investing.com](https://kr.investing.com/economic-calendar/manufacturing-pmi-829) |
+| 12-02 00:00 | 미국 | ISM 제조업구매자지수 (11월) | 55.4 | 55.0 | 55.5 | [Investing.com](https://kr.investing.com/economic-calendar/ism-manufacturing-pmi-173) |
+| 12-02 00:00 | 미국 | 미국 노동부 JOLTS (구인, 이직 보고서) (10월) | 7.739M | 7.440M | 7.525M | [Investing.com](https://kr.investing.com/economic-calendar/jolts-job-openings-1057) |
+| 12-02 00:00 | 미국 | 건설지출 (MoM) (10월) | 1.7% | 0.7% | -1.2% | [Investing.com](https://kr.investing.com/economic-calendar/construction-spending-45) |
+| 12-02 00:00 | 미국 | ISM 제조업고용지수 (11월) | 54.2 | — | 52.4 | [Investing.com](https://kr.investing.com/economic-calendar/ism-manufacturing-employment-1046) |
+| 12-02 00:00 | 미국 | ISM 제조업물가지수 (11월) | 70.2 | 71.4 | 75.2 | [Investing.com](https://kr.investing.com/economic-calendar/ism-manufacturing-prices-174) |
+| 12-02 01:30 | 미국 | 애틀랜타 연방준비은행의 GDPnow (4분기) | 3.1% | 2.9% | 2.9% | [Investing.com](https://kr.investing.com/economic-calendar/atlanta-fed-gdpnow-2260) |
+| 12-02 06:30 | 미국 | 미국석유협회 주간 원유 재고 | -1.191M | -0.410M | 0.126M | [Investing.com](https://kr.investing.com/economic-calendar/api-weekly-crude-stock-656) |
+
+**2026-12-02 11:05 KST 보완** 07시 정보 마감 기준으로 경제 캘린더를 다시 조회해 발표 결과 표를 추가했습니다. ISM 제조업 PMI는 공식 발표와도 대조했습니다. [ISM 11월 보고서](https://www.ismworld.org/globalassets/pub/research-and-surveys/rob/pmi/turk202611pmi.pdf)
+
 ## 뉴스
 
 > **2026-12-02 뉴스 정정** 12월 1일 미국 장 마감과 당시 공개된 자료를 다시 확인해 주요 뉴스를 정리했습니다. 초기 목록의 은행 기사는 11월 27일 발생한 폐쇄 사건의 후속 보도였습니다. 자동 번역의 지명·은행명 오류도 확인했습니다. [미 통화감독청 폐쇄 발표](https://www.occ.gov/news-issuances/news-releases/2026/nr-occ-2026-106.html)

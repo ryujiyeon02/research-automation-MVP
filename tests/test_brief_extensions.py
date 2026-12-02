@@ -7,9 +7,11 @@ from zoneinfo import ZoneInfo
 import httpx
 
 from research_automation.brief_context import render_context
+from research_automation.briefing import render_economic_releases
 from research_automation.collectors.calendar import (
     parse_bea_ics,
     parse_investing,
+    release_rows,
     timezone_verified,
 )
 from research_automation.collectors.dart import collect_disclosures, parse_receipt_times
@@ -30,6 +32,35 @@ def test_calendar_does_not_import_released_values_and_checks_timezone():
     assert not timezone_verified([], [])
     assert "99999" not in json.dumps(korea) and "88888" not in json.dumps(korea)
     assert korea[0]["importance"] == 3
+
+
+def test_recent_releases_include_values_and_exclude_future_and_old_calendar_rows():
+    template = '''<tr id="eventRowId_{id}" data-event-datetime="{when}">
+      <td class="flagCur"><span title="미국"></span></td>
+      <td class="event"><a href="/economic-calendar/example">{name}</a></td>
+      <td class="sentiment" title="높은 변동성 예상됨"></td>
+      <td class="act">{actual}</td><td class="fore">55.0</td><td class="prev">55.5</td></tr>'''
+    before = datetime.fromisoformat("2026-12-01T07:00:00+09:00")
+    cutoff = datetime.fromisoformat("2026-12-02T07:00:00+09:00")
+    events = parse_investing("".join(
+        template.format(id=index, when=when, name=name, actual=actual)
+        for index, (when, name, actual) in enumerate([
+            ("2026/12/01 07:00:00", "Old", "54.1"),
+            ("2026/12/02 00:00:00", "ISM 제조업 PMI", "55.4"),
+            ("2026/12/02 07:00:00", "Pending", "—"),
+            ("2026/12/02 07:00:01", "Future", "99.9"),
+        ])
+    ), release_window=(before, cutoff))
+    releases = release_rows(events + [events[1]])
+    assert [row["name"] for row in releases] == ["ISM 제조업 PMI", "Pending"]
+    assert releases[0]["actual"] == "55.4"
+    assert releases[1]["actual"] is None
+    assert "actual" not in events[0] and "actual" not in events[3]
+
+    rendered = "\n".join(render_economic_releases({"releases": releases, "timezone_verified": True}))
+    assert "| ISM 제조업 PMI | 55.4 | 55.0 | 55.5 |" in rendered
+    assert "| Pending | 미확보 |" in rendered
+    assert "Future" not in rendered and "99.9" not in rendered
 
 
 def test_bea_dst_conversion_and_floating_dates_are_not_guessed():

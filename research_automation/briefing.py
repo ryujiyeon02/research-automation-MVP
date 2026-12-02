@@ -397,6 +397,34 @@ Return one item per source_id as JSON."""
     return result
 
 
+def render_economic_releases(calendar: dict) -> list[str]:
+    if "releases" not in calendar:
+        return []
+    lines = ["## 발표된 경제지표", "",
+             "직전 24시간의 주요 한국·미국 지표입니다. 시각은 캘린더 기준이며, 실제·예상·이전 값은 조회 당시 표시된 값입니다. 사후 수정값이 포함될 수 있습니다.", ""]
+    releases = [row for row in calendar["releases"] if row["importance"] >= 2 and
+                any(row.get(key) is not None for key in ("actual", "forecast", "previous"))]
+    if not releases:
+        message = ("Investing.com 자료의 시간 또는 값을 확인하지 못했습니다." if not calendar.get("timezone_verified")
+                   else "이 구간에서 확인한 주요 지표 일정이 없습니다.")
+        return [*lines, message, ""]
+    releases.sort(key=lambda row: (row["importance"], row["scheduled_at"]), reverse=True)
+    lines += ["| 일정 시각(KST) | 국가 | 지표 | 실제 | 예상 | 이전 | 출처 |",
+              "|---|---|---|---:|---:|---:|---|"]
+    for row in sorted(releases[:20], key=lambda row: row["scheduled_at"]):
+        when = datetime.fromisoformat(row["scheduled_at"]).astimezone(KST)
+        values = [str(value if value is not None else missing).replace("|", "\\|")
+                  for value, missing in ((row.get("actual"), "미확보"),
+                                         (row.get("forecast"), "—"), (row.get("previous"), "—"))]
+        name = " ".join(row["name"].split()).replace("|", "\\|")
+        lines.append(f"| {when:%m-%d %H:%M} | {row['country']} | {name} | "
+                     f"{' | '.join(values)} | [{row['provider']}]({row['url']}) |")
+    lines.append("")
+    if len(releases) > 20:
+        lines += [f"주요 지표 일정 {len(releases)}건 중 중요도와 시각 기준으로 20건을 표시했습니다.", ""]
+    return lines
+
+
 def render_report(region: str, session_date: str, cutoff: datetime, news: dict, market: dict,
                   selected: list[dict], summary: dict, generated_at: datetime,
                   historical: bool = True, context: dict | None = None,
@@ -438,6 +466,8 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
     if region == "us" and session_date == "2026-11-27":
         lines += [("11월 26일은 추수감사절 휴장, 27일은 미국 동부시간 13시 조기 종료입니다. "
                    "[NYSE 거래 일정](https://www.nyse.com/trade/hours-calendars)"), ""]
+    if context is not None:
+        lines += ["", *render_economic_releases(context.get("calendar", {}))]
     lines += ["## 뉴스", ""]
     by_id = {x["source_id"]: x for x in summary["accepted"]}
     if not selected:

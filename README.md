@@ -55,7 +55,7 @@ S&P 500 **+0.81%**, 나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
 | 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
-| DART·경제 일정 | 접수 시각을 대조하고 중요 공시 최대 5건의 원문 표 행 확보. Investing.com과 BEA에서 향후 14일 발표 일정 확인 |
+| DART·경제 일정 | 접수 시각을 대조하고 중요 공시 최대 5건의 원문 표 행 확보. Investing.com에서 직전 24시간 주요 경제지표의 실제·예상·이전 값 수집. Investing.com과 BEA에서 향후 14일 발표 일정 확인 |
 | 인과 주장 | 문서의 원인·결과·방향·전달 경로와 근거 추출. 저장 옵션을 지정하면 SQLite에 문서별 노드와 근거가 연결된 간선 보존 |
 
 ### 실제 실행 예시
@@ -144,7 +144,7 @@ The adapter selects source-linked explanations for US rates, drafts Korean secto
 | Korean sectors | Compares daily and five-session returns for five ETFs and 20 curated stocks across semiconductors, biotech, robotics, cosmetics, and batteries |
 | Movers, mentions, and flows | Adds up to eight candidates from KIS rankings and headline mentions. Flags examined stocks up at least 10% versus the previous close and reports net buying by individuals, foreigners, and institutions |
 | Sector commentary | The model selects a stock and peer and identifies an explanation in the news and a filing to compare. Python checks dates, stock codes, and evidence and assembles one paragraph |
-| DART and calendars | Checks filing receipt times, retains source-table rows from up to five priority filings, and collects upcoming 14-day events from Investing.com and BEA |
+| DART and calendars | Checks filing receipt times, retains source-table rows from up to five priority filings, and uses Investing.com for actual, forecast, and previous values of key releases from the past 24 hours. Upcoming 14-day events come from Investing.com and BEA |
 | Causal claims | Extracts stated causal links with evidence and decision logs. Opt-in storage writes per-document nodes and evidence-linked edges to SQLite |
 
 ### Observed example

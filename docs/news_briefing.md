@@ -22,6 +22,10 @@ At most eight candidate public article bodies are fetched. Opaque Google links r
 
 `brief_context.py` joins sector ETFs, representatives, current rise candidates, headline mentions, flows, DART and calendars. Numeric data and filing-table rows need no LLM. Up to five originals yield at most 20 retained rows each; overlong rows stay in the archive rather than being cut mid-value.
 
+발표 시각이 지난 직전 24시간의 주요 지표는 Investing.com에서 실제·예상·이전 값을 가져와 ‘발표된 경제지표’에 표시합니다. 값은 조회 시점 기준이며 사후 수정값이 포함될 수 있습니다. 향후 14일 일정은 별도 표에 표시합니다.
+
+The “발표된 경제지표” table shows the actual, forecast, and previous values available from Investing.com for key releases in the 24 hours ending at the cutoff. Values are snapshots at collection and may include revisions. The 14-day schedule stays in a separate table.
+
 국내 업종 해설은 `sector_commentary.py`에서 로컬 모델을 한 번 호출해 대표주, 비교주, 기사 설명의 인용문과 대조할 공시를 고릅니다. Python이 거래일·종목코드·시각·인용문을 대조하고, 원래 수치와 공시 원문 행을 붙여 단락을 조립합니다. 공통 사건 표현은 기사 본문과 공시 원문 행에 모두 있을 때만 후보로 표시합니다. 모델이 실패하거나 종목 선택이 유효하지 않으면 규칙으로 가격을 비교합니다. 선택과 제외 사유는 `sector_commentary.json`에 보존합니다.
 
 Korean sector commentary uses one local call to select stocks, a news quotation, and a filing. Python checks dates, stock codes, timestamps, and quotations and assembles the paragraph with original values and filing rows. A shared event phrase requires matching wording in the article body and filing row. Rules provide a price comparison if inference or stock selection fails. Decisions and rejections are retained in `sector_commentary.json`.

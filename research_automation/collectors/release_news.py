@@ -137,10 +137,12 @@ def official_news(region: str, start: datetime, cutoff: datetime, directory: Pat
         for filing in context.get("dart", {}).get("filings", []):
             title = filing["report_nm"]
             published = datetime.fromisoformat(filing["received_at"])
-            if not start < published <= cutoff or not filing.get("watchlist") or not filing.get("disclosure_facts"):
+            if not start < published <= cutoff or not filing.get("disclosure_facts"):
                 continue
             compact = re.sub(r"\s+", "", title)
-            if not re.search(r"영업\(잠정\)실적|공급계약|합병결정|신규시설투자", compact):
+            is_acquisition = "타법인주식및출자증권취득결정" in compact
+            if not is_acquisition and not (filing.get("watchlist") and
+                                           re.search(r"영업\(잠정\)실적|공급계약|합병결정|신규시설투자", compact)):
                 continue
             title = f"{filing['corp_name']} {title}"
             facts = filing["disclosure_facts"]["facts"]
@@ -148,7 +150,9 @@ def official_news(region: str, start: datetime, cutoff: datetime, directory: Pat
             if not evidence:
                 continue
             candidate = news_record(title, filing["url"], "DART", published, datetime.now(timezone.utc), filing["url"], evidence)
-            candidate.update(source_kind="filing", issuer=filing["corp_name"])
+            candidate.update(source_kind="filing", issuer=filing["corp_name"],
+                             content_level="article_excerpt", article_body=evidence,
+                             article_published_at=filing["received_at"])
             result["articles"].append(candidate)
     write_json(directory / "official.json", result)
     return result

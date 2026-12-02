@@ -43,6 +43,6 @@ The server binds to localhost with two CPU threads, a 4096-token context and one
 uv run python -m research_automation extract-claims --document-id 1 --max-chars 1200
 ```
 
-일일 브리핑 명령은 서버를 필요한 동안만 실행하고 끝나면 종료합니다. 뉴스 영문 번역·검토는 같은 기본 모델에서 LoRA를 비활성화한 뒤 수행하고 원상복구합니다. 언어·금융 추가 학습 이력은 뉴스 요약이나 인과 검증 정확도를 보증하지 않습니다.
+일일 브리핑 명령은 서버를 필요한 동안만 실행하고 끝나면 종료합니다. 뉴스 선별, 한국어 요약과 원문 대조에서는 Qwen3 기본 모델을 사용하며 실행 기록의 어댑터 `scale`은 `0.0`입니다. 07시 미국판의 금리 해설 주제 선택과 16시 한국판의 업종 해설 자료 선택에는 금융 LoRA를 복구해 사용합니다. Python이 실제 수치와 근거를 연결해 문장을 조립합니다.
 
-The daily command starts a server only for the run and stops it afterward. English news translation/review disables the LoRA on the same base weights and restores it afterward. Language or finance training is not a guarantee of summarization or causal-review accuracy.
+The daily command starts a server for the run and stops it afterward. News selection, Korean summaries, and source review use base Qwen3 with adapter `scale` set to `0.0` in the audit. The workflow restores the finance LoRA for topic selection in the 07:00 US rates commentary and for evidence selection in the 16:00 Korean sector commentary. Python assembles the text from observed values and checked sources.

@@ -19,7 +19,7 @@ from research_automation.llm.audit import write_json
 KST = ZoneInfo("Asia/Seoul")
 IMPORTANT = ("주요사항", "유상증자", "무상증자", "증권신고", "잠정", "영업실적", "공급계약",
              "신규시설", "자기주식", "합병", "분할", "전환사채", "거래정지", "횡령", "감사의견",
-             "투자판단관련주요경영사항", "임상", "품목허가", "기술이전")
+             "타법인주식및출자증권취득결정", "투자판단관련주요경영사항", "임상", "품목허가", "기술이전")
 
 
 def is_earnings_release(title: str) -> bool:

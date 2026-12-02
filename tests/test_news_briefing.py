@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
@@ -330,3 +330,106 @@ def test_issue_editor_holds_invented_causality_and_preserves_qualified_facts(tmp
     assert "때문에" not in stock["summary_ko"]
     quote, = [fact for fact in stock["facts"] if fact.get("mode") == "quote"]
     assert quote["evidence_text"] == "이 기업의 주가는 전날보다 5% 상승했습니다."
+
+
+def test_editorial_selection_groups_two_contracts_and_keeps_a_deal_brief(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import rank_news, render_issue_opening
+
+    stories = [
+        ("냉각", "오텍, 데이터센터 냉동기 공급 본계약", "오텍은 냉동기 160대를 공급하는 계약을 체결했다."),
+        ("배전", "가온전선, 데이터센터 배전케이블 수주", "가온전선은 배전케이블 540억원어치를 공급한다고 밝혔다."),
+        ("인수", "유진투자증권, 다올 경영권 인수 결정", "유진투자증권은 다올투자증권 지분 취득을 결정했다."),
+        ("규정", "코스닥 시총 상장폐지 기준 조정", "거래소가 예고한 개정안에는 관리종목 지정 예외가 담겼다."),
+    ]
+    candidates = [{"id": key, "title": title, "article_body": body,
+                   "publisher": "원문", "url": f"https://example.com/{i}"}
+                  for i, (key, title, body) in enumerate(stories)]
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
+            return SimpleNamespace(parsed=schema.model_validate({"main": [
+                {"id": 1, "evidence": "A", "reason": "냉각 장비 공급 계약"},
+                {"id": 2, "evidence": "A", "reason": "배전 장비 공급 계약"},
+                {"id": 3, "evidence": "C", "reason": "근거 오류"},
+            ], "brief": [3, 4]}))
+
+    editorial = rank_news(Client(), candidates, 4, tmp_path)
+    assert len(editorial["main"]) == 1
+    assert editorial["brief"][1]["sources"][0]["stage"] == "proposal"
+    assert editorial["rejected"][0]["reason"] == "invalid_or_reused_evidence"
+    summary = {"accepted": [{"source_id": key, "summary_ko": body} for key, _, body in stories[:2]],
+               "editorial": editorial}
+    text = "\n".join(render_issue_opening("kr", "2026-12-02", {"series": []}, {}, candidates, summary))
+    main, brief = text.split("### 짧게 볼 소식")
+    assert "### 1. AI 데이터센터 공급 계약" in main
+    assert "냉동기 160대" in main and "배전케이블 540억원" in main
+    assert "경영권 인수 결정" in brief and "개정·입법안 단계" in brief
+
+
+def test_official_acquisition_candidate_requires_a_timed_filing_with_source_rows(tmp_path, monkeypatch):
+    from research_automation.collectors import release_news
+
+    monkeypatch.setattr(release_news, "collect_motir", lambda *args: {"articles": []})
+    cutoff = datetime.fromisoformat("2026-12-02T16:00:00+09:00")
+    filing = {"corp_name": "테스트기업", "report_nm": "타법인주식및출자증권취득결정",
+              "url": "https://example.com/acquisition", "received_at": "2026-12-02T09:00:00+09:00",
+              "watchlist": False, "disclosure_facts": {"facts": [{"evidence_text": "취득금액(원) | 30억원"}]}}
+    late = {**filing, "received_at": "2026-12-02T16:01:00+09:00"}
+    no_body = {**filing, "disclosure_facts": None}
+    result = release_news.official_news("kr", cutoff - timedelta(hours=24), cutoff, tmp_path,
+                                        {"dart": {"filings": [filing, late, no_body]}}, "")
+    candidate, = result["articles"]
+    assert candidate["source_kind"] == "filing" and candidate["article_body"] == "취득금액(원) | 30억원"
+
+
+def test_grouped_issue_keeps_contract_stage_and_drops_price_attribution(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import summarize_issues
+
+    contract = "오텍캐리어는 데이터센터에 냉동기 160대를 공급하는 본계약을 체결했다."
+    stock = "오텍 주가는 거래 중 29% 상승했다."
+    story = {"id": "cooling", "title": "데이터센터 냉동기 공급 본계약",
+             "article_body": f"{contract} {stock}", "editorial_evidence": contract,
+             "editorial_grouped": True}
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
+            assert stock not in payload
+            assert operation == "issue_draft"
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                "source_id": "cooling", "facts": [
+                    {"evidence_id": 1, "text_ko": "오텍캐리어는 데이터센터에 냉동기 160대를 공급했다."}
+                ]
+            }]}))
+
+    result = summarize_issues(Client(), [story], tmp_path)
+    accepted, = result["accepted"]
+    assert accepted["summary_ko"] == f"“{contract}”"
+    assert result["rejected"][0]["reason"] == "unsupported_framing_or_qualifier"
+
+
+def test_issue_numbers_compares_equivalent_usd_units():
+    from research_automation.briefing import issue_numbers
+
+    assert issue_numbers("131억 달러, 전년 대비 11.1%") == issue_numbers("$13.1 billion, up 11.1%")
+    assert issue_numbers("156억 달러") != issue_numbers("$15.6 million")
+    assert issue_numbers("156억 원") != issue_numbers("$15.6 billion")

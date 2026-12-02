@@ -52,17 +52,25 @@ S&P 500 **+0.81%**, 나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.
 
 **한국어 금융·경제 질의응답에 맞춰 파인튜닝된 `Qwen3-4B-KRX-Finance` 어댑터를 사용합니다.** 공개 모델 설명에 따르면 금리·채권·거시경제·금융 개념을 다루는 한국어 QA를 대상으로 SFT(지도 미세조정)와 DPO(선호도 최적화)를 적용했습니다. 프로젝트에서는 공개 어댑터를 Qwen3-4B-Instruct-2507 Q4_K_M에 붙여 llama.cpp로 로컬 실행합니다. 어댑터 학습은 공개 모델 제작자가 수행했습니다. [공개 모델 설명](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
 
-미국장 금리·채권 해설 주제 선택, 한국장 업종 해설, 뉴스 핵심 문장 선택에 금융 어댑터를 사용합니다. 영어 기사의 한국어 번역과 번역 검토는 같은 Qwen3 기본 모델에서 어댑터를 끄고 진행합니다. 별도의 인과 주장 추출 명령은 설정된 로컬 모델을 사용합니다.
+**뉴스 선별·한국어 요약·원문 대조**에는 어댑터를 끈 Qwen3 기본 모델을 사용합니다. **금융 어댑터**는 07시 미국판에서 기준금리·국채금리 등 해설 주제를 고르고, 16시 한국판에서 대표주와 비교주, 관련 기사·공시를 고르는 데 사용합니다. Python이 시장 수치를 계산하고 종목과 근거를 확인해 해설을 조립합니다. 별도의 인과 주장 추출 명령은 설정된 로컬 모델을 사용합니다. [뉴스 코드](research_automation/briefing.py) · [미국판 해설](research_automation/macro_brief.py) · [한국판 해설](research_automation/sector_commentary.py)
 
 | 항목 | 하는 일 |
 |---|---|
 | 미국 07:00 · 한국 16:00 KST | 마감 시각까지의 뉴스와 시장 지표 정리. 평소 24시간, 월요일 미국판 72시간 |
-| 미국 시장 해설 | 지수 등락률과 금리 관측일을 구분하고, 동일 관측일 10년물과 3년물의 차이를 bp로 표시합니다. 금융 어댑터가 출처가 있는 한국어 해설을 골라 붙입니다. |
+| 미국 시장 해설 | 지수 등락률과 금리 관측일을 구분하고, 동일 관측일 10년물과 3년물의 차이를 bp로 표시합니다. 금융 어댑터가 해설 주제를 고르고 Python이 관측값을 넣어 표시합니다. |
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
 | 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
 | DART·경제 일정 | 접수 시각을 대조하고 중요 공시 최대 5건의 원문 표 행 확보. Investing.com에서 직전 24시간 주요 경제지표의 실제·예상·이전 값 수집. Investing.com과 BEA에서 향후 14일 발표 일정 확인 |
 | 인과 주장 | 문서의 원인·결과·방향·전달 경로와 근거 추출. 저장 옵션을 지정하면 SQLite에 문서별 노드와 근거가 연결된 간선 보존 |
+
+### 주요 뉴스 선별 기준
+
+1. **후보 수집과 정리**는 Python이 맡습니다. 언론사 원문, 공식 발표와 공시를 모아 마감 시각과 중복을 확인하고, 본문 근거가 있는 후보를 최대 8건 추립니다. 지수 마감과 발표 수치는 ‘한눈에 보기’에서 보여줍니다.
+2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
+3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
+
+12월 2일 한국판 재현에서는 국민성장펀드 정책성 펀드 결성, AI 데이터센터 냉각·배전 수주, 코스닥 상장 기준 개정안이 주요 이슈에 올랐고, 한일 통화스왑 연장은 짧은 소식에 실렸습니다. [수집 및 재현 방법](docs/news_briefing.md)
 
 ### 실제 실행 예시
 
@@ -147,7 +155,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 **The project uses `Qwen3-4B-KRX-Finance`, a public adapter fine-tuned for Korean financial and economic question answering.** Its model card describes supervised fine-tuning (SFT) and direct preference optimization (DPO) for Korean QA about interest rates, bonds, macroeconomics, and financial concepts. The project loads the existing adapter onto Qwen3-4B-Instruct-2507 Q4_K_M and runs inference locally with llama.cpp. The adapter publisher performed the fine-tuning. [Model card](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
 
-The adapter selects source-linked explanations for US rates, drafts Korean sector commentary, and selects key news sentences. English-to-Korean translation and translation review use the same Qwen3 base model with the adapter disabled. The separate causal-claim command uses the configured local model.
+**News selection, Korean summaries, and source review** use base Qwen3 with the adapter disabled. The **finance adapter** selects rates and bond topics for the 07:00 US edition and picks stocks, peers, articles, and filings for sector commentary in the 16:00 Korean edition. Python calculates market figures, checks evidence, and assembles the commentary. The separate causal-claim command uses the configured local model. [News code](research_automation/briefing.py) · [US rates](research_automation/macro_brief.py) · [Korean sectors](research_automation/sector_commentary.py)
 
 | Area | What the project does |
 |---|---|
@@ -158,6 +166,14 @@ The adapter selects source-linked explanations for US rates, drafts Korean secto
 | Sector commentary | The model selects a stock and peer and identifies an explanation in the news and a filing to compare. Python checks dates, stock codes, and evidence and assembles one paragraph |
 | DART and calendars | Checks filing receipt times, retains source-table rows from up to five priority filings, and uses Investing.com for actual, forecast, and previous values of key releases from the past 24 hours. Upcoming 14-day events come from Investing.com and BEA |
 | Causal claims | Extracts stated causal links with evidence and decision logs. Opt-in storage writes per-document nodes and evidence-linked edges to SQLite |
+
+### How the brief selects lead news
+
+1. **Python builds the shortlist.** It checks timestamps and duplicates across publisher articles, official releases, and filings, then shortlists up to eight candidates with source text. Index closes and release figures appear in the market snapshot.
+2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
+3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
+
+The December 2 Korean-session replay led with the formation of the National Growth Fund's policy funds, data center cooling and electrical distribution orders, and a proposed change to KOSDAQ listing rules. The Korea–Japan currency swap renewal ran as a short item. [Collection and replay guide](docs/news_briefing.md)
 
 ### Observed example
 

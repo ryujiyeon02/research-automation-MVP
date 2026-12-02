@@ -8,7 +8,13 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from research_automation.brief_context import collect_context
-from research_automation.briefing import render_report, select_news, summarize_issues
+from research_automation.briefing import (
+    EDITORIAL_POOL_SIZE,
+    rank_news,
+    render_report,
+    select_news,
+    summarize_issues,
+)
 from research_automation.collectors.articles import enrich_articles, replay_articles
 from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
 from research_automation.collectors.news import collect_news, replay_news
@@ -84,7 +90,8 @@ def main() -> None:
                 bodies = replay_articles(args.from_run / region / "articles", cutoff, window_start)
                 write_json(directory / "articles" / "articles.json", bodies)
             else:
-                bodies = enrich_articles(candidates, cutoff, directory / "articles", window_start=window_start)
+                bodies = enrich_articles(candidates, cutoff, directory / "articles",
+                                         max_requests=12, window_start=window_start)
             for article in news["articles"]:
                 body = bodies.get(article["id"], {})
                 article["body_status"] = body.get("status", "not_fetched")
@@ -111,11 +118,15 @@ def main() -> None:
         news["official"] = {key: value for key, value in official.items() if key != "articles"}
         write_json(directory / "news" / "news.json", news)
         decisions = []
-        selected = select_news(news, region, args.max_news, require_evidence=not args.headlines_only,
+        pool_news = news if args.headlines_only else {
+            "articles": [article for article in news["articles"] if article.get("article_body")]}
+        selected = select_news(pool_news, region, EDITORIAL_POOL_SIZE, require_evidence=not args.headlines_only,
                                audit=decisions, lead_only=True)
         write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)
-        write_json(directory / "selected.json", selected)
+        write_json(directory / "editorial_candidates.json", selected)
+        if args.collect_only:
+            write_json(directory / "selected.json", selected[:args.max_news])
         collected.append((region, cutoff, directory, news, market, selected, context))
         print(f"{region}: eligible={len(news['articles'])} selected={len(selected)}", flush=True)
         print(f"{region}: bodies={sum(x['content_level'] == 'article_excerpt' for x in selected)}", flush=True)
@@ -124,8 +135,28 @@ def main() -> None:
         return
     with local_server(root, port=0) as url:  # noqa: SIM117 -- endpoint exists only inside this scope
         with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
-            for region, cutoff, directory, news, market, selected, context in collected:
-                summaries = summarize_issues(client, selected, directory)
+            for region, cutoff, directory, news, market, candidates, context in collected:
+                editorial = rank_news(client, candidates, args.max_news, directory)
+                articles = {article["id"]: article for article in candidates}
+                placed = {ref["source_id"] for item in [*editorial["main"], *editorial["brief"]]
+                          for ref in item["sources"]}
+                for article in news["articles"]:
+                    if len(editorial["brief"]) >= 4:
+                        break
+                    if (article.get("source_kind") == "filing" and article["content_level"] == "headline_only"
+                            and article["id"] not in placed):
+                        articles[article["id"]] = article
+                        editorial["brief"].append({"sources": [{"source_id": article["id"]}]})
+                        placed.add(article["id"])
+                write_json(directory / "editorial_selection.json", editorial)
+                main = [{**articles[ref["source_id"]], "editorial_evidence": ref["evidence"],
+                         "editorial_grouped": len(item["sources"]) > 1}
+                        for item in editorial["main"] for ref in item["sources"]]
+                selected = [*main, *(articles[ref["source_id"]]
+                                     for item in editorial["brief"] for ref in item["sources"])]
+                write_json(directory / "selected.json", selected)
+                summaries = summarize_issues(client, main, directory)
+                summaries["editorial"] = editorial
                 if region == "kr" and context and "sector_board" in context:
                     context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
                 macro, macro_lines = None, None
@@ -149,6 +180,7 @@ def main() -> None:
                     "generated_at": datetime.now(timezone.utc).isoformat(),
                     "mode": "historical_reconstruction" if args.historical else "same_day_late_draft",
                     "summary_status": summaries["status"], "raw_run_directory": str(directory),
+                    "editorial_status": editorial["status"],
                     "macro_topics_status": macro["status"] if macro else None,
                     "sector_commentary_status": (context or {}).get("sector_commentary", {}).get("status"),
                     "body_count": sum(x['content_level'] == 'article_excerpt' for x in selected)})

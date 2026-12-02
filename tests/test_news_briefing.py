@@ -1,6 +1,10 @@
 from datetime import datetime, timezone
 
+import httpx
+import pytest
+
 from research_automation.briefing import BriefDraft, select_news, validate_draft
+from research_automation.collectors import market_snapshot
 from research_automation.collectors.market_snapshot import completed_rows, us_close
 from research_automation.collectors.news import in_window, parse_feed
 
@@ -67,6 +71,32 @@ def test_us_black_friday_bar_is_available_after_early_close():
     assert us_close(datetime(2026, 11, 27).date()).hour == 13
     assert not completed_rows(raw, "^GSPC", datetime(2026, 11, 27, 17, tzinfo=timezone.utc))
     assert completed_rows(raw, "^GSPC", datetime(2026, 11, 27, 19, tzinfo=timezone.utc))
+
+
+@pytest.mark.parametrize("retry_succeeds", [True, False])
+def test_market_retries_connection_error_once(tmp_path, monkeypatch, retry_succeeds):
+    requests = []
+    stamp = int(datetime(2026, 12, 1, 14, 30, tzinfo=timezone.utc).timestamp())
+    raw = {"chart": {"result": [{"timestamp": [stamp], "indicators": {"quote": [{"close": [7400.0]}]}}]}}
+
+    def respond(request):
+        symbol = request.url.path.rsplit("/", 1)[-1]
+        requests.append(symbol)
+        if symbol == "^GSPC" and (requests.count(symbol) == 1 or not retry_succeeds):
+            raise httpx.ConnectError("connection unavailable", request=request)
+        return httpx.Response(200, json=raw)
+
+    client = httpx.Client(transport=httpx.MockTransport(respond))
+    monkeypatch.setattr(market_snapshot.httpx, "Client", lambda **kwargs: client)
+    monkeypatch.setattr(market_snapshot, "collect_rates", lambda *args: [])
+    cutoff = datetime(2026, 12, 1, 22, tzinfo=timezone.utc)
+
+    market = market_snapshot.collect_market("us", cutoff, tmp_path)
+
+    assert requests[:3] == ["^GSPC", "^GSPC", "^IXIC"]
+    assert requests.count("^GSPC") == 2
+    assert market["series"][0]["status"] == ("ok" if retry_succeeds else "missing")
+    assert market["series"][1]["status"] == "ok"
 
 
 def test_fx_current_utc_daily_bar_is_excluded_at_korean_close():

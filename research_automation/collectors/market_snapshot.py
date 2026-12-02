@@ -57,6 +57,7 @@ def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
               "point_in_time_archive": False, "series": []}
     start = int((cutoff - timedelta(days=12)).timestamp())
     end = int((cutoff + timedelta(days=1)).timestamp())
+    params = {"period1": start, "period2": end, "interval": "1d"}
     with httpx.Client(timeout=12, follow_redirects=True,
                       headers={"User-Agent": "ResearchClient/1.0"}) as client:
         for name, symbol, unit in SYMBOLS[region]:
@@ -64,7 +65,10 @@ def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
             record = {"name": name, "symbol": symbol, "unit": unit, "provider": "Yahoo Finance",
                       "url": f"https://finance.yahoo.com/quote/{quote(symbol, safe='')}/history/"}
             try:
-                response = client.get(url, params={"period1": start, "period2": end, "interval": "1d"})
+                try:
+                    response = client.get(url, params=params)
+                except (httpx.ConnectError, httpx.ConnectTimeout):
+                    response = client.get(url, params=params)
                 response.raise_for_status()
                 raw = response.json()
                 write_json(directory / (symbol.replace("^", "") + ".json"), raw)

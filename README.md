@@ -14,7 +14,7 @@
 
 **미국** · 2026-12-02 07:00 KST
 
-나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.71%**, 미국 10년물 **4.93%** (2026-11-30)
+S&P 500 **+0.81%**, 나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.71%**, 미국 10년물 **4.93%** (2026-11-30)
 
 [미국 브리핑 자세히 보기](reports/2026-12-01_us_auto_brief.md)
 
@@ -105,7 +105,7 @@ Latest published issues by market. Dates in parentheses are observation dates.
 
 **US** · 2026-12-02 07:00 KST
 
-Nasdaq Composite **+1.31%**, Philadelphia Semiconductor **+4.71%**, US 10-year yield **4.93%** (2026-11-30)
+S&P 500 **+0.81%**, Nasdaq Composite **+1.31%**, Philadelphia Semiconductor **+4.71%**, US 10-year yield **4.93%** (2026-11-30)
 
 [Read the US briefing (Korean)](reports/2026-12-01_us_auto_brief.md)
 

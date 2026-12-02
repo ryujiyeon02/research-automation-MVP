@@ -5,9 +5,11 @@
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
 - 한국어는 원문 문장을 선택해 그대로 표시합니다. 영어 번역은 숫자·부호·비교기간 검사와 로컬 모델 재검토를 거칩니다. 보도의 사실성이나 인과관계를 입증한 것은 아닙니다.
 
+> **2026-12-02 S&P 500 보완** 최초 수집에서 연결 오류로 빠진 12월 1일 미국 정규장 종가를 Yahoo Finance에서 재조회해 반영했습니다.
+
 ## 미국 시장 한눈에 보기
 
-- **세션 등락률 (2026-12-01)** 나스닥 종합 +1.31%, 다우존스 +0.22%, 필라델피아 반도체 +4.71%
+- **세션 등락률 (2026-12-01)** S&P 500 +0.81%, 나스닥 종합 +1.31%, 다우존스 +0.22%, 필라델피아 반도체 +4.71%
 - **연방기금 목표금리 상단** 4.00% (2026-12-01, 2026-11-30 대비 +0bp). [FRED](https://fred.stlouisfed.org/series/DFEDTARU)
 - **미국 2년물** 4.74% (2026-11-30, 2026-11-27 대비 +5bp). [FRED](https://fred.stlouisfed.org/series/DGS2)
 - **미국 3년물** 4.74% (2026-11-30, 2026-11-27 대비 +2bp). [FRED](https://fred.stlouisfed.org/series/DGS3)
@@ -28,7 +30,7 @@
 
 | 지표 | 관측일 | 값 | 직전 관측 대비 | 출처 |
 |---|---|---:|---:|---|
-| S&P 500 | — | 수집 실패 | — | Yahoo Finance |
+| S&P 500 | 2026-12-01 | 7,404.20 points | +0.81% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EGSPC/history/) |
 | 나스닥 종합 | 2026-12-01 | 24,800.05 points | +1.31% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EIXIC/history/) |
 | 다우존스 | 2026-12-01 | 50,935.33 points | +0.22% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EDJI/history/) |
 | 필라델피아 반도체 | 2026-12-01 | 9,883.19 points | +4.71% | [Yahoo Finance](https://finance.yahoo.com/quote/%5ESOX/history/) |

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T12:09:14.022952+09:00",
+  "updated_at": "2026-12-02T17:23:30.081605+09:00",
   "start": "2026-11-22",
   "end": "2026-12-12",
   "partial": false,
@@ -1433,6 +1433,36 @@
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": "$1.54"
+    },
+    {
+      "id": "DART:2026-12-02:034230",
+      "title": "파라다이스",
+      "symbol": "034230",
+      "date": "2026-12-02",
+      "local_date": "2026-12-02",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800363",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "연결재무제표기준영업(잠정)실적(공정공시)"
+    },
+    {
+      "id": "DART:2026-12-02:114090",
+      "title": "GKL",
+      "symbol": "114090",
+      "date": "2026-12-02",
+      "local_date": "2026-12-02",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261202800313",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "영업(잠정)실적(공정공시)"
     },
     {
       "id": "Nasdaq:2026-12-02:CRM",

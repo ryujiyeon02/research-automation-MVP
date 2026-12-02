@@ -1,8 +1,25 @@
 from datetime import datetime
 
+import pytest
+
 from research_automation.collectors.rates import parse_rate_page
 from research_automation.macro_brief import macro_snapshot, render_macro
+from scripts.daily_brief import require_publishable_inputs
 from scripts.publish_briefs import refresh_preview
+
+
+def test_scheduled_brief_rejects_missing_news_and_equity_indices():
+    news = {"articles": []}
+    market = {"series": [{"symbol": "^KS11", "status": "missing"},
+                         {"symbol": "DGS10", "status": "ok"}]}
+    with pytest.raises(ValueError, match="No news or equity-index observations"):
+        require_publishable_inputs(news, market)
+
+    market["series"][0]["status"] = "ok"
+    require_publishable_inputs(news, market)
+
+    market["series"][0]["status"] = "missing"
+    require_publishable_inputs({"articles": [{"title": "Market news"}]}, market)
 
 
 def test_readme_follows_latest_issue_per_market(tmp_path):

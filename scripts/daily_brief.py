@@ -20,6 +20,13 @@ from research_automation.macro_brief import macro_snapshot, render_macro, select
 from research_automation.sector_commentary import draft_commentary
 
 
+def require_publishable_inputs(news: dict, market: dict) -> None:
+    if not news["articles"] and not any(
+        row["symbol"].startswith("^") and row["status"] == "ok" for row in market["series"]
+    ):
+        raise ValueError("No news or equity-index observations. Skipping scheduled publication.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--session-date", type=date.fromisoformat, required=True)
@@ -66,6 +73,8 @@ def main() -> None:
         if args.from_run and args.refresh_rates:
             market["series"] = [x for x in market["series"] if x["symbol"] not in RATE_SYMBOLS]
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
+        if args.scheduled and not args.collect_only:
+            require_publishable_inputs(news, market)
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
             candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True)

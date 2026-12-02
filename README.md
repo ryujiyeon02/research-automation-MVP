@@ -1,6 +1,6 @@
 # 경제 뉴스와 공시 리서치 자동화 / Economic News and Filing Research Automation
 
-[브리핑 미리보기](#최근-브리핑) · [Briefing previews](#recent-briefings) · [데이터 흐름 / Data flow](#데이터-흐름--data-flow) · [5거래일 경제지도 / 5-Session Map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/)
+[브리핑 미리보기](#최근-브리핑) · [Briefing previews](#recent-briefings) · [주간 리서치 캘린더 / Weekly Calendar](https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/) · [데이터 흐름 / Data flow](#데이터-흐름--data-flow) · [5거래일 경제지도 / 5-Session Map](https://ryujiyeon02.github.io/research-automation-MVP/research-map/)
 
 ## 한국어
 

@@ -94,8 +94,8 @@ def release_rows(events: list[dict]) -> list[dict]:
     return sorted(unique.values(), key=lambda x: x["scheduled_at"])
 
 
-def collect_calendar(cutoff: datetime, directory: Path) -> dict:
-    start = cutoff - RELEASE_LOOKBACK
+def collect_calendar(cutoff: datetime, directory: Path, *, release_start: datetime | None = None) -> dict:
+    start = release_start if release_start is not None else cutoff - RELEASE_LOOKBACK
     result = {"collected_at": datetime.now(timezone.utc).isoformat(), "cutoff": cutoff.isoformat(),
               "point_in_time_archive": False, "events": [], "errors": [], "timezone_verified": False,
               "coverage_truncated": False, "horizon_days": 14,

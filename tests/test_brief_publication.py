@@ -5,7 +5,8 @@ import pytest
 from research_automation.collectors.rates import parse_rate_page
 from research_automation.macro_brief import macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
-from scripts.publish_briefs import refresh_preview
+from scripts.publish_briefs import refresh_preview, stage_calendar
+from scripts.weekly_calendar import PUBLIC_CALENDAR
 
 
 def test_scheduled_brief_rejects_missing_news_and_equity_indices():
@@ -20,6 +21,16 @@ def test_scheduled_brief_rejects_missing_news_and_equity_indices():
 
     market["series"][0]["status"] = "missing"
     require_publishable_inputs({"articles": [{"title": "Market news"}]}, market)
+
+
+def test_calendar_publication_keeps_the_newer_snapshot(tmp_path):
+    older = b'{"updated_at": "2026-12-01T16:00:00+09:00", "events": []}'
+    newer = b'{"updated_at": "2026-12-02T07:00:00+09:00", "events": []}'
+    assert stage_calendar(tmp_path, older) == [PUBLIC_CALENDAR.as_posix()]
+    assert stage_calendar(tmp_path, newer) == [PUBLIC_CALENDAR.as_posix()]
+    assert stage_calendar(tmp_path, older) == []
+    assert stage_calendar(tmp_path, newer) == []
+    assert (tmp_path / PUBLIC_CALENDAR).read_bytes() == newer
 
 
 def test_readme_follows_latest_issue_per_market(tmp_path):

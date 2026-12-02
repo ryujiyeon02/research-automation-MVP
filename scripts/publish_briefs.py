@@ -10,6 +10,8 @@ import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
+from scripts.weekly_calendar import PUBLIC_CALENDAR
+
 REPORT = re.compile(r"(\d{4}-\d\d-\d\d)_(kr|us)_(auto_)?brief(?:_(\d{6}))?\.md")
 CUTOFF = re.compile(r"^- 정보 마감: \*\*(\d{4}-\d\d-\d\d \d\d:\d\d) KST\*\*$", re.MULTILINE)
 GENERATED = re.compile(r"^- 실제 수집·생성: (\d{4}-\d\d-\d\d \d\d:\d\d) KST$", re.MULTILINE)
@@ -182,6 +184,23 @@ def stage_map(checkout: Path, snapshot: dict[str, bytes]) -> list[str]:
     return staged
 
 
+def stage_calendar(checkout: Path, body: bytes | None) -> list[str]:
+    if body is None:
+        return []
+    target = checkout / PUBLIC_CALENDAR
+    if target.is_symlink():
+        raise ValueError(f"Unexpected symlink in public calendar: {target}")
+    if target.exists():
+        previous = target.read_bytes()
+        if datetime.fromisoformat(json.loads(previous)["updated_at"]) >= datetime.fromisoformat(
+            json.loads(body)["updated_at"]
+        ):
+            return []
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(body)
+    return [PUBLIC_CALENDAR.as_posix()]
+
+
 def publish(root: Path, config: dict) -> None:
     remote, name, email = (config[key] for key in ("remote", "name", "email"))
     if not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+(?:\.git)?", remote):
@@ -192,7 +211,9 @@ def publish(root: Path, config: dict) -> None:
         if info and info[2]:
             sources.append((path.name, info[-1].encode("utf-8")))
     snapshot = read_map(root)
-    if not sources and not snapshot:
+    calendar = root / PUBLIC_CALENDAR
+    calendar_body = calendar.read_bytes() if calendar.is_file() and not calendar.is_symlink() else None
+    if not sources and not snapshot and calendar_body is None:
         return
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
 
@@ -203,7 +224,7 @@ def publish(root: Path, config: dict) -> None:
         with tempfile.TemporaryDirectory(prefix="brief-publish-") as temporary:
             checkout = Path(temporary) / "repository"
             git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
-            files = ["README.md", *stage_map(checkout, snapshot)]
+            files = ["README.md", *stage_map(checkout, snapshot), *stage_calendar(checkout, calendar_body)]
             for filename, body in sources:
                 destination = checkout / "reports" / filename
                 if destination.is_symlink() or (destination.exists() and destination.read_bytes() != body):

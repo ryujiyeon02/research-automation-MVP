@@ -86,6 +86,11 @@ def main() -> None:
         refresh_map(root)
         publishing = root / "config" / "github_publication.json"
         if publishing.exists():
+            try:
+                subprocess.run([sys.executable, "-m", "scripts.weekly_calendar"],
+                               cwd=root, timeout=70, check=True)
+            except (OSError, subprocess.SubprocessError) as exc:
+                print(f"Calendar refresh failed ({type(exc).__name__}); retaining the previous calendar", flush=True)
             publish(root, json.loads(publishing.read_text(encoding="utf-8")))
         if returncode != 0:
             raise SystemExit(returncode)

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="한국과 미국의 주간 경제 발표 일정과 결과를 한국 시간으로 확인하세요.">
+  <title>주간 리서치 캘린더</title>
+  <link rel="stylesheet" href="calendar.css">
+  <script src="calendar.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <a class="project" href="https://github.com/ryujiyeon02/research-automation-MVP">리서치 자동화</a>
+        <h1>주간 리서치 캘린더</h1>
+      </div>
+      <button id="share" type="button">링크 복사</button>
+    </header>
+    <section aria-labelledby="week-title">
+      <div class="toolbar">
+        <div>
+          <h2 id="week-title">이번 주</h2>
+          <p id="updated" class="metadata" role="status">일정 불러오는 중</p>
+        </div>
+        <nav class="controls" aria-label="주간 일정 탐색">
+          <button id="back" type="button">이전 주</button>
+          <button id="this-week" type="button">이번 주</button>
+          <button id="forward" type="button">다음 주</button>
+        </nav>
+      </div>
+      <div class="meta-row">
+        <div class="markets" aria-label="국가 필터">
+          <button class="market kr" data-country="한국" aria-pressed="true" type="button">한국</button>
+          <button class="market us" data-country="미국" aria-pressed="true" type="button">미국</button>
+        </div>
+        <p class="metadata">한국 시간 KST <span aria-hidden="true">·</span> <span id="event-count"></span></p>
+      </div>
+      <div class="viewport" tabindex="0" aria-label="시간대별 주간 일정, 가로와 세로로 스크롤할 수 있습니다">
+        <div class="board" id="board"></div>
+      </div>
+      <p class="source-note">경제지표와 일정은 Investing.com 및 BEA 기준입니다. 발표값에는 조회 이후 수정이 반영될 수 있습니다.</p>
+    </section>
+    <dialog id="details" aria-labelledby="details-title">
+      <header>
+        <h2 id="details-title">일정</h2>
+        <button id="close-details" type="button">닫기</button>
+      </header>
+      <div id="details-list"></div>
+    </dialog>
+  </main>
+</body>
+</html>

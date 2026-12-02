@@ -7,9 +7,13 @@
 
 > **2026-12-02 S&P 500 보완** 최초 수집에서 연결 오류로 빠진 12월 1일 미국 정규장 종가를 Yahoo Finance에서 재조회해 반영했습니다.
 
+> **2026-12-02 추가 보강** 07시 마감 전 미국 10년물 시장 시세와 WTI 일봉을 재조회하고 실적 발표와 시장 반응을 대조했습니다.
+
 ## 미국 시장 한눈에 보기
 
 - **세션 등락률 (2026-12-01)** S&P 500 +0.81%, 나스닥 종합 +1.31%, 다우존스 +0.22%, 필라델피아 반도체 +4.71%
+- **미국 10년물 시장 시세** 5.054% (2026-12-01, 직전 관측 대비 +13.1bp). [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/)
+- **WTI 근월 연속선물** 86.41 USD/bbl (2026-12-01, 직전 관측 대비 +4.87%). [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/)
 - **연방기금 목표금리 상단** 4.00% (2026-12-01, 2026-11-30 대비 +0bp). [FRED](https://fred.stlouisfed.org/series/DFEDTARU)
 - **미국 2년물** 4.74% (2026-11-30, 2026-11-27 대비 +5bp). [FRED](https://fred.stlouisfed.org/series/DGS2)
 - **미국 3년물** 4.74% (2026-11-30, 2026-11-27 대비 +2bp). [FRED](https://fred.stlouisfed.org/series/DGS3)
@@ -36,6 +40,8 @@
 | 필라델피아 반도체 | 2026-12-01 | 9,883.19 points | +4.71% | [Yahoo Finance](https://finance.yahoo.com/quote/%5ESOX/history/) |
 | 달러인덱스 | 2026-11-30 | 104.39 points | +0.37% | [Yahoo Finance](https://finance.yahoo.com/quote/DX-Y.NYB/history/) |
 | 원/달러 | 2026-11-30 | 1,331.47 KRW/USD | -0.90% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
+| 미국 10년물 시장 시세 | 2026-12-01 | 5.054 % | +13.1bp (2026-11-30) | [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/) |
+| WTI 근월 연속선물 | 2026-12-01 | 86.41 USD/bbl | +4.87% | [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/) |
 | 미국 10년물 | 2026-11-30 | 4.93 % | -1bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS10) |
 | 미국 3년물 | 2026-11-30 | 4.74 % | +2bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS3) |
 | 미국 2년물 | 2026-11-30 | 4.74 % | +5bp (2026-11-27) | [FRED](https://fred.stlouisfed.org/series/DGS2) |
@@ -44,6 +50,8 @@
 
 원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.
 미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.
+
+시장 시세(^TNX)와 재무부·FRED 고정만기 금리는 관측 기준이 다릅니다. WTI는 공급자가 제공하는 근월 연속선물 일봉입니다.
 
 - 미국 10년물 공식 페이지 갱신: 2026-12-02 06:16 KST
 - 미국 3년물 공식 페이지 갱신: 2026-12-02 06:16 KST
@@ -89,6 +97,16 @@ Adobe Analytics에 따르면 11월 30일 사이버먼데이 온라인 지출은 
 ### 4. 마벨, 분기 매출 31.55억 달러 발표
 
 마벨의 2027회계연도 3분기 매출은 **31억 5,500만 달러**로 전년 동기 대비 **52%** 늘었습니다. 희석 EPS는 **0.75달러(GAAP)**, **1.11달러(비GAAP)**였습니다. [마벨 실적 발표](https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction)
+
+MarketWatch에 따르면 마벨 주가는 실적 발표 뒤 시간외 거래에서 약 **4% 하락**했습니다. 매체는 루멘텀 인수에 대한 시장의 우려를 함께 짚었습니다. [시간외 보도](https://www.marketwatch.com/story/marvells-stock-falls-as-pending-lumentum-deal-clouds-over-upbeat-earnings-88fb1948)
+
+### 5. 엔비디아 청문회와 수출 규제
+
+젠슨 황 CEO는 하원 증언을 앞두고 공개한 발언문에서 엔비디아가 수출통제 법규를 준수했고, 자신이 아는 한 메가스피드의 대중국 우회 공급은 없었다고 밝혔습니다. 앞서 엔비디아는 최고준법감시인 신설 등 준법 체계 확대를 발표했습니다. 반도체 관련 규제 3건의 국방수권법 편입은 앞선 보도에서 논의 단계로 다뤘습니다. [경북매일](https://kbmaeil.com/article/20261202500019) · [뉴시스](https://www.newsis.com/view/NISX20261201_0003889683) · [뉴스핌](https://www.newspim.com/news/view/20261130001404)
+
+### 6. 미국 10년물 5% 재돌파, WTI 급등
+
+연합인포맥스는 현지 오후 3시 10년물 금리가 **5.054%**였다고 보도했습니다. 같은 날 WTI 1월물은 **86.41달러(+4.87%)**에 마감했습니다. 연합인포맥스는 예상치를 웃돈 경제지표와 유가 상승 등을 채권 약세의 배경으로 거론했습니다. [연합인포맥스](https://kbthink.com/news-list/view.html?newsId=20261202053537669) · [이투데이](https://www.etoday.co.kr/news/view/2655516)
 
 ## 앞으로의 경제 발표 일정
 

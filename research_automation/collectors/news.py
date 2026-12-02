@@ -134,7 +134,17 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
                 "hl": "en-US", "gl": "US", "ceid": "US:en"}),
             "https://news.google.com/rss/search?" + urlencode({
                 "q": f'("bank failure" OR "bank closure" OR "FDIC as receiver" OR "treasury yields") after:{after} before:{before}',
-                "hl": "en-US", "gl": "US", "ceid": "US:en"})]
+                "hl": "en-US", "gl": "US", "ceid": "US:en"}),
+            "https://news.google.com/rss/search?" + urlencode({
+                "q": f'(NVIDIA OR "chip security act" OR "MATCH Act" OR semiconductor) ("export control" OR "chief compliance officer" OR NDAA OR 국방수권법 OR 수출통제) after:{after} before:{before}',
+                "hl": "en-US", "gl": "US", "ceid": "US:en"}),
+            "https://news.google.com/rss/search?" + urlencode({
+                "q": f'(earnings OR results OR "credit risk" OR "free cash flow") ("after hours" OR "extended trading" OR acquisition OR "AI spending") after:{after} before:{before}',
+                "hl": "en-US", "gl": "US", "ceid": "US:en"}),
+            "https://news.google.com/rss/search?" + urlencode({
+                "q": f'("미국채" OR "미 국채" OR "국제유가" OR WTI OR 국방수권법 OR "최고준법감시인") (마감 OR 급등 OR 반도체 OR 청문회 OR 국채금리 OR 뉴욕채권) after:{after} before:{before}',
+                "hl": "ko", "gl": "KR", "ceid": "KR:ko"}),
+            ]
 
 
 def collect_news(region: str, cutoff: datetime, directory: Path) -> dict:

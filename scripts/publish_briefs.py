@@ -52,11 +52,15 @@ def _market_metrics(body: str, session: str, region: str, language: str) -> str:
                 rows[parts[0]] = parts[1:4]
     metrics = []
     for ko, en in METRICS[region]:
+        if ko == "미국 10년물" and "미국 10년물 시장 시세" in rows and (
+            ko not in rows or rows["미국 10년물 시장 시세"][0] > rows[ko][0]
+        ):
+            ko, en = "미국 10년물 시장 시세", "US 10-year market yield"
         if ko not in rows:
             continue  # Exclude reference-only rows and invalid observations.
         observed, value, change = rows[ko]
         label = ko if language == "ko" else en
-        if ko == "미국 10년물":
+        if ko.startswith("미국 10년물"):
             level = value.replace(" ", "")
             if NUMBER.fullmatch(level):
                 metrics.append(f"{label} **{level}** ({observed})")
@@ -111,6 +115,7 @@ def refresh_preview(root: Path) -> None:
 
 MAP_FILES = ("index.html", "graphify-out/graph.html", "window.json")
 PUBLIC_GRAPH = "docs/research-map/graphify-out/graph.html"
+CALENDAR_PREVIEW = PUBLIC_CALENDAR.with_name("preview.png")
 
 
 def read_map(root: Path) -> dict[str, bytes]:
@@ -125,9 +130,24 @@ def read_map(root: Path) -> dict[str, bytes]:
     return snapshot
 
 
+def capture_preview(directory: Path, url: str, size: str, markers: tuple[bytes, ...]) -> bytes:
+    chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    screenshot = directory / "preview.png"
+    result = subprocess.run(
+        [str(chrome), "--headless", "--disable-gpu", "--no-first-run",
+         f"--user-data-dir={directory / 'profile'}", f"--window-size={size}",
+         "--force-device-scale-factor=1", "--run-all-compositor-stages-before-draw",
+         "--virtual-time-budget=3300", "--timeout=12000",
+         f"--screenshot={screenshot}", "--dump-dom", url],
+        capture_output=True, check=True, timeout=20,
+    )
+    if not all(marker in result.stdout for marker in markers):
+        raise ValueError("Preview did not render")
+    return screenshot.read_bytes()
+
+
 def capture_map_view(snapshot: dict[str, bytes], source: str) -> bytes:
     """Capture a rendered public map for a script-free README."""
-    chrome = Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
     dashboard = source == "index.html"
     with tempfile.TemporaryDirectory(prefix="map-preview-") as temporary:
         directory = Path(temporary)
@@ -138,19 +158,21 @@ def capture_map_view(snapshot: dict[str, bytes], source: str) -> bytes:
         url = (directory / source).as_uri()
         if dashboard:
             url += "?view=details"
-        screenshot = directory / "preview.png"
-        result = subprocess.run(
-            [str(chrome), "--headless", "--disable-gpu", "--no-first-run",
-             f"--user-data-dir={directory / 'profile'}", f"--window-size=1250,{1130 if dashboard else 730}",
-             "--force-device-scale-factor=1", "--run-all-compositor-stages-before-draw",
-             "--virtual-time-budget=3300", "--timeout=12000",
-             f"--screenshot={screenshot}", "--dump-dom", url],
-            capture_output=True, check=True, timeout=20,
-        )
         markers = (b'<table class="watch-table"', b'<article class="source') if dashboard else (b"<canvas",)
-        if not all(marker in result.stdout for marker in markers):
-            raise ValueError(f"Map view did not render: {source}")
-        return screenshot.read_bytes()
+        return capture_preview(directory, url, "1250,1130" if dashboard else "1250,730", markers)
+
+
+def capture_calendar_view(source: Path) -> bytes:
+    with tempfile.TemporaryDirectory(prefix="calendar-preview-") as temporary:
+        directory = Path(temporary)
+        for name in ("calendar.css", "calendar.js"):
+            (directory / name).write_bytes((source / name).read_bytes())
+        data = (source / "calendar.json").read_text(encoding="utf-8").replace("<", "\\u003c")
+        page = directory / "index.html"
+        template = (source / page.name).read_text(encoding="utf-8")
+        page.write_text(template.replace("</body>", f'<script id="calendar-data" type="application/json">{data}</script></body>'),
+                        encoding="utf-8")
+        return capture_preview(directory, page.as_uri(), "1180,660", (b'class="event ', b'class="earnings-cell"'))
 
 
 def stage_map(checkout: Path, snapshot: dict[str, bytes]) -> list[str]:
@@ -225,6 +247,15 @@ def publish(root: Path, config: dict) -> None:
             checkout = Path(temporary) / "repository"
             git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
             files = ["README.md", *stage_map(checkout, snapshot), *stage_calendar(checkout, calendar_body)]
+            if PUBLIC_CALENDAR.as_posix() in files:
+                try:
+                    preview = checkout / CALENDAR_PREVIEW
+                    if preview.is_symlink():
+                        raise ValueError("Unexpected calendar preview symlink")
+                    preview.write_bytes(capture_calendar_view(preview.parent))
+                    files.append(CALENDAR_PREVIEW.as_posix())
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print(f"Calendar preview unavailable ({type(exc).__name__})", flush=True)
             for filename, body in sources:
                 destination = checkout / "reports" / filename
                 if destination.is_symlink() or (destination.exists() and destination.read_bytes() != body):

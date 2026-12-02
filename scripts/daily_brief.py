@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from research_automation.brief_context import collect_context
 from research_automation.briefing import render_report, select_news, summarize
 from research_automation.collectors.articles import enrich_articles, replay_articles
-from research_automation.collectors.market_snapshot import collect_market
+from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
 from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
 from research_automation.llm.audit import write_json
@@ -22,7 +22,7 @@ from research_automation.sector_commentary import draft_commentary
 
 def require_publishable_inputs(news: dict, market: dict) -> None:
     if not news["articles"] and not any(
-        row["symbol"].startswith("^") and row["status"] == "ok" for row in market["series"]
+        row["symbol"] in EQUITY_INDICES and row["status"] == "ok" for row in market["series"]
     ):
         raise ValueError("No news or equity-index observations. Skipping scheduled publication.")
 

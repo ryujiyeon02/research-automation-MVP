@@ -8,6 +8,7 @@ from typing import List
 import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
+from research_automation.collectors.market_snapshot import MARKET_YIELD, WTI
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 
@@ -59,6 +60,7 @@ def macro_snapshot(market: dict, session_date: str) -> dict:
                   "bp": round((rows["DGS10"]["close"] - rows["DGS3"]["close"]) * 100, 1)}
     return {"session_date": session_date, "stock_date": stock_date,
             "stocks": [row for row in stocks if row["date"] == stock_date], "rates": rates,
+            "cross_assets": [rows[symbol] for symbol in (MARKET_YIELD, WTI) if symbol in rows],
             "spread": spread, "available_symbols": sorted(rows)}
 
 
@@ -96,6 +98,14 @@ def render_macro(snapshot: dict, selection: dict) -> list[str]:
         if changes:
             label = "세션 등락률" if stock_date == snapshot["session_date"] else "직전 확인 세션 등락률"
             lines.append(f"- **{label} ({stock_date})** {changes}")
+    for row in snapshot.get("cross_assets", []):
+        if row["symbol"] == MARKET_YIELD:
+            change = f", 직전 관측 대비 {row['change_bp']:+g}bp" if row.get("change_bp") is not None else ""
+            level = f"{row['close']:.3f}%"
+        else:
+            change = f", 직전 관측 대비 {row['change_pct']:+.2f}%" if row.get("change_pct") is not None else ""
+            level = f"{row['close']:.2f} USD/bbl"
+        lines.append(f"- **{row['name']}** {level} ({row['date']}{change}). [{row['provider']}]({row['url']})")
     for row in snapshot["rates"]:
         change = (f", {row['previous_date']} 대비 {row['change_bp']:+g}bp"
                   if row.get("change_bp") is not None and row.get("previous_date") else "")

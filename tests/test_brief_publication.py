@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 
@@ -6,7 +6,7 @@ from research_automation.collectors.rates import parse_rate_page
 from research_automation.macro_brief import macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
 from scripts.publish_briefs import refresh_preview, stage_calendar
-from scripts.weekly_calendar import PUBLIC_CALENDAR
+from scripts.weekly_calendar import PUBLIC_CALENDAR, earnings_entries
 
 
 def test_scheduled_brief_rejects_missing_news_and_equity_indices():
@@ -31,6 +31,17 @@ def test_calendar_publication_keeps_the_newer_snapshot(tmp_path):
     assert stage_calendar(tmp_path, older) == []
     assert stage_calendar(tmp_path, newer) == []
     assert (tmp_path / PUBLIC_CALENDAR).read_bytes() == newer
+
+
+def test_earnings_lane_keeps_source_date_and_moves_us_after_close_to_next_kst_day():
+    row = {"provider": "Nasdaq", "date": "2026-12-01", "symbol": "MRVL", "name": "Marvell",
+           "timezone": "ET", "confirmation": "provider_estimate",
+           "url": "https://www.nasdaq.com/market-activity/earnings", "session": "장 마감 후"}
+    sources = [{"events": [row, {**row, "symbol": "OPEN", "session": "장 시작 전"}]}]
+    before, after = earnings_entries(sources, date(2026, 12, 1), date(2026, 12, 2))
+    assert before["date"] == "2026-12-01"
+    assert after["date"] == "2026-12-02" and after["local_date"] == "2026-12-01"
+    assert "when" not in after
 
 
 def test_readme_follows_latest_issue_per_market(tmp_path):

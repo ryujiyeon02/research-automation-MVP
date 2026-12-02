@@ -7,6 +7,7 @@ const board = document.querySelector("#board");
 const viewport = document.querySelector(".viewport");
 const details = document.querySelector("#details");
 const activeCountries = new Set(["한국", "미국"]);
+const inlineData = document.querySelector("#calendar-data");
 let snapshot;
 let weekOffset = 0;
 
@@ -46,11 +47,19 @@ function showDetails(rows) {
   target.replaceChildren();
   for (const row of rows) {
     const article = element("article");
-    article.append(
-      element("h3", "", row.title),
-      element("p", "metadata", [row.when.slice(0, 10), row.when.slice(11, 16), eventCountry(row)].join(" · "))
-    );
-    if ([row.actual, row.forecast, row.previous].some(value => value != null)) {
+    article.append(element("h3", "", row.symbol ? row.title + " (" + row.symbol + ")" : row.title));
+    if (row.local_date) {
+      const timing = [row.local_date + " " + row.timezone, row.session === "미정" ? "시각 미정" : row.session,
+        row.confirmation === "issuer_notice" ? "기업 공시" : "Nasdaq 추정 일정"];
+      article.append(element("p", "metadata", timing.join(" · ")));
+      if (row.eps_forecast != null) {
+        article.append(element("p", "metadata", "예상 EPS " + row.eps_forecast));
+      }
+    } else {
+      article.append(element("p", "metadata", [row.when.slice(0, 10),
+        row.when.slice(11, 16), eventCountry(row)].join(" · ")));
+    }
+    if (!row.local_date && [row.actual, row.forecast, row.previous].some(value => value != null)) {
       const values = element("dl", "release-values");
       for (const [key, label] of [["actual", "실제"], ["forecast", "예상"], ["previous", "이전"]]) {
         const item = element("div");
@@ -58,7 +67,7 @@ function showDetails(rows) {
         values.append(item);
       }
       article.append(values);
-    } else if (Date.parse(row.when) > Date.now()) {
+    } else if (!row.local_date && Date.parse(row.when) > Date.now()) {
       article.append(element("p", "metadata", "발표 예정"));
     }
     const link = element("a", "", row.source);
@@ -79,8 +88,9 @@ function eventButton(rows) {
   const market = rows.every(row => eventCountry(row) === eventCountry(first))
     ? countryStyle(eventCountry(first)) : "mixed";
   const card = element("button", "event " + market);
-  const timeLabel = first.when.slice(11, 16);
-  const label = rows.length === 1 ? first.title : first.title + " 외 " + (rows.length - 1) + "건";
+  const timeLabel = first.local_date ? "기업 실적" : first.when.slice(11, 16);
+  const title = first.symbol || first.title;
+  const label = rows.length === 1 ? title : title + " 외 " + (rows.length - 1) + "건";
   card.type = "button";
   card.title = [timeLabel, ...rows.map(row => row.title)].join("\n");
   card.setAttribute("aria-label", timeLabel + " " + label);
@@ -98,11 +108,14 @@ function render(scrollToWeek = false) {
     const date = row.when.slice(0, 10);
     return date >= dayKey(start) && date <= dayKey(end) && activeCountries.has(eventCountry(row));
   });
+  const earnings = (snapshot?.earnings ?? []).filter(row =>
+    row.date >= dayKey(start) && row.date <= dayKey(end) && activeCountries.has(eventCountry(row)));
   const startLabel = start.getUTCFullYear() + "." + (start.getUTCMonth() + 1) + "." + start.getUTCDate();
   const endLabel = (end.getUTCFullYear() === start.getUTCFullYear() ? "" : end.getUTCFullYear() + ".") +
     (end.getUTCMonth() + 1) + "." + end.getUTCDate();
   document.querySelector("#week-title").textContent = startLabel + " – " + endLabel;
-  document.querySelector("#event-count").textContent = snapshot ? "일정 " + events.length + "건" : "";
+  document.querySelector("#event-count").textContent = snapshot ?
+    "경제 " + events.length + "건 · 실적 " + earnings.length + "건" : "";
   document.querySelector("#back").disabled = !snapshot || dayKey(shiftedDay(start, -7)) < snapshot.start;
   document.querySelector("#forward").disabled = !snapshot || dayKey(shiftedDay(end, 7)) > snapshot.end;
   document.querySelector("#this-week").disabled = weekOffset === 0;
@@ -114,6 +127,7 @@ function render(scrollToWeek = false) {
     groups.get(key).push(event);
   }
   const nodes = [element("div", "corner")];
+  const earningsCells = [element("div", "earnings-label", "실적")];
   const columns = [];
   const axis = element("div", "time-axis");
   for (let hour = 0; hour < 24; hour += 1) {
@@ -128,6 +142,10 @@ function render(scrollToWeek = false) {
     heading.append(element("strong", "", String(day.getUTCDate())), element("span", "", DAY_NAMES[index]));
     if (isToday) heading.setAttribute("aria-current", "date");
     nodes.push(heading);
+    const earningsCell = element("div", "earnings-cell");
+    const companyEvents = earnings.filter(row => row.date === key);
+    if (companyEvents.length) earningsCell.append(eventButton(companyEvents));
+    earningsCells.push(earningsCell);
 
     const column = element("div", "day-column" + style);
     for (let hour = 0; hour < 24; hour += 1) {
@@ -146,9 +164,9 @@ function render(scrollToWeek = false) {
     }
     columns.push(column);
   }
-  board.replaceChildren(...nodes, axis, ...columns);
+  board.replaceChildren(...nodes, ...earningsCells, axis, ...columns);
   if (scrollToWeek) {
-    const hour = weekOffset === 0 ? Math.max(0, now.getUTCHours() - 4) : 6;
+    const hour = inlineData ? 0 : weekOffset === 0 ? Math.max(0, now.getUTCHours() - 4) : 6;
     viewport.scrollTop = hour * axis.firstElementChild.offsetHeight;
     if (weekOffset === 0 && viewport.clientWidth < board.clientWidth) {
       viewport.scrollLeft = columns[now.getUTCDay()].offsetLeft - board.offsetLeft - axis.offsetWidth;
@@ -161,9 +179,9 @@ function render(scrollToWeek = false) {
 async function refresh() {
   const status = document.querySelector("#updated");
   try {
-    const response = await fetch("calendar.json", {cache: "no-cache"});
-    if (!response.ok) throw new Error("Calendar unavailable");
-    const incoming = await response.json();
+    const response = inlineData ? null : await fetch("calendar.json", {cache: "no-cache"});
+    if (response && !response.ok) throw new Error("Calendar unavailable");
+    const incoming = inlineData ? JSON.parse(inlineData.textContent) : await response.json();
     if (!Array.isArray(incoming.events) || typeof incoming.updated_at !== "string") {
       throw new Error("Invalid calendar");
     }

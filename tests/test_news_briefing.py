@@ -122,6 +122,15 @@ def test_fx_current_utc_daily_bar_is_excluded_at_korean_close():
     assert not completed_rows(raw, "KRW=X", datetime(2026, 11, 27, 7, tzinfo=timezone.utc))
 
 
+def test_wti_excludes_later_quote_on_same_us_calendar_day():
+    cutoff = datetime.fromisoformat("2026-12-02T07:00:00+09:00")
+    stamps = [int(datetime.fromisoformat(value).timestamp()) for value in (
+        "2026-12-01T00:00:00-05:00", "2026-12-01T21:30:00-05:00",
+    )]
+    raw = {"timestamp": stamps, "indicators": {"quote": [{"close": [86.41, 86.64]}]}}
+    assert [row["close"] for row in completed_rows(raw, "CL=F", cutoff)] == [86.41]
+
+
 def test_brief_drops_unknown_sources_invented_quotes_and_new_numbers():
     source = {"id": "known", "input_text": "Sales rose 7% because demand grew."}
     draft = BriefDraft.model_validate({"items": [

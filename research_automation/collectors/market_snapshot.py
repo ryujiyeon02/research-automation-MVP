@@ -12,10 +12,14 @@ import httpx
 from research_automation.collectors.rates import collect_rates
 from research_automation.llm.audit import write_json
 
+EQUITY_INDICES = {"^GSPC", "^IXIC", "^DJI", "^SOX", "^KS11", "^KQ11"}
+MARKET_YIELD = "^TNX"
+WTI = "CL=F"
 SYMBOLS = {
     "us": [("S&P 500", "^GSPC", "points"), ("나스닥 종합", "^IXIC", "points"),
            ("다우존스", "^DJI", "points"), ("필라델피아 반도체", "^SOX", "points"),
-           ("달러인덱스", "DX-Y.NYB", "points"), ("원/달러", "KRW=X", "KRW/USD")],
+           ("달러인덱스", "DX-Y.NYB", "points"), ("원/달러", "KRW=X", "KRW/USD"),
+           ("미국 10년물 시장 시세", MARKET_YIELD, "%"), ("WTI 근월 연속선물", WTI, "USD/bbl")],
     "kr": [("코스피", "^KS11", "points"), ("코스닥", "^KQ11", "points"),
            ("원/달러", "KRW=X", "KRW/USD")],
 }
@@ -35,10 +39,16 @@ def completed_rows(data: dict, symbol: str, cutoff: datetime) -> list[dict]:
         if value is None or not math.isfinite(value):
             continue
         observed = datetime.fromtimestamp(stamp, timezone.utc)
+        if observed > cutoff:
+            continue
         if symbol in {"^KS11", "^KQ11"}:
             day = observed.astimezone(ZoneInfo("Asia/Seoul")).date()
             available = datetime.combine(day, time(15, 30), ZoneInfo("Asia/Seoul"))
-        elif symbol in {"^GSPC", "^IXIC", "^DJI", "^SOX"}:
+        elif symbol in {MARKET_YIELD, WTI}:
+            eastern = ZoneInfo("America/New_York")
+            day = observed.astimezone(eastern).date()
+            available = datetime.combine(day, time(16 if symbol == MARKET_YIELD else 17), eastern)
+        elif symbol in EQUITY_INDICES:
             day = observed.astimezone(ZoneInfo("America/New_York")).date()
             available = us_close(day)
         else:
@@ -80,6 +90,9 @@ def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
                 record.update(status="ok", **last,
                               change_pct=(last["close"] / previous - 1) * 100 if previous else None,
                               status_note="보조 데이터, 과거 시점의 원본 스냅샷 아님")
+                if symbol == MARKET_YIELD and previous is not None:
+                    record.update(change_pct=None, change_bp=round((last["close"] - previous) * 100, 1),
+                                  previous_date=rows[-2]["date"])
             except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record.update(status="missing", error_type=type(exc).__name__)
             result["series"].append(record)

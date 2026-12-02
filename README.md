@@ -14,7 +14,7 @@
 
 **미국** · 2026-12-02 07:00 KST
 
-S&P 500 **+0.81%**, 나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.71%**, 미국 10년물 **4.93%** (2026-11-30)
+S&P 500 **+0.81%**, 나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.71%**, 미국 10년물 시장 시세 **5.054%** (2026-12-01)
 
 [미국 브리핑 자세히 보기](reports/2026-12-01_us_auto_brief.md)
 
@@ -25,6 +25,12 @@ S&P 500 **+0.81%**, 나스닥 종합 **+1.31%**, 필라델피아 반도체 **+4.
 [한국 브리핑 자세히 보기](reports/2026-12-01_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
+
+### 주간 리서치 캘린더
+
+<a href="https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/"><img src="docs/research-calendar/preview.png" width="450" alt="주간 경제지표와 기업 실적 일정 미리보기"></a>
+
+[경제지표와 기업 실적 일정 열기](https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/)
 
 ### 최근 5거래일 경제지도
 
@@ -105,7 +111,7 @@ Latest published issues by market. Dates in parentheses are observation dates.
 
 **US** · 2026-12-02 07:00 KST
 
-S&P 500 **+0.81%**, Nasdaq Composite **+1.31%**, Philadelphia Semiconductor **+4.71%**, US 10-year yield **4.93%** (2026-11-30)
+S&P 500 **+0.81%**, Nasdaq Composite **+1.31%**, Philadelphia Semiconductor **+4.71%**, US 10-year market yield **5.054%** (2026-12-01)
 
 [Read the US briefing (Korean)](reports/2026-12-01_us_auto_brief.md)
 
@@ -116,6 +122,12 @@ KOSPI **+1.21%**, KOSDAQ **-0.66%**, USD/KRW **-0.90%** (2026-11-30) · Historic
 [Read the Korea briefing (Korean)](reports/2026-12-01_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
+
+### Weekly research calendar
+
+<a href="https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/"><img src="docs/research-calendar/preview.png" width="450" alt="Weekly preview of economic releases and company earnings"></a>
+
+[Open the economic and earnings calendar](https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/)
 
 ### Rolling five-session economic map
 

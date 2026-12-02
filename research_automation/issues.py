@@ -43,6 +43,16 @@ def news_detail(title: str) -> bool:
 
 
 TOPICS = {
+    "수출통제·입법": ("수출통제", "우회수출", "준법감시인", "국방수권법", "chip security act",
+                    "match act", "export control", "chief compliance officer", "ndaa", "tightens chip controls"),
+    "실적·주가 반응": ("시간외", "장 마감 후", "after-hours", "extended trading",
+                      "upbeat earnings", "earnings beat", "earnings miss"),
+    "AI 투자·신용 위험": ("신용위험", "잉여현금흐름", "rising credit risk", "ai spending",
+                        "free cash flow"),
+    "미국 국채 시황": ("미국 국채금리", "미국채", "뉴욕채권", "u.s. treasury yields", "treasury yields above",
+                     "10-year treasury yield", "ten-year treasury yield"),
+    "국제유가 마감": ("국제유가", "유가 마감", "oil settles", "wti futures", "crude settles",
+                     "crude oil closes", "u.s. crude oil"),
     "중앙은행·물가·고용": ("금리", "한국은행", "연준", "물가", "고용", "inflation", "cpi", "fed ", "payroll", "jobs", "gdp"),
     "정책·관세": ("관세", "세제", "규제", "정책", "tariff", "trade deal", "regulation"),
     "주요 기업 실적·AI": ("실적", "가이던스", "엔비디아", "삼성전자", "하이닉스", "earnings", "nvidia", "guidance", "artificial intelligence"),

@@ -12,7 +12,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field
 
 from research_automation.collectors.articles import source_excerpt
-from research_automation.collectors.market_snapshot import us_close
+from research_automation.collectors.market_snapshot import MARKET_YIELD, us_close
 from research_automation.issues import KOREAN_POLICY_TOPICS, news_detail, news_topic
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
@@ -455,10 +455,13 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         if series.get("change_bp") is not None and series.get("previous_date"):
             change_text = f"{series['change_bp']:+g}bp ({series['previous_date']})"
         label = series['name'] + (" **[참고만]**" if str(series.get("availability", "")).startswith("reference_only") else "")
-        lines.append(f"| {label} | {series['date']} | {series['close']:,.2f} {series['unit']} | "
+        precision = 3 if series.get("symbol") == MARKET_YIELD else 2
+        lines.append(f"| {label} | {series['date']} | {series['close']:,.{precision}f} {series['unit']} | "
                      f"{change_text} | [{series['provider']}]({series['url']}) |")
     lines += ["", "원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.",
               "미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.", ""]
+    if region == "us" and any(row.get("symbol") == MARKET_YIELD for row in market["series"]):
+        lines += ["10년물 시장 시세(^TNX)와 재무부·FRED 고정만기 금리는 관측 기준이 다릅니다. WTI는 공급자가 제공하는 근월 연속선물 일봉입니다.", ""]
     for series in market["series"]:
         if series.get("source_updated_at"):
             updated = datetime.fromisoformat(series["source_updated_at"]).astimezone(KST)

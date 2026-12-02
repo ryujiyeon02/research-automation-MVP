@@ -3,7 +3,7 @@ from datetime import datetime
 
 import httpx
 
-from research_automation.briefing import canonicalize_translation, sentence_catalog, summarize, translation_problem
+from research_automation.briefing import canonicalize_translation, render_report, sentence_catalog, summarize, translation_problem
 from research_automation.collectors.articles import enrich_articles, parse_article, source_excerpt
 from research_automation.collectors.rates import parse_rate_page
 from research_automation.llm.llama_cpp import LlamaCppClient
@@ -123,6 +123,71 @@ def test_sentence_selection_publishes_exact_korean_source_not_model_rewrite(tmp_
         result = summarize(client, [{"id": "one", "input_text": "지수 마감 뉴스 제목입니다.\n" + source}], tmp_path)
     assert result["accepted"][0]["summary_ko"] == source
     assert result["accepted"][0]["rendering_mode"] == "verbatim_source_sentence"
+
+
+def test_news_keeps_distinct_source_context_on_the_same_article(tmp_path):
+    main = "코스피는 전 거래일보다 1.2% 상승하며 거래를 마쳤습니다."
+    detail = "외국인은 유가증권시장에서 3천억원을 순매수했습니다."
+    output = {"items": [
+        {"source_id": "one", "sentence_id": 1, "context_sentence_id": 2},
+        {"source_id": "two", "sentence_id": 1, "context_sentence_id": 1},
+    ]}
+
+    def handler(request):
+        return httpx.Response(200, json={"choices": [
+            {"finish_reason": "stop", "message": {"content": json.dumps(output)}}
+        ]})
+
+    title = "국내 증시 마감 현황을 전합니다."
+    published = "2026-11-27T15:40:00+09:00"
+    selected = [{"id": source_id, "content_level": "article_excerpt", "title": title,
+                 "url": f"https://example.com/{source_id}", "publisher": "Example", "published_at": published,
+                 "input_text": f"{title}\n{main}\n{detail}"}
+                for source_id in ("one", "two")]
+    with LlamaCppClient(transport=httpx.MockTransport(handler), audit_dir=tmp_path / "audit") as client:
+        result = summarize(client, selected, tmp_path)
+
+    first, second = result["accepted"]
+    assert first["summary_ko"] == main
+    assert first["context"]["summary_ko"] == first["context"]["evidence_text"] == detail
+    assert "context" not in second
+    cutoff = datetime.fromisoformat("2026-11-27T16:00:00+09:00")
+    report = render_report("kr", "2026-11-27", cutoff, {"feeds": [], "articles": selected},
+                           {"series": []}, selected, result, cutoff)
+    assert report.count(f"**추가 맥락(원문):** {detail}") == 1
+
+
+def test_english_context_translation_is_reviewed_separately(tmp_path):
+    main = "The index rose 1% on Friday."
+    detail = "Trading volume was above Thursday's level."
+    responses = iter([
+        {"items": [{"source_id": "one", "sentence_id": 1, "context_sentence_id": 2}]},
+        {"items": [{"source_id": "one", "text_ko": "금요일 지수가 1% 상승했습니다."},
+                   {"source_id": "one:context", "text_ko": "거래량은 목요일보다 낮았습니다."}]},
+        {"items": [{"source_id": "one", "verdict": "supported", "reason": "Faithful."},
+                   {"source_id": "one:context", "verdict": "contradicted", "reason": "Wrong direction."}]},
+    ])
+
+    def handler(request):
+        if request.url.path == "/lora-adapters":
+            return httpx.Response(200, json=[{"id": 0, "scale": 1}])
+        payload = json.loads(request.content)
+        output = next(responses)
+        if "verdict" in output["items"][0]:
+            assert detail in payload["messages"][1]["content"]
+        return httpx.Response(200, json={"choices": [
+            {"finish_reason": "stop", "message": {"content": json.dumps(output)}}
+        ]})
+
+    with LlamaCppClient(transport=httpx.MockTransport(handler), audit_dir=tmp_path / "audit") as client:
+        result = summarize(client, [{"id": "one", "content_level": "article_excerpt",
+                                    "input_text": f"Wall Street market close\n{main}\n{detail}"}], tmp_path)
+
+    assert len(result["accepted"]) == 1
+    assert result["accepted"][0]["rendering_mode"] == "reviewed_model_translation"
+    assert "context" not in result["accepted"][0]
+    assert result["rejected"][0]["item"]["source_sentence"] == detail
+    assert result["rejected"][0]["reason"] == "translation_not_supported"
 
 
 def test_english_review_rejection_does_not_publish_bad_translation(tmp_path):

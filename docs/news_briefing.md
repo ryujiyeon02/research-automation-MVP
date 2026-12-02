@@ -12,9 +12,9 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --h
 uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --historical --collect-only
 ```
 
-본문은 공개된 후보 중 최대 8건을 수집합니다. Google News 불투명 링크는 발견용으로만 둡니다. 모델에는 짧은 발췌와 문장 ID를 주며, 한국어는 선택한 원문 문장을 표시합니다. 영어 번역은 숫자·부호·기간·기업명 검사와 같은 기본 모델의 재검토를 거칩니다. 불확실하면 번역을 보류합니다.
+본문은 공개된 후보 중 최대 8건을 수집합니다. Google News 불투명 링크는 발견용으로만 둡니다. 모델에는 짧은 발췌와 문장 ID를 줍니다. 핵심 문장에 더해 본문에 별도 수치, 비교, 시점, 기사에서 제시한 배경이 있으면 문장 하나를 추가로 선택합니다. 한국어는 선택한 원문을 인용 한도 안에서 표시합니다. 영어 번역은 문장마다 숫자, 부호, 기간, 기업명 검사와 같은 기본 모델의 재검토를 거칩니다. 불확실한 번역은 보류합니다.
 
-At most eight candidate public article bodies are fetched. Opaque Google links remain discovery-only. The model receives short excerpts and sentence IDs; Korean output uses selected source sentences. English translations undergo numeric/sign/period/company checks and review by the same base model. Uncertain translations are held.
+At most eight candidate public article bodies are fetched. Opaque Google links remain discovery-only. The model receives short excerpts and sentence IDs. Alongside the main sentence, it can select a second body sentence with a distinct figure, comparison, timing, or reported explanation. Korean source sentences are shown within the quotation budget. English translations undergo number, sign, period, and company checks and review by the same base model for each sentence. Uncertain translations are held.
 
 ## 추가 항목 / Additional sections
 

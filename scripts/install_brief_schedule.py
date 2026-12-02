@@ -67,7 +67,7 @@ def main() -> None:
     modules = ["briefing.py", "brief_context.py", "credentials.py", "issues.py", "sector_render.py", "sector_commentary.py", "macro_brief.py", "disclosure_facts.py", "models.py", "collectors/news.py", "collectors/articles.py",
                "collectors/market_snapshot.py", "collectors/rates.py", "llm/audit.py",
                "collectors/meritz.py", "collectors/flows.py", "collectors/dart.py", "collectors/calendar.py",
-               "collectors/earnings_calendar.py",
+               "collectors/earnings_calendar.py", "collectors/release_news.py", "collectors/sec_edgar.py",
                "collectors/stock_discovery.py", "collectors/sector_board.py",
                "llm/ollama.py", "llm/llama_cpp.py", "llm/local_runtime.py",
                "rolling_map.py", "economic_map.html"]

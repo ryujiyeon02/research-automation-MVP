@@ -196,3 +196,63 @@ def test_lead_selection_deduplicates_event_and_keeps_relevant_headlines():
     assert sum("증안펀드" in item["title"] for item in selection) == 1
     assert all(any(subject in item["title"] for item in selection)
                for subject in ("휴머노이드", "상장폐지", "국민성장펀드"))
+
+
+def test_local_publisher_feed_clocks_and_archive_match_original_link():
+    from research_automation.collectors.news import YONHAP_ARCHIVE
+
+    now = datetime.fromisoformat("2026-12-02T16:00:00+09:00")
+    item = """<rss><item><title>코스피 마감</title>
+      <link>https://example.com/news</link><pubDate>{}</pubDate></item></rss>"""
+    for feed, stamp in (
+        ("https://www.mk.co.kr/rss/50200011/", "Tue, 01 Dec 2026 15:37:00 +09:00"),
+        ("https://www.thelec.kr/rss/allArticle.xml", "2026-12-01 15:37:00"),
+    ):
+        row, = parse_feed(item.format(stamp).encode(), feed, now)
+        assert row["published_at"] == "2026-12-01T06:37:00+00:00"
+
+    archive = """<div class="news-con"><a href="https://www.yna.co.kr/view/AKR20261201144000008?section=economy"
+      class="tit-news">코스피 마감</a><span class="txt-time">12-01 15:37</span></div>"""
+    row, = parse_feed(archive.encode(), YONHAP_ARCHIVE + "8", now)
+    assert row["url"] == "https://www.yna.co.kr/view/AKR20261201144000008"
+    assert row["published_at"] == "2026-12-01T06:37:00+00:00"
+
+
+def test_lead_policy_prioritizes_official_release_and_drops_routine_dividend():
+    def candidate(title, index, **fields):
+        return {"id": str(index), "title": title, "text": title, "url": f"https://example.com/{index}",
+                "published_at": "2026-12-01T03:00:00+00:00", "publisher": "Source",
+                "content_level": "rss_excerpt", **fields}
+
+    dividend = candidate("한글과컴퓨터, 주당 600원 결산 현금배당 공시", 1)
+    original = candidate("2026년 11월 수출입 동향", 2, source_kind="official")
+    article = candidate("11월 수출 1천216억달러 사상 최대", 3, source_kind="publisher")
+    audit = []
+    picked = select_news({"articles": [dividend, original, article]}, "kr", require_evidence=True, audit=audit)
+    assert [row["id"] for row in picked] == ["2"]
+    assert picked[0]["related_sources"] == [{"publisher": "Source", "url": article["url"]}]
+    assert {row["id"]: row["reason"] for row in audit} == {
+        "1": "routine_dividend_without_comparison", "2": "lead_candidate", "3": "same_event",
+    }
+    larger = {**dividend, "text": "결산배당금은 전년 대비 50% 증가했습니다."}
+    unchanged = {**dividend, "text": "결산배당금은 전년 대비 1.5% 증가했습니다."}
+    assert select_news({"articles": [larger]}, "kr", require_evidence=True)
+    assert not select_news({"articles": [unchanged]}, "kr", require_evidence=True)
+
+
+def test_trade_release_uses_embargo_clock_and_original_summary():
+    import io
+    import zipfile
+
+    from research_automation.collectors.release_news import trade_release
+
+    raw = io.BytesIO()
+    with zipfile.ZipFile(raw, "w") as archive:
+        archive.writestr("Contents/section0.xml", """<section>
+           <p><run><t>보도시점</t></run></p>
+           <p><run><t>2026. 12. 1.(화) 11:00</t></run></p>
+           <p><run><t>【총괄】 11월 수출은 전년 동월 대비 늘었습니다.</t></run></p>
+        </section>""")
+    stamp, evidence = trade_release(raw.getvalue())
+    assert stamp.isoformat() == "2026-12-01T11:00:00+09:00"
+    assert evidence == "【총괄】 11월 수출은 전년 동월 대비 늘었습니다."

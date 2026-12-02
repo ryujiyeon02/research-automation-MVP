@@ -12,9 +12,11 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region both --h
 uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --historical --collect-only
 ```
 
-본문은 공개된 후보 중 최대 8건을 수집합니다. Google News 불투명 링크는 발견용으로만 둡니다. 모델에는 짧은 발췌와 문장 ID를 줍니다. 핵심 문장에 더해 본문에 별도 수치, 비교, 시점, 기사에서 제시한 배경이 있으면 문장 하나를 추가로 선택합니다. 한국어는 선택한 원문을 인용 한도 안에서 표시합니다. 영어 번역은 문장마다 숫자, 부호, 기간, 기업명 검사와 같은 기본 모델의 재검토를 거칩니다. 불확실한 번역은 보류합니다.
+직접 뉴스는 언론사 RSS, 연합뉴스 경제 기사 목록, 한국경제 뉴스 사이트맵에서 수집합니다. Google News 제목이 직접 자료와 일치하면 언론사 원문을 우선 사용합니다. 한국 수출입 동향은 산업통상부 첨부 자료의 보도시점을 검사합니다. 미국은 BEA, 연준, 일부 기업 IR을 별도로 확인합니다. SEC EDGAR는 지정 6개 기업의 공시 접수 시각을 조회합니다. 국내 DART는 이미 수집한 관련 공시의 원문 표 행을 사용합니다.
 
-At most eight candidate public article bodies are fetched. Opaque Google links remain discovery-only. The model receives short excerpts and sentence IDs. Alongside the main sentence, it can select a second body sentence with a distinct figure, comparison, timing, or reported explanation. Korean source sentences are shown within the quotation budget. English translations undergo number, sign, period, and company checks and review by the same base model for each sentence. Uncertain translations are held.
+브리핑은 공개 기사 본문을 최대 8건 조회합니다. 제목만 확보한 언론사 기사는 탐색 후보에 두고, 같은 사건의 확인된 출처는 한 항목에 묶습니다. 정기 배당은 전년·전기·예상 대비 20% 이상 차이, 첫 배당 또는 새 주주환원 정책이 자료에 있을 때 주요 뉴스 후보로 둡니다. 후보별 선정 이유는 실행 폴더의 `news/selection.json`에 기록합니다. 로컬 모델은 선택된 자료에서 핵심 사실과 별도 수치, 비교 기준 또는 관련 배경을 문장 단위로 선택합니다. 영어 번역은 문장마다 숫자, 부호, 기간, 기업명 검사와 같은 기본 모델의 재검토를 거칩니다.
+
+Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief fetches up to eight public article bodies and records selection decisions in `news/selection.json`. Routine dividend items without evidence of a material change stay out of the lead news. The local model selects source sentences for the main fact and a comparison or distinct detail. English translations are reviewed sentence by sentence.
 
 ## 추가 항목 / Additional sections
 
@@ -55,7 +57,7 @@ uv run python -m scripts.install_brief_schedule --publish-github
 - 사용자 launchd: 미국 07:00·한국 16:00 KST. 시스템 시간대 KST를 확인합니다. / User launchd jobs at US 07:00 and Korea 16:00 KST; installation checks the system timezone.
 - 실행 코드·모델·보고서: `~/Library/Application Support/research-automation/`. / Runtime code, model links and reports live outside iCloud under that support directory.
 - 설정: `~/Library/LaunchAgents/com.ryujiyeon.research-brief.{us,kr}.plist`. / Per-user LaunchAgent specifications.
-- DART·메리츠·한투 키 5개만 저장소 밖 `briefing-secrets.env`에 권한 0600으로 복사합니다. `.env` 전체·계좌·DB는 복사하지 않습니다. / Only five allowlisted API secrets are copied into a private 0600 file; no complete `.env`, accounts or database.
+- DART·메리츠·한투 키와 SEC 요청용 연락처 설정만 저장소 밖 `briefing-secrets.env`에 권한 0600으로 복사합니다. / The allowlisted DART, Meritz and KIS keys and SEC contact setting are copied into a private 0600 file.
 - 단일 실행 잠금과 일자·지역별 완료 기록으로 동시·중복 실행을 막습니다. / Locks and date/region completion markers prevent concurrent/duplicate work.
 - Mac이 꺼지면 실행할 수 없고 부팅 시 누락분 자동 보충은 없습니다. 잠자기 후 늦은 수집은 표시합니다. / Powered-off runs cannot execute and are not automatically backfilled at boot; wake-delayed collection is labelled.
 - 코드 변경 후 설치기를 다시 실행해야 예약 실행본에 반영됩니다. / Re-run the installer after changing code to deploy the worker.

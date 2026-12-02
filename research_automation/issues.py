@@ -3,6 +3,8 @@ import re
 
 # Families used for coverage and for keeping multiple rewrites out of the lead news list.
 LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
+    ("수출입 지표", r"\d{1,2}월\s*수출입\s*동향|(?:^|\]\s*)\d{1,2}월\s*수출\s*(?:\d|[0-9천조억]|사상|역대)"),
+    ("물가 지표", r"(?:소비자물가|근원물가).{0,32}(?:\d\s*%|상승률|둔화)|consumer price index|\bcpi\b"),
     ("은행 건전성", r"(?:bank|은행).{0,50}(?:failur|closed|seized|receivership|폐쇄|파산)|fdic.{0,35}receiver|bank failure"),
     ("기업 소송", r"countersu|counterclaim|맞소송|영업비밀.{0,18}소송|trade secrets.{0,30}lawsuit"),
     ("소비·유통", r"black friday|cyber monday|블랙프라이데이|사이버먼데이|retail sales|소매판매"),
@@ -13,7 +15,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
     ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
-    ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,45}earnings|earnings.{0,16}(?:beat|miss)|(?:upbeat|record) earnings|(?:실적 발표|실적 공개|실적 상회)"),
+    ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,50}(?:earnings|financial results)|earnings.{0,16}(?:beat|miss)|(?:upbeat|record) earnings|(?:실적 발표|실적 공개|실적 상회)"),
     ("미국 국채금리", r"미국 국채|미 국채|美국채|미국채|treasury yields?"),
     ("미 의회·규제", r"(?:의회|청문회|congress).{0,24}(?:증언|출석|testify|hearing)|(?:젠슨 황|엔비디아).{0,24}(?:의회|청문회)"),
     ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
@@ -40,6 +42,53 @@ def news_topic(title: str) -> str | None:
 
 def news_detail(title: str) -> bool:
     return DETAIL_SIGNALS.search(title) is not None
+
+
+ROUTINE_DIVIDEND = re.compile(r"결산\s*(?:현금\s*)?배당|현금[·\s]*현물배당|\b(?:cash|quarterly|regular) dividend\b", re.I)
+DIVIDEND_PCT = re.compile(
+    r"(?:배당금|주당|배당).{0,50}(?:전년|전기|예상|컨센서스).{0,45}?(\d+(?:\.\d+)?)\s*%\s*(?:증가|증액|감소|증감|상회|하회)|"
+    r"(?:raises?|increases?|cuts?).{0,20}dividend.{0,25}by\s+(\d+(?:\.\d+)?)\s*%", re.I)
+DIVIDEND_POLICY = re.compile(r"(?:신규|새로운|새)\s*주주환원\s*정책|첫\s*배당", re.I)
+
+
+def material_dividend(article: dict) -> bool:
+    if not ROUTINE_DIVIDEND.search(article["title"]):
+        return False
+    evidence = article.get("article_body") or article.get("text", "")
+    return bool(DIVIDEND_POLICY.search(evidence) or any(
+        float(match[1] or match[2]) >= 20 for match in DIVIDEND_PCT.finditer(evidence)
+    ))
+
+
+def lead_exclusion(article: dict) -> str | None:
+    title = article["title"]
+    if re.search(r"^\[(?:포토|마켓뷰)\]|장\s*전\s*(?:시황|전망)", title):
+        return "photo_or_market_preview"
+    if ROUTINE_DIVIDEND.search(title) and not material_dividend(article):
+        return "routine_dividend_without_comparison"
+    if article.get("body_status") in {"excluded_after_cutoff", "excluded_outside_window"}:
+        return "outside_article_cutoff"
+    return None
+
+
+def news_event(article: dict, region: str) -> str | None:
+    if event := article.get("event_key"):
+        return event
+    title = article["title"]
+    topic = news_topic(title)
+    if region == "kr" and topic == "수출입 지표":
+        return "kr_monthly_trade"
+    if topic == "기업 실적":
+        if re.search(r"marvell|마벨", title, re.I):
+            return "earnings:marvell"
+        if re.search(r"nvidia|엔비디아", title, re.I):
+            return "earnings:nvidia"
+        if issuer := article.get("issuer"):
+            return f"earnings:{issuer.casefold()}"
+        return None
+    if topic == "고용·경기 지표":
+        return "jolts" if re.search(r"jolts|job openings|구인 건수", title, re.I) else "ism_manufacturing"
+    return topic
 
 
 TOPICS = {

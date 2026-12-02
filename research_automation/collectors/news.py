@@ -4,10 +4,11 @@ from __future__ import annotations
 import hashlib
 import re
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlencode, urlparse, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -15,13 +16,46 @@ from bs4 import BeautifulSoup
 
 from research_automation.llm.audit import write_json
 
+KST = ZoneInfo("Asia/Seoul")
+YONHAP_ARCHIVE = "https://www.yna.co.kr/economy/all/"
+HANKYUNG_SITEMAP = "https://www.hankyung.com/sitemap/latest-article.xml"
+OFFICIAL_FEEDS = {
+    "https://apps.bea.gov/rss/rss.xml": "BEA",
+    "https://www.federalreserve.gov/feeds/press_monetary.xml": "Federal Reserve",
+}
+ISSUER_FEEDS = {
+    "https://investor.marvell.com/news-events/press-releases/rss": "Marvell IR",
+    "https://nvidianews.nvidia.com/cats/corporate.xml": "NVIDIA Newsroom",
+}
+
 
 def clean_html(value: str) -> str:
     return " ".join(BeautifulSoup(value, "html.parser").get_text(" ").split())
 
 
+def news_record(title, url, publisher, published, collected_at, feed_url, description="") -> dict:
+    is_google = urlparse(url).hostname == "news.google.com"
+    feed_source = OFFICIAL_FEEDS.get(feed_url) or ISSUER_FEEDS.get(feed_url)
+    has_excerpt = bool(description and description.casefold() != title.casefold() and not is_google)
+    text = title + "\n" + description if has_excerpt else title
+    key_title = title.removesuffix(" - " + publisher) if is_google else title
+    key = re.sub(r"\W+", "", key_title.casefold())
+    return {"id": hashlib.sha256(key.encode()).hexdigest()[:16], "title": title, "url": url,
+            "publisher": feed_source or publisher, "feed_url": feed_url,
+            "source_kind": ("official" if feed_url in OFFICIAL_FEEDS else "issuer" if feed_url in ISSUER_FEEDS
+                            else "discovery" if is_google else "publisher"),
+            "published_at": published.astimezone(timezone.utc).isoformat(),
+            "collected_at": collected_at.astimezone(timezone.utc).isoformat(),
+            "content_level": "rss_excerpt" if has_excerpt else "headline_only", "text": text,
+            "content_sha256": hashlib.sha256(text.encode()).hexdigest()}
+
+
 def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]:
+    if feed_url.startswith(YONHAP_ARCHIVE):
+        return parse_yonhap_archive(data, feed_url, collected_at)
     root = ET.fromstring(data)
+    if feed_url == HANKYUNG_SITEMAP:
+        return parse_hankyung_sitemap(root, feed_url, collected_at)
     result = []
     for item in root.findall(".//item"):
         title = clean_html(item.findtext("title") or "")
@@ -29,7 +63,12 @@ def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]
         if not title or urlparse(url).scheme not in {"http", "https"}:
             continue
         try:
-            published = parsedate_to_datetime(item.findtext("pubDate") or "")
+            stamp = item.findtext("pubDate") or ""
+            if urlparse(feed_url).hostname == "www.thelec.kr":
+                published = datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S").replace(tzinfo=KST)
+            else:
+                stamp = re.sub(r"([+-]\d{2}):(\d{2})$", r"\1\2", stamp)
+                published = parsedate_to_datetime(stamp)
             if published.tzinfo is None:
                 continue
         except (ValueError, TypeError):
@@ -37,20 +76,44 @@ def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]
         publisher = item.find("source")
         publisher_name = (publisher.text if publisher is not None else None) or urlparse(url).hostname
         description = clean_html(item.findtext("description") or "")
-        is_google = urlparse(url).hostname == "news.google.com"
-        # Google descriptions usually repeat the linked headline; they are NOT article bodies.
-        has_excerpt = bool(description and description.casefold() != title.casefold() and not is_google)
-        content_level = "rss_excerpt" if has_excerpt else "headline_only"
-        text = title + "\n" + description if has_excerpt else title
-        key_title = title.removesuffix(" - " + str(publisher_name)) if is_google else title
-        key = re.sub(r"\W+", "", key_title.casefold())
-        result.append({"id": hashlib.sha256(key.encode()).hexdigest()[:16], "title": title,
-                       "url": url, "publisher": publisher_name, "feed_url": feed_url,
-                       "published_at": published.astimezone(timezone.utc).isoformat(),
-                       "collected_at": collected_at.astimezone(timezone.utc).isoformat(),
-                       "content_level": content_level, "text": text,
-                       "content_sha256": hashlib.sha256(text.encode()).hexdigest()})
+        result.append(news_record(title, url, str(publisher_name or ""), published, collected_at, feed_url, description))
     return result
+
+
+def parse_yonhap_archive(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]:
+    rows = []
+    for entry in BeautifulSoup(data, "html.parser").select(".news-con"):
+        link, stamp = entry.select_one("a.tit-news[href]"), entry.select_one(".txt-time")
+        if not link or not stamp:
+            continue
+        url = urlsplit(link["href"])
+        receipt = re.fullmatch(r"/view/AKR(\d{8})\d+", url.path)
+        if not receipt or url.hostname != "www.yna.co.kr" or url.scheme != "https":
+            continue
+        try:
+            day = datetime.strptime(receipt[1], "%Y%m%d")
+            published = datetime.strptime(f"{day.year}-{stamp.get_text(strip=True)}", "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+        except ValueError:
+            continue
+        if published.date() == day.date():
+            rows.append(news_record(link.get_text(" ", strip=True), urlunsplit(url._replace(query="", fragment="")),
+                                    "연합뉴스", published, collected_at, feed_url))
+    return rows
+
+
+def parse_hankyung_sitemap(root: ET.Element, feed_url: str, collected_at: datetime) -> list[dict]:
+    rows = []
+    for entry in root.findall("{*}url"):
+        url = entry.findtext("{*}loc", "")
+        title = entry.findtext("{*}news/{*}title", "")
+        stamp = entry.findtext("{*}news/{*}publication_date", "")
+        try:
+            published = datetime.fromisoformat(stamp)
+        except ValueError:
+            continue
+        if title and published.tzinfo and urlparse(url).hostname == "www.hankyung.com" and url.startswith("https://"):
+            rows.append(news_record(title, url, "한국경제", published, collected_at, feed_url))
+    return rows
 
 
 def replay_news(directory: Path) -> dict:
@@ -71,6 +134,8 @@ def replay_news(directory: Path) -> dict:
             continue
         items = parse_feed((snapshot_directory / feed["raw_file"]).read_bytes(), feed["url"], collected)
         feed["accepted"] = 0
+        feed["parsed"] = len(items)
+        feed["excluded_outside_window"] = sum(not in_window(item, start, cutoff) for item in items)
         for item in items:
             if in_window(item, start, cutoff) and item["id"] not in seen:
                 receipt["articles"].append(item)
@@ -95,8 +160,13 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
     before = (cutoff + timedelta(days=1)).date().isoformat()
     if region == "kr":
         query = f"(코스피 OR 코스닥 OR 한국은행 OR 원달러 OR 증시 OR 관세 OR 반도체 OR 바이오 OR 로봇 OR 화장품 OR 이차전지 OR 물가 OR 고용) after:{after} before:{before}"
+        late = datetime.now(timezone.utc) - cutoff > timedelta(hours=12)
+        archive_pages = range(1, 21 if late else 10)
         return ["https://www.mk.co.kr/rss/50200011/", "https://www.mk.co.kr/rss/30100041/",
-                "https://www.hankyung.com/feed/finance",
+                "https://www.hankyung.com/feed/finance", "https://www.hankyung.com/feed/economy",
+                "https://www.yna.co.kr/rss/economy.xml", "https://www.yna.co.kr/rss/market.xml",
+                "https://www.thelec.kr/rss/allArticle.xml", HANKYUNG_SITEMAP,
+                *(YONHAP_ARCHIVE + str(page) for page in archive_pages),
                 "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=02&plink=RSSREADER",
                 "https://news.google.com/rss/search?" + urlencode({
                     "q": query, "hl": "ko", "gl": "KR", "ceid": "KR:ko"}),
@@ -118,7 +188,7 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
     if region != "us":
         raise ValueError("region must be kr or us")
     query = f"(stocks OR \"Wall Street\" OR \"Federal Reserve\" OR economy OR tariffs OR inflation OR payrolls OR oil OR earnings) after:{after} before:{before}"
-    return ["https://feeds.bbci.co.uk/news/business/rss.xml",
+    return [*OFFICIAL_FEEDS, *ISSUER_FEEDS, "https://feeds.bbci.co.uk/news/business/rss.xml",
             "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
             "https://www.cnbc.com/id/100003114/device/rss/rss.html",
             "https://www.hankyung.com/feed/finance",
@@ -147,7 +217,7 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
             ]
 
 
-def collect_news(region: str, cutoff: datetime, directory: Path) -> dict:
+def collect_news(region: str, cutoff: datetime, directory: Path, *, transport=None) -> dict:
     now = datetime.now(timezone.utc)
     start = news_window_start(region, cutoff)
     receipt = {"region": region, "window_start": start.isoformat(), "cutoff": cutoff.isoformat(),
@@ -155,33 +225,38 @@ def collect_news(region: str, cutoff: datetime, directory: Path) -> dict:
                "point_in_time_archive": False, "feeds": [], "articles": []}
     seen = set()
     directory.mkdir(parents=True, exist_ok=True)
-    with httpx.Client(timeout=15, follow_redirects=True,
+    with httpx.Client(timeout=10, follow_redirects=True, transport=transport,
                       headers={"User-Agent": "ResearchNewsReader/1.0"}) as client:
-        for index, url in enumerate(feed_urls(region, cutoff)):
+        def fetch(source):
+            index, url = source
             feed = {"url": url}
+            items = []
             try:
                 response = client.get(url)
                 feed["http_status"] = response.status_code
                 response.raise_for_status()
                 if len(response.content) > 4_000_000:
-                    raise ValueError("RSS response exceeds size budget")
+                    raise ValueError("News source exceeds size budget")
                 snapshot = directory / f"feed-{index}.xml"
                 snapshot.write_bytes(response.content)
                 items = parse_feed(response.content, url, now)
                 feed.update(raw_file=snapshot.name, parsed=len(items),
                             raw_sha256=hashlib.sha256(response.content).hexdigest(),
                             excluded_outside_window=sum(not in_window(x, start, cutoff) for x in items))
-                accepted = 0
+            except (httpx.HTTPError, ValueError, ET.ParseError) as exc:
+                feed["error_type"] = type(exc).__name__
+            return feed, items
+
+        # Consume bounded concurrent fetches in source order so direct links win exact-title duplicates.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            for feed, items in pool.map(fetch, enumerate(feed_urls(region, cutoff))):
+                feed["accepted"] = 0
                 for item in items:
                     if in_window(item, start, cutoff) and item["id"] not in seen:
                         receipt["articles"].append(item)
                         seen.add(item["id"])
-                        accepted += 1
-                feed["accepted"] = accepted
-            except (httpx.HTTPError, ValueError, ET.ParseError) as exc:
-                feed["error_type"] = type(exc).__name__
-            receipt["feeds"].append(feed)
-            write_json(directory / "news.json", receipt)
+                        feed["accepted"] += 1
+                receipt["feeds"].append(feed)
     receipt["articles"].sort(key=lambda x: (x["content_level"] != "rss_excerpt",
                                            -datetime.fromisoformat(x["published_at"]).timestamp()))
     write_json(directory / "news.json", receipt)

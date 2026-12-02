@@ -4,7 +4,7 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
-BRIEF_KEYS = ("DART_API_KEY", "MERITZ_APP_KEY", "MERITZ_APP_SECRET", "KIS_APP_KEY", "KIS_APP_SECRET")
+BRIEF_KEYS = ("DART_API_KEY", "MERITZ_APP_KEY", "MERITZ_APP_SECRET", "KIS_APP_KEY", "KIS_APP_SECRET", "SEC_USER_AGENT")
 
 
 def brief_credentials(root: Path) -> dict:

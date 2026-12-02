@@ -1,0 +1,154 @@
+"""Official news candidates with an explicit release or filing timestamp."""
+
+from __future__ import annotations
+
+import io
+import re
+import xml.etree.ElementTree as ET
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+import httpx
+from bs4 import BeautifulSoup
+
+from research_automation.collectors.news import KST, news_record
+from research_automation.collectors.sec_edgar import SECEdgarClient, parse_recent_filings
+from research_automation.llm.audit import write_json
+
+MOTIR_LIST = "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/"
+TRADE_TITLE = re.compile(r"^\d{4}년\s*\d{1,2}월\s*수출입\s*동향$")
+TRADE_CLOCK = re.compile(r"보도시점\s*:?\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?"
+                         r"\s*(?:\([가-힣]+\))?\s*(\d{1,2}):(\d{2})")
+SEC_ISSUERS = {"1045810": "NVIDIA", "2488": "AMD", "1835632": "Marvell",
+               "1769628": "CoreWeave", "1730168": "Broadcom", "789019": "Microsoft"}
+
+
+def trade_release(raw: bytes) -> tuple[datetime, str]:
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        section = archive.getinfo("Contents/section0.xml")
+        if section.file_size > 8_000_000:
+            raise ValueError("Trade release XML exceeds size budget")
+        root = ET.fromstring(archive.read(section))
+    paragraphs = ["".join(element.text or "" for element in p.findall("./{*}run/{*}t")).strip()
+                  for p in root.findall(".//{*}p")]
+    paragraphs = [p for p in paragraphs if p]
+    if not (match := TRADE_CLOCK.search(" ".join(paragraphs[:20]))):
+        raise ValueError("No official release time")
+    published = datetime(*map(int, match.groups()), tzinfo=KST)
+    excerpt = " ".join(p for p in paragraphs if p.startswith(("〖총괄〗", "【총괄】", "〖수출〗", "【수출】")))
+    if not excerpt:
+        raise ValueError("No release summary paragraphs")
+    return published, excerpt[:2200]
+
+
+def collect_motir(start: datetime, cutoff: datetime, directory: Path, *, transport=None) -> dict:
+    directory.mkdir(parents=True, exist_ok=True)
+    result = {"articles": [], "errors": [], "source": "산업통상부"}
+    with httpx.Client(timeout=8, transport=transport, follow_redirects=True) as client:
+        try:
+            for page in range(1, 4):
+                response = client.get(MOTIR_LIST, params={"pageIndex": page})
+                response.raise_for_status()
+                (directory / f"motir-list-{page}.html").write_bytes(response.content)
+                candidates = BeautifulSoup(response.text, "html.parser").select(".board-link a[href]")
+                for link in candidates:
+                    title = link.get_text(" ", strip=True)
+                    if not TRADE_TITLE.fullmatch(title):
+                        continue
+                    row = link.find_parent("tr")
+                    days = re.findall(r"\b\d{4}-\d{2}-\d{2}\b", row.get_text(" ", strip=True)) if row else []
+                    if not days or not start.astimezone(KST).date().isoformat() <= days[0] <= cutoff.astimezone(KST).date().isoformat():
+                        continue
+                    url = urljoin(MOTIR_LIST, link["href"]).split("?", 1)[0]
+                    if not url.startswith(MOTIR_LIST):
+                        continue
+                    document = client.get(url)
+                    document.raise_for_status()
+                    (directory / "motir-document.html").write_bytes(document.content)
+                    attachment = next((a for a in BeautifulSoup(document.text, "html.parser").select("a[title][href]")
+                                       if ".hwpx 다운로드" in a["title"]), None)
+                    if attachment is None:
+                        continue
+                    download = urljoin(url, attachment["href"])
+                    if urlsplit(download).hostname != "www.motir.go.kr":
+                        continue
+                    file = client.get(download)
+                    file.raise_for_status()
+                    (directory / "motir-release.hwpx").write_bytes(file.content)
+                    published, excerpt = trade_release(file.content)
+                    if start < published <= cutoff:
+                        record = news_record(title, url, result["source"], published, datetime.now(timezone.utc), MOTIR_LIST)
+                        record.update(source_kind="official", content_level="article_excerpt", article_body=excerpt,
+                                      article_published_at=published.isoformat(), version_status="modification_time_unknown",
+                                      event_key="kr_monthly_trade")
+                        result["articles"].append(record)
+                        return result
+        except (httpx.HTTPError, ValueError, KeyError, ET.ParseError, zipfile.BadZipFile) as error:
+            result["errors"].append(type(error).__name__)
+    return result
+
+
+def collect_sec(start: datetime, cutoff: datetime, directory: Path, user_agent: str, *, transport=None) -> dict:
+    result = {"source": "SEC EDGAR", "articles": [], "errors": [], "checked": 0}
+    if not user_agent:
+        result["status"] = "missing_user_agent"
+        return result
+    try:
+        with SECEdgarClient(user_agent, timeout_seconds=5, transport=transport) as client:
+            for cik, name in SEC_ISSUERS.items():
+                try:
+                    data = client.get_submissions(cik)
+                    write_json(directory / f"sec-{cik}.json", data)
+                    result["checked"] += 1
+                    table = data["filings"]["recent"]
+                    lookup = {accession: i for i, accession in enumerate(table["accessionNumber"])}
+                    for filing in parse_recent_filings(data, forms={"10-K", "10-Q", "8-K"}, limit=12):
+                        i = lookup[filing.accession_number]
+                        published = datetime.fromisoformat(table["acceptanceDateTime"][i].replace("Z", "+00:00"))
+                        if not published.tzinfo or not start < published <= cutoff:
+                            continue
+                        items = str(table.get("items", [""] * len(lookup))[i]).split(",")
+                        if filing.form == "8-K" and "2.02" not in {item.strip() for item in items}:
+                            continue
+                        title = f"{name} 실적 공시 ({filing.form})"
+                        candidate = news_record(title, filing.url, result["source"], published, datetime.now(timezone.utc), filing.url)
+                        candidate.update(source_kind="filing", event_key=f"sec:{cik}:{published.astimezone(KST).date()}",
+                                         issuer=name)
+                        result["articles"].append(candidate)
+                except (RuntimeError, KeyError, IndexError, ValueError, TypeError) as error:
+                    result["errors"].append({"issuer": name, "type": type(error).__name__})
+                    if isinstance(error, RuntimeError) and "HTTP 403" in str(error):
+                        result["access_status"] = "http_403"
+                        break
+    except ValueError as error:
+        result["errors"].append({"type": type(error).__name__})
+    result["status"] = "collected" if result["checked"] else "failed"
+    if result["errors"] and result["checked"]:
+        result["status"] = "partial"
+    return result
+
+
+def official_news(region: str, start: datetime, cutoff: datetime, directory: Path, context: dict,
+                  sec_user_agent: str) -> dict:
+    result = collect_motir(start, cutoff, directory) if region == "kr" else collect_sec(start, cutoff, directory, sec_user_agent)
+    if region == "kr":
+        for filing in context.get("dart", {}).get("filings", []):
+            title = filing["report_nm"]
+            published = datetime.fromisoformat(filing["received_at"])
+            if not start < published <= cutoff or not filing.get("watchlist") or not filing.get("disclosure_facts"):
+                continue
+            compact = re.sub(r"\s+", "", title)
+            if not re.search(r"영업\(잠정\)실적|공급계약|합병결정|신규시설투자", compact):
+                continue
+            title = f"{filing['corp_name']} {title}"
+            facts = filing["disclosure_facts"]["facts"]
+            evidence = "\n".join(row["evidence_text"] for row in facts[:3] if len(row["evidence_text"]) <= 110)
+            if not evidence:
+                continue
+            candidate = news_record(title, filing["url"], "DART", published, datetime.now(timezone.utc), filing["url"], evidence)
+            candidate.update(source_kind="filing", issuer=filing["corp_name"])
+            result["articles"].append(candidate)
+    write_json(directory / "official.json", result)
+    return result

@@ -13,6 +13,8 @@ from research_automation.collectors.articles import enrich_articles, replay_arti
 from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
 from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
+from research_automation.collectors.release_news import official_news
+from research_automation.credentials import brief_credentials
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
@@ -93,14 +95,24 @@ def main() -> None:
                                    article_time_basis=body.get("time_basis", "published_in_window"),
                                    version_status=body["version_status"], body_snapshot=body["raw_file"])
             write_json(directory / "news" / "news.json", news)
-        selected = select_news(news, region, args.max_news)
         if args.from_run and not args.refresh_context:
             saved = args.from_run / region / "context" / "context.json"
             context = json.loads(saved.read_text()) if saved.exists() else None
             if context is not None:
                 write_json(directory / "context" / "context.json", context)
+            saved = args.from_run / region / "official" / "official.json"
+            official = json.loads(saved.read_text()) if saved.exists() else {"articles": []}
+            write_json(directory / "official" / "official.json", official)
         else:
             context = collect_context(root, region, cutoff, news, market, directory / "context")
+            official = official_news(region, datetime.fromisoformat(news["window_start"]), cutoff,
+                                     directory / "official", context, brief_credentials(root)["SEC_USER_AGENT"])
+        news["articles"].extend(official["articles"])
+        news["official"] = {key: value for key, value in official.items() if key != "articles"}
+        write_json(directory / "news" / "news.json", news)
+        decisions = []
+        selected = select_news(news, region, args.max_news, require_evidence=not args.headlines_only, audit=decisions)
+        write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)
         write_json(directory / "selected.json", selected)
         collected.append((region, cutoff, directory, news, market, selected, context))

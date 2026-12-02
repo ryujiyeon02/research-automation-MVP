@@ -22,6 +22,13 @@ IMPORTANT = ("주요사항", "유상증자", "무상증자", "증권신고", "�
              "투자판단관련주요경영사항", "임상", "품목허가", "기술이전")
 
 
+def is_earnings_release(title: str) -> bool:
+    compact = re.sub(r"\s+", "", title)
+    return "예고" not in compact and any(label in compact for label in (
+        "영업(잠정)실적", "영업잠정실적", "영업실적(공정공시)",
+    ))
+
+
 def enrich_original(client, key: str, row: dict, directory: Path) -> None:
     receipt = row["rcept_no"]
     path = directory / (receipt + ".zip")
@@ -103,7 +110,8 @@ def collect_disclosures(key: str, watchlist: list[dict], cutoff: datetime, direc
                     successful_lists += 1
                     for row in data.get("list", []):
                         row["report_nm"] = " ".join(row.get("report_nm", "").split())
-                        if row.get("stock_code") in codes or any(x in row["report_nm"] for x in IMPORTANT):
+                        if (row.get("stock_code") in codes or is_earnings_release(row["report_nm"])
+                                or any(x in row["report_nm"] for x in IMPORTANT)):
                             candidates[row["rcept_no"]] = row
                     if page >= int(data.get("total_page", 1)):
                         break

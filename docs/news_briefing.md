@@ -26,7 +26,9 @@ At most eight candidate public article bodies are fetched. Opaque Google links r
 
 The “발표된 경제지표” table shows the actual, forecast, and previous values available from Investing.com for key releases in the 24 hours ending at the cutoff. Values are snapshots at collection and may include revisions. The 14-day schedule stays in a separate table.
 
-[주간 리서치 캘린더 / Weekly Research Calendar](https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/)는 일요일 시작 주간 시간표입니다. Nasdaq 추정 실적 일정은 미국 현지 날짜별 시가총액 상위 3개를 표시합니다. 한국은 그날 브리핑에서 확인한 DART 실적 공시 예고를 사용합니다. 07시·16시 예약 실행은 최신 일정과 발표값, README 미리보기를 갱신합니다.
+[주간 리서치 캘린더 / Weekly Research Calendar](https://ryujiyeon02.github.io/research-automation-MVP/research-calendar/)는 일요일 시작 주간 시간표입니다. Nasdaq 추정 실적 일정은 미국 현지 날짜별 시가총액 상위 3개를 표시합니다. 한국은 OpenDART 결산실적공시 예고의 발표 예정일과 이미 공개된 영업실적 공시의 접수일을 표시합니다. 한국 브리핑의 발표된 실적 목록은 접수 시각이 정보창 안에 있는 원문 공시를 연결합니다. 07시·16시 예약 실행은 최신 일정과 발표값, README 미리보기를 갱신합니다.
+
+Korean calendar entries distinguish issuer-announced dates from filing dates of released operating results. The Korean briefing links source filings with verified receipt times inside its cutoff window. Stock names mentioned at least once in collected headlines or available article bodies appear in bold in the news excerpts and stock tables.
 
 국내 업종 해설은 `sector_commentary.py`에서 로컬 모델을 한 번 호출해 대표주, 비교주, 기사 설명의 인용문과 대조할 공시를 고릅니다. Python이 거래일·종목코드·시각·인용문을 대조하고, 원래 수치와 공시 원문 행을 붙여 단락을 조립합니다. 공통 사건 표현은 기사 본문과 공시 원문 행에 모두 있을 때만 후보로 표시합니다. 모델이 실패하거나 종목 선택이 유효하지 않으면 규칙으로 가격을 비교합니다. 선택과 제외 사유는 `sector_commentary.json`에 보존합니다.
 

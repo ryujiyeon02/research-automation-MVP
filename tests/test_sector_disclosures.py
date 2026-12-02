@@ -11,6 +11,7 @@ from research_automation.collectors.dart import enrich_original
 from research_automation.collectors.sector_board import return_record
 from research_automation.collectors.stock_discovery import count_mentions, parse_master
 from research_automation.disclosure_facts import filing_priority, parse_disclosure_zip
+from research_automation.sector_render import render_sector_board
 
 
 def zipped(markup):
@@ -67,6 +68,20 @@ def test_news_counts_unique_articles_and_longest_company_alias():
 def test_publisher_credit_is_not_a_company_mention():
     article = {"id": "a", "title": "반도체 상승 - YTN", "publisher": "YTN", "url": "https://a", "published_at": "2026-11-27T01:00:00+00:00"}
     assert not count_mentions({"articles": [article]}, [{"code": "040300", "name": "YTN"}])
+
+
+def test_body_only_mention_gets_bold_even_outside_top_news_list():
+    article = {"id": "a", "title": "시황 설명", "article_body": "외국인은 삼성 전자를 한 차례 언급했습니다.",
+               "publisher": "P", "url": "https://example.com", "published_at": "2026-12-01T06:00:00+00:00"}
+    stocks = [{"code": "005930", "name": "삼성전자", "group": "반도체"},
+              {"code": "000660", "name": "SK하이닉스", "group": "반도체"}]
+    mentioned = count_mentions({"articles": [article]}, stocks)
+    board = {"prices": stocks, "sectors": [], "mentions": [], "mentioned_securities": mentioned,
+             "surges": [], "surge_threshold_pct": 10, "status": "collected", "master_count": 2,
+             "master_errors": [], "ranking": {"collected_at": article["published_at"], "status": "collected", "securities": []}}
+    rendered = "\n".join(render_sector_board(board))
+    assert "[**삼성전자**](" in rendered
+    assert "[SK하이닉스](" in rendered
 
 
 def test_missing_dart_zip_falls_back_to_same_receipt_public_html_with_real_hash(tmp_path):

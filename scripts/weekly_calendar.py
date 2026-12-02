@@ -21,16 +21,16 @@ def korean_earnings(root: Path, today: date) -> dict:
         paths = sorted((daily / day.isoformat()).glob("*/kr/context/earnings/earnings.json"), reverse=True)
         for path in paths:
             result = json.loads(path.read_text())
-            if result.get("status") in {"collected", "partial"}:
+            if result.get("status") in {"collected", "partial"} and "published" in result:
                 return result
     return {"status": "unavailable", "events": []}
 
 
 def earnings_entries(sources: list[dict], start: date, end: date) -> list[dict]:
-    entries = []
+    entries = {}
     us_counts: dict[str, int] = {}
     for source in sources:
-        for row in source["events"]:
+        for row in source["events"] + source.get("published", []):
             day = date.fromisoformat(row["date"])
             region = "미국" if row["timezone"] == "ET" else "한국"
             session = row.get("session", "미정")
@@ -44,14 +44,16 @@ def earnings_entries(sources: list[dict], start: date, end: date) -> list[dict]:
                 if count >= US_EARNINGS_PER_DAY:
                     continue
                 us_counts[row["date"]] = count + 1
-            entries.append({
-                "id": f"{row['provider']}:{row['date']}:{row['symbol']}",
+            identity = f"{row['provider']}:{row['date']}:{row['symbol']}"
+            entries[identity] = {
+                "id": identity,
                 "title": row["name"], "symbol": row["symbol"], "date": day.isoformat(),
                 "local_date": row["date"], "timezone": row["timezone"], "session": session,
                 "country": region, "source": row["provider"], "url": row["url"],
                 "confirmation": row["confirmation"], "eps_forecast": row.get("eps_forecast"),
-            })
-    return sorted(entries, key=lambda entry: entry["date"])
+                **({"report_title": row["report_title"]} if row.get("report_title") else {}),
+            }
+    return sorted(entries.values(), key=lambda entry: entry["date"])
 
 
 def refresh_calendar(root: Path) -> dict:
@@ -88,11 +90,13 @@ def refresh_calendar(root: Path) -> dict:
     if snapshot_path.is_file():
         previous = json.loads(snapshot_path.read_text())
         failed_days = {row["date"] for row in us["errors"] if "date" in row}
+        existing_ids = {row["id"] for row in earnings}
         earnings.extend(row for row in previous.get("earnings", [])
                         if start.isoformat() <= row["date"] <= end.isoformat()
+                        and row["id"] not in existing_ids
                         and ((row["country"] == "미국" and row["local_date"] in failed_days)
                              or (row["country"] == "한국" and kr["status"] in
-                                 {"failed", "missing_credentials", "unavailable"})))
+                                 {"failed", "missing_credentials", "unavailable", "partial"})))
     snapshot = {"updated_at": now.isoformat(), "start": start.isoformat(), "end": end.isoformat(),
                 "partial": bool(calendar["errors"] or calendar["coverage_truncated"]),
                 "events": sorted(events, key=lambda row: row["when"]),

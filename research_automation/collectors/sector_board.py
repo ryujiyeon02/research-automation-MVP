@@ -37,8 +37,11 @@ def collect_sector_board(credentials: dict, config: dict, cutoff: datetime, news
     master = collect_master(directory / "master")
     merged = {x["code"]: x for x in master["securities"]}
     merged.update({x["code"]: x for x in config["securities"]})
-    mentions = count_mentions(news, [x for x in merged.values() if x.get("kind") != "etf"])[:10]
-    result["mentions"] = mentions
+    mentions = count_mentions(news, [x for x in merged.values() if x.get("kind") != "etf"])
+    result["mentions"] = mentions[:10]
+    result["mentioned_securities"] = [
+        {k: x[k] for k in ("name", "code", "aliases") if k in x} for x in mentions
+    ]
     result["master_count"] = len(master["securities"])
     result["master_errors"] = master["errors"]
     result["ranking"] = collect_risers(credentials, cutoff, directory / "ranking")

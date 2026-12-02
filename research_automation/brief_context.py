@@ -5,12 +5,14 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from research_automation.collectors.calendar import collect_calendar
-from research_automation.collectors.dart import collect_disclosures
+from research_automation.collectors.dart import collect_disclosures, is_earnings_release
+from research_automation.collectors.earnings_calendar import collect_earnings
 from research_automation.collectors.flows import collect_flows
 from research_automation.collectors.sector_board import collect_sector_board
 from research_automation.credentials import brief_credentials
 from research_automation.issues import scan_issues
 from research_automation.llm.audit import write_json
+from research_automation.sector_render import news_stock_label
 
 KST = ZoneInfo("Asia/Seoul")
 
@@ -21,6 +23,8 @@ def collect_context(root: Path, region: str, cutoff: datetime, news: dict, marke
     credentials = brief_credentials(root)
     context = {"region": region, "issues": scan_issues(news, market),
                "calendar": collect_calendar(cutoff, directory / "calendar")}
+    context["earnings"] = collect_earnings(region, cutoff, directory / "earnings",
+                                           dart_key=credentials["DART_API_KEY"])
     if region == "kr":
         context["sector_board"] = collect_sector_board(credentials, config, cutoff, news, directory / "sectors")
         watchlist = watchlist + context["sector_board"]["dynamic_securities"]
@@ -34,8 +38,52 @@ def safe_cell(value) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
+def render_earnings(earnings: dict) -> list[str]:
+    korean = earnings["region"] == "kr"
+    lines = ["### 기업 실적 발표 예정 (Upcoming Earnings)", ""]
+    if korean:
+        lines += [("최근 14일의 DART 결산실적공시 예고 원문에서 오늘부터 14일 뒤까지의 날짜를 찾습니다. "
+                   "기업 공시 일정은 변경될 수 있습니다."), ""]
+        header = ["| 예정일(KST) | 종목 | 확인 수준 | 출처 |", "|---|---|---|---|"]
+    else:
+        lines += [("Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시간(ET) 기준입니다. "
+                   "하루 최대 2개 종목을 시가총액 순으로 표시합니다. EPS는 발표 전 시장 예상치입니다."), ""]
+        header = ["| 예정일(ET) | 종목 | 발표 구분(ET) | 예상 EPS | 출처 |", "|---|---|---|---:|---|"]
+    events = earnings["events"]
+    if events:
+        lines += header
+        selected = events[:25]
+        if not korean:
+            each_day = {}
+            for event in events:
+                each_day.setdefault(event["date"], []).append(event)
+            selected = [item for rows in each_day.values() for item in rows[:2]]
+        for event in selected:
+            ticker = f" ({event['symbol']})" if event["symbol"] else ""
+            name = safe_cell(event["name"] + ticker)
+            source = f"[{event['provider']}]({event['url']})"
+            if korean:
+                lines.append(f"| {event['date']} | {name} | 기업 공시 예고 | {source} |")
+            else:
+                eps = event["eps_forecast"] or "—"
+                lines.append(f"| {event['date']} | {name} | {event['session']} | {eps} | {source} |")
+        lines += ["", f"일정 {len(events)}건 확보 · 표에 {len(selected)}건 표시."]
+    else:
+        message = ("조회 범위에서 확인된 실적 발표 예정이 없습니다." if earnings["status"] == "collected"
+                   else "조회가 불완전해 실적 발표 일정을 확인하지 못했습니다.")
+        lines.append(message)
+    if earnings["status"] == "partial":
+        lines.append(f"일부 자료만 수집했습니다. 실패 {len(earnings['errors'])}건 · 수집 제한 도달 {earnings['coverage_truncated']}.")
+    if earnings.get("collected_at"):
+        stamp = datetime.fromisoformat(earnings["collected_at"]).astimezone(KST)
+        lines += ["", f"일정 조회 시각 {stamp:%Y-%m-%d %H:%M} KST. 당일 일정은 이미 발표됐을 수 있습니다."]
+    return lines + [""]
+
+
 def render_context(context: dict) -> list[str]:
     lines = []
+    board = context.get("sector_board", {})
+    mentioned_codes = {x["code"] for x in board.get("mentioned_securities", board.get("mentions", []))}
     if "sector_commentary" in context:
         from research_automation.sector_render import render_sector_commentary
         lines += render_sector_commentary(context["sector_commentary"])
@@ -56,10 +104,24 @@ def render_context(context: dict) -> list[str]:
             for field in ("prsn_ntby_tr_pbmn", "frgn_ntby_tr_pbmn", "orgn_ntby_tr_pbmn"):
                 observation = obs.get(field)
                 values.append(f"{observation['value'] / 100:+,.2f}" if observation and observation["value"] is not None else "미확보")
-            lines.append(f"| {safe_cell(stock['name'])} | {flows['date']} | " + " | ".join(values) + f" | {stock['status']} |")
+            label = news_stock_label(stock["name"], stock.get("code", ""), mentioned_codes)
+            lines.append(f"| {label} | {flows['date']} | " + " | ".join(values) + f" | {stock['status']} |")
         lines += ["", f"수집 상태: {flows['status']}. 빈 응답은 순매수 0으로 바꾸지 않습니다.", ""]
     if "dart" in context:
         dart = context["dart"]
+        releases = [row for row in dart.get("filings", []) if is_earnings_release(row["report_nm"])]
+        lines += ["## 발표된 한국 기업 실적", "",
+                  "브리핑 정보창 안에 접수 시각을 확인한 코스피·코스닥 영업실적 공시입니다.", ""]
+        if releases:
+            lines += ["| 접수 시각(KST) | 종목 | 공시 원문 |", "|---|---|---|"]
+            for row in sorted(releases, key=lambda x: x["received_at"], reverse=True):
+                stamp = datetime.fromisoformat(row["received_at"]).astimezone(KST)
+                label = news_stock_label(row["corp_name"], row.get("stock_code", ""), mentioned_codes)
+                lines.append(f"| {stamp:%m-%d %H:%M} | {label} | [{safe_cell(row['report_nm'])}]({row['url']}) |")
+        else:
+            lines.append("정보창 안에 접수 시각까지 확인된 실적 공시가 없습니다."
+                         if dart["status"] == "collected" else "DART 수집에서 실적 공시를 확인하지 못했습니다.")
+        lines.append("")
         lines += ["## DART 공시 점검", "", "5개 관심 업종의 대표 종목·뉴스 언급·상승률 상위 후보와 주요사항·증자·실적·계약 등의 제목을 선별했습니다.",
                   "접수 시각을 확인한 공시만 24시간 정보창에 포함합니다. 공시 제목은 자동 매매 판단이 아닙니다.", ""]
         for row in dart.get("filings", [])[:15]:
@@ -117,6 +179,8 @@ def render_context(context: dict) -> list[str]:
     if calendar.get("collected_at"):
         stamp = datetime.fromisoformat(calendar["collected_at"]).astimezone(KST)
         lines += [f"일정 조회 시각: {stamp:%Y-%m-%d %H:%M} KST. 표에는 최대 30건을 표시하고 전체 응답은 별도로 보존합니다.", ""]
+    if "earnings" in context:
+        lines += render_earnings(context["earnings"])
     issues = context.get("issues", {})
     lines += ["## 그밖의 주요 이슈 탐색", "", "시간창 안의 RSS 제목을 주제별로 최대 2건씩 표시합니다. 제목 분류이며 본문 검증·인과 판단은 아닙니다.", ""]
     for topic, articles in issues.get("topics", {}).items():

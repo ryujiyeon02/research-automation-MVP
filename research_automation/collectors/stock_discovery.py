@@ -53,34 +53,41 @@ def collect_master(directory: Path) -> dict:
     return result
 
 
-def count_mentions(news: dict, securities: list[dict]) -> list[dict]:
-    # Longest non-overlapping company name wins: 에코프로비엠 does not also count as 에코프로.
+def company_patterns(securities: list[dict]) -> list[tuple[re.Pattern, str]]:
     aliases = []
+    for security in securities:
+        names = {re.sub(r"\s+", "", name) for name in [security["name"], *security.get("aliases", [])]}
+        aliases.extend((name, security["code"]) for name in names if len(name) >= 3)
+    patterns = []
+    for name, code in sorted(aliases, key=lambda item: (-len(item[0]), item)):
+        pattern = r"[ \t]*".join(map(re.escape, name))
+        if name.isascii():
+            pattern = r"(?<![A-Za-z0-9])" + pattern + r"(?![A-Za-z0-9])"
+        patterns.append((re.compile(pattern, re.IGNORECASE), code))
+    return patterns
+
+
+def company_spans(text: str, patterns: list[tuple[re.Pattern, str]]) -> list[tuple[int, int, str]]:
+    # Longest non-overlapping company name wins: 에코프로비엠 does not also count as 에코프로.
+    spans = []
+    for pattern, code in patterns:
+        for match in pattern.finditer(text):
+            left, right = match.span()
+            if not any(left < end and start < right for start, end, _ in spans):
+                spans.append((left, right, code))
+    return sorted(spans)
+
+
+def count_mentions(news: dict, securities: list[dict]) -> list[dict]:
     by_code = {x["code"]: x for x in securities}
-    for code, security in by_code.items():
-        for name in {security["name"], *security.get("aliases", [])}:
-            normalized = re.sub(r"\s+", "", name).casefold()
-            if len(normalized) >= 3:
-                aliases.append((normalized, code))
-    aliases.sort(key=lambda x: -len(x[0]))
+    patterns = company_patterns(securities)
     counts = {}
     for article in news["articles"]:
         headline = article["title"]
         suffix = " - " + article["publisher"]
         headline = headline.removesuffix(suffix)
-        text = re.sub(r"\s+", "", headline).casefold()
-        spans, mentioned = [], set()
-        for name, code in aliases:
-            for match in re.finditer(re.escape(name), text):
-                span = match.span()
-                if any(span[0] < b and a < span[1] for a, b in spans):
-                    continue
-                # Latin names must not be fragments of ordinary English words.
-                if name.isascii() and ((span[0] and text[span[0]-1] in "abcdefghijklmnopqrstuvwxyz") or
-                                       (span[1] < len(text) and text[span[1]] in "abcdefghijklmnopqrstuvwxyz")):
-                    continue
-                spans.append(span)
-                mentioned.add(code)
+        text = headline + "\n" + (article.get("article_body") or "")
+        mentioned = {code for _, _, code in company_spans(text, patterns)}
         for code in mentioned:
             row = counts.setdefault(code, {**by_code[code], "article_count": 0, "publishers": set(), "articles": [], "seen": set()})
             identity = article.get("id") or article["url"]

@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 
-from research_automation.collectors.dart import enrich_original
+from research_automation.collectors.dart import enrich_original, is_earnings_release
 from research_automation.llm.audit import write_json
 
 KST = ZoneInfo("Asia/Seoul")
@@ -95,6 +95,7 @@ def _collect_us(client, start: date, end: date, directory: Path, result: dict) -
 
 def _collect_kr(client, start: date, end: date, directory: Path, key: str, result: dict) -> None:
     notices = {}
+    published = {}
     for page in range(1, NOTICE_PAGE_LIMIT + 1):
         try:
             response = client.get(DART_LIST, params={
@@ -112,9 +113,15 @@ def _collect_kr(client, start: date, end: date, directory: Path, key: str, resul
             for row in payload.get("list", []):
                 title = re.sub(r"\s+", "", row["report_nm"])
                 receipt = row["rcept_no"]
-                if ("결산실적공시예고" in title and row.get("corp_cls") in {"Y", "K"}
-                        and re.fullmatch(r"\d{14}", receipt)):
+                if row.get("corp_cls") not in {"Y", "K"} or not re.fullmatch(r"\d{14}", receipt):
+                    continue
+                if "결산실적공시예고" in title:
                     notices[receipt] = row
+                elif is_earnings_release(title) and row.get("stock_code"):
+                    reported = datetime.strptime(row["rcept_dt"], "%Y%m%d").date().isoformat()
+                    identity = (reported, row["stock_code"])
+                    if receipt > published.get(identity, ("", None))[0]:
+                        published[identity] = (receipt, row)
             if page >= int(payload.get("total_page", 0)):
                 break
             if page == NOTICE_PAGE_LIMIT:
@@ -146,6 +153,12 @@ def _collect_kr(client, start: date, end: date, directory: Path, key: str, resul
         except (httpx.HTTPError, ValueError, KeyError, OSError, zipfile.BadZipFile) as error:
             result["errors"].append({"receipt": receipt, "error_type": type(error).__name__})
     result["coverage_truncated"] |= len(notices) > NOTICE_DOCUMENT_LIMIT
+    result["published"] = [
+        {"date": day, "symbol": symbol, "name": row["corp_name"], "timezone": "KST",
+         "confirmation": "issuer_released", "provider": "DART", "report_title": " ".join(row["report_nm"].split()),
+         "url": f"https://dart.fss.or.kr/dsaf001/main.do?rcpNo={receipt}"}
+        for (day, symbol), (receipt, row) in sorted(published.items())
+    ]
 
 
 def collect_earnings(region: str, cutoff: datetime, directory: Path, dart_key: str = "",

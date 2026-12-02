@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from research_automation.collectors.articles import source_excerpt
 from research_automation.collectors.market_snapshot import MARKET_YIELD, us_close
+from research_automation.collectors.stock_discovery import company_patterns, company_spans
 from research_automation.issues import KOREAN_POLICY_TOPICS, news_detail, news_topic
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
@@ -503,6 +504,14 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         lines += ["", *render_economic_releases(context.get("calendar", {}))]
     lines += ["## 뉴스", ""]
     by_id = {x["source_id"]: x for x in summary["accepted"]}
+    board = (context or {}).get("sector_board", {})
+    patterns = company_patterns(board.get("mentioned_securities", board.get("mentions", [])))
+
+    def highlight_companies(text: str) -> str:
+        for start, end, _ in reversed(company_spans(text, patterns)):
+            text = f"{text[:start]}**{text[start:end]}**{text[end:]}"
+        return text
+
     if not selected:
         lines.append("조건에 맞는 뉴스를 확보하지 못했습니다. 과거 문서나 마감 이후 기사를 대신 넣지 않았습니다.")
     for index, article in enumerate(selected, 1):
@@ -529,16 +538,16 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
             lines.append("")
         if item:
             if item.get("rendering_mode") == "verbatim_source_sentence":
-                lines.append(f"**원문에서 선택한 문장:** {item['summary_ko']}")
+                lines.append(f"**원문에서 선택한 문장:** {highlight_companies(item['summary_ko'])}")
             elif item.get("rendering_mode") == "english_source_translation_held":
-                lines.append(f"**원문 문장(자동 번역 보류):** {item['evidence_text']}")
+                lines.append(f"**원문 문장(자동 번역 보류):** {highlight_companies(item['evidence_text'])}")
             else:
-                lines.append(f"**한국어 번역 초안(자동 검토 통과):** {item['summary_ko']}")
+                lines.append(f"**한국어 번역 초안(자동 검토 통과):** {highlight_companies(item['summary_ko'])}")
             detail = item.get("context")
             if detail:
                 label = ("추가 맥락(번역 검토 통과)" if detail["rendering_mode"] == "reviewed_model_translation"
                          else "추가 맥락(원문)")
-                lines += ["", f"**{label}:** {detail['summary_ko']}"]
+                lines += ["", f"**{label}:** {highlight_companies(detail['summary_ko'])}"]
             if (item.get("rendering_mode") == "reviewed_model_translation"
                     and len(item["evidence_text"].split()) <= QUOTE_WORD_LIMIT
                     and not (detail and detail["rendering_mode"] == "verbatim_source_sentence")):
@@ -546,7 +555,7 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         else:
             lines.append("자동 검사를 통과한 요약이 없어 원문 제목과 링크만 표시합니다.")
             words = article["title"].split()
-            lines += ["", " ".join(words[:25]) + ("…" if len(words) > 25 else "")]
+            lines += ["", highlight_companies(" ".join(words[:25])) + ("…" if len(words) > 25 else "")]
         lines.append("")
     if context is not None:
         from research_automation.brief_context import render_context

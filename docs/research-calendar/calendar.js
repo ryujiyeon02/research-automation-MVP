@@ -49,8 +49,14 @@ function showDetails(rows) {
     const article = element("article");
     article.append(element("h3", "", row.symbol ? row.title + " (" + row.symbol + ")" : row.title));
     if (row.local_date) {
-      const timing = [row.local_date + " " + row.timezone, row.session === "미정" ? "시각 미정" : row.session,
-        row.confirmation === "issuer_notice" ? "기업 공시" : "Nasdaq 추정 일정"];
+      const timing = [row.local_date + " " + row.timezone];
+      if (row.confirmation === "issuer_released") {
+        timing.push("실적 공시 접수일");
+        if (row.report_title) article.append(element("p", "metadata", row.report_title));
+      } else {
+        timing.push(row.session === "미정" ? "시각 미정" : row.session);
+        timing.push(row.confirmation === "issuer_notice" ? "기업 공시 예고" : "Nasdaq 추정 일정");
+      }
       article.append(element("p", "metadata", timing.join(" · ")));
       if (row.eps_forecast != null) {
         article.append(element("p", "metadata", "예상 EPS " + row.eps_forecast));
@@ -88,8 +94,9 @@ function eventButton(rows) {
   const market = rows.every(row => eventCountry(row) === eventCountry(first))
     ? countryStyle(eventCountry(first)) : "mixed";
   const card = element("button", "event " + market);
-  const timeLabel = first.local_date ? "기업 실적" : first.when.slice(11, 16);
-  const title = first.symbol || first.title;
+  const released = rows.every(row => row.confirmation === "issuer_released");
+  const timeLabel = first.local_date ? (released ? "실적 공시" : "기업 실적") : first.when.slice(11, 16);
+  const title = first.country === "한국" && first.local_date ? first.title : first.symbol || first.title;
   const label = rows.length === 1 ? title : title + " 외 " + (rows.length - 1) + "건";
   card.type = "button";
   card.title = [timeLabel, ...rows.map(row => row.title)].join("\n");
@@ -143,7 +150,8 @@ function render(scrollToWeek = false) {
     if (isToday) heading.setAttribute("aria-current", "date");
     nodes.push(heading);
     const earningsCell = element("div", "earnings-cell");
-    const companyEvents = earnings.filter(row => row.date === key);
+    const companyEvents = earnings.filter(row => row.date === key)
+      .sort((a, b) => Number(b.country === "한국") - Number(a.country === "한국"));
     if (companyEvents.length) earningsCell.append(eventButton(companyEvents));
     earningsCells.push(earningsCell);
 

@@ -1,4 +1,4 @@
-"""Publish scheduled Markdown and refresh both README previews in the same Git commit."""
+"""Publish scheduled Markdown and refresh the README previews and calendar links."""
 from __future__ import annotations
 
 import argparse
@@ -17,6 +17,8 @@ CUTOFF = re.compile(r"^- 정보 마감: \*\*(\d{4}-\d\d-\d\d \d\d:\d\d) KST\*\*$
 GENERATED = re.compile(r"^- 실제 수집·생성: (\d{4}-\d\d-\d\d \d\d:\d\d) KST$", re.MULTILINE)
 MARKET_TABLE = re.compile(r"^## 시장 데이터\s*\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 NUMBER = re.compile(r"[+-]?[\d,.]+(?:%|bp)?")
+CALENDAR_PAGE = PUBLIC_CALENDAR.with_name("index.html")
+BRIEFINGS_URL = "https://github.com/ryujiyeon02/research-automation-MVP/blob/main/reports"
 METRICS = {
     "kr": (("코스피", "KOSPI"), ("코스닥", "KOSDAQ"), ("원/달러", "USD/KRW")),
     "us": (("S&P 500", "S&P 500"), ("나스닥 종합", "Nasdaq Composite"),
@@ -111,7 +113,23 @@ def refresh_preview(root: Path) -> None:
     if updated != original:
         readme.write_text(updated, encoding="utf-8")
 
-
+    page = root / CALENDAR_PAGE
+    if page.is_file():
+        original = page.read_text(encoding="utf-8")
+        start, end = "<!-- daily-briefs:start -->", "<!-- daily-briefs:end -->"
+        header, marker, rest = original.partition(start)
+        if marker and end in rest:
+            links = []
+            for region, label in (("us", "미국 07시 브리핑"), ("kr", "한국 16시 브리핑")):
+                if region in latest:
+                    _, (_, _, _, cutoff, _, _), name = latest[region]
+                    day = cutoff[:10]
+                    links.append(f'      <a href="{BRIEFINGS_URL}/{name}">{label}'
+                                 f' <time datetime="{day}">{day[5:].replace("-", ".")}</time> ↗</a>')
+            _, _, footer = rest.partition(end)
+            updated = header + "\n".join([start, *links, f"      {end}"]) + footer
+            if updated != original:
+                page.write_text(updated, encoding="utf-8")
 
 MAP_FILES = ("index.html", "graphify-out/graph.html", "window.json")
 PUBLIC_GRAPH = "docs/research-map/graphify-out/graph.html"
@@ -247,15 +265,6 @@ def publish(root: Path, config: dict) -> None:
             checkout = Path(temporary) / "repository"
             git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
             files = ["README.md", *stage_map(checkout, snapshot), *stage_calendar(checkout, calendar_body)]
-            if PUBLIC_CALENDAR.as_posix() in files:
-                try:
-                    preview = checkout / CALENDAR_PREVIEW
-                    if preview.is_symlink():
-                        raise ValueError("Unexpected calendar preview symlink")
-                    preview.write_bytes(capture_calendar_view(preview.parent))
-                    files.append(CALENDAR_PREVIEW.as_posix())
-                except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                    print(f"Calendar preview unavailable ({type(exc).__name__})", flush=True)
             for filename, body in sources:
                 destination = checkout / "reports" / filename
                 if destination.is_symlink() or (destination.exists() and destination.read_bytes() != body):
@@ -265,6 +274,17 @@ def publish(root: Path, config: dict) -> None:
                     destination.write_bytes(body)
                     files.append(f"reports/{filename}")
             refresh_preview(checkout)
+            if (checkout / CALENDAR_PAGE).is_file():
+                files.append(CALENDAR_PAGE.as_posix())
+            if PUBLIC_CALENDAR.as_posix() in files:
+                try:
+                    preview = checkout / CALENDAR_PREVIEW
+                    if preview.is_symlink():
+                        raise ValueError("Unexpected calendar preview symlink")
+                    preview.write_bytes(capture_calendar_view(preview.parent))
+                    files.append(CALENDAR_PREVIEW.as_posix())
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    print(f"Calendar preview unavailable ({type(exc).__name__})", flush=True)
             if PUBLIC_GRAPH in files:
                 # The repository ignores Graphify outputs except this explicitly published HTML.
                 git(checkout, "add", "--force", "--", PUBLIC_GRAPH)
@@ -281,6 +301,6 @@ def publish(root: Path, config: dict) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Refresh README from locally checked-out reports")
+    parser = argparse.ArgumentParser(description="Refresh README and calendar links from checked-out reports")
     parser.add_argument("--root", type=Path, default=Path.cwd())
     refresh_preview(parser.parse_args().root)

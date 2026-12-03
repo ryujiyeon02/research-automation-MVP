@@ -5,7 +5,7 @@ import pytest
 from research_automation.collectors.rates import parse_rate_page
 from research_automation.macro_brief import macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
-from scripts.publish_briefs import refresh_preview, stage_calendar
+from scripts.publish_briefs import CALENDAR_PAGE, refresh_preview, stage_calendar
 from scripts.weekly_calendar import PUBLIC_CALENDAR, earnings_entries
 
 
@@ -51,6 +51,10 @@ def test_readme_follows_latest_issue_per_market(tmp_path):
         "\n<!-- brief-preview:en:start -->\nold\n<!-- brief-preview:en:end -->\n",
         encoding="utf-8",
     )
+    calendar = tmp_path / CALENDAR_PAGE
+    calendar.parent.mkdir(parents=True)
+    calendar.write_text('<nav>\n<a href="https://github.com/ryujiyeon02/7AM-report">MIFFY</a>\n'
+                        '<!-- daily-briefs:start -->\nold\n<!-- daily-briefs:end -->\n</nav>\n', encoding="utf-8")
     reports = tmp_path / "reports"
     reports.mkdir()
     for filename, cutoff, line in (
@@ -75,8 +79,23 @@ def test_readme_follows_latest_issue_per_market(tmp_path):
     assert "\n[미국 브리핑 자세히 보기](reports/2026-11-28_us_auto_brief.md)\n" in first
     assert "\n[Read the Korea briefing (Korean)](reports/2026-11-27_kr_brief.md)\n" in first
     assert "| 시장 |" not in first
+    links = calendar.read_text(encoding="utf-8")
+    assert "reports/2026-11-28_us_auto_brief.md" in links and 'datetime="2026-11-29"' in links
+    assert "reports/2026-11-27_kr_brief.md" in links and "7AM-report" in links
+    assert "auto_brief_test" not in links
     refresh_preview(tmp_path)
     assert path.read_text(encoding="utf-8") == first
+    assert calendar.read_text(encoding="utf-8") == links
+
+    (reports / "2026-11-30_kr_auto_brief.md").write_text(
+        "# 2026-11-30 report\n- 정보 마감: **2026-11-30 16:00 KST**\n"
+        "- 실제 수집·생성: 2026-11-30 16:01 KST\n", encoding="utf-8",
+    )
+    refresh_preview(tmp_path)
+    links = calendar.read_text(encoding="utf-8")
+    assert "reports/2026-11-30_kr_auto_brief.md" in links
+    assert "reports/2026-11-27_kr_brief.md" not in links
+    assert "reports/2026-11-28_us_auto_brief.md" in links
 
 
 def test_macro_keeps_rate_observation_dates_and_uses_basis_points():

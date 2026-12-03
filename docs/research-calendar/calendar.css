@@ -26,6 +26,10 @@ button:disabled { opacity: .38; cursor: default; }
 .masthead, .toolbar, .meta-row { display: flex; align-items: center; justify-content: space-between; gap: .95rem; }
 .masthead { padding-bottom: 1.65rem; border-bottom: 1px solid #d5cdd1; align-items: end; }
 #share { flex: 0 0 auto; color: var(--accent); font-weight: 700; }
+.daily-reading { display: flex; flex-wrap: wrap; gap: .42rem .65rem; margin-top: .9rem; }
+.daily-reading a { padding: .38rem .66rem; border: 1px solid #d5cdd1; border-radius: .45rem; background: var(--paper); font-size: .85rem; font-weight: 700; text-decoration: none; }
+.daily-reading a:hover { border-color: var(--accent); text-decoration: underline; }
+.daily-reading time { margin-left: .3rem; color: var(--muted); font-size: .8rem; font-weight: 500; }
 .toolbar { margin-top: 1.25rem; }
 .metadata { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .controls { display: flex; gap: .4rem; flex-wrap: wrap; }

@@ -47,6 +47,7 @@ EARNINGS_CHANGE = re.compile(
     r"(?:demand|orders|shipments|capital spending).{0,28}(?:rose|fell|increased|decreased|slowed|accelerated)",
     re.IGNORECASE,
 )
+UNNAMED_EARNINGS_METRIC = re.compile(r"^(?:the (?:sum|figure|amount|total|number)\b|it\b|해당 수치|이 수치는)", re.I)
 SUPPLY_DETAIL = re.compile(r"본계약|배전|수주|공급|납품|냉동기|deliver|supply|order", re.IGNORECASE)
 PRICE_REACTION = re.compile(r"주가|상한가|하한가|전장 대비|전 거래일보다|거래되고|풀이된다|\bshares\b", re.IGNORECASE)
 LEADERSHIP_CHANGE = re.compile(
@@ -155,6 +156,17 @@ class EditorialDraft(BaseModel):
     model_config = ConfigDict(extra="forbid")
     main: list[EditorialPick] = Field(max_length=6)
     brief: list[int] = Field(max_length=4)
+
+
+class EarningsCitation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    id: int = Field(ge=1, le=EDITORIAL_POOL_SIZE)
+    evidence: Literal["A", "B", "C", "NONE"]
+
+
+class EarningsCitations(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    items: list[EarningsCitation] = Field(min_length=1, max_length=6)
 
 
 def sentence_catalog(article: dict) -> dict[int, str]:
@@ -396,6 +408,10 @@ def editorial_ref(article: dict, sentences: dict[str, str], evidence_id: str) ->
             "evidence_id": evidence_id, "evidence": sentences[evidence_id]}
 
 
+def has_earnings_comparison(text: str) -> bool:
+    return bool(EARNINGS_CHANGE.search(text) and not UNNAMED_EARNINGS_METRIC.match(text))
+
+
 def retry_earnings_evidence(client: LlamaCppClient, picks: list[EditorialPick], inputs: list[dict],
                             result: dict) -> dict[int, EditorialPick]:
     alternatives = {}
@@ -404,9 +420,9 @@ def retry_earnings_evidence(client: LlamaCppClient, picks: list[EditorialPick], 
             continue
         candidate = inputs[pick.id - 1]
         sentences = candidate["sentences"]
-        if not candidate["earnings"] or EARNINGS_CHANGE.search(sentences.get(pick.evidence, "")):
+        if not candidate["earnings"] or has_earnings_comparison(sentences.get(pick.evidence, "")):
             continue
-        options = {key: text for key, text in sentences.items() if EARNINGS_CHANGE.search(text)}
+        options = {key: text for key, text in sentences.items() if has_earnings_comparison(text)}
         if options:
             alternatives[pick.id] = {**candidate, "sentences": options}
     if not alternatives:
@@ -417,17 +433,20 @@ def retry_earnings_evidence(client: LlamaCppClient, picks: list[EditorialPick], 
         draft = client.generate_json(
             "기사 자료에서 이미 주요 이슈로 선정한 각 실적 기사의 근거 한 문장만 다시 고르세요. "
             "문장만으로 무엇이 예상치를 웃돌거나 밑돌았는지, 어떤 가이던스가 바뀌었는지, 또는 어떤 "
-            "수요·투자 변화가 있었는지 분명한 문장을 골라 main에 넣으세요. '그 수치는'처럼 대상이 "
+            "수요·투자 변화가 있었는지 분명한 문장을 고르세요. '그 수치는'처럼 대상이 "
             "불분명한 문장보다 무엇을 비교했는지 분명한 문장을 우선하세요. "
-            "원문에서 확인된 변화만 reason에 적으세요. 이런 문장을 고를 수 없을 때만 brief에 넣으세요.",
-            json.dumps(list(alternatives.values()), ensure_ascii=False), EditorialDraft,
-            "news_earnings_evidence_retry", "earnings-evidence-v2", max_output_tokens=450,
+            "기사마다 id와 근거 문자 하나를 반환하세요. 비교가 분명한 문장이 없으면 NONE을 반환하세요.",
+            json.dumps(list(alternatives.values()), ensure_ascii=False), EarningsCitations,
+            "news_earnings_evidence_retry", "earnings-evidence-v3", max_output_tokens=260,
         )
         record["audit_path"] = str(client.last_audit_path)
         accepted = {}
-        for pick in draft.parsed.main:
+        originals = {pick.id: pick for pick in picks}
+        for pick in draft.parsed.items:
             if pick.id in alternatives and pick.evidence in alternatives[pick.id]["sentences"]:
-                accepted.setdefault(pick.id, pick)
+                accepted.setdefault(pick.id, originals[pick.id].model_copy(update={
+                    "evidence": pick.evidence, "reason": "실적 비교 근거를 원문에서 다시 확인했습니다."
+                }))
         record["accepted_ids"] = sorted(accepted)
         return accepted
     except (httpx.HTTPError, ValueError, RuntimeError, OSError) as exc:
@@ -486,7 +505,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             candidate = inputs[pick.id - 1]
             ref = editorial_ref(article, candidate["sentences"], pick.evidence)
             ref["reason"] = pick.reason
-            if candidate["earnings"] and not EARNINGS_CHANGE.search(ref["evidence"]):
+            if candidate["earnings"] and not has_earnings_comparison(ref["evidence"]):
                 result["brief"].append({"sources": [ref]})
                 result["rejected"].append({"id": pick.id, "reason": "earnings_impact_not_in_evidence"})
                 continue

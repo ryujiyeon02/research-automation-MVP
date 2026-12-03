@@ -571,8 +571,9 @@ def test_earnings_retries_with_only_relevant_original_sentences(tmp_path):
             self.calls.append(operation)
             if operation == "news_earnings_evidence_retry":
                 assert json.loads(payload)[0]["sentences"] == {"B": "회사의 매출 가이던스가 시장 예상치를 웃돌았습니다."}
+                return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "evidence": "B"}]}))
             return SimpleNamespace(parsed=schema.model_validate({"main": [{
-                "id": 1, "evidence": "B" if len(self.calls) == 2 else "A", "reason": "매출 가이던스가 예상치를 웃돌았습니다."
+                "id": 1, "evidence": "A", "reason": "매출 가이던스가 예상치를 웃돌았습니다."
             }], "brief": []}))
 
     client = Client()

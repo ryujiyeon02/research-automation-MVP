@@ -26,7 +26,7 @@ from research_automation.issues import mark_hearing_coverage
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
-from research_automation.macro_brief import macro_snapshot, render_macro, select_macro_topics
+from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
 from research_automation.sector_commentary import draft_commentary
 
 
@@ -177,7 +177,7 @@ def main() -> None:
                 macro, macro_lines = None, None
                 if region == "us":
                     snapshot = macro_snapshot(market, args.session_date.isoformat())
-                    macro = select_macro_topics(client, snapshot, directory)
+                    macro = analyze_macro(client, snapshot, directory, (context or {}).get("calendar", {}).get("releases", []))
                     macro_lines = render_macro(snapshot, macro)
                 markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
                                          market, selected, summaries, datetime.now(timezone.utc),

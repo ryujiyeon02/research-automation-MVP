@@ -4,7 +4,7 @@ import json
 import pytest
 
 from research_automation.collectors.rates import parse_rate_page
-from research_automation.macro_brief import macro_snapshot, render_macro
+from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
 from scripts.publish_briefs import CALENDAR_PUBLICATIONS, refresh_preview, stage_calendar
 from scripts.weekly_calendar import PUBLIC_CALENDAR, earnings_entries
@@ -121,13 +121,47 @@ def test_macro_commentary_uses_same_session_and_prior_date_for_both_rates():
     rows = [{"symbol": symbol, "name": symbol, "date": day, "previous_date": previous,
              "close": close, "change_bp": change, "url": "https://fred.stlouisfed.org/", "status": "ok"}
             for symbol, close, change in [("DGS3", 4.8, 0), ("DGS10", 5.1, 2), ("DFEDTARU", 4.0, 0)]]
-    chosen = {"topic_ids": ["term_spread", "policy_target"]}
-    text = "\n".join(render_macro(macro_snapshot({"series": rows}, day), chosen))
+    text = "\n".join(render_macro(macro_snapshot({"series": rows}, day), {}))
     assert "+28bp" in text and "+30bp로 2bp 확대" in text
-    assert "### 오늘의 금리 변화" in text and "금융 어댑터가" not in text
     rows[0]["previous_date"] = "2026-11-30"
-    text = "\n".join(render_macro(macro_snapshot({"series": rows}, day), chosen))
-    assert "### 오늘의 금리 변화" not in text
+    text = "\n".join(render_macro(macro_snapshot({"series": rows}, day), {}))
+    assert "+30bp로 2bp 확대" not in text
+
+
+def test_macro_analysis_only_renders_comments_with_grounded_evidence(tmp_path):
+    from types import SimpleNamespace
+
+    day = "2026-12-02"
+    market = {"series": [{"symbol": "DGS10", "name": "미국 10년물", "close": 5.07,
+                          "date": day, "status": "ok", "url": "https://fred.stlouisfed.org/series/DGS10"}]}
+    release = {"country": "미국", "name": "서비스 지표", "actual": "52", "forecast": "50", "importance": 3}
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, state):
+            assert state == []
+
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            if operation == "macro_review":
+                assert len(json.loads(payload)) == 1
+                return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "verdict": "supported"}]}))
+            assert json.loads(payload)["2"] == "서비스 지표 실제 52, 예상 50"
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"evidence_ids": ["1", "2"], "reading": "서비스 지표가 예상보다 높고 미국 10년물은 5.07%입니다.",
+                 "watch": "금리 수준이 이어지면 성장주와 장기금리를 함께 확인할 필요가 있습니다."},
+                {"evidence_ids": ["1"], "reading": "미국 10년물이 5.99%에 도달했습니다.",
+                 "watch": "장기금리 흐름을 계속 확인할 필요가 있습니다."},
+            ]}))
+
+    snapshot = macro_snapshot(market, day)
+    result = analyze_macro(Client(), snapshot, tmp_path, [release])
+    assert len(result["analysis"]) == len(result["rejected"]) == 1
+    report = "\n".join(render_macro(snapshot, result))
+    assert "시장 해석과 확인할 점" in report and "성장주" in report and "5.99%" not in report
 
 
 def test_treasury_observation_and_publication_both_respect_cutoff():

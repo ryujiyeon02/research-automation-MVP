@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 from research_automation.brief_context import collect_context
 from research_automation.briefing import (
     EDITORIAL_POOL_SIZE,
+    add_editorial_context,
     rank_news,
     render_report,
     select_news,
@@ -146,7 +147,9 @@ def main() -> None:
         with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
             for region, cutoff, directory, news, market, candidates, context in collected:
                 editorial = rank_news(client, candidates, args.max_news, directory)
-                articles = {article["id"]: article for article in candidates}
+                articles = {article["id"]: article for article in news["articles"]}
+                articles.update({article["id"]: article for article in candidates})
+                add_editorial_context(editorial, articles, cutoff)
                 placed = {ref["source_id"] for item in [*editorial["main"], *editorial["brief"]]
                           for ref in item["sources"]}
                 for article in news["articles"]:
@@ -159,7 +162,10 @@ def main() -> None:
                         placed.add(article["id"])
                 write_json(directory / "editorial_selection.json", editorial)
                 main = [{**articles[ref["source_id"]], "editorial_evidence": ref["evidence"],
-                         "editorial_grouped": len(item["sources"]) > 1}
+                         "editorial_grouped": ref.get("context_source", False)
+                         or all(not source.get("context_source") for source in item["sources"])
+                         and len(item["sources"]) > 1,
+                         "context_source": ref.get("context_source", False)}
                         for item in editorial["main"] for ref in item["sources"]]
                 selected = [*main, *(articles[ref["source_id"]]
                                      for item in editorial["brief"] for ref in item["sources"])]

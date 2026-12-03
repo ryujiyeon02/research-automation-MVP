@@ -38,6 +38,15 @@ PROPOSAL = re.compile(r"입법\s*예고|예고한\s*개정안|개정안(?:을|�
                       r"발의하기로|\bproposed (?:rule|bill|amendment)\b", re.IGNORECASE)
 EDITORIAL_DETAIL = re.compile(r"전년|목표|당초|기존과|매출액\s*대비|\d[\d,.]*\s*(?:조|억|만달러|MW|%p)|"
                               r"납입|집행|본계약|취득|consen[s]us|previous|billion|disbursed", re.IGNORECASE)
+EARNINGS_CHANGE = re.compile(
+    r"(?:시장\s*예상|예상치|컨센서스|시장\s*기대).{0,24}(?:상회|하회|밑돌|웃돌|넘어|못\s*미치)|"
+    r"(?:가이던스|실적\s*전망|매출\s*전망|투자\s*계획).{0,24}(?:상향|하향|확대|축소|철회)|"
+    r"(?:수요|발주|출하량|설비투자).{0,24}(?:감소|증가|둔화|급증|급감|확대|축소)|"
+    r"\b(?:beat|beats|missed|misses|exceeded|fell short of|below|above)\b.{0,40}(?:expectations|estimates|consensus)|"
+    r"\b(?:raised|cut|lowered|withdrew)\b.{0,34}(?:guidance|forecast|outlook)|"
+    r"(?:demand|orders|shipments|capital spending).{0,28}(?:rose|fell|increased|decreased|slowed|accelerated)",
+    re.IGNORECASE,
+)
 SUPPLY_DETAIL = re.compile(r"본계약|배전|수주|공급|납품|냉동기|deliver|supply|order", re.IGNORECASE)
 PRICE_REACTION = re.compile(r"주가|상한가|하한가|전장 대비|전 거래일보다|거래되고|풀이된다|\bshares\b", re.IGNORECASE)
 LEADERSHIP_CHANGE = re.compile(
@@ -49,6 +58,7 @@ ENGLISH_DOLLARS = re.compile(
     rf"(?<![A-Za-z])(?:\$|USD\s+)({DOLLAR_NUMBER})\s*(million|billion|trillion)\b", re.IGNORECASE,
 )
 KOREAN_DOLLARS = re.compile(rf"({DOLLAR_NUMBER})\s*(만|억|조)\s*(?:미국\s*)?달러")
+ATTRIBUTED_STATEMENT = re.compile(r"(?:의원|위원장|위원회|간사)(?:은|는|이|가|에 따르면)")
 OPENING_HEADLINE = re.compile(r"개장|장 초반|출발|premarket|futures|\bopens?\b|opening", re.I)
 TERMS = {
     "kr": ("코스피", "코스닥", "환율", "원/달러", "한국은행", "금리", "증시", "수급", "증안펀드"),
@@ -208,14 +218,13 @@ def translation_problem(source: str, translation: str):
 def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 *, body_candidates: bool = False, require_evidence: bool = False,
                 audit: list[dict] | None = None, lead_only: bool = False) -> list[dict]:
-    def score(article):
-        text = article["text"].casefold()
+    def score(article, topic, focus, action):
+        text = (article["text"] + "\n" + focus).casefold()
         points = sum(term in text for term in TERMS[region])
-        topic = news_topic(article["title"])
         if topic:
-            points += 8 + (13 if news_detail(article["title"]) else 0)
-        if lead_only and ISSUE_ACTION.search(article["title"]):
-            points += 18
+            points += 8 + (13 if news_detail(article["title"]) or news_detail(focus) else 0)
+        if lead_only and action:
+            points += 18 if ISSUE_ACTION.search(article["title"]) else 7
         if lead_only and re.search(r"급등|급락|상한가|하한가|\bshares? (?:jump|slide|surge)\b", article["title"], re.I):
             points -= 8
         if topic in {"수출입 지표", "물가 지표", "고용·경기 지표"}:
@@ -235,8 +244,12 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             economic = ("stock", "market", "wall street", "nasdaq", "s&p", "gdp", "inflation",
                         "federal reserve", "interest rate", "treasury", "economic",
                         "뉴욕증시", "미국 증시", "연준", "미국", "월가", "나스닥")
-            if not topic and not dividend and article.get("source_kind") not in {"official", "filing"} and not any(term in text for term in economic):
+            market_relevant = any(term in text for term in economic)
+            if (not topic and not dividend and not action and not market_relevant
+                    and article.get("source_kind") not in {"official", "filing", "issuer"}):
                 return 0
+            if body_candidates and focus and market_relevant:
+                points += 2
             if any(term in text for term in ("close out", "ends higher", "stocks jump", "stocks rise")):
                 points += 6
             if topic in {"고용·경기 지표", "기업 실적"} and news_detail(article["title"]):
@@ -254,13 +267,16 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 stamp = datetime.fromisoformat(article["published_at"]).astimezone(KST)
                 if stamp.hour * 60 + stamp.minute >= 15 * 60 + 30:
                     points += 15
+        if region == "kr" and body_candidates and re.search(
+                r"실적|가이던스|투자|수출|공시|주가|거래소|국채|금리|기업|매출|고용|물가", focus):
+            points += 2
         if article.get("content_level") == "article_excerpt":
             points += 10
         return points
 
-    def category(article):
+    def category(article, topic):
         title = article["title"].casefold()
-        if topic := news_topic(title):
+        if topic:
             return topic
         if region == "kr":
             if "환율" in title or "원/달러" in title:
@@ -281,13 +297,19 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
 
     candidates = []
     for article in news["articles"]:
-        topic = news_topic(article["title"])
-        points = score(article)
+        title_topic = news_topic(article["title"])
+        focus = (article.get("article_body") or article["text"].partition("\n")[2])[:600] if lead_only else ""
+        focus_topic = news_topic(focus)
+        topic = title_topic or focus_topic
+        action = ISSUE_ACTION.search(article["title"]) or ISSUE_ACTION.search(focus)
+        points = score(article, topic, focus, action)
         source_kind = article.get("source_kind")
         reason = lead_exclusion(article)
-        if not reason and lead_only and topic in SNAPSHOT_TOPICS:
+        if not reason and lead_only and (title_topic in SNAPSHOT_TOPICS or (not body_candidates and topic in SNAPSHOT_TOPICS)):
             reason = "market_snapshot"
-        if not reason and lead_only and not topic and source_kind not in {"official", "filing", "issuer"} and not ISSUE_ACTION.search(article["title"]):
+        discovery_excerpt = body_candidates and source_kind == "publisher" and bool(focus)
+        if (not reason and lead_only and not topic and not discovery_excerpt
+                and source_kind not in {"official", "filing", "issuer"} and not action):
             reason = "no_distinct_issue"
         if not reason and points <= 0:
             reason = "low_relevance"
@@ -299,13 +321,24 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         if reason:
             record(article, "excluded", reason, points)
         else:
-            candidates.append((article, points))
+            candidates.append((article, points, topic))
     candidates.sort(key=lambda row: (-row[1], row[0]["content_level"] == "headline_only",
                                       -datetime.fromisoformat(row[0]["published_at"]).timestamp()))
+    if body_candidates:
+        first_pass, overflow, topics = [], [], {}
+        for row in candidates:
+            topic = row[2]
+            if topic and topics.get(topic, 0) >= 3:
+                overflow.append(row)
+            else:
+                first_pass.append(row)
+                if topic:
+                    topics[topic] = topics.get(topic, 0) + 1
+        candidates = first_pass + overflow
     chosen, counts, events, event_publishers = [], {}, {}, {}
-    for article, points in candidates:
+    for article, points, topic in candidates:
         event = news_event(article, region)
-        bucket = event or category(article)
+        bucket = event or category(article, topic)
         if event and event in events and not body_candidates and diversify:
             chosen_article = events[event]
             refs = chosen_article.setdefault("related_sources", [])
@@ -342,13 +375,14 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
     return selected
 
 
-def editorial_sentences(article: dict) -> dict[str, str]:
+def editorial_sentences(article: dict, *, earnings: bool = False) -> dict[str, str]:
     """Keep enough context to see a concrete development beneath a market-reaction lead."""
     excerpt = source_excerpt(article["title"], article.get("article_body") or "", budget=1800)
     sentences = {index: line.strip() for index, line in enumerate(excerpt.splitlines()[1:], 1)
                  if 12 <= len(line.strip()) <= 150}
     ranked = sorted(sentences, key=lambda index: (
         -bool(PROPOSAL.search(sentences[index])),
+        -bool(earnings and EARNINGS_CHANGE.search(sentences[index])),
         -bool(EDITORIAL_DETAIL.search(sentences[index]) and ISSUE_ACTION.search(sentences[index])),
         -bool(EDITORIAL_DETAIL.search(sentences[index])), -(index == 1),
         index,
@@ -366,10 +400,12 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
     articles = {}
     inputs = []
     for article in candidates[:EDITORIAL_POOL_SIZE]:
-        if sentences := editorial_sentences(article):
+        topic = news_topic(article["title"]) or news_topic((article.get("article_body") or "")[:600])
+        earnings = topic == "기업 실적"
+        if sentences := editorial_sentences(article, earnings=earnings):
             index = len(inputs) + 1
             articles[index] = article
-            inputs.append({"id": index, "title": article["title"][:130], "sentences": sentences})
+            inputs.append({"id": index, "title": article["title"][:130], "earnings": earnings, "sentences": sentences})
     result = {"status": "no_eligible_news", "main": [], "brief": [], "rejected": [],
               "candidate_ids": [article["id"] for article in articles.values()]}
     path = directory / "editorial_selection.json"
@@ -388,9 +424,13 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             "데이터센터 냉각·배전처럼 공급망의 서로 다른 계약은 각각 평가한다. 등락률은 중요도 근거로 쓰지 않는다. "
             "상당한 업종 파급 근거가 없는 개별 기업 지분 인수, 이미 합의한 조건대로 규모를 유지하는 통화스왑 연장, "
             "인사는 brief에 숫자 id만 최대 4개 넣는다. "
+            "earnings가 true인 기사는 실적 발표 자체나 전년 대비 증감만으로 main에 올리지 않는다. "
+            "관심 업종(반도체, 바이오, 로봇, 화장품, 이차전지, 네오클라우드, 데이터센터) 또는 시장 전체에 "
+            "의미 있는 예상 밖 실적, 가이던스 변경, 수요·투자 변화를 본문에서 확인해 main에 고른다. "
+            "그 변화와 관련 분야를 reason에 적는다. 개별 기업의 통상적인 실적은 brief로 처리한다. "
             "예고·전망은 확정과 구분한다. 같은 id를 두 번 쓰지 않는다.",
             json.dumps(inputs, ensure_ascii=False, separators=(",", ":")),
-            EditorialDraft, "news_editorial_selection", "news-editorial-v3", max_output_tokens=580,
+            EditorialDraft, "news_editorial_selection", "news-editorial-v4", max_output_tokens=580,
         )
         result["audit_path"] = str(client.last_audit_path)
         result["status"] = "selected"
@@ -402,8 +442,13 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 continue
             seen.add(pick.id)
             article = articles[pick.id]
-            ref = editorial_ref(article, inputs[pick.id - 1]["sentences"], pick.evidence)
+            candidate = inputs[pick.id - 1]
+            ref = editorial_ref(article, candidate["sentences"], pick.evidence)
             ref["reason"] = pick.reason
+            if candidate["earnings"] and not EARNINGS_CHANGE.search(ref["evidence"]):
+                result["brief"].append({"sources": [ref]})
+                result["rejected"].append({"id": pick.id, "reason": "earnings_impact_not_in_evidence"})
+                continue
             is_supply = news_topic(article["title"]) == "데이터센터 공급 계약"
             if is_supply and supply_group and len(supply_group["sources"]) < 2:
                 supply_group["sources"].append(ref)
@@ -430,6 +475,47 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             client.restore_adapters(previous_adapters)
     write_json(path, result)
     return result
+
+
+def add_editorial_context(editorial: dict, articles: dict, cutoff: datetime) -> None:
+    """Add one distinct, body-backed source for up to two explicitly identified events."""
+    by_url = {article["url"]: article for article in articles.values()}
+    added = 0
+    for item in editorial["main"]:
+        if added == 2:
+            break
+        if len(item["sources"]) != 1:
+            continue
+        lead = item["sources"][0]
+        article = articles[lead["source_id"]]
+        event = article.get("event_key")
+        if not event:
+            continue
+        lead_words = set(re.findall(r"\w{2,}", lead["evidence"].casefold()))
+        options = []
+        for ref in article.get("related_sources", []):
+            other = by_url.get(ref["url"])
+            if (not other or other.get("event_key") != event or not other.get("article_body")
+                    or lead_exclusion(other)):
+                continue
+            stamp = datetime.fromisoformat(other.get("article_published_at") or other["published_at"])
+            modified = other.get("article_modified_at")
+            if stamp > cutoff or (modified and datetime.fromisoformat(modified) > cutoff):
+                continue
+            heading = set(re.findall(r"\w{2,}", other["title"].casefold()))
+            excerpt = source_excerpt(other["title"], other["article_body"], budget=1800)
+            for key, text in enumerate(excerpt.splitlines()[1:], 1):
+                if not 12 <= len(text) <= 150:
+                    continue
+                words = set(re.findall(r"\w{2,}", text.casefold()))
+                new = words - lead_words
+                if len(new) >= 3 and len(new) * 3 >= len(words):
+                    options.append((len(new & heading), len(new), key, text, other))
+        if options:
+            _, _, key, text, other = max(options, key=lambda value: value[:2])
+            item["sources"].append({"source_id": other["id"], "stage": lead.get("stage"),
+                                    "evidence_id": key, "evidence": text, "context_source": True})
+            added += 1
 
 
 def numbers(text: str) -> set[str]:
@@ -738,11 +824,17 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                 )
                 signed_without_evidence = re.search(r"계약.{0,6}체결", statement) and not re.search(
                     r"체결|서명|\bsigned\b", evidence, flags=re.IGNORECASE)
+                attribution_lost = (ATTRIBUTED_STATEMENT.search(evidence)
+                                    and re.search(r"밝혔|전했|말했", evidence)
+                                    and not ATTRIBUTED_STATEMENT.search(statement))
+                reinstatement_reversed = (re.search(r"복귀에 개입|복귀를 (?:설득|지원)", evidence)
+                                          and re.search(r"복귀를 (?:막|저지)", statement))
                 estimated = r"예정|계획|전망|가능성|예상|추정"
                 if (re.search(r"\b이는\b|\b즉\b|보여주|의미한다|시사한다|때문에|이\s*소식으로|덕분에|"
                               r"(?:으?로)\s*인해|자극했|나타낸다", statement)
                         or "\n" in statement
                         or dropped_estimate or rounded_comparison or supply_stage_changed or signed_without_evidence
+                        or attribution_lost or reinstatement_reversed
                         or (PROPOSAL.search(evidence) and not re.search(r"개정안|예고|발의|제안", statement))
                         or ("으로 구성된다" in evidence and re.search(
                             r"(?:은|는|이|가)\s+\d[^,.]{1,22}(?:으로|로)\s*구성되", statement))
@@ -781,6 +873,7 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
         if previous_adapters is not None:
             client.restore_adapters(previous_adapters)
     grouped_sources = {article["id"] for article in candidates if article.get("editorial_grouped")}
+    context_sources = {article["id"] for article in candidates if article.get("context_source")}
     for source_id, sentence_ids in preferred.items():
         facts = confirmed.get(source_id, [])
         missing_anchor = source_id in anchored_sources and not any(f["sentence_id"] == 1 for f in facts)
@@ -794,16 +887,24 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                 if (sentence_id == 0 or len(re.findall(r"[가-힣]", evidence)) < 8
                         or any(f["sentence_id"] == sentence_id or f["evidence_text"] == evidence for f in facts)):
                     continue
-                used = sum(len(f["evidence_text"].split()) for f in facts if f.get("mode") == "quote")
-                if used + len(evidence.split()) > QUOTE_WORD_LIMIT:
+                used = sum(len(f["text_ko"].split()) for f in facts if f.get("mode") == "quote")
+                excerpt = evidence
+                if used + len(excerpt.split()) > QUOTE_WORD_LIMIT and source_id in context_sources:
+                    attribution = ATTRIBUTED_STATEMENT.search(evidence)
+                    quote = re.search(r'["“][^"”]+["”]고\s*(?:밝혔|전했|말했).*$', evidence)
+                    if attribution and quote and attribution.end() < quote.start():
+                        excerpt = evidence[:attribution.end()] + " … " + quote[0]
+                if used + len(excerpt.split()) > QUOTE_WORD_LIMIT:
                     continue
                 facts.append({"evidence_text": evidence, "sentence_id": sentence_id,
-                              "text_ko": f"“{evidence}”", "mode": "quote"})
+                              "text_ko": f"“{excerpt}”", "mode": "quote"})
                 if len(facts) >= 2:
                     break
         if (len(facts) >= (1 if source_id in grouped_sources else 2)
                 and (source_id not in anchored_sources or any(f["sentence_id"] == 1 for f in facts))):
             facts.sort(key=lambda fact: fact["sentence_id"])
+            if source_id in context_sources:
+                facts = facts[:1]
             result["accepted"].append({"source_id": source_id, "facts": facts,
                                        "summary_ko": " ".join(fact["text_ko"] for fact in facts),
                                        "rendering_mode": "reviewed_issue_paragraph"})
@@ -853,13 +954,16 @@ def render_editorial_issues(selected: list[dict], summary: dict,
             source_id = ref["source_id"]
             article = articles[source_id]
             if source_id not in verified:
-                briefs.append(ref)
+                if not ref.get("context_source"):
+                    briefs.append(ref)
                 continue
             paragraph = verified[source_id]["summary_ko"]
             for left, right, _ in reversed(company_spans(paragraph, patterns)):
                 paragraph = f"{paragraph[:left]}**{paragraph[left:right]}**{paragraph[right:]}"
             if label := stage_labels.get(ref["stage"]):
                 paragraph = f"**{label}** {paragraph}"
+            if ref.get("context_source"):
+                paragraph = f"**관련 보도** {paragraph}"
             rendered.append(f"{paragraph} [{article['publisher']}]({article['url']})")
         if rendered:
             count += 1

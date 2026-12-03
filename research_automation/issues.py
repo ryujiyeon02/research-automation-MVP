@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 HOUSE_HEARING = re.compile(r"하원|\bhouse (?:foreign affairs|select committee|committee|hearing|interview|panel)\b", re.I)
 SENATE_HEARING = re.compile(r"상원|\bsenate\b", re.I)
 HEARING = re.compile(r"청문회|증언|hearing|testif|testimony", re.I)
+CHIP_DIVERSION = re.compile(r"우회\s*(?:반출|유출|수출)|밀반출|chip (?:diversion|smuggling)", re.I)
 HEARING_RESULT = re.compile(
     r"증언했|증언에서|공개 질의에서|청문회에서|출석했|질문에 답했|testified|told (?:senators|the committee)|"
     r"told lawmakers|at (?:the|a) (?:senate )?hearing", re.I,
@@ -34,7 +35,8 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
      r"(?:quarter|fiscal \d{4}).{0,24}\bresults\b|revenue.{0,12}(?:beat|miss)|"
      r"(?:실적 발표|실적 공개|실적 상회)"),
     ("미국 국채금리", r"미국 국채|미 국채|美국채|미국채|treasury yields?"),
-    ("미 의회·규제", r"(?:의회|청문회|congress).{0,24}(?:증언|출석|testify|hearing)|(?:젠슨 황|엔비디아).{0,24}(?:의회|청문회)"),
+    ("미 의회·규제", r"(?:의회|청문회|congress).{0,24}(?:증언|출석|testify|hearing)|"
+     r"(?:젠슨\s*황|엔비디아).{0,40}(?:의회|청문회|우회\s*(?:반출|유출|수출)|밀반출)"),
     ("미 민간고용", r"\badp\b.{0,32}(?:national employment report|private-sector employment|민간고용)"),
     ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
 ))
@@ -146,7 +148,8 @@ def mark_hearing_coverage(news: dict, events: list[dict], cutoff: datetime) -> N
         result_found = False
         for article in news["articles"]:
             title = article["title"]
-            if not HEARING.search(title) or not any(name.casefold() in title.casefold() for name in event["subject"]):
+            if (not (HEARING.search(title) or CHIP_DIVERSION.search(title))
+                    or not any(name.casefold() in title.casefold() for name in event["subject"])):
                 continue
             body = article.get("article_body")
             lead = (body or "")[:750]

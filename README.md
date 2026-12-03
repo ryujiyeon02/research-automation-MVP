@@ -70,6 +70,8 @@ S&P 500 **-0.04%**, 나스닥 종합 **-0.45%**, 필라델피아 반도체 **-2.
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
+실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 모델이 고른 근거에 이런 변화가 드러나지 않으면 짧은 소식으로 내립니다. 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
+
 12월 2일 한국판 재현에서는 국민성장펀드 정책성 펀드 결성, AI 데이터센터 냉각·배전 수주, 코스닥 상장 기준 개정안이 주요 이슈에 올랐고, 한일 통화스왑 연장은 짧은 소식에 실렸습니다. [수집 및 재현 방법](docs/news_briefing.md)
 
 ### 실제 실행 예시
@@ -172,6 +174,8 @@ The US and Korean windows use the five most recent completed regular sessions in
 1. **Python builds the shortlist.** It checks timestamps and duplicates across publisher articles, official releases, and filings, then shortlists up to eight candidates with source text. Index closes and release figures appear in the market snapshot.
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
+
+Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. Python moves the item to the short section if the model's selected evidence lacks such a change. A second article about the same event can add context when its text was available by the cutoff.
 
 The December 2 Korean-session replay led with the formation of the National Growth Fund's policy funds, data center cooling and electrical distribution orders, and a proposed change to KOSDAQ listing rules. The Korea–Japan currency swap renewal ran as a short item. [Collection and replay guide](docs/news_briefing.md)
 

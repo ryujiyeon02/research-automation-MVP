@@ -472,3 +472,80 @@ def test_hearing_preview_is_not_a_result_at_the_next_cutoff():
     report["articles"].append(result)
     mark_hearing_coverage(report, [event], cutoff)
     assert result["event_key"] == "senate-ai" and not report["pending_hearings"]
+
+
+def test_editorial_context_requires_same_event_and_cutoff_checked_body():
+    from research_automation.briefing import add_editorial_context
+
+    lead = {"id": "lead", "url": "https://example.com/lead", "event_key": "house-hearing"}
+    baseline = {"title": "젠슨 황 AI 칩 중국 우회 반출 답변", "event_key": "house-hearing",
+                "published_at": "2026-12-03T00:30:00+09:00",
+                "article_body": "믹스 의원은 젠슨 황이 AI 칩 중국 우회 반출을 인정했다고 전했다."}
+    articles = {"lead": lead}
+    lead["related_sources"] = []
+    for key, changes in {
+        "late": {"article_modified_at": "2026-12-03T07:01:00+09:00"},
+        "preview": {"hearing_status": "preview"},
+        "another": {"event_key": "senate-hearing"},
+        "title_only": {"article_body": ""},
+        "peer": {},
+    }.items():
+        url = f"https://example.com/{key}"
+        articles[key] = {**baseline, **changes, "url": url, "id": key}
+        lead["related_sources"].append({"url": url})
+    editorial = {"main": [{"sources": [{"source_id": "lead", "stage": None,
+                                       "evidence": "하원은 젠슨 황을 비공개로 불러 질의했다."}]}]}
+    add_editorial_context(editorial, articles, datetime.fromisoformat("2026-12-03T07:00:00+09:00"))
+    primary, extra = editorial["main"][0]["sources"]
+    assert primary["source_id"] == "lead"
+    assert extra["source_id"] == "peer" and extra["context_source"]
+    assert extra["evidence"] == baseline["article_body"]
+
+
+def test_body_fetch_can_use_rss_description_before_excluding_a_generic_title():
+    title = "Where the market stands this morning"
+    direct = {"id": "publisher", "title": title, "url": "https://example.com/publisher",
+              "source_kind": "publisher", "publisher": "publisher",
+              "text": title + "\nUS stock market investors read the latest industry report.",
+              "content_level": "rss_excerpt", "published_at": "2026-12-02T20:00:00+00:00"}
+    google = {**direct, "id": "search", "source_kind": "discovery",
+              "url": "https://news.google.com/rss/articles/example"}
+    noise = {**direct, "id": "sports", "title": "Baseball roundup",
+             "text": "Baseball roundup\nThree players joined the team."}
+    discovered = select_news({"articles": [direct, google, noise]}, "us", lead_only=True, body_candidates=True)
+    assert [article["id"] for article in discovered] == ["publisher"]
+    # The same vague RSS item still needs a concrete issue in the retrieved body.
+    assert not select_news({"articles": [direct]}, "us", lead_only=True)
+    researched = {**direct, "article_body": "Salesforce reports quarterly financial results and updated outlook.",
+                  "content_level": "article_excerpt"}
+    assert select_news({"articles": [researched]}, "us", lead_only=True)[0]["id"] == "publisher"
+
+
+def test_routine_earnings_fall_back_to_brief_even_if_model_promotes_them(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import rank_news
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
+            return SimpleNamespace(parsed=schema.model_validate({"main": [
+                {"id": 1, "evidence": "A", "reason": "분기 매출 증가"},
+                {"id": 2, "evidence": "A", "reason": "반도체 업체가 수요 둔화를 반영했다"},
+            ], "brief": []}))
+
+    candidates = [
+        {"id": "routine", "title": "기업 실적 발표", "article_body": "회사의 이번 분기 매출은 전년 동기 대비 12% 증가했다."},
+        {"id": "material", "title": "반도체 기업 실적 발표", "article_body": "회사는 반도체 수요 둔화로 연간 매출 전망을 하향했다."},
+    ]
+    result = rank_news(Client(), candidates, 4, tmp_path)
+    assert [row["sources"][0]["source_id"] for row in result["main"]] == ["material"]
+    assert [row["sources"][0]["source_id"] for row in result["brief"]] == ["routine"]
+    assert result["rejected"] == [{"id": 1, "reason": "earnings_impact_not_in_evidence"}]

@@ -489,6 +489,8 @@ def test_issue_numbers_compares_equivalent_usd_units():
     assert issue_numbers("131억 달러, 전년 대비 11.1%") == issue_numbers("$13.1 billion, up 11.1%")
     assert issue_numbers("156억 달러") != issue_numbers("$15.6 million")
     assert issue_numbers("156억 원") != issue_numbers("$15.6 billion")
+    assert issue_numbers("천억 달러") == issue_numbers("$100 billion")
+    assert not issue_numbers("두 천억 달러 규모") <= issue_numbers("the trillion-dollar companies")
 
 
 def test_us_body_fetch_keeps_distinct_earnings_and_an_independent_source():

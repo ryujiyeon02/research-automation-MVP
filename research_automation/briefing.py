@@ -59,6 +59,7 @@ ENGLISH_DOLLARS = re.compile(
     rf"(?<![A-Za-z])(?:\$|USD\s+)({DOLLAR_NUMBER})\s*(million|billion|trillion)\b", re.IGNORECASE,
 )
 KOREAN_DOLLARS = re.compile(rf"({DOLLAR_NUMBER})\s*(만|억|조)\s*(?:미국\s*)?달러")
+KOREAN_WRITTEN_DOLLARS = re.compile(r"(?<!\w)(십|백|천)\s*(억|조)\s*(?:미국\s*)?달러")
 ATTRIBUTED_STATEMENT = re.compile(r"(?:의원|위원장|위원회|간사)(?:은|는|이|가|에 따르면)")
 OPENING_HEADLINE = re.compile(r"개장|장 초반|출발|premarket|futures|\bopens?\b|opening", re.I)
 TERMS = {
@@ -630,8 +631,14 @@ def issue_numbers(text: str) -> set[str]:
         amounts.add(f"usd:{amount.normalize()}")
         return " "
 
+    def normalized_written(match):
+        exponent = {"십": 1, "백": 2, "천": 3}[match[1]] + scales[match[2]]
+        amounts.add(f"usd:{Decimal(10 ** exponent).normalize()}")
+        return " "
+
     text = ENGLISH_DOLLARS.sub(normalized, text)
     text = KOREAN_DOLLARS.sub(normalized, text)
+    text = KOREAN_WRITTEN_DOLLARS.sub(normalized_written, text)
     return amounts | numbers(text)
 
 

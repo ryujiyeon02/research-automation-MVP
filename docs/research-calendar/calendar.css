@@ -32,6 +32,9 @@ button:disabled { opacity: .38; cursor: default; }
 .controls button { font-size: .88rem; }
 .meta-row { margin: .85rem 0 .7rem; }
 .markets { display: flex; gap: .42rem; }
+.korean-earnings { margin: 0 0 .65rem; }
+.korean-earnings button { margin-right: .5rem; font-weight: 700; }
+.korean-earnings .metadata { display: inline-block; margin: .2rem 0; }
 .market { font-size: .85rem; font-weight: 750; border-color: transparent; padding: .25rem .65rem; }
 .market[aria-pressed=false] { background: var(--paper); color: var(--muted); border-color: var(--line); text-decoration: line-through; }
 .kr { --card-ink: #40383d; --card-bg: #ebe7e9; --card-edge: #837780; }
@@ -51,6 +54,7 @@ button:disabled { opacity: .38; cursor: default; }
 .earnings-label, .earnings-cell { position: sticky; top: 58px; z-index: 5; height: 54px; background: #faf8f9; border-bottom: 1px solid #d5cdd1; padding: .26rem; }
 .earnings-label { left: 0; z-index: 7; display: grid; place-items: center; color: var(--accent); font-size: .82rem; font-weight: 750; }
 .earnings-cell { border-left: 1px solid var(--line); }
+.earnings-secondary { top: 112px; }
 .earnings-cell .event { border: 1px solid #e4d9df; }
 .time-axis { position: sticky; left: 0; z-index: 4; background: var(--paper); }
 .tick { height: var(--hour-height); text-align: right; padding: .13rem .48rem 0 0; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }

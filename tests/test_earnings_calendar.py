@@ -99,3 +99,36 @@ def test_korean_brief_lists_only_receipt_verified_earnings_releases():
     assert "| 12-01 16:02 | 예시기업 |" in section
     assert "시각미확인" not in section
     assert "예고" not in section
+
+
+def test_weekly_calendar_refreshes_dart_even_with_an_existing_daily_snapshot(tmp_path, monkeypatch):
+    from scripts import weekly_calendar
+
+    now = datetime.now(weekly_calendar.KST)
+    archived = tmp_path / "data" / "daily_briefs" / now.date().isoformat() / "01" / "kr" / "context" / "earnings"
+    archived.mkdir(parents=True)
+    (archived / "earnings.json").write_text('{"status":"collected","events":[],"published":[]}')
+    read_regions = []
+
+    def collect(region, *_args, **_kwargs):
+        read_regions.append(region)
+        result = {"status": "collected", "events": [], "errors": []}
+        if region == "kr":
+            result["published"] = [
+                {"date": now.date().isoformat(), "symbol": "123456", "name": "새로 공시한 기업",
+                 "timezone": "KST", "confirmation": "issuer_released", "provider": "DART",
+                 "url": "https://example.com/disclosure"},
+            ]
+        return result
+
+    monkeypatch.setattr(weekly_calendar, "collect_earnings", collect)
+    monkeypatch.setattr(weekly_calendar, "brief_credentials", lambda *_: {"DART_API_KEY": "dummy"})
+    monkeypatch.setattr(weekly_calendar, "collect_calendar", lambda *_a, **_k: {
+        "timezone_verified": True, "coverage_truncated": False, "errors": [], "releases": [],
+        "events": [{"scheduled_at": now.isoformat(), "importance": 2, "id": "test",
+                    "country": "한국", "name": "지표", "provider": "Investing.com",
+                    "url": "https://example.com/indicator"}],
+    })
+    snapshot = weekly_calendar.refresh_calendar(tmp_path)
+    assert read_regions == ["us", "kr"]
+    assert [row["title"] for row in snapshot["earnings"]] == ["새로 공시한 기업"]

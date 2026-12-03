@@ -81,10 +81,11 @@ def refresh_calendar(root: Path) -> dict:
         })
     us = collect_earnings("us", now, archive / "earnings",
                           first_day=start - timedelta(days=1), last_day=end)
-    kr = korean_earnings(root, now.date())
-    if kr["status"] == "unavailable":
-        kr = collect_earnings("kr", now, archive / "dart-earnings",
-                              dart_key=brief_credentials(root)["DART_API_KEY"], last_day=end)
+    kr = collect_earnings("kr", now, archive / "dart-earnings",
+                          dart_key=brief_credentials(root)["DART_API_KEY"], last_day=end)
+    if kr["status"] in {"failed", "missing_credentials"}:
+        cached = korean_earnings(root, now.date())
+        kr.update(events=cached["events"], published=cached.get("published", []))
     earnings = earnings_entries([us, kr], start, end)
     snapshot_path = root / PUBLIC_CALENDAR
     if snapshot_path.is_file():

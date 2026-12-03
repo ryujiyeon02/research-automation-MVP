@@ -95,7 +95,9 @@ function eventButton(rows) {
     ? countryStyle(eventCountry(first)) : "mixed";
   const card = element("button", "event " + market);
   const released = rows.every(row => row.confirmation === "issuer_released");
-  const timeLabel = first.local_date ? (released ? "실적 공시" : "기업 실적") : first.when.slice(11, 16);
+  const scheduled = rows.every(row => row.confirmation === "issuer_notice");
+  const timeLabel = first.local_date ?
+    (released ? "실적 공시" : scheduled ? "발표 예정" : "기업 실적") : first.when.slice(11, 16);
   const title = first.country === "한국" && first.local_date ? first.title : first.symbol || first.title;
   const label = rows.length === 1 ? title : title + " 외 " + (rows.length - 1) + "건";
   card.type = "button";
@@ -104,6 +106,25 @@ function eventButton(rows) {
   card.append(element("span", "event-time", timeLabel), element("span", "event-title", label));
   card.addEventListener("click", () => showDetails(rows));
   return card;
+}
+
+function renderKoreanEarnings(earnings) {
+  const summary = document.querySelector("#korean-earnings");
+  summary.hidden = !snapshot || !activeCountries.has("한국");
+  if (summary.hidden) return;
+  const korean = earnings.filter(row => eventCountry(row) === "한국");
+  const published = korean.filter(row => row.confirmation === "issuer_released");
+  const notices = korean.filter(row => row.confirmation === "issuer_notice");
+  const status = snapshot.earnings_status?.["한국"];
+  const qualifier = status && status !== "collected" ? " · 일부 확인" : "";
+  const button = document.querySelector("#view-korean-earnings");
+  button.textContent = `한국 기업 실적 · 발표 ${published.length}건 · 예정 ${notices.length}건${qualifier}`;
+  button.disabled = !korean.length;
+  button.onclick = () => showDetails(korean);
+  const latestDate = published.at(-1)?.date;
+  const latest = published.filter(row => row.date === latestDate).map(row => row.title);
+  document.querySelector("#recent-korean-earnings").textContent = latest.length ?
+    `${latestDate.slice(5).replace("-", "/")} ${latest.slice(0, 2).join(" · ")}` : "";
 }
 
 function render(scrollToWeek = false) {
@@ -123,6 +144,7 @@ function render(scrollToWeek = false) {
   document.querySelector("#week-title").textContent = startLabel + " – " + endLabel;
   document.querySelector("#event-count").textContent = snapshot ?
     "경제 " + events.length + "건 · 실적 " + earnings.length + "건" : "";
+  renderKoreanEarnings(earnings);
   document.querySelector("#back").disabled = !snapshot || dayKey(shiftedDay(start, -7)) < snapshot.start;
   document.querySelector("#forward").disabled = !snapshot || dayKey(shiftedDay(end, 7)) > snapshot.end;
   document.querySelector("#this-week").disabled = weekOffset === 0;
@@ -134,7 +156,10 @@ function render(scrollToWeek = false) {
     groups.get(key).push(event);
   }
   const nodes = [element("div", "corner")];
-  const earningsCells = [element("div", "earnings-label", "실적")];
+  const earningsRows = ["한국", "미국"].filter(country => activeCountries.has(country)).map((country, index) => {
+    const secondary = index === 1 ? " earnings-secondary" : "";
+    return {country, secondary, cells: [element("div", "earnings-label" + secondary, country + " 실적")]};
+  });
   const columns = [];
   const axis = element("div", "time-axis");
   for (let hour = 0; hour < 24; hour += 1) {
@@ -149,11 +174,12 @@ function render(scrollToWeek = false) {
     heading.append(element("strong", "", String(day.getUTCDate())), element("span", "", DAY_NAMES[index]));
     if (isToday) heading.setAttribute("aria-current", "date");
     nodes.push(heading);
-    const earningsCell = element("div", "earnings-cell");
-    const companyEvents = earnings.filter(row => row.date === key)
-      .sort((a, b) => Number(b.country === "한국") - Number(a.country === "한국"));
-    if (companyEvents.length) earningsCell.append(eventButton(companyEvents));
-    earningsCells.push(earningsCell);
+    for (const row of earningsRows) {
+      const earningsCell = element("div", "earnings-cell" + row.secondary);
+      const companyEvents = earnings.filter(item => item.date === key && eventCountry(item) === row.country);
+      if (companyEvents.length) earningsCell.append(eventButton(companyEvents));
+      row.cells.push(earningsCell);
+    }
 
     const column = element("div", "day-column" + style);
     for (let hour = 0; hour < 24; hour += 1) {
@@ -172,7 +198,7 @@ function render(scrollToWeek = false) {
     }
     columns.push(column);
   }
-  board.replaceChildren(...nodes, ...earningsCells, axis, ...columns);
+  board.replaceChildren(...nodes, ...earningsRows.flatMap(row => row.cells), axis, ...columns);
   if (scrollToWeek) {
     const hour = inlineData ? 0 : weekOffset === 0 ? Math.max(0, now.getUTCHours() - 4) : 6;
     viewport.scrollTop = hour * axis.firstElementChild.offsetHeight;

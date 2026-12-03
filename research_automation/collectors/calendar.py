@@ -1,6 +1,7 @@
 """Collect upcoming schedules and recently published economic indicator values."""
 from __future__ import annotations
 
+import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -92,6 +93,50 @@ def release_rows(events: list[dict]) -> list[dict]:
     unique = {event["id"] or (event["url"], event["scheduled_at"]): event
               for event in events if "actual" in event}
     return sorted(unique.values(), key=lambda x: x["scheduled_at"])
+
+
+MACRO_RELEASES = {
+    "미국 실질 GDP 성장률 (전분기 대비 연율)": re.compile(r"^GDP\s*\(QoQ\)", re.I),
+    "미국 근원 PCE 물가 (전년 동월 대비)": re.compile(r"^근원.*(?:소비지출|소비지출물가).*\(YoY\)", re.I),
+    "미국 ISM 제조업 가격지수": re.compile(r"^ISM\s*제조업\s*물가", re.I),
+    "미국 CPI (전년 동월 대비)": re.compile(r"^소비자물가지수\s*\(YoY\)", re.I),
+}
+
+
+def macro_release_context(root: Path, cutoff: datetime, releases: list[dict]) -> list[dict]:
+    """Keep recent macro context separate from the report's 24-hour publication window."""
+    start = cutoff - timedelta(days=14)
+    matched = {}
+
+    def include(rows: list[dict], available: datetime) -> None:
+        for row in rows:
+            if row.get("country") not in {"미국", "United States", "US"} or row.get("actual") is None:
+                continue
+            name = row["name"]
+            when = datetime.fromisoformat(row["scheduled_at"])
+            if not start < when <= available:
+                continue
+            for label, pattern in MACRO_RELEASES.items():
+                if pattern.search(name) and (label not in matched or when > matched[label][0]):
+                    period = re.search(r"\((\d+월|\d+분기)\)", name)
+                    matched[label] = (when, {**row, "name": f"{label} ({period[1]})" if period else label})
+
+    include(releases, cutoff)
+    archive = root / "data" / "weekly_calendar"
+    for path in sorted(archive.glob("*/calendar.json"), reverse=True):
+        if not start.date().isoformat() <= path.parent.name[:10] <= cutoff.date().isoformat():
+            continue
+        try:
+            snapshot = json.loads(path.read_text(encoding="utf-8"))
+            available = datetime.fromisoformat(snapshot["collected_at"])
+            if available <= cutoff and snapshot.get("timezone_verified"):
+                include(snapshot["releases"], available)
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if len(matched) == len(MACRO_RELEASES):
+            break
+    selected = [row for _, row in matched.values()]
+    return selected + [row for row in releases if not any(pattern.search(row["name"]) for pattern in MACRO_RELEASES.values())]
 
 
 def collect_calendar(cutoff: datetime, directory: Path, *, release_start: datetime | None = None) -> dict:

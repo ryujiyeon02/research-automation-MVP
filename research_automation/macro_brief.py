@@ -33,6 +33,7 @@ class MacroVerdict(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: int
     verdict: Literal["supported", "unsupported"]
+    watch_verdict: Literal["supported", "unsupported"]
 
 
 class MacroReview(BaseModel):
@@ -104,10 +105,11 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
             direction = "상승" if change > 0 else "하락" if change < 0 else "보합"
             value += f", 직전 관측 대비 {direction} ({change:+.2f}%)"
         evidence[row["symbol"]] = {"fact": f"{day} {value}", "url": row.get("url"), "label": row["name"],
+                                   "symbol": row["symbol"],
                                    "mention": re.sub(r"^미국\s+", "", row["name"]), "direction": row.get("change_pct")}
     for key, note in macro_observations(snapshot).items():
         url = evidence["DGS10" if key == "term_spread" else "DFEDTARU"]["url"]
-        evidence[key] = {"fact": note.split(" [", 1)[0].replace("**", ""), "url": url,
+        evidence[key] = {"fact": note.split(" [", 1)[0].replace("**", ""), "url": url, "symbol": key,
                          "label": "금리 변화", "mention": "금리차" if key == "term_spread" else "연방기금 목표 범위"}
     releases = [row for row in releases if row.get("country") in {"미국", "United States", "US"}
                 and row.get("importance", 0) >= 2 and row.get("actual") is not None]
@@ -116,23 +118,41 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
         for key, label in (("forecast", "예상"), ("previous", "이전")):
             if row.get(key) is not None:
                 fact += f", {label} {row[key]}"
-        evidence[f"release{index}"] = {"fact": fact, "url": row.get("url"), "label": row["name"]}
+        if row.get("scheduled_at"):
+            fact += f" ({row['scheduled_at'][:10]} 발표, 한국시간)"
+        evidence[f"release{index}"] = {"fact": fact, "url": row.get("url"), "label": row["name"],
+                                        "release": True}
     evidence = {str(index): row for index, row in enumerate(evidence.values(), 1)}
+    growth = next((key for key, row in evidence.items() if row.get("release") and "GDP 성장률" in row["label"]), None)
+    inflation = next((key for key, row in evidence.items() if row.get("release") and "근원 PCE" in row["label"]), None)
+    focus = {growth, inflation} if growth and inflation else set()
     result = {"status": "no_eligible_observations", "analysis": [], "rejected": []}
     if evidence:
         try:
+            if focus:
+                keep = {"DGS2", "DGS3", "DGS10", "term_spread"}
+                evidence = {key: row for key, row in evidence.items()
+                            if row.get("release") or row.get("symbol") in keep}
+            focus_prompt = (
+                f"첫 해석에서는 성장률({growth})과 근원 물가({inflation})의 실제·이전 수치를 비교하고, "
+                "금리 판단에 어떤 의미인지 조건부로 쓰세요. evidence_ids에 이 두 근거 번호를 포함하세요. "
+            ) if focus else ""
             draft = client.generate_json(
                 "당일 미국시장을 해석하는 한국어 매크로 애널리스트입니다. 입력은 관측된 자료입니다. "
                 "오늘 수치의 조합에서 실제로 눈에 띄는 점을 한 가지 또는 두 가지 작성하세요. "
                 "reading에는 관측치를 함께 보면 무엇이 두드러지는지 쓰세요. 관측치와 해석을 구분하고 "
                 "일반적인 금리 개념 설명이나 표의 단순 반복을 피하세요. watch에는 해당 흐름이 이어질 경우 "
                 "영향을 받을 자산·업종과 그 판단을 확인하려면 어떤 구체적인 지표를 봐야 하는지 조건부로 쓰세요. "
-                "자료에 없는 원인, 투자 심리나 시장 기대를 추정하지 마세요. 미래 방향을 단정하지 마세요. "
+                f"{focus_prompt}"
+                "최근 발표 지표를 인용해 조건부 해석을 쓸 수 있습니다. 당일 금리 변동의 원인이나 실제 시장 기대가 "
+                "바뀌었다고 단정하지 마세요. 가격지수 수준이 높아도 이전보다 낮으면 둔화로 설명하세요. "
+                "경기 개선 효과와 할인율 상승 효과를 혼동하지 마세요. 영향 방향의 근거가 부족하면 확인할 지표만 적으세요. "
                 "evidence_ids에는 입력에서 실제 사용한 숫자 문자열 키만 그대로 넣으세요. "
                 "금리차를 설명하면 금리차 변화를 직접 적은 항목의 키를 포함하세요. 숫자를 쓰면 해당 근거의 수치와 비교 기준을 "
                 "그대로 보존하세요. 자료가 부족하면 항목을 쓰지 마세요.",
-                json.dumps({key: row["fact"] for key, row in evidence.items()}, ensure_ascii=False),
-                MacroReadings, "macro_analysis", "macro-analysis-v2", max_output_tokens=650,
+                json.dumps({key: row["fact"] for key, row in sorted(evidence.items(), key=lambda item: not item[1].get("release"))},
+                           ensure_ascii=False),
+                MacroReadings, "macro_analysis", "macro-analysis-v4", max_output_tokens=650,
             )
             result["audit_path"] = str(client.last_audit_path)
             candidates = []
@@ -148,9 +168,10 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 elif not set(re.findall(numbers, text)) <= set(re.findall(numbers, facts)):
                     reason = "number_not_in_evidence"
                 elif (re.search(r"[\[\]<>\n]", text)
-                      or re.search(r"때문에|영향으로|입증했|확실히|틀림없|기대감|인플레이션 우려|투자\s*심리|불안감", item.reading)
                       or not re.search(r"면|경우|가능성|확인|점검|살펴|주목", item.watch)):
                     reason = "unsupported_framing"
+                elif focus and not focus.intersection(ids):
+                    reason = "recent_macro_data_not_cited"
                 elif group_move := re.search(r"(?:모두|동반)\s*(상승|하락)", item.reading):
                     changes = [evidence[key]["direction"] for key in ids if evidence[key].get("direction") is not None]
                     if changes and any((change > 0 if group_move[1] == "하락" else change < 0) for change in changes):
@@ -165,21 +186,26 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 previous = client.use_base_model()
                 try:
                     review = client.generate_json(
-                        "Compare each interpretation with its observations. Return unsupported if it contradicts "
-                        "a direction, adds a cause or investor sentiment absent from the observations, or contains "
-                        "an internal contradiction. A watch point may identify a plausible conditional mechanism "
-                        "or a metric to check. It cannot claim that an unobserved outcome already happened. "
-                        "Return one verdict per id.",
+                        "Judge the reading and watch point separately. Allow a plausible conditional policy "
+                        "or yield interpretation supported by cited growth and inflation data. Reject incorrect directions, "
+                        "a proven cause or actual investor expectations claimed without evidence, and unsupported explanations "
+                        "presented even tentatively when the corresponding indicator is absent. Mark watch_verdict unsupported "
+                        "if it claims an asset effect without a plausible channel or reverses the effect of higher discount rates "
+                        "on long-duration assets without explaining an offset. A metric to check may pass without a forecast. "
+                        "Return verdict for the reading and watch_verdict for its watch point per id.",
                         json.dumps([{"id": index, "reading": item["reading"], "watch": item["watch"],
                                      "observations": [evidence[key]["fact"] for key in item["evidence_ids"]]}
                                     for index, item in enumerate(candidates, 1)], ensure_ascii=False),
-                        MacroReview, "macro_review", "macro-review-v1", max_output_tokens=200,
+                        MacroReview, "macro_review", "macro-review-v3", max_output_tokens=260,
                     )
                     result["review_audit_path"] = str(client.last_audit_path)
                     for index, item in enumerate(candidates, 1):
-                        verdicts = [row.verdict for row in review.parsed.items if row.id == index]
-                        if verdicts == ["supported"]:
-                            result["analysis"].append(item)
+                        verdicts = [row for row in review.parsed.items if row.id == index]
+                        if len(verdicts) == 1 and verdicts[0].verdict == "supported":
+                            watch = item["watch"] if verdicts[0].watch_verdict == "supported" else ""
+                            result["analysis"].append({**item, "watch": watch})
+                            if not watch:
+                                result["rejected"].append({**item, "reason": "watch_not_supported"})
                         else:
                             result["rejected"].append({**item, "reason": "not_supported_in_source_review"})
                 finally:
@@ -223,5 +249,7 @@ def render_macro(snapshot: dict, analysis: dict) -> list[str]:
         lines += ["", "### 시장 해석과 확인할 점", ""]
         for item in analysis["analysis"]:
             refs = " ".join(f"[{label}]({url})" for url, label in item["sources"])
-            lines += [f"- **해석** {item['reading']}", f"  **확인할 점** {item['watch']} {refs}".rstrip()]
+            lines.append(f"- **해석** {item['reading']} {refs}".rstrip())
+            if item["watch"]:
+                lines.append(f"  **확인할 점** {item['watch']}")
     return lines + [""]

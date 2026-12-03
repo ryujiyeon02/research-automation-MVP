@@ -57,7 +57,7 @@ S&P 500 **-0.04%**, 나스닥 종합 **-0.45%**, 필라델피아 반도체 **-2.
 | 항목 | 하는 일 |
 |---|---|
 | 미국 07:00 · 한국 16:00 KST | 마감 시각까지의 뉴스와 시장 지표 정리. 평소 24시간, 월요일 미국판 72시간 |
-| 미국 시장 해설 | 관측일이 맞는 10년물·3년물 금리차를 계산하고 금리·자산·발표 데이터를 제공합니다. 금융 어댑터가 당일 시장 해석을 쓰고 영향이 이어질 조건과 확인할 지표를 제시합니다. |
+| 미국 시장 해설 | 관측일이 맞는 10년물·3년물 금리차를 계산합니다. 금융 어댑터는 당일 자산 흐름과 마감 전 최근 14일의 주요 GDP·물가 발표를 함께 읽고 조건부 영향과 확인할 지표를 씁니다. |
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
 | 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
@@ -157,7 +157,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 **The project uses `Qwen3-4B-KRX-Finance`, a public adapter fine-tuned for Korean financial and economic question answering.** Its model card describes supervised fine-tuning (SFT) and direct preference optimization (DPO) for Korean QA about interest rates, bonds, macroeconomics, and financial concepts. The project loads the existing adapter onto Qwen3-4B-Instruct-2507 Q4_K_M and runs inference locally with llama.cpp. The adapter publisher performed the fine-tuning. [Model card](https://huggingface.co/mjun/Qwen3-4B-KRX-Finance)
 
-**News selection, Korean summaries, and source review** use base Qwen3 with the adapter disabled. The **finance adapter** reads the day's indicators, rates and economic releases to write an interpretation and conditional watch points for the 07:00 US edition. It picks stocks, peers, articles, and filings for the 16:00 Korean sector commentary. For the US analysis, Python checks citations and numbers, and base Qwen3 reviews the direction of the observations and screens for unsupported interpretations. The separate causal-claim command uses the configured local model. [News code](research_automation/briefing.py) · [US macro analysis](research_automation/macro_brief.py) · [Korean sectors](research_automation/sector_commentary.py)
+**News selection, Korean summaries, and source review** use base Qwen3 with the adapter disabled. The **finance adapter** reads the day's market data alongside key GDP and inflation releases from the 14 days before the cutoff to write an interpretation and conditional watch points for the 07:00 US edition. It picks stocks, peers, articles, and filings for the 16:00 Korean sector commentary. For the US analysis, Python checks citations and numbers, and base Qwen3 reviews the direction of the observations and screens for unsupported interpretations. The separate causal-claim command uses the configured local model. [News code](research_automation/briefing.py) · [US macro analysis](research_automation/macro_brief.py) · [Korean sectors](research_automation/sector_commentary.py)
 
 | Area | What the project does |
 |---|---|

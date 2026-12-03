@@ -17,6 +17,7 @@ from research_automation.briefing import (
     summarize_issues,
 )
 from research_automation.collectors.articles import enrich_articles, replay_articles
+from research_automation.collectors.calendar import macro_release_context
 from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
 from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
@@ -177,7 +178,8 @@ def main() -> None:
                 macro, macro_lines = None, None
                 if region == "us":
                     snapshot = macro_snapshot(market, args.session_date.isoformat())
-                    macro = analyze_macro(client, snapshot, directory, (context or {}).get("calendar", {}).get("releases", []))
+                    releases = (context or {}).get("calendar", {}).get("releases", [])
+                    macro = analyze_macro(client, snapshot, directory, macro_release_context(root, cutoff, releases))
                     macro_lines = render_macro(snapshot, macro)
                 markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
                                          market, selected, summaries, datetime.now(timezone.utc),

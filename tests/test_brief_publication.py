@@ -4,6 +4,7 @@ import json
 import pytest
 
 from research_automation.collectors.rates import parse_rate_page
+from research_automation.collectors.calendar import macro_release_context
 from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
 from scripts.publish_briefs import CALENDAR_PUBLICATIONS, refresh_preview, stage_calendar
@@ -148,7 +149,7 @@ def test_macro_analysis_only_renders_comments_with_grounded_evidence(tmp_path):
         def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
             if operation == "macro_review":
                 assert len(json.loads(payload)) == 1
-                return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "verdict": "supported"}]}))
+                return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "verdict": "supported", "watch_verdict": "supported"}]}))
             assert json.loads(payload)["2"] == "서비스 지표 실제 52, 예상 50"
             return SimpleNamespace(parsed=schema.model_validate({"items": [
                 {"evidence_ids": ["1", "2"], "reading": "서비스 지표가 예상보다 높고 미국 10년물은 5.07%입니다.",
@@ -162,6 +163,55 @@ def test_macro_analysis_only_renders_comments_with_grounded_evidence(tmp_path):
     assert len(result["analysis"]) == len(result["rejected"]) == 1
     report = "\n".join(render_macro(snapshot, result))
     assert "시장 해석과 확인할 점" in report and "성장주" in report and "5.99%" not in report
+
+
+def test_macro_context_includes_recent_releases_without_using_future_snapshots(tmp_path):
+    cutoff = datetime.fromisoformat("2026-12-03T07:00:00+09:00")
+    release = {"name": "GDP (QoQ) (3분기)", "country": "미국", "actual": "4.3%", "importance": 3,
+               "scheduled_at": "2026-11-25T22:30:00+09:00"}
+    for stamp, actual in (("2026-12-03T06:00:00+09:00", "4.3%"), ("2026-12-03T07:01:00+09:00", "9.9%")):
+        archive = tmp_path / "data" / "weekly_calendar" / stamp.replace(":", "") / "calendar.json"
+        archive.parent.mkdir(parents=True)
+        archive.write_text(json.dumps({"collected_at": stamp, "timezone_verified": True,
+                                       "releases": [{**release, "actual": actual}]}))
+    kept, = macro_release_context(tmp_path, cutoff, [])
+    assert kept["actual"] == "4.3%"
+    assert "전분기 대비 연율" in kept["name"] and "3분기" in kept["name"]
+
+
+def test_macro_analysis_keeps_the_reviewed_inflation_interpretation(tmp_path):
+    from types import SimpleNamespace
+
+    day = "2026-12-02"
+    market = {"series": [{"symbol": "DGS10", "name": "미국 10년물", "close": 5.07,
+                          "date": day, "status": "ok", "url": "https://fred.stlouisfed.org/series/DGS10"}]}
+    releases = [{"name": name, "country": "미국", "actual": actual, "importance": 3,
+                 "scheduled_at": "2026-11-25T22:30:00+09:00"}
+                for name, actual in [("미국 실질 GDP 성장률", "4.3%"), ("미국 근원 PCE 물가", "3.3%")]]
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, state):
+            assert state == []
+
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            if operation == "macro_review":
+                reviewed, = json.loads(payload)
+                assert "인플레이션 우려" in reviewed["reading"] and len(reviewed["observations"]) == 3
+                return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "verdict": "supported", "watch_verdict": "unsupported"}]}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                "evidence_ids": ["1", "2", "3"],
+                "reading": "성장률 4.3%와 근원 PCE 3.3%를 함께 보면 인플레이션 우려를 남기는 조합입니다.",
+                "watch": "높은 물가가 이어지면 다음 물가 발표와 국채금리 흐름을 함께 확인할 필요가 있습니다.",
+            }]}))
+
+    result = analyze_macro(Client(), macro_snapshot(market, day), tmp_path, releases)
+    assert result["status"] == "selected" and "인플레이션 우려" in result["analysis"][0]["reading"]
+    assert not result["analysis"][0]["watch"] and result["rejected"][0]["reason"] == "watch_not_supported"
 
 
 def test_treasury_observation_and_publication_both_respect_cutoff():

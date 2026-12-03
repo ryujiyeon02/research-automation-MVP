@@ -16,11 +16,15 @@
 
 젠슨 황 엔비디아 CEO는 현지시간 3일 상원 은행위원회 공개 청문회에서 엔비디아 칩이 중국으로 밀반입되고 있음을 인정했다. 황 CEO는 앨리스 황에게 민감하거나 기밀에 해당하는 정보를 제공한 적이 없다고 주장했다. 황 CEO는 중국 스파이로 지목된 앨리스 황에게 기밀 정보를 넘겼는지에 대한 의혹 대부분을 부인했다. [news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008877039&plink=RSSLINK&cooper=RSSREADER)
 
+### 2. 테슬라·스페이스X 합병 협상, 테슬라 의장은 합의 미도달 밝혀
+
+CNBC는 소식통을 인용해 테슬라와 스페이스X가 크리스마스 전까지 합병 조건에 합의하는 것을 목표로 협상 중이라고 보도했다. 같은 날 테슬라의 로빈 덴홀름 이사회 의장은 주주총회에서 아직 합의에 이르지 않았으며 자신이 협상을 맡은 특별위원회를 이끌고 있다고 밝혔다. 테슬라는 앞서 3분기 공시에서 합병을 포함한 여러 방안을 검토하며, 거래가 성사될 경우 필요한 주주 승인 등의 절차를 거쳐야 한다고 설명했다. [CNBC 협상 보도](https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html) · [CNBC 주주총회 후속 보도](https://www.cnbc.com/2026/12/03/tesla-sa.html) · [테슬라 3분기 공시](https://ir.tesla.com/_flysystem/s3/sec/000162828026066775/tsla-20260930-gen.pdf#page=73)
+
+*12월 4일 편집 보완. 자동 요약이 중단돼 링크로 실렸던 두 보도를 마감 전 저장 본문과 공시를 대조해 한 이슈로 묶었습니다.*
+
 ### 짧게 볼 소식
 
 - [AI shopping agents surge in popularity, but Black Friday sales were largely a dud](https://www.cnbc.com/2026/12/03/black-friday-ai-agent-sales.html)
-- [Tesla and SpaceX aiming to announce merger by Christmas, sources tell CNBC](https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html)
-- [Tesla Chair Robyn Denholm says company hasn't reached merger agreement with SpaceX](https://www.cnbc.com/2026/12/03/tesla-sa.html)
 - [중국 밀반입 공개 인정…"사랑하는 사이 아냐"](https://news.sbs.co.kr/news/endPage.do?news_id=N1008877048&plink=RSSLINK&cooper=RSSREADER)
 
 ## 추적 중인 주요 일정

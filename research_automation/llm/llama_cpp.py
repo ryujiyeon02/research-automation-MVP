@@ -12,6 +12,12 @@ from research_automation.llm.audit import Audit
 from research_automation.llm.ollama import JsonResult, OllamaClient, parse_json_content
 
 
+class LlamaCppOutputLimitError(ValueError):
+    def __init__(self, operation: str) -> None:
+        super().__init__("Model reached the output token limit; raw response retained")
+        self.operation = operation
+
+
 class LlamaCppClient(OllamaClient):
     def __init__(self, model: str = "krx-finance-4b",
                  base_url: str = "http://127.0.0.1:8080", timeout_seconds: float = 180,
@@ -76,7 +82,10 @@ class LlamaCppClient(OllamaClient):
             response.raise_for_status()
             data = response.json()
             choice = data["choices"][0]
-            if choice.get("finish_reason") != "stop":
+            finish_reason = choice.get("finish_reason")
+            if finish_reason == "length":
+                raise LlamaCppOutputLimitError(operation)
+            if finish_reason != "stop":
                 raise ValueError("Incomplete model generation; raw response retained")
             parsed = parse_json_content(choice["message"]["content"], schema)
             audit.save(status="validated", parsed=parsed.model_dump())

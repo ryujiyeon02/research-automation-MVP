@@ -18,9 +18,13 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 상단 ‘한눈에 보기’에 지수 종가와 주요 지표 수치를 모읍니다. 금융 어댑터를 끈 Qwen 기본 모델이 본문 근거가 있는 후보 최대 8건에서 새로 바뀐 사실, 영향 범위와 다음 확인 항목을 기준으로 주요 이슈와 짧은 소식을 고릅니다. 선택 결과와 근거는 `editorial_selection.json`에 보존합니다. 요약 문장은 Python의 수치·한정 표현 검사와 별도 모델 호출의 원문 대조를 거칩니다. 근거가 부족하면 인용 한도 안의 원문을 활용하거나 원문 링크를 표시합니다.
 
+두 기사 요약이 출력 한도에 걸리면 기사별로 최대 세 문장씩 한 번 다시 요청합니다. `summaries.json`에 출력 중단과 재시도 결과를 남깁니다.
+
 Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief attempts up to 12 public article fetches and records Python's shortlist filters and scores in `news/selection.json`. Routine dividends need evidence of a material change to qualify for lead consideration.
 
 The report opens with a compact market and release snapshot. Base Qwen, with the finance adapter disabled, selects lead and short items from up to eight candidates with source text. It considers what changed, whom it affects, and what readers can track next. Decisions and evidence go to `editorial_selection.json`. Paraphrases pass numeric and qualifier checks and a second local model call for source review. Bounded Korean quotations can supplement the summary, and items with insufficient support appear as source links.
+
+If a two-article summary hits the output limit, the workflow retries each article once with a three-sentence cap. The truncation and retry outcomes remain in `summaries.json`.
 
 미국판은 ADP 공식 발표와 세일즈포스·스노우플레이크 IR 피드를 별도로 조회합니다. 원문 수집 후보 단계에서는 같은 사건의 서로 다른 매체를 최대 두 곳까지 시도합니다. `config/brief_watchlist.json`에 등록한 청문회는 현지 시작 시각을 KST로 변환해 표시합니다. 시작 전 기사나 결과 원문이 확보되지 않은 일정은 실제 결과로 요약하지 않습니다.
 

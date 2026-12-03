@@ -332,6 +332,62 @@ def test_issue_editor_holds_invented_causality_and_preserves_qualified_facts(tmp
     assert quote["evidence_text"] == "이 기업의 주가는 전날보다 5% 상승했습니다."
 
 
+@pytest.mark.parametrize("failed_operation", ["issue_draft", "issue_review"])
+def test_issue_token_limit_retries_each_article_once(tmp_path, failed_operation):
+    import json
+    from types import SimpleNamespace
+
+    from research_automation.briefing import summarize_issues
+    from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+        drafts = []
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, version, **options):
+            rows = json.loads(payload)
+            if operation == "issue_draft":
+                facts = [
+                    {"evidence_id": 1, "text_ko": "회사는 공급 계약을 체결했다고 발표했습니다."},
+                    {"evidence_id": 2, "text_ko": "회사는 계약 기간도 공개했습니다."},
+                ]
+                if isinstance(rows, dict):
+                    name = rows["lead_evidence"].split()[0].lower()
+                    self.drafts.append([name])
+                    if name == "first":
+                        raise LlamaCppOutputLimitError(operation)
+                    assert rows["sentence_limit"] == 3 and options["max_output_tokens"] == 960
+                    return SimpleNamespace(parsed=schema.model_validate({"lead_ko": facts[0]["text_ko"], "facts": facts[1:]}))
+                ids = [row["source_id"] for row in rows]
+                self.drafts.append(ids)
+                if failed_operation == operation:
+                    raise LlamaCppOutputLimitError(operation)
+                return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                    "source_id": row["source_id"], "facts": facts,
+                } for row in rows]}))
+            if len(rows) > 2 and failed_operation == operation:
+                raise LlamaCppOutputLimitError(operation)
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"source_id": row["id"], "verdict": "supported"} for row in rows
+            ]}))
+
+    client = Client()
+    articles = [{"id": name, "title": "Supplier announcement",
+                 "article_body": f"{name.title()} Supplier announced it had signed a supply contract. It disclosed the contract term."}
+                for name in ("first", "second")]
+    result = summarize_issues(client, articles, tmp_path)
+    assert client.drafts == [["first", "second"], ["first"], ["second"]]
+    assert [item["source_id"] for item in result["accepted"]] == ["second"]
+    assert result["length_retries"][0]["operation"] == failed_operation
+    assert result["status"] == "partial_draft"
+
+
 def test_editorial_selection_groups_two_contracts_and_keeps_a_deal_brief(tmp_path):
     from types import SimpleNamespace
 

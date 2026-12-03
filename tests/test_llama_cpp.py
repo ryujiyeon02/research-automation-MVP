@@ -5,7 +5,7 @@ import pytest
 
 from research_automation.config import load_settings
 from research_automation.llm.client import create_client
-from research_automation.llm.llama_cpp import LlamaCppClient
+from research_automation.llm.llama_cpp import LlamaCppClient, LlamaCppOutputLimitError
 from research_automation.models import ClaimsEnvelope
 
 
@@ -55,8 +55,11 @@ def test_failed_generation_is_retained_and_never_retried(tmp_path, content, reas
         return response(content, reason)
 
     with LlamaCppClient(transport=httpx.MockTransport(handler), audit_dir=tmp_path) as client:
-        with pytest.raises(ValueError):
+        error_type = LlamaCppOutputLimitError if reason == "length" else ValueError
+        with pytest.raises(error_type) as failure:
             client.generate_json("system", "source", ClaimsEnvelope, "test", "v1")
+        if reason == "length":
+            assert failure.value.operation == "test"
         audit = json.loads(client.last_audit_path.read_text())
     assert len(calls) == 1
     assert audit["status"] == "error"

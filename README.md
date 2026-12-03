@@ -57,7 +57,7 @@ S&P 500 **-0.04%**, 나스닥 종합 **-0.45%**, 필라델피아 반도체 **-2.
 | 항목 | 하는 일 |
 |---|---|
 | 미국 07:00 · 한국 16:00 KST | 마감 시각까지의 뉴스와 시장 지표 정리. 평소 24시간, 월요일 미국판 72시간 |
-| 미국 시장 해설 | 지수 등락률과 금리 관측일을 구분하고, 동일 관측일 10년물과 3년물의 차이를 bp로 표시합니다. 금융 어댑터가 해설 주제를 고르고 Python이 관측값을 넣어 표시합니다. |
+| 미국 시장 해설 | 지수 등락률과 금리 관측일을 구분합니다. 현재와 직전의 관측일이 모두 일치하면 10년물과 3년물 금리차의 변화를 계산합니다. 금융 어댑터는 그날 확인된 금리 변화 중 표시할 항목을 고릅니다. |
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
 | 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
@@ -70,7 +70,7 @@ S&P 500 **-0.04%**, 나스닥 종합 **-0.45%**, 필라델피아 반도체 **-2.
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
-실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 모델이 고른 근거에 이런 변화가 드러나지 않으면 짧은 소식으로 내립니다. 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
+실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 처음 고른 근거가 부족하고 같은 기사에 비교 근거가 있으면 모델이 한 번 더 고릅니다. 주요 이슈는 근거가 충분할 때 3~6문장으로 설명하고, 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
 
 12월 2일 한국판 재현에서는 국민성장펀드 정책성 펀드 결성, AI 데이터센터 냉각·배전 수주, 코스닥 상장 기준 개정안이 주요 이슈에 올랐고, 한일 통화스왑 연장은 짧은 소식에 실렸습니다. [수집 및 재현 방법](docs/news_briefing.md)
 
@@ -175,7 +175,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
 
-Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. Python moves the item to the short section if the model's selected evidence lacks such a change. A second article about the same event can add context when its text was available by the cutoff.
+Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. If the first citation is insufficient and another passage contains relevant comparison evidence, the model gets one targeted retry. Lead stories get three to six sentences when the evidence supports them. A second article about the same event can add context when its text was available by the cutoff.
 
 The December 2 Korean-session replay led with the formation of the National Growth Fund's policy funds, data center cooling and electrical distribution orders, and a proposed change to KOSDAQ listing rules. The Korea–Japan currency swap renewal ran as a short item. [Collection and replay guide](docs/news_briefing.md)
 

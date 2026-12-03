@@ -26,10 +26,6 @@ button:disabled { opacity: .38; cursor: default; }
 .masthead, .toolbar, .meta-row { display: flex; align-items: center; justify-content: space-between; gap: .95rem; }
 .masthead { padding-bottom: 1.65rem; border-bottom: 1px solid #d5cdd1; align-items: end; }
 #share { flex: 0 0 auto; color: var(--accent); font-weight: 700; }
-.daily-reading { display: flex; flex-wrap: wrap; gap: .42rem .65rem; margin-top: .9rem; }
-.daily-reading a { padding: .38rem .66rem; border: 1px solid #d5cdd1; border-radius: .45rem; background: var(--paper); font-size: .85rem; font-weight: 700; text-decoration: none; }
-.daily-reading a:hover { border-color: var(--accent); text-decoration: underline; }
-.daily-reading time { margin-left: .3rem; color: var(--muted); font-size: .8rem; font-weight: 500; }
 .toolbar { margin-top: 1.25rem; }
 .metadata { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
 .controls { display: flex; gap: .4rem; flex-wrap: wrap; }
@@ -55,10 +51,14 @@ button:disabled { opacity: .38; cursor: default; }
 .day-head.today { background: #faf0f4; }
 .day-head.today strong { background: var(--accent); color: var(--paper); border-radius: 50%; }
 .weekend { background-color: #f7f5f6; }
-.earnings-label, .earnings-cell { position: sticky; top: 58px; z-index: 5; height: 54px; background: #faf8f9; border-bottom: 1px solid #d5cdd1; padding: .26rem; }
-.earnings-label { left: 0; z-index: 7; display: grid; place-items: center; color: var(--accent); font-size: .82rem; font-weight: 750; }
-.earnings-cell { border-left: 1px solid var(--line); }
-.earnings-secondary { top: 112px; }
+.publications-label, .publications-cell, .earnings-label, .earnings-cell { position: sticky; top: 112px; z-index: 5; height: 54px; background: #faf8f9; border-bottom: 1px solid #d5cdd1; padding: .26rem; }
+.publications-label, .earnings-label { left: 0; z-index: 7; display: grid; place-items: center; color: var(--accent); font-size: .82rem; font-weight: 750; }
+.publications-cell, .earnings-cell { border-left: 1px solid var(--line); }
+.publications-label, .publications-cell { top: 58px; }
+.publications-cell { display: flex; justify-content: center; align-items: start; flex-direction: column; gap: .12rem; }
+.publication { color: var(--accent); font-size: .78rem; font-weight: 700; }
+button.publication { border: 0; padding: 0; background: transparent; text-decoration: underline; text-underline-offset: .17em; }
+.earnings-secondary { top: 166px; }
 .earnings-cell .event { border: 1px solid #e4d9df; }
 .time-axis { position: sticky; left: 0; z-index: 4; background: var(--paper); }
 .tick { height: var(--hour-height); text-align: right; padding: .13rem .48rem 0 0; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }

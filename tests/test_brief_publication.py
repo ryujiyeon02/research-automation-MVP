@@ -1,11 +1,12 @@
 from datetime import date, datetime
+import json
 
 import pytest
 
 from research_automation.collectors.rates import parse_rate_page
 from research_automation.macro_brief import macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
-from scripts.publish_briefs import CALENDAR_PAGE, refresh_preview, stage_calendar
+from scripts.publish_briefs import CALENDAR_PUBLICATIONS, refresh_preview, stage_calendar
 from scripts.weekly_calendar import PUBLIC_CALENDAR, earnings_entries
 
 
@@ -51,10 +52,7 @@ def test_readme_follows_latest_issue_per_market(tmp_path):
         "\n<!-- brief-preview:en:start -->\nold\n<!-- brief-preview:en:end -->\n",
         encoding="utf-8",
     )
-    calendar = tmp_path / CALENDAR_PAGE
-    calendar.parent.mkdir(parents=True)
-    calendar.write_text('<nav>\n<a href="https://github.com/ryujiyeon02/7AM-report">MIFFY</a>\n'
-                        '<!-- daily-briefs:start -->\nold\n<!-- daily-briefs:end -->\n</nav>\n', encoding="utf-8")
+    calendar = tmp_path / CALENDAR_PUBLICATIONS
     reports = tmp_path / "reports"
     reports.mkdir()
     for filename, cutoff, line in (
@@ -69,7 +67,7 @@ def test_readme_follows_latest_issue_per_market(tmp_path):
             f"\n## 시장 데이터\n\n| {line} | Provider |\n",
             encoding="utf-8",
         )
-    refresh_preview(tmp_path)
+    refresh_preview(tmp_path, ["reports/2026-11-27_daily.pdf", "reports/2026-11-29_quant.pdf"])
     first = path.read_text(encoding="utf-8")
     assert first.startswith("keep this title")
     assert first.count("reports/2026-11-27_kr_brief.md") == 2
@@ -79,23 +77,23 @@ def test_readme_follows_latest_issue_per_market(tmp_path):
     assert "\n[미국 브리핑 자세히 보기](reports/2026-11-28_us_auto_brief.md)\n" in first
     assert "\n[Read the Korea briefing (Korean)](reports/2026-11-27_kr_brief.md)\n" in first
     assert "| 시장 |" not in first
-    links = calendar.read_text(encoding="utf-8")
-    assert "reports/2026-11-28_us_auto_brief.md" in links and 'datetime="2026-11-29"' in links
-    assert "reports/2026-11-27_kr_brief.md" in links and "7AM-report" in links
-    assert "auto_brief_test" not in links
+    links = json.loads(calendar.read_text(encoding="utf-8"))
+    assert links["2026-11-29"]["us"].endswith("reports/2026-11-28_us_auto_brief.md")
+    assert links["2026-11-27"]["kr"].endswith("reports/2026-11-27_kr_brief.md")
+    assert links["2026-11-27"]["miffy"].endswith("reports/2026-11-27_daily.pdf")
+    assert "miffy" not in links["2026-11-29"] and "2026-11-30" not in links
     refresh_preview(tmp_path)
     assert path.read_text(encoding="utf-8") == first
-    assert calendar.read_text(encoding="utf-8") == links
+    assert json.loads(calendar.read_text(encoding="utf-8")) == links
 
     (reports / "2026-11-30_kr_auto_brief.md").write_text(
         "# 2026-11-30 report\n- 정보 마감: **2026-11-30 16:00 KST**\n"
         "- 실제 수집·생성: 2026-11-30 16:01 KST\n", encoding="utf-8",
     )
     refresh_preview(tmp_path)
-    links = calendar.read_text(encoding="utf-8")
-    assert "reports/2026-11-30_kr_auto_brief.md" in links
-    assert "reports/2026-11-27_kr_brief.md" not in links
-    assert "reports/2026-11-28_us_auto_brief.md" in links
+    after = json.loads(calendar.read_text(encoding="utf-8"))
+    assert after.pop("2026-11-30")["kr"].endswith("reports/2026-11-30_kr_auto_brief.md")
+    assert after == links
 
 
 def test_macro_keeps_rate_observation_dates_and_uses_basis_points():
@@ -116,6 +114,20 @@ def test_macro_keeps_rate_observation_dates_and_uses_basis_points():
     shorter["date"] = "2026-11-25"
     same_date = macro_snapshot({"series": [observation, shorter]}, "2026-11-27")
     assert same_date["spread"] == {"date": "2026-11-25", "bp": 35.0}
+
+
+def test_macro_commentary_uses_same_session_and_prior_date_for_both_rates():
+    day, previous = "2026-12-02", "2026-12-01"
+    rows = [{"symbol": symbol, "name": symbol, "date": day, "previous_date": previous,
+             "close": close, "change_bp": change, "url": "https://fred.stlouisfed.org/", "status": "ok"}
+            for symbol, close, change in [("DGS3", 4.8, 0), ("DGS10", 5.1, 2), ("DFEDTARU", 4.0, 0)]]
+    chosen = {"topic_ids": ["term_spread", "policy_target"]}
+    text = "\n".join(render_macro(macro_snapshot({"series": rows}, day), chosen))
+    assert "+28bp" in text and "+30bp로 2bp 확대" in text
+    assert "### 오늘의 금리 변화" in text and "금융 어댑터가" not in text
+    rows[0]["previous_date"] = "2026-11-30"
+    text = "\n".join(render_macro(macro_snapshot({"series": rows}, day), chosen))
+    assert "### 오늘의 금리 변화" not in text
 
 
 def test_treasury_observation_and_publication_both_respect_cutoff():

@@ -323,8 +323,8 @@ def test_issue_editor_holds_invented_causality_and_preserves_qualified_facts(tmp
 
     draft = summarize_issues(Client(), selected, tmp_path)
     accepted, stock = draft["accepted"]
-    assert accepted["source_id"] == "fund" and len(accepted["facts"]) == 2
-    assert "약 7조원" in accepted["summary_ko"] and "예정" in accepted["summary_ko"]
+    assert accepted["source_id"] == "fund" and len(accepted["facts"]) == 3
+    assert all(text in accepted["summary_ko"] for text in ("약 7조원", "예정", "17개"))
     assert len(draft["rejected"]) == 2
     assert stock["source_id"] == "stock"
     assert "때문에" not in stock["summary_ko"]
@@ -549,3 +549,36 @@ def test_routine_earnings_fall_back_to_brief_even_if_model_promotes_them(tmp_pat
     assert [row["sources"][0]["source_id"] for row in result["main"]] == ["material"]
     assert [row["sources"][0]["source_id"] for row in result["brief"]] == ["routine"]
     assert result["rejected"] == [{"id": 1, "reason": "earnings_impact_not_in_evidence"}]
+
+
+def test_earnings_retries_with_only_relevant_original_sentences(tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    from research_automation.briefing import rank_news
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+        calls = []
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
+            self.calls.append(operation)
+            if operation == "news_earnings_evidence_retry":
+                assert json.loads(payload)[0]["sentences"] == {"B": "회사의 매출 가이던스가 시장 예상치를 웃돌았습니다."}
+            return SimpleNamespace(parsed=schema.model_validate({"main": [{
+                "id": 1, "evidence": "B" if len(self.calls) == 2 else "A", "reason": "매출 가이던스가 예상치를 웃돌았습니다."
+            }], "brief": []}))
+
+    client = Client()
+    result = rank_news(client, [{"id": "earnings", "title": "데이터 플랫폼 기업 실적 발표",
+                                "article_body": "분기 잔여 계약액은 90억달러입니다. "
+                                                "회사의 매출 가이던스가 시장 예상치를 웃돌았습니다."}], 4, tmp_path)
+    assert client.calls == ["news_editorial_selection", "news_earnings_evidence_retry"]
+    assert result["main"][0]["sources"][0]["evidence_id"] == "B"
+    assert result["evidence_retry"]["accepted_ids"] == [1]

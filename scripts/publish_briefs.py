@@ -10,6 +10,8 @@ import tempfile
 from datetime import date, datetime
 from pathlib import Path
 
+import httpx
+
 from scripts.weekly_calendar import PUBLIC_CALENDAR
 
 REPORT = re.compile(r"(\d{4}-\d\d-\d\d)_(kr|us)_(auto_)?brief(?:_(\d{6}))?\.md")
@@ -17,8 +19,10 @@ CUTOFF = re.compile(r"^- 정보 마감: \*\*(\d{4}-\d\d-\d\d \d\d:\d\d) KST\*\*$
 GENERATED = re.compile(r"^- 실제 수집·생성: (\d{4}-\d\d-\d\d \d\d:\d\d) KST$", re.MULTILINE)
 MARKET_TABLE = re.compile(r"^## 시장 데이터\s*\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 NUMBER = re.compile(r"[+-]?[\d,.]+(?:%|bp)?")
-CALENDAR_PAGE = PUBLIC_CALENDAR.with_name("index.html")
+CALENDAR_PUBLICATIONS = PUBLIC_CALENDAR.with_name("publications.json")
 BRIEFINGS_URL = "https://github.com/ryujiyeon02/research-automation-MVP/blob/main/reports"
+MIFFY_URL = "https://github.com/ryujiyeon02/7AM-report/blob/main/"
+MIFFY_DAILY = re.compile(r"reports/(\d{4}-\d\d-\d\d)_daily\.pdf")
 METRICS = {
     "kr": (("코스피", "KOSPI"), ("코스닥", "KOSDAQ"), ("원/달러", "USD/KRW")),
     "us": (("S&P 500", "S&P 500"), ("나스닥 종합", "Nasdaq Composite"),
@@ -72,8 +76,20 @@ def _market_metrics(body: str, session: str, region: str, language: str) -> str:
     return ", ".join(metrics) or ("확인 가능한 지표 없음" if language == "ko" else "No available metrics")
 
 
-def refresh_preview(root: Path) -> None:
+def collect_miffy_reports() -> list[str] | None:
+    try:
+        response = httpx.get("https://api.github.com/repos/ryujiyeon02/7AM-report/contents/reports",
+                             timeout=8)
+        response.raise_for_status()
+        return [row["path"] for row in response.json() if row["type"] == "file"]
+    except (httpx.HTTPError, ValueError, TypeError, KeyError) as exc:
+        print(f"MIFFY archive unavailable ({type(exc).__name__}); retaining calendar links", flush=True)
+        return None
+
+
+def refresh_preview(root: Path, miffy_paths: list[str] | None = None) -> None:
     latest = {}
+    by_day = {}
     for path in sorted((root / "reports").glob("*.md")):
         info = report_info(path)
         if info is not None:
@@ -81,6 +97,9 @@ def refresh_preview(root: Path) -> None:
             rank = (cutoff, auto, generated, path.name)
             if region not in latest or rank > latest[region][0]:
                 latest[region] = (rank, info, path.name)
+            day_key = (cutoff[:10], region)
+            if day_key not in by_day or rank > by_day[day_key][0]:
+                by_day[day_key] = (rank, path.name)
 
     readme = root / "README.md"
     original = readme.read_text(encoding="utf-8")
@@ -113,23 +132,24 @@ def refresh_preview(root: Path) -> None:
     if updated != original:
         readme.write_text(updated, encoding="utf-8")
 
-    page = root / CALENDAR_PAGE
-    if page.is_file():
-        original = page.read_text(encoding="utf-8")
-        start, end = "<!-- daily-briefs:start -->", "<!-- daily-briefs:end -->"
-        header, marker, rest = original.partition(start)
-        if marker and end in rest:
-            links = []
-            for region, label in (("us", "미국 07시 브리핑"), ("kr", "한국 16시 브리핑")):
-                if region in latest:
-                    _, (_, _, _, cutoff, _, _), name = latest[region]
-                    day = cutoff[:10]
-                    links.append(f'      <a href="{BRIEFINGS_URL}/{name}">{label}'
-                                 f' <time datetime="{day}">{day[5:].replace("-", ".")}</time> ↗</a>')
-            _, _, footer = rest.partition(end)
-            updated = header + "\n".join([start, *links, f"      {end}"]) + footer
-            if updated != original:
-                page.write_text(updated, encoding="utf-8")
+    target = root / CALENDAR_PUBLICATIONS
+    if target.is_symlink():
+        raise ValueError("Unexpected calendar publications symlink")
+    original = target.read_text(encoding="utf-8") if target.is_file() else ""
+    days = {}
+    if miffy_paths is None and original:
+        for day, entries in json.loads(original).items():
+            if "miffy" in entries:
+                days[day] = {"miffy": entries["miffy"]}
+    for path in miffy_paths or []:
+        if match := MIFFY_DAILY.fullmatch(path):
+            days[match[1]] = {"miffy": MIFFY_URL + path}
+    for (day, region), (_, name) in by_day.items():
+        days.setdefault(day, {})[region] = f"{BRIEFINGS_URL}/{name}"
+    updated = json.dumps(days, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    if updated != original:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(updated, encoding="utf-8")
 
 MAP_FILES = ("index.html", "graphify-out/graph.html", "window.json")
 PUBLIC_GRAPH = "docs/research-map/graphify-out/graph.html"
@@ -188,8 +208,11 @@ def capture_calendar_view(source: Path) -> bytes:
         data = (source / "calendar.json").read_text(encoding="utf-8").replace("<", "\\u003c")
         page = directory / "index.html"
         template = (source / page.name).read_text(encoding="utf-8")
-        page.write_text(template.replace("</body>", f'<script id="calendar-data" type="application/json">{data}</script></body>'),
-                        encoding="utf-8")
+        publications = source / CALENDAR_PUBLICATIONS.name
+        daily = publications.read_text(encoding="utf-8").replace("<", "\\u003c") if publications.is_file() else "{}"
+        inline = (f'<script id="calendar-data" type="application/json">{data}</script>'
+                  f'<script id="publications-data" type="application/json">{daily}</script>')
+        page.write_text(template.replace("</body>", inline + "</body>"), encoding="utf-8")
         return capture_preview(directory, page.as_uri(), "1180,660", (b'class="event ', b'class="earnings-cell"'))
 
 
@@ -255,6 +278,7 @@ def publish(root: Path, config: dict) -> None:
     calendar_body = calendar.read_bytes() if calendar.is_file() and not calendar.is_symlink() else None
     if not sources and not snapshot and calendar_body is None:
         return
+    miffy_paths = collect_miffy_reports()
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
 
     def git(cwd, *args, check=True):
@@ -273,9 +297,8 @@ def publish(root: Path, config: dict) -> None:
                     destination.parent.mkdir(exist_ok=True)
                     destination.write_bytes(body)
                     files.append(f"reports/{filename}")
-            refresh_preview(checkout)
-            if (checkout / CALENDAR_PAGE).is_file():
-                files.append(CALENDAR_PAGE.as_posix())
+            refresh_preview(checkout, miffy_paths)
+            files.append(CALENDAR_PUBLICATIONS.as_posix())
             if PUBLIC_CALENDAR.as_posix() in files:
                 try:
                     preview = checkout / CALENDAR_PREVIEW
@@ -303,4 +326,6 @@ def publish(root: Path, config: dict) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Refresh README and calendar links from checked-out reports")
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    refresh_preview(parser.parse_args().root)
+    parser.add_argument("--refresh-miffy", action="store_true", help="Refresh the MIFFY PDF archive links")
+    args = parser.parse_args()
+    refresh_preview(args.root, collect_miffy_reports() if args.refresh_miffy else None)

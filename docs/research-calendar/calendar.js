@@ -8,6 +8,8 @@ const viewport = document.querySelector(".viewport");
 const details = document.querySelector("#details");
 const activeCountries = new Set(["한국", "미국"]);
 const inlineData = document.querySelector("#calendar-data");
+const inlinePublications = document.querySelector("#publications-data");
+let publications = inlinePublications ? JSON.parse(inlinePublications.textContent) : {};
 let snapshot;
 let weekOffset = 0;
 
@@ -43,6 +45,7 @@ function eventCountry(row) {
 }
 
 function showDetails(rows) {
+  document.querySelector("#details-title").textContent = "일정";
   const target = document.querySelector("#details-list");
   target.replaceChildren();
   for (const row of rows) {
@@ -87,6 +90,38 @@ function showDetails(rows) {
     target.append(article);
   }
   details.showModal();
+}
+
+function dailyLinks(date) {
+  const cell = element("div", "publications-cell");
+  const issue = publications[date];
+  if (!issue) return cell;
+  function link(label, url) {
+    const anchor = element("a", "publication", label);
+    anchor.href = url;
+    anchor.setAttribute("aria-label", `${date} ${label}`);
+    return anchor;
+  }
+  if (issue.miffy) cell.append(link("7AM 리포트", issue.miffy));
+  const briefs = [["미국 07시 브리핑", issue.us], ["한국 16시 브리핑", issue.kr]].filter(([, url]) => url);
+  if (briefs.length === 1) cell.append(link(briefs[0][0], briefs[0][1]));
+  if (briefs.length === 2) {
+    const button = element("button", "publication", "브리핑 2건");
+    button.type = "button";
+    button.setAttribute("aria-label", `${date} 미국·한국 브리핑 2건`);
+    button.onclick = () => {
+      document.querySelector("#details-title").textContent = `${date} 데일리 브리핑`;
+      const content = briefs.map(([label, url]) => {
+        const article = element("article");
+        article.append(link(label, url));
+        return article;
+      });
+      document.querySelector("#details-list").replaceChildren(...content);
+      details.showModal();
+    };
+    cell.append(button);
+  }
+  return cell;
 }
 
 function eventButton(rows) {
@@ -156,6 +191,7 @@ function render(scrollToWeek = false) {
     groups.get(key).push(event);
   }
   const nodes = [element("div", "corner")];
+  const dailyCells = [element("div", "publications-label", "데일리")];
   const earningsRows = ["한국", "미국"].filter(country => activeCountries.has(country)).map((country, index) => {
     const secondary = index === 1 ? " earnings-secondary" : "";
     return {country, secondary, cells: [element("div", "earnings-label" + secondary, country + " 실적")]};
@@ -174,6 +210,7 @@ function render(scrollToWeek = false) {
     heading.append(element("strong", "", String(day.getUTCDate())), element("span", "", DAY_NAMES[index]));
     if (isToday) heading.setAttribute("aria-current", "date");
     nodes.push(heading);
+    dailyCells.push(dailyLinks(key));
     for (const row of earningsRows) {
       const earningsCell = element("div", "earnings-cell" + row.secondary);
       const companyEvents = earnings.filter(item => item.date === key && eventCountry(item) === row.country);
@@ -198,7 +235,7 @@ function render(scrollToWeek = false) {
     }
     columns.push(column);
   }
-  board.replaceChildren(...nodes, ...earningsRows.flatMap(row => row.cells), axis, ...columns);
+  board.replaceChildren(...nodes, ...dailyCells, ...earningsRows.flatMap(row => row.cells), axis, ...columns);
   if (scrollToWeek) {
     const hour = inlineData ? 0 : weekOffset === 0 ? Math.max(0, now.getUTCHours() - 4) : 6;
     viewport.scrollTop = hour * axis.firstElementChild.offsetHeight;
@@ -210,6 +247,19 @@ function render(scrollToWeek = false) {
   }
 }
 
+async function refreshPublications() {
+  try {
+    const response = await fetch("publications.json", {cache: "no-cache"});
+    if (!response.ok) return;
+    const incoming = await response.json();
+    if (JSON.stringify(publications) !== JSON.stringify(incoming)) {
+      publications = incoming;
+      render();
+    }
+  } catch {
+    // Keep the last available links during a temporary network failure.
+  }
+}
 async function refresh() {
   const status = document.querySelector("#updated");
   try {
@@ -259,3 +309,7 @@ document.querySelector("#share").addEventListener("click", async (event) => {
 render();
 refresh();
 window.setInterval(refresh, 5 * 60 * 1000);
+if (!inlinePublications) {
+  refreshPublications();
+  window.setInterval(refreshPublications, 5 * 60 * 1000);
+}

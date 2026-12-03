@@ -31,6 +31,25 @@ def load_object(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_watchlist(root):
+    """Use the same Korean representative securities as the daily briefing."""
+    config = root / "config"
+    brief = load_object(config / "brief_watchlist.json")
+    watchlist = {}
+    for sector in brief["sectors"]:
+        group = sector["name"]
+        rows = [sector["etf"], *(row for row in brief["securities"] if row["group"] == group)]
+        entries = []
+        for row in rows:
+            symbol = f'{row["code"]}.{row.get("quote_exchange", "KS")}'
+            entries.append(dict(symbol=symbol, name=row["name"], market="kr",
+                                role="업종 ETF" if row["kind"] == "etf" else "대표 종목",
+                                aliases=row.get("aliases", []),
+                                source=row.get("official_url") or quote_history_url(symbol)))
+        watchlist[group] = entries
+    return watchlist | load_object(config / "economic_map_watchlist.json")
+
+
 def fetch_chart(symbol, end):
     start = end - timedelta(days=25)
     params = urlencode({"period1": int(start.timestamp()), "period2": int(end.timestamp()) + 1,
@@ -67,10 +86,14 @@ def completed_closes(chart, market, as_of):
     return closes
 
 
-def market_window(benchmark_bars):
+def market_window(benchmark_bars, previous=None):
     if len(benchmark_bars) < 6:
         raise ValueError("기준 지수 종가 6개가 필요합니다 (5거래일 및 직전 기준 종가).")
-    days = sorted(benchmark_bars)[-6:]
+    days = set(benchmark_bars)
+    if previous:
+        # A previously verified session remains valid if a later response omits its index close.
+        days.update([previous["baseline"], *previous["days"]])
+    days = sorted(days)[-6:]
     return {"days": days[1:], "baseline": days[0]}
 
 
@@ -292,23 +315,21 @@ def build_exports(stage, events, links, windows, stocks, watchlist, template, as
 
 
 def refresh(root, directory, as_of):
-    watchlist = load_object(root / "config" / "economic_map_watchlist.json")
+    watchlist = load_watchlist(root)
     stocks = [dict(item, category=category) for category, items in watchlist.items() for item in items]
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / ".lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        previous = directory / "window.json"
-        if previous.exists() and datetime.fromisoformat(load_object(previous)["refreshed"]) > as_of:
+        previous_path = directory / "window.json"
+        previous = load_object(previous_path) if previous_path.exists() else {}
+        if previous and datetime.fromisoformat(previous["refreshed"]) > as_of:
             raise ValueError("기존 지도보다 오래된 실행 시각입니다.")
         with ThreadPoolExecutor(max_workers=3) as pool:
             symbols = [*BENCHMARKS.values(), *(item["symbol"] for item in stocks)]
             charts = dict(zip(symbols, pool.map(lambda symbol: fetch_chart(symbol, as_of), symbols)))
-        windows = {market: market_window(completed_closes(charts[symbol], market, as_of))
+        windows = {market: market_window(completed_closes(charts[symbol], market, as_of),
+                                        previous.get("windows", {}).get(market))
                    for market, symbol in BENCHMARKS.items()}
-        if previous.exists():
-            prior = load_object(previous)["windows"]
-            if any(windows[market]["days"][-1] < prior[market]["days"][-1] for market in windows):
-                raise ValueError("기준 지수 응답이 직전 지도보다 오래됐습니다.")
         for stock in stocks:
             symbol, market = stock["symbol"], stock["market"]
             stock.update(calculate_returns(completed_closes(charts[symbol], market, as_of), windows[market]),

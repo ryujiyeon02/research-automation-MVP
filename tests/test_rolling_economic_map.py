@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from research_automation.rolling_map import (
     calculate_returns,
     completed_closes,
+    load_watchlist,
     market_window,
     read_seed,
     topic_symbols,
@@ -52,3 +53,26 @@ def test_equity_alias_uses_token_boundaries():
     ]}
     assert topic_symbols("Eaton 발표", watchlist) == [("데이터센터", "ETN")]
     assert topic_symbols("XETN and Wheaton", watchlist) == []
+
+
+def test_map_shares_the_daily_brief_sectors_and_keeps_infrastructure():
+    watchlist = load_watchlist(Path(__file__).resolve().parents[1])
+    assert list(watchlist) == ["반도체", "바이오", "로봇", "화장품", "이차전지", "네오클라우드", "데이터센터"]
+    assert [row["symbol"] for row in watchlist["반도체"]] == [
+        "091160.KS", "005930.KS", "000660.KS", "042700.KS", "403870.KQ",
+    ]
+    assert topic_symbols("LG엔솔 투자와 코어위브 수요", watchlist) == [
+        ("이차전지", "373220.KS"), ("네오클라우드", "CRWV"),
+    ]
+
+
+def test_previous_window_keeps_a_verified_close_missing_from_latest_quote():
+    previous = {"baseline": "2026-11-25", "days": [
+        "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02",
+    ]}
+    benchmark = {"2026-11-23": 85, "2026-11-24": 90, "2026-11-25": 100, "2026-11-26": 110, "2026-11-27": 105,
+                 "2026-11-30": 110, "2026-12-01": 115}
+    assert market_window(benchmark, previous) == previous
+    assert market_window({**benchmark, "2026-12-03": 120}, previous)["days"][-2:] == [
+        "2026-12-02", "2026-12-03",
+    ]

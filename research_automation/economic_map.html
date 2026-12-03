@@ -40,8 +40,9 @@ label{display:block;font-weight:650;margin-bottom:5px}input{width:100%;border:1p
     <iframe src="graphify-out/graph.html" title="Graphify 경제 연결 그래프" loading="lazy"></iframe>
   </section>
   <details id="market-overview" class="panel watch" open>
-    <summary>네오클라우드·데이터센터 동향</summary>
-    <p class="note">시장별 마지막 5개 정규장 종가 기준입니다. 종목을 고르면 이 기간에 연결된 기사와 공시를 볼 수 있습니다.</p>
+    <summary>업종별 종목 동향</summary>
+    <div class="filters" id="watch-filters" aria-label="관심 업종"></div>
+    <p class="note">각 시장의 최근 5개 정규장 종가 기준입니다. 종목을 누르면 연결된 기사와 공시가 표시됩니다.</p>
     <div id="watchlist" class="watch-list"></div>
   </details>
   <div class="grid">
@@ -169,11 +170,17 @@ function update(){
   if(hasResults) renderEvent();
 }
 const watch=document.querySelector('#watchlist');
-for(const group of new Set(dataset.stocks.map(stock=>stock.category))){
+const watchFilters=document.querySelector('#watch-filters');
+const watchGroups=[...new Set(dataset.stocks.map(stock=>stock.category))];
+function renderWatch(group){
+  watch.replaceChildren();
+  for(const tab of watchFilters.querySelectorAll('button')){
+    tab.setAttribute('aria-pressed',tab.dataset.group===group);
+  }
   const table=el('table',null,'watch-table');
   table.append(el('caption',group));
   const head=el('tr');
-  for(const caption of ['종목','사업','5거래일']) head.append(el('th',caption));
+  for(const caption of ['종목','구분','5거래일']) head.append(el('th',caption));
   const header=el('thead');header.append(head);table.append(header);
   const body=el('tbody');table.append(body);
   for(const stock of dataset.stocks.filter(item=>item.category===group)){
@@ -192,6 +199,13 @@ for(const group of new Set(dataset.stocks.map(stock=>stock.category))){
   }
   watch.append(table);
 }
+for(const group of watchGroups){
+  const tab=el('button',group,'filter');
+  tab.type='button';tab.dataset.group=group;
+  tab.onclick=()=>renderWatch(group);
+  watchFilters.append(tab);
+}
+if(watchGroups.length) renderWatch(watchGroups[0]);
 search.addEventListener('input',()=>{stockFilter=null;update();});
 update();
 </script>

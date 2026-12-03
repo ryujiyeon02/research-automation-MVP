@@ -44,7 +44,7 @@ S&P 500 **-0.04%**, 나스닥 종합 **-0.45%**, 필라델피아 반도체 **-2.
 
 [경제지도 상세 화면](https://ryujiyeon02.github.io/research-automation-MVP/research-map/?view=details)
 
-미국과 한국의 실제 정규장 종가가 있는 최근 5거래일을 시장별로 표시합니다. 사건을 선택하면 연결된 기사·공시와 근거를 볼 수 있습니다. 네오클라우드와 데이터센터를 선택하면 관련 종목의 5거래일 종가 등락률과 기간 내 언급 자료가 표시됩니다. 자동으로 연결된 종목은 문서에 언급된 기업입니다.
+미국과 한국의 최근 5개 정규장 종가를 시장별로 표시합니다. 반도체·바이오·로봇·화장품·이차전지 탭에는 한국 브리핑과 같은 ETF와 대표주를 넣었습니다. 네오클라우드와 데이터센터 탭도 함께 볼 수 있습니다. 종목을 선택하면 그 종목이 언급된 기사와 공시가 표시됩니다.
 
 기존 Mac 브리핑 실행에서 지도를 함께 갱신합니다. GitHub 게시를 켜면 같은 주소의 두 지도가 업데이트됩니다.
 
@@ -149,7 +149,7 @@ KOSPI **+1.22%**, KOSDAQ **+0.07%**, USD/KRW **-0.56%** (2026-12-01) · Historic
 
 [Economic dashboard](https://ryujiyeon02.github.io/research-automation-MVP/research-map/?view=details)
 
-The US and Korean windows use the five most recent completed regular sessions in each market. Select an event for its news and filing sources, or select a neocloud or data center company for its five-session close-to-close return and linked mentions. The existing Mac briefing jobs refresh both maps, and GitHub publishing updates them at the same URLs.
+The US and Korean windows use the five most recent completed regular sessions in each market. The dashboard has tabs for semiconductors, biotech, robotics, cosmetics, batteries, neoclouds, and data centers. The Korean sector tabs use the same ETFs and representative stocks as the daily briefing. Select a stock to see articles and filings that mention it. The Mac briefing jobs refresh both maps, and GitHub publishing updates them at the same URLs.
 
 ### Model and roles
 

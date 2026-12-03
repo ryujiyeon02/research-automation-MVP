@@ -92,7 +92,8 @@
       "name": "HPSP",
       "aliases": [],
       "group": "반도체",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "207940",
@@ -115,35 +116,40 @@
       "name": "알테오젠",
       "aliases": [],
       "group": "바이오",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "237690",
       "name": "에스티팜",
       "aliases": [],
       "group": "바이오",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "277810",
       "name": "레인보우로보틱스",
       "aliases": [],
       "group": "로봇",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "108490",
       "name": "로보티즈",
       "aliases": [],
       "group": "로봇",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "058610",
       "name": "에스피지",
       "aliases": [],
       "group": "로봇",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "454910",
@@ -178,7 +184,8 @@
       "name": "실리콘투",
       "aliases": [],
       "group": "화장품",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "373220",
@@ -201,14 +208,16 @@
       "name": "에코프로비엠",
       "aliases": [],
       "group": "이차전지",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     },
     {
       "code": "086520",
       "name": "에코프로",
       "aliases": [],
       "group": "이차전지",
-      "kind": "stock"
+      "kind": "stock",
+      "quote_exchange": "KQ"
     }
   ],
   "surge_threshold_pct": 10,

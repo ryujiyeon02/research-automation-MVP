@@ -179,7 +179,17 @@ def test_macro_context_includes_recent_releases_without_using_future_snapshots(t
     assert "전분기 대비 연율" in kept["name"] and "3분기" in kept["name"]
 
 
-def test_macro_analysis_keeps_the_reviewed_inflation_interpretation(tmp_path):
+@pytest.mark.parametrize(("watch", "watch_verdict", "rejection"), [
+    ("높은 물가가 이어지면 다음 물가 발표와 국채금리 흐름을 함께 확인할 필요가 있습니다.",
+     "unsupported", "watch_not_supported"),
+    ("금리 상승이 지속될 경우, 기술주 및 소비재 관련 업종이 긍정적인 영향을 받을 것으로 예상됩니다.",
+     "supported", "unsupported_rate_tailwind_in_watch"),
+    ("금리가 오르면 성장주 할인율에 부담이지만, 실적 개선은 주가에 긍정적일 수 있습니다. 두 지표를 확인해야 합니다.",
+     "supported", None),
+    ("금리 상승 압력이 완화되면 성장주에 긍정적일 수 있습니다. 물가와 국채금리를 함께 확인해야 합니다.",
+     "supported", None),
+])
+def test_macro_analysis_keeps_the_reviewed_inflation_interpretation(tmp_path, watch, watch_verdict, rejection):
     from types import SimpleNamespace
 
     day = "2026-12-02"
@@ -202,16 +212,23 @@ def test_macro_analysis_keeps_the_reviewed_inflation_interpretation(tmp_path):
             if operation == "macro_review":
                 reviewed, = json.loads(payload)
                 assert "인플레이션 우려" in reviewed["reading"] and len(reviewed["observations"]) == 3
-                return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "verdict": "supported", "watch_verdict": "unsupported"}]}))
+                if rejection == "unsupported_rate_tailwind_in_watch":
+                    assert not reviewed["watch"]
+                return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                    "id": 1, "verdict": "supported", "watch_verdict": watch_verdict,
+                }]}))
             return SimpleNamespace(parsed=schema.model_validate({"items": [{
                 "evidence_ids": ["1", "2", "3"],
                 "reading": "성장률 4.3%와 근원 PCE 3.3%를 함께 보면 인플레이션 우려를 남기는 조합입니다.",
-                "watch": "높은 물가가 이어지면 다음 물가 발표와 국채금리 흐름을 함께 확인할 필요가 있습니다.",
+                "watch": watch,
             }]}))
 
     result = analyze_macro(Client(), macro_snapshot(market, day), tmp_path, releases)
     assert result["status"] == "selected" and "인플레이션 우려" in result["analysis"][0]["reading"]
-    assert not result["analysis"][0]["watch"] and result["rejected"][0]["reason"] == "watch_not_supported"
+    if rejection:
+        assert not result["analysis"][0]["watch"] and result["rejected"][0]["reason"] == rejection
+    else:
+        assert result["analysis"][0]["watch"] == watch and not result["rejected"]
 
 
 def test_treasury_observation_and_publication_both_respect_cutoff():

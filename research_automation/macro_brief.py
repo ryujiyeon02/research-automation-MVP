@@ -15,6 +15,34 @@ from research_automation.llm.llama_cpp import LlamaCppClient
 
 MARKETS = ("^GSPC", "^IXIC", "^DJI", "^SOX")
 RATES = ("DFEDTARU", "DGS2", "DGS3", "DGS10", "DGS30")
+RATE_RISE = re.compile(r"(?:금리|수익률|할인율).{0,12}?(?:상승|인상|오르|오른|올라|높아지|높은 수준)")
+RATE_SENSITIVE_ASSET = re.compile(r"기술주|성장주|소비재|내구재|나스닥|테크주")
+POSITIVE_EFFECT = re.compile(r"긍정적|수혜|호재|유리|(?:주가|수요|수익성).{0,10}(?:개선|상승|증가)")
+CLAUSE_BOUNDARY = re.compile(r"(?<=[.!?。])\s+|[;\n]|(?:지만|으나|반면|다만|그러나)[,\s]+")
+
+
+def unsupported_rate_tailwind(text: str) -> bool:
+    """Flag a rise in rates presented as the direct source of a sector benefit."""
+    for clause in CLAUSE_BOUNDARY.split(text):
+        rate = RATE_RISE.search(clause)
+        if not rate:
+            continue
+        consequence = clause[rate.end():]
+        benefit = POSITIVE_EFFECT.search(consequence)
+        asset = RATE_SENSITIVE_ASSET.search(consequence)
+        if not benefit or not asset or asset.start() > benefit.end():
+            continue
+        condition = consequence[:asset.start()]
+        if re.search(r"별개|무관|상관없이|에도\s*불구|음에도|(?:가능성|우려|압력|폭|속도|세).{0,10}"
+                     r"(?:낮아지|줄|완화|둔화|약해지|감소|진정|멈추)", condition):
+            continue
+        if re.search(r"(?:아니|없|어렵|제한|상쇄)", consequence[benefit.end():benefit.end() + 28]):
+            continue
+        if re.search(r"(?:실적|이익|수요|소비|성장).{0,8}(?:개선|증가|강세|회복).{0,4}(?:하면|할 경우|이어지면)",
+                     consequence[:benefit.start()]):
+            continue
+        return True
+    return False
 
 
 class MacroReading(BaseModel):
@@ -146,13 +174,14 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 f"{focus_prompt}"
                 "최근 발표 지표를 인용해 조건부 해석을 쓸 수 있습니다. 당일 금리 변동의 원인이나 실제 시장 기대가 "
                 "바뀌었다고 단정하지 마세요. 가격지수 수준이 높아도 이전보다 낮으면 둔화로 설명하세요. "
-                "경기 개선 효과와 할인율 상승 효과를 혼동하지 마세요. 영향 방향의 근거가 부족하면 확인할 지표만 적으세요. "
+                "금리 상승을 기술주나 소비재의 직접 호재로 해석하지 마세요. 실적 개선이나 소비 수요처럼 다른 경로를 "
+                "함께 언급할 때는 금리 자체의 부담과 구분하세요. 방향 근거가 부족하면 확인할 지표만 적으세요. "
                 "evidence_ids에는 입력에서 실제 사용한 숫자 문자열 키만 그대로 넣으세요. "
                 "금리차를 설명하면 금리차 변화를 직접 적은 항목의 키를 포함하세요. 숫자를 쓰면 해당 근거의 수치와 비교 기준을 "
                 "그대로 보존하세요. 자료가 부족하면 항목을 쓰지 마세요.",
                 json.dumps({key: row["fact"] for key, row in sorted(evidence.items(), key=lambda item: not item[1].get("release"))},
                            ensure_ascii=False),
-                MacroReadings, "macro_analysis", "macro-analysis-v4", max_output_tokens=650,
+                MacroReadings, "macro_analysis", "macro-analysis-v5", max_output_tokens=650,
             )
             result["audit_path"] = str(client.last_audit_path)
             candidates = []
@@ -172,6 +201,8 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                     reason = "unsupported_framing"
                 elif focus and not focus.intersection(ids):
                     reason = "recent_macro_data_not_cited"
+                elif unsupported_rate_tailwind(item.reading):
+                    reason = "unsupported_rate_tailwind"
                 elif group_move := re.search(r"(?:모두|동반)\s*(상승|하락)", item.reading):
                     changes = [evidence[key]["direction"] for key in ids if evidence[key].get("direction") is not None]
                     if changes and any((change > 0 if group_move[1] == "하락" else change < 0) for change in changes):
@@ -181,7 +212,11 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                     continue
                 refs = list({evidence[key]["url"]: evidence[key]["label"] for key in ids
                              if evidence[key]["url"] and evidence[key]["url"].startswith("https://")}.items())
-                candidates.append({**item.model_dump(), "evidence_ids": ids, "sources": refs})
+                watch = item.watch
+                if unsupported_rate_tailwind(watch):
+                    result["rejected"].append({**item.model_dump(), "reason": "unsupported_rate_tailwind_in_watch"})
+                    watch = ""
+                candidates.append({**item.model_dump(), "evidence_ids": ids, "sources": refs, "watch": watch})
             if candidates:
                 previous = client.use_base_model()
                 try:
@@ -192,11 +227,12 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                         "presented even tentatively when the corresponding indicator is absent. Mark watch_verdict unsupported "
                         "if it claims an asset effect without a plausible channel or reverses the effect of higher discount rates "
                         "on long-duration assets without explaining an offset. A metric to check may pass without a forecast. "
+                        "If a watch point is empty, mark only watch_verdict unsupported and still review the reading. "
                         "Return verdict for the reading and watch_verdict for its watch point per id.",
                         json.dumps([{"id": index, "reading": item["reading"], "watch": item["watch"],
                                      "observations": [evidence[key]["fact"] for key in item["evidence_ids"]]}
                                     for index, item in enumerate(candidates, 1)], ensure_ascii=False),
-                        MacroReview, "macro_review", "macro-review-v3", max_output_tokens=260,
+                        MacroReview, "macro_review", "macro-review-v4", max_output_tokens=260,
                     )
                     result["review_audit_path"] = str(client.last_audit_path)
                     for index, item in enumerate(candidates, 1):
@@ -204,7 +240,7 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                         if len(verdicts) == 1 and verdicts[0].verdict == "supported":
                             watch = item["watch"] if verdicts[0].watch_verdict == "supported" else ""
                             result["analysis"].append({**item, "watch": watch})
-                            if not watch:
+                            if item["watch"] and not watch:
                                 result["rejected"].append({**item, "reason": "watch_not_supported"})
                         else:
                             result["rejected"].append({**item, "reason": "not_supported_in_source_review"})

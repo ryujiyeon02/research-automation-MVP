@@ -22,6 +22,10 @@ Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news 
 
 The report opens with a compact market and release snapshot. Base Qwen, with the finance adapter disabled, selects lead and short items from up to eight candidates with source text. It considers what changed, whom it affects, and what readers can track next. Decisions and evidence go to `editorial_selection.json`. Paraphrases pass numeric and qualifier checks and a second local model call for source review. Bounded Korean quotations can supplement the summary, and items with insufficient support appear as source links.
 
+미국판은 ADP 공식 발표와 세일즈포스·스노우플레이크 IR 피드를 별도로 조회합니다. 원문 수집 후보 단계에서는 같은 사건의 서로 다른 매체를 최대 두 곳까지 시도합니다. `config/brief_watchlist.json`에 등록한 청문회는 현지 시작 시각을 KST로 변환해 표시합니다. 시작 전 기사나 결과 원문이 확보되지 않은 일정은 실제 결과로 요약하지 않습니다.
+
+The US edition also checks ADP and the Salesforce and Snowflake investor-relations feeds. For a known event, body retrieval can try up to two different publishers. Tracked hearings use the official start time, shown in KST. Preview coverage stays separate from results supported by an article published after the event begins.
+
 ## 추가 항목 / Additional sections
 
 `brief_context.py`가 업종 ETF·대표 종목·현재 상승률 후보·기사 언급·수급·DART·일정을 연결합니다. 수치와 공시 표 행은 LLM 없이 처리합니다. 공시 원문 최대 5건에서 최대 20개 행을 보존하고 긴 행은 숫자를 자르지 않고 기록으로만 남깁니다.

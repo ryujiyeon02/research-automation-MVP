@@ -1,5 +1,16 @@
 {
   "description": "사용자 지정 5개 관심 업종. 대표 종목은 수동 선정 비교 표본이며 시총 순위나 추천이 아님",
+  "tracked_hearings": [
+    {
+      "id": "senate-banking-ai-export-controls-2026-12-03",
+      "name": "젠슨 황 미 상원 은행위원회 공개 청문회",
+      "house_background": "젠슨 황 미 하원 비공개 증언",
+      "subject": ["젠슨 황", "젠슨황", "Jensen Huang", "Nvidia's Huang", "Nvidia CEO"],
+      "known_by": "2026-12-02T07:00:00+09:00",
+      "scheduled_at": "2026-12-03T10:00:00-05:00",
+      "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+    }
+  ],
   "sectors": [
     {
       "name": "반도체",

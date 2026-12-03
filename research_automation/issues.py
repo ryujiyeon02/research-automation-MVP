@@ -1,5 +1,15 @@
 """Topic discovery over headlines, not a claim of causal analysis or completeness."""
 import re
+from datetime import datetime, timedelta
+
+HOUSE_HEARING = re.compile(r"하원|\bhouse (?:foreign affairs|select committee|committee|hearing|interview|panel)\b", re.I)
+SENATE_HEARING = re.compile(r"상원|\bsenate\b", re.I)
+HEARING = re.compile(r"청문회|증언|hearing|testif|testimony", re.I)
+HEARING_RESULT = re.compile(
+    r"증언했|증언에서|공개 질의에서|청문회에서|출석했|질문에 답했|testified|told (?:senators|the committee)|"
+    r"told lawmakers|at (?:the|a) (?:senate )?hearing", re.I,
+)
+HEARING_PREVIEW = re.compile(r"예정|앞두|전망|\b(?:will|set to|due to|faces?|preview)\b", re.I)
 
 # Families used for coverage and for keeping multiple rewrites out of the lead news list.
 LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
@@ -19,9 +29,13 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
     ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
-    ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,50}(?:earnings|financial results)|earnings.{0,16}(?:beat|miss)|(?:upbeat|record) earnings|(?:실적 발표|실적 공개|실적 상회)"),
+    ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,50}(?:earnings|financial results)|earnings.{0,16}(?:beat|miss|forecast)|"
+     r"(?:upbeat|record|weak|strong) earnings|\bQ[1-4]\b.{0,28}(?:revenue|earnings)|"
+     r"(?:quarter|fiscal \d{4}).{0,24}\bresults\b|revenue.{0,12}(?:beat|miss)|"
+     r"(?:실적 발표|실적 공개|실적 상회)"),
     ("미국 국채금리", r"미국 국채|미 국채|美국채|미국채|treasury yields?"),
     ("미 의회·규제", r"(?:의회|청문회|congress).{0,24}(?:증언|출석|testify|hearing)|(?:젠슨 황|엔비디아).{0,24}(?:의회|청문회)"),
+    ("미 민간고용", r"\badp\b.{0,32}(?:national employment report|private-sector employment|민간고용)"),
     ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
 ))
 
@@ -70,6 +84,8 @@ def material_dividend(article: dict) -> bool:
 
 def lead_exclusion(article: dict) -> str | None:
     title = article["title"]
+    if article.get("hearing_status") == "preview":
+        return "scheduled_event_preview"
     if re.search(r"^\[(?:포토|마켓뷰)\]|장\s*전\s*(?:시황|전망)", title):
         return "photo_or_market_preview"
     if re.search(r"\[머니닥터 시장진단\]|\[증권사.{0,10}(?:전망|추천)\]|\bmarket outlook\b", title, re.I):
@@ -96,6 +112,9 @@ def news_event(article: dict, region: str) -> str | None:
             return "earnings:marvell"
         if re.search(r"nvidia|엔비디아", title, re.I):
             return "earnings:nvidia"
+        for issuer in ("Salesforce", "Snowflake", "Zscaler"):
+            if re.search(rf"\b{issuer}\b", title, re.I):
+                return f"earnings:{issuer.casefold()}"
         if issuer := article.get("issuer"):
             return f"earnings:{issuer.casefold()}"
         return None
@@ -105,12 +124,53 @@ def news_event(article: dict, region: str) -> str | None:
         return None
     if topic == "고용·경기 지표":
         return "jolts" if re.search(r"jolts|job openings|구인 건수", title, re.I) else "ism_manufacturing"
+    if topic == "미 의회·규제":
+        return None
     if topic == "데이터센터 공급 계약":
         for issuer in ("오텍", "가온전선", "효성중공업", "LS ELECTRIC", "CoreWeave", "Vertiv"):
             if issuer.casefold() in title.casefold():
                 return f"data_center_contract:{issuer}"
         return None
     return topic
+
+
+def mark_hearing_coverage(news: dict, events: list[dict], cutoff: datetime) -> None:
+    """Keep scheduled Senate hearings separate from prior House testimony."""
+    pending = []
+    start = datetime.fromisoformat(news["window_start"])
+    for event in events:
+        scheduled = datetime.fromisoformat(event["scheduled_at"])
+        known = datetime.fromisoformat(event["known_by"])
+        if not start < scheduled <= cutoff + timedelta(days=2) or known > cutoff:
+            continue
+        result_found = False
+        for article in news["articles"]:
+            title = article["title"]
+            if not HEARING.search(title) or not any(name.casefold() in title.casefold() for name in event["subject"]):
+                continue
+            body = article.get("article_body")
+            lead = (body or "")[:750]
+            if HOUSE_HEARING.search(title) or (
+                    not SENATE_HEARING.search(title) and HOUSE_HEARING.search(lead)):
+                article["event_key"] = f"{event['id']}:house"
+                if event.get("house_background"):
+                    article["hearing_title"] = event["house_background"]
+                continue
+            if not SENATE_HEARING.search(title) and not SENATE_HEARING.search(lead):
+                continue
+            published = datetime.fromisoformat(article.get("article_published_at") or article["published_at"])
+            result = (scheduled <= published <= cutoff and not HEARING_PREVIEW.search(title)
+                      and any(SENATE_HEARING.search(sentence) and HEARING_RESULT.search(sentence)
+                              and not HEARING_PREVIEW.search(sentence)
+                              for sentence in re.split(r"(?<=[.!?。])\s+|\n", body or "")))
+            if result:
+                article.update(hearing_status="result", event_key=event["id"])
+                result_found = True
+            elif published < scheduled or body or HEARING_PREVIEW.search(title):
+                article["hearing_status"] = "preview"
+        if not result_found:
+            pending.append({**event, "status": "예정" if cutoff < scheduled else "결과 원문 미확인"})
+    news["pending_hearings"] = pending
 
 
 TOPICS = {

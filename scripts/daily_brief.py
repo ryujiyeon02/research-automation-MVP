@@ -21,6 +21,7 @@ from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
 from research_automation.collectors.release_news import official_news
 from research_automation.credentials import brief_credentials
+from research_automation.issues import mark_hearing_coverage
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
@@ -52,6 +53,7 @@ def main() -> None:
     parser.add_argument("--reuse-articles", action="store_true", help="Re-use and hash-check saved article bodies")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    hearings = json.loads((root / "config" / "brief_watchlist.json").read_text()).get("tracked_hearings", [])
     now = datetime.now(timezone.utc)
     run = root / "data" / "daily_briefs" / args.session_date.isoformat() / now.strftime("%H%M%S")
     regions = ["kr", "us"] if args.region == "both" else [args.region]
@@ -83,9 +85,14 @@ def main() -> None:
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
         if args.scheduled and not args.collect_only:
             require_publishable_inputs(news, market)
+        if region == "us":
+            mark_hearing_coverage(news, hearings, cutoff)
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
-            candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True, lead_only=True)
+            fetch_decisions = []
+            candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True,
+                                     lead_only=True, audit=fetch_decisions)
+            write_json(directory / "news" / "body_selection.json", fetch_decisions)
             if args.reuse_articles and args.from_run:
                 bodies = replay_articles(args.from_run / region / "articles", cutoff, window_start)
                 write_json(directory / "articles" / "articles.json", bodies)
@@ -102,6 +109,8 @@ def main() -> None:
                                    article_time_basis=body.get("time_basis", "published_in_window"),
                                    version_status=body["version_status"], body_snapshot=body["raw_file"])
             write_json(directory / "news" / "news.json", news)
+        if region == "us":
+            mark_hearing_coverage(news, hearings, cutoff)
         if args.from_run and not args.refresh_context:
             saved = args.from_run / region / "context" / "context.json"
             context = json.loads(saved.read_text()) if saved.exists() else None

@@ -433,3 +433,42 @@ def test_issue_numbers_compares_equivalent_usd_units():
     assert issue_numbers("131억 달러, 전년 대비 11.1%") == issue_numbers("$13.1 billion, up 11.1%")
     assert issue_numbers("156억 달러") != issue_numbers("$15.6 million")
     assert issue_numbers("156억 원") != issue_numbers("$15.6 billion")
+
+
+def test_us_body_fetch_keeps_distinct_earnings_and_an_independent_source():
+    rows = [
+        ("Salesforce stock sinks on weak earnings and revenue forecast", "CNBC"),
+        ("Salesforce earnings miss Wall Street", "Reuters"),
+        ("Snowflake pops on Q3 revenue beat, strong forecast", "CNBC"),
+        ("Salesforce sees weak earnings in Q3", "CNBC"),
+    ]
+    articles = [{"id": str(i), "title": title, "text": title, "publisher": publisher,
+                 "content_level": "rss_excerpt", "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-02T21:45:00+00:00"}
+                for i, (title, publisher) in enumerate(rows)]
+    fetched = select_news({"articles": articles}, "us", limit=12, diversify=False,
+                          body_candidates=True, lead_only=True)
+    assert {a["id"] for a in fetched} == {"0", "1", "2"}
+    final = select_news({"articles": fetched}, "us", lead_only=True)
+    assert len(final) == 2
+
+
+def test_hearing_preview_is_not_a_result_at_the_next_cutoff():
+    from research_automation.issues import lead_exclusion, mark_hearing_coverage
+
+    event = {"id": "senate-ai", "name": "상원 공개 청문회", "subject": ["젠슨 황"],
+             "known_by": "2026-12-02T07:00:00+09:00", "scheduled_at": "2026-12-03T10:00:00-05:00",
+             "url": "https://example.com/schedule"}
+    preview = {"title": "젠슨 황 상원 청문회 증언", "published_at": "2026-12-03T23:50:00+09:00",
+               "article_body": "젠슨 황은 상원 청문회에서 증언했다."}
+    house = {"title": "젠슨 황 미 하원 청문회 증언", "published_at": "2026-12-03T22:00:00+09:00"}
+    report = {"window_start": "2026-12-03T07:00:00+09:00", "articles": [preview, house]}
+    cutoff = datetime.fromisoformat("2026-12-04T07:00:00+09:00")
+    mark_hearing_coverage(report, [event], cutoff)
+    assert lead_exclusion(preview) == "scheduled_event_preview"
+    assert lead_exclusion(house) is None
+    assert report["pending_hearings"][0]["status"] == "결과 원문 미확인"
+    result = {**preview, "published_at": "2026-12-04T00:15:00+09:00"}
+    report["articles"].append(result)
+    mark_hearing_coverage(report, [event], cutoff)
+    assert result["event_key"] == "senate-ai" and not report["pending_hearings"]

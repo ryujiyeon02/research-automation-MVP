@@ -22,10 +22,13 @@ HANKYUNG_SITEMAP = "https://www.hankyung.com/sitemap/latest-article.xml"
 OFFICIAL_FEEDS = {
     "https://apps.bea.gov/rss/rss.xml": "BEA",
     "https://www.federalreserve.gov/feeds/press_monetary.xml": "Federal Reserve",
+    "https://mediacenter.adp.com/press-releases?pagetemplate=rss": "ADP",
 }
 ISSUER_FEEDS = {
     "https://investor.marvell.com/news-events/press-releases/rss": "Marvell IR",
     "https://nvidianews.nvidia.com/cats/corporate.xml": "NVIDIA Newsroom",
+    "https://investor.salesforce.com/rss/PressRelease.aspx": "Salesforce IR",
+    "https://investors.snowflake.com/rss/PressRelease.aspx": "Snowflake IR",
 }
 
 

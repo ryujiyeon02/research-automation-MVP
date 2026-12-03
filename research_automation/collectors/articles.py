@@ -16,7 +16,8 @@ from bs4 import BeautifulSoup
 from research_automation.llm.audit import write_json
 
 SELECTORS = ("#articletxt", ".story-news.article", ".ArticleBody-articleBody", "#articleBody", "#newsct_article",
-             "#article_body", ".news_cnt_detail_wrap", ".main_text", "article")
+             "#article_body", ".news_cnt_detail_wrap", ".main_text", ".wd_news_body",
+             ".evergreen-news-body", "article")
 
 
 def parse_datetime(value) -> Optional[datetime]:

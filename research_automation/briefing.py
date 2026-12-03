@@ -302,11 +302,11 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             candidates.append((article, points))
     candidates.sort(key=lambda row: (-row[1], row[0]["content_level"] == "headline_only",
                                       -datetime.fromisoformat(row[0]["published_at"]).timestamp()))
-    chosen, counts, events = [], {}, {}
+    chosen, counts, events, event_publishers = [], {}, {}, {}
     for article, points in candidates:
         event = news_event(article, region)
         bucket = event or category(article)
-        if event and event in events and (diversify or body_candidates):
+        if event and event in events and not body_candidates and diversify:
             chosen_article = events[event]
             refs = chosen_article.setdefault("related_sources", [])
             if (article.get("url") and article.get("source_kind") != "discovery" and len(refs) < 2
@@ -315,7 +315,13 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 refs.append({k: article[k] for k in ("publisher", "url")})
             record(article, "excluded", "same_event", points)
             continue
-        if len(chosen) == limit or ((diversify or body_candidates) and counts.get(bucket, 0) >= 2):
+        if body_candidates and event:
+            publishers = event_publishers.setdefault(event, set())
+            if len(publishers) >= 2 or article["publisher"] in publishers:
+                record(article, "excluded", "same_event_publisher_or_limit", points)
+                continue
+            publishers.add(article["publisher"])
+        if len(chosen) == limit or (diversify and counts.get(bucket, 0) >= 2):
             record(article, "excluded", "rank_or_category_limit", points)
             continue
         selected_article = dict(article)
@@ -702,9 +708,12 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
         )
         result["draft_audit_path"] = str(client.last_audit_path)
         to_review = {}
+        facts_per_source = {}
         for row in draft.parsed.items:
             seen_text, seen_ids = set(), set()
             for fact in row.facts:
+                if facts_per_source.get(row.source_id, 0) >= 3:
+                    break
                 evidence = excerpts.get(row.source_id, {}).get(fact.evidence_id)
                 key = f"{row.source_id}:{fact.evidence_id}"
                 statement = fact.text_ko.strip()
@@ -742,6 +751,7 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                     continue
                 seen_ids.add(fact.evidence_id)
                 seen_text.add(fact.text_ko.strip())
+                facts_per_source[row.source_id] = facts_per_source.get(row.source_id, 0) + 1
                 to_review[key] = {"source_id": row.source_id, "evidence_text": evidence,
                                   "text_ko": fact.text_ko.strip(), "sentence_id": fact.evidence_id}
         if to_review:
@@ -774,6 +784,8 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
     for source_id, sentence_ids in preferred.items():
         facts = confirmed.get(source_id, [])
         missing_anchor = source_id in anchored_sources and not any(f["sentence_id"] == 1 for f in facts)
+        if missing_anchor and len(facts) >= 3:
+            facts = facts[:2]
         if len(facts) < 2 or missing_anchor:
             # Keep only bounded Korean quotations if rewrite or review failed.
             ranked = [1] if len(facts) >= 2 else list(dict.fromkeys([*sentence_ids, *excerpts[source_id]]))
@@ -851,7 +863,8 @@ def render_editorial_issues(selected: list[dict], summary: dict,
             rendered.append(f"{paragraph} [{article['publisher']}]({article['url']})")
         if rendered:
             count += 1
-            title = item["topic"] or articles[item["sources"][0]["source_id"]]["title"]
+            primary = articles[item["sources"][0]["source_id"]]
+            title = item["topic"] or primary.get("hearing_title") or primary["title"]
             if label := stage_labels.get(item["sources"][0]["stage"]):
                 title = f"{title} ({label})"
             lines += [f"### {count}. {' '.join(title.split())}", "", "\n\n".join(rendered), ""]
@@ -862,7 +875,7 @@ def render_editorial_issues(selected: list[dict], summary: dict,
         lines += ["### 짧게 볼 소식", ""]
         for ref in briefs:
             article = articles[ref["source_id"]]
-            title = " ".join(article["title"].split()).replace("[", "").replace("]", "")
+            title = " ".join((article.get("hearing_title") or article["title"]).split()).replace("[", "").replace("]", "")
             label = stage_labels.get(ref.get("stage"))
             lines.append(f"- [{title}]({article['url']})" + (f" ({label})" if label else ""))
         lines.append("")
@@ -941,6 +954,13 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
              ]
     if detailed_issues:
         lines += render_issue_opening(region, session_date, market, context or {}, selected, summary)
+    if news.get("pending_hearings"):
+        lines += ["## 추적 중인 주요 일정", ""]
+        for event in news["pending_hearings"]:
+            when = datetime.fromisoformat(event["scheduled_at"]).astimezone(KST)
+            lines.append(f"- {when:%m-%d %H:%M} KST **{event['name']}** ({event['status']}). "
+                         f"[공식 일정]({event['url']})")
+        lines.append("")
     lines += macro_lines or []
     lines += ["## 시장 데이터", "",
              "수치는 Python으로 정리했습니다. 보조 제공자의 현재 역사 데이터이며 수정 전 자료·당시 이용 가능 시각을 보증하지 않습니다.", "",

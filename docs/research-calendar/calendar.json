@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T11:30:37.526942+09:00",
+  "updated_at": "2026-12-04T07:04:12.790875+09:00",
   "start": "2026-11-22",
   "end": "2026-12-12",
   "partial": false,
@@ -740,11 +740,13 @@
     {
       "id": "eventRowId_561378",
       "title": "한국 외환보유고 (미국달러) (11월)",
-      "when": "2026-12-03T14:00:00+09:00",
+      "when": "2026-12-03T13:30:00+09:00",
       "country": "한국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/south-korean-fx-reserves---usd-784"
+      "url": "https://kr.investing.com/economic-calendar/south-korean-fx-reserves---usd-784",
+      "actual": "449.26B",
+      "previous": "443.16B"
     },
     {
       "id": "eventRowId_562176",
@@ -753,7 +755,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/continuing-jobless-claims-522"
+      "url": "https://kr.investing.com/economic-calendar/continuing-jobless-claims-522",
+      "actual": "1,730K",
+      "forecast": "1,720K",
+      "previous": "1,686K"
     },
     {
       "id": "eventRowId_562175",
@@ -762,7 +767,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/initial-jobless-claims-294"
+      "url": "https://kr.investing.com/economic-calendar/initial-jobless-claims-294",
+      "actual": "181K",
+      "forecast": "192K",
+      "previous": "191K"
     },
     {
       "id": "eventRowId_561364",
@@ -771,7 +779,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/s-p-global-composite-pmi-1492"
+      "url": "https://kr.investing.com/economic-calendar/s-p-global-composite-pmi-1492",
+      "actual": "53.7",
+      "forecast": "54.6",
+      "previous": "55.9"
     },
     {
       "id": "eventRowId_561365",
@@ -780,7 +791,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/services-pmi-1062"
+      "url": "https://kr.investing.com/economic-calendar/services-pmi-1062",
+      "actual": "53.8",
+      "forecast": "54.7",
+      "previous": "56.1"
     },
     {
       "id": "eventRowId_561366",
@@ -789,7 +803,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/factory-orders-100"
+      "url": "https://kr.investing.com/economic-calendar/factory-orders-100",
+      "actual": "1.0%",
+      "forecast": "0.4%",
+      "previous": "2.0%"
     },
     {
       "id": "eventRowId_561372",
@@ -798,7 +815,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ism-non-manufacturing-employment-1048"
+      "url": "https://kr.investing.com/economic-calendar/ism-non-manufacturing-employment-1048",
+      "actual": "48.9",
+      "forecast": "51.4",
+      "previous": "51.4"
     },
     {
       "id": "eventRowId_561374",
@@ -807,7 +827,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ism-non-manufacturing-pmi-176"
+      "url": "https://kr.investing.com/economic-calendar/ism-non-manufacturing-pmi-176",
+      "actual": "55.8",
+      "forecast": "54.6",
+      "previous": "54.5"
     },
     {
       "id": "eventRowId_561373",
@@ -816,7 +839,21 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ism-non-manufacturing-prices-1049"
+      "url": "https://kr.investing.com/economic-calendar/ism-non-manufacturing-prices-1049",
+      "actual": "68.5",
+      "forecast": "70.8",
+      "previous": "73.0"
+    },
+    {
+      "id": "eventRowId_562830",
+      "title": "연준의 대차 대조표",
+      "when": "2026-12-04T06:30:00+09:00",
+      "country": "미국",
+      "importance": 2,
+      "source": "Investing.com",
+      "url": "https://kr.investing.com/economic-calendar/fed's-balance-sheet-2145",
+      "actual": "6,738B",
+      "previous": "6,732B"
     },
     {
       "id": "eventRowId_561477",
@@ -979,24 +1016,6 @@
       "importance": 2,
       "source": "Investing.com",
       "url": "https://kr.investing.com/economic-calendar/3-year-note-auction-681"
-    },
-    {
-      "id": "eventRowId_562679",
-      "title": "ADP 주간 고용변화 보고서",
-      "when": "2026-12-08T22:15:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/adp-employment-change-weekly-2295"
-    },
-    {
-      "id": "eventRowId_562680",
-      "title": "수출 (10월)",
-      "when": "2026-12-08T22:30:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/exports-1762"
     },
     {
       "id": "fcb9a791-4080-4f4b-87cf-b5f189e6d1a2",
@@ -1390,18 +1409,46 @@
       "report_title": "연결재무제표기준영업(잠정)실적(공정공시)"
     },
     {
+      "id": "Nasdaq:2026-12-02:CRM",
+      "title": "Salesforce, Inc.",
+      "symbol": "CRM",
+      "date": "2026-12-02",
+      "local_date": "2026-12-02",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "$2.41"
+    },
+    {
       "id": "Nasdaq:2026-12-02:BMO",
       "title": "Bank Of Montreal",
       "symbol": "BMO",
       "date": "2026-12-02",
       "local_date": "2026-12-02",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": "$2.66"
+    },
+    {
+      "id": "Nasdaq:2026-12-02:SNOW",
+      "title": "Snowflake Inc.",
+      "symbol": "SNOW",
+      "date": "2026-12-02",
+      "local_date": "2026-12-02",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "($0.32)"
     },
     {
       "id": "DART:2026-12-02:034230",
@@ -1432,34 +1479,6 @@
       "confirmation": "issuer_released",
       "eps_forecast": null,
       "report_title": "영업(잠정)실적(공정공시)"
-    },
-    {
-      "id": "Nasdaq:2026-12-02:CRM",
-      "title": "Salesforce, Inc.",
-      "symbol": "CRM",
-      "date": "2026-12-03",
-      "local_date": "2026-12-02",
-      "timezone": "ET",
-      "session": "장 마감 후",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "$2.41"
-    },
-    {
-      "id": "Nasdaq:2026-12-02:SNOW",
-      "title": "Snowflake Inc.",
-      "symbol": "SNOW",
-      "date": "2026-12-03",
-      "local_date": "2026-12-02",
-      "timezone": "ET",
-      "session": "장 마감 후",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "($0.32)"
     },
     {
       "id": "Nasdaq:2026-12-03:RY",
@@ -1613,7 +1632,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$36.04"
+      "eps_forecast": "$36.06"
     },
     {
       "id": "Nasdaq:2026-12-08:SNPS",
@@ -1641,7 +1660,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$0.20"
+      "eps_forecast": "$0.19"
     },
     {
       "id": "Nasdaq:2026-12-09:AVGO",

@@ -61,7 +61,11 @@
     "us": "https://github.com/ryujiyeon02/research-automation-MVP/blob/main/reports/2026-12-01_us_auto_brief.md"
   },
   "2026-12-03": {
+    "kr": "https://github.com/ryujiyeon02/research-automation-MVP/blob/main/reports/2026-12-03_kr_auto_brief.md",
     "miffy": "https://github.com/ryujiyeon02/7AM-report/blob/main/reports/2026-12-03_daily.pdf",
     "us": "https://github.com/ryujiyeon02/research-automation-MVP/blob/main/reports/2026-12-02_us_auto_brief.md"
+  },
+  "2026-12-04": {
+    "us": "https://github.com/ryujiyeon02/research-automation-MVP/blob/main/reports/2026-12-03_us_auto_brief.md"
   }
 }

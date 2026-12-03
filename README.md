@@ -12,17 +12,17 @@
 
 공개 저장된 미국·한국 최신호입니다. 괄호는 지표 관측일입니다.
 
-**미국** · 2026-12-03 07:00 KST
+**미국** · 2026-12-04 07:00 KST
 
-S&P 500 **-0.04%**, 나스닥 종합 **-0.45%**, 필라델피아 반도체 **-2.59%**, 미국 10년물 **5.07%** (2026-12-02)
+S&P 500 **+0.06%**, 나스닥 종합 **+0.34%**, 필라델피아 반도체 **+3.90%**, 미국 10년물 **5.08%** (2026-12-03)
 
-[미국 브리핑 자세히 보기](reports/2026-12-02_us_auto_brief.md)
+[미국 브리핑 자세히 보기](reports/2026-12-03_us_auto_brief.md)
 
-**한국** · 2026-12-02 16:00 KST
+**한국** · 2026-12-03 16:00 KST
 
-코스피 **+1.22%**, 코스닥 **+0.07%**, 원/달러 **-0.56%** (2026-12-01) · 사후 재현
+코스피 **+3.17%**, 코스닥 **+3.27%**, 원/달러 **+0.26%** (2026-12-02) · 사후 재현
 
-[한국 브리핑 자세히 보기](reports/2026-12-02_kr_auto_brief.md)
+[한국 브리핑 자세히 보기](reports/2026-12-03_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
@@ -119,17 +119,17 @@ This project creates **daily briefings with traceable sources and information cu
 
 Latest published issues by market. Dates in parentheses are observation dates.
 
-**US** · 2026-12-03 07:00 KST
+**US** · 2026-12-04 07:00 KST
 
-S&P 500 **-0.04%**, Nasdaq Composite **-0.45%**, Philadelphia Semiconductor **-2.59%**, US 10-year yield **5.07%** (2026-12-02)
+S&P 500 **+0.06%**, Nasdaq Composite **+0.34%**, Philadelphia Semiconductor **+3.90%**, US 10-year yield **5.08%** (2026-12-03)
 
-[Read the US briefing (Korean)](reports/2026-12-02_us_auto_brief.md)
+[Read the US briefing (Korean)](reports/2026-12-03_us_auto_brief.md)
 
-**Korea** · 2026-12-02 16:00 KST
+**Korea** · 2026-12-03 16:00 KST
 
-KOSPI **+1.22%**, KOSDAQ **+0.07%**, USD/KRW **-0.56%** (2026-12-01) · Historical reconstruction
+KOSPI **+3.17%**, KOSDAQ **+3.27%**, USD/KRW **+0.26%** (2026-12-02) · Historical reconstruction
 
-[Read the Korea briefing (Korean)](reports/2026-12-02_kr_auto_brief.md)
+[Read the Korea briefing (Korean)](reports/2026-12-03_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 

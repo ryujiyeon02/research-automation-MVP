@@ -126,8 +126,9 @@ def render_context(context: dict) -> list[str]:
                   "접수 시각을 확인한 공시만 24시간 정보창에 포함합니다. 공시 제목은 자동 매매 판단이 아닙니다.", ""]
         for row in dart.get("filings", [])[:15]:
             when = datetime.fromisoformat(row["received_at"]).astimezone(KST)
-            original = " · 원문 내려받음" if row.get("original_status") == "downloaded" else " · 원문 미수집"
-            lines.append(f"- {when:%m-%d %H:%M} [{safe_cell(row['corp_name'])} — {safe_cell(row['report_nm'])}]({row['url']}){original}")
+            original = {"downloaded": "원문 내려받음", "failed": "원문 조회 실패"}.get(
+                row.get("original_status"), "제목·접수 시각 확인")
+            lines.append(f"- {when:%m-%d %H:%M} [{safe_cell(row['corp_name'])} — {safe_cell(row['report_nm'])}]({row['url']}) · {original}")
         if not dart.get("filings"):
             lines.append("- 접수 시각까지 확인해 정보창에 포함한 공시가 없습니다. 공시가 없다는 뜻은 아닙니다.")
         refs = dart.get("reference_filings", [])

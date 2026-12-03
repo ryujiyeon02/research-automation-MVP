@@ -15,6 +15,7 @@ from research_automation.collectors.calendar import (
     timezone_verified,
 )
 from research_automation.collectors.dart import collect_disclosures, parse_receipt_times
+from research_automation.collectors.flows import collect_flows
 from research_automation.credentials import brief_credentials
 from research_automation.issues import scan_issues
 
@@ -96,6 +97,26 @@ def test_flow_money_conversion_preserves_missing_values():
     text = "\n".join(render_context(context))
     assert "-123.45 | +234.56 | 미확보" in text
     assert "시장 전체 수급이 아닙니다" in text
+
+
+def test_flows_stop_after_repeated_connection_failure(tmp_path, monkeypatch):
+    calls = []
+
+    class FailingClient:
+        def __init__(self, *args, **kwargs): pass
+        def __enter__(self): return self
+        def __exit__(self, *_args): pass
+
+        def domestic_investor_day(self, code, day):
+            calls.append(code)
+            raise httpx.ConnectError("transient test failure")
+
+    monkeypatch.setattr("research_automation.collectors.flows.MeritzClient", FailingClient)
+    watchlist = [{"code": f"{i:06d}", "name": str(i)} for i in range(1, 6)]
+    result = collect_flows({"MERITZ_APP_KEY": "key", "MERITZ_APP_SECRET": "secret"},
+                           watchlist, date(2026, 12, 3), tmp_path)
+    assert len(calls) == 3 and result["status"] == "failed"
+    assert [row["status"] for row in result["securities"]] == ["failed"] * 3 + ["not_requested"] * 2
 
 
 def test_secret_allowlist_does_not_load_accounts(tmp_path, monkeypatch):

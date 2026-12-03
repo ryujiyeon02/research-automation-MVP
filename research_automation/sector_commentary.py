@@ -75,7 +75,7 @@ def collect_facts(context: dict, cutoff: datetime, news_snapshot: dict | None = 
               and r.get("date") == day and is_number(r.get("change_pct"))}
     flows = {}
     for stock in context.get("flows", {}).get("securities", []):
-        if stock.get("status") != "ok":
+        if stock.get("status") not in {"ok", "partial"}:
             continue
         code = stock["code"]
         observations = {row["variable_id"]: round(row["value"] / 100, 2) for row in stock.get("observations", [])

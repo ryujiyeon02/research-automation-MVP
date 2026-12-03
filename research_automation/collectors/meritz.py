@@ -35,6 +35,8 @@ ALLOWED_GET_PATHS = frozenset(
 
 RETRYABLE_CODES = {"EGW00200"}  # 초당 호출 한도 초과
 TOKEN_EXPIRED_CODES = {"EGW00121", "EGW00123"}
+TRANSIENT_CONNECTION_ERRORS = (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout,
+                               httpx.RemoteProtocolError)
 
 OVERSEAS_CURRENCY = {"OQ": "USD", "NY": "USD", "AX": "USD", "HK": "HKD", "SH": "CNY", "SZ": "CNY"}
 INVESTOR_FIELDS = {
@@ -263,14 +265,20 @@ class MeritzClient:
         check_request("GET", path)
         for attempt in range(3):
             self._throttle()
-            response = self._client.get(
-                path,
-                params=params,
-                headers={
-                    "authorization": f"Bearer {self._issue_token()}",
-                    "mac_address": _mac_address(),
-                },
-            )
+            try:
+                response = self._client.get(
+                    path,
+                    params=params,
+                    headers={
+                        "authorization": f"Bearer {self._issue_token()}",
+                        "mac_address": _mac_address(),
+                    },
+                )
+            except TRANSIENT_CONNECTION_ERRORS:
+                if attempt:
+                    raise
+                time.sleep(0.5)
+                continue
             payload = response.json() if response.content else {}
             code = str(payload.get("rsp_cd", ""))
             if code in RETRYABLE_CODES and attempt < 2:

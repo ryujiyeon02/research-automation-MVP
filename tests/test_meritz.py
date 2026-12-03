@@ -140,6 +140,23 @@ def test_rate_limit_code_is_retried(monkeypatch) -> None:
     assert len(rows) == 2
 
 
+def test_connection_error_on_read_is_retried_once(monkeypatch):
+    monkeypatch.setattr(meritz.time, "sleep", lambda _seconds: None)
+    failures = [True]
+
+    def handler(request):
+        if request.url.path == "/oauth2/token":
+            return httpx.Response(200, json={"access_token": "tok", "expires_in": 86400})
+        if failures:
+            failures.pop()
+            raise httpx.ConnectError("transient test failure", request=request)
+        return httpx.Response(200, json=DOMESTIC_DAILY)
+
+    with make_client(handler, []) as client:
+        rows = client._get("/market/v1/candles/days", {"iscd": "005930"})
+    assert len(rows) == 2 and not failures
+
+
 def test_error_code_raises_without_leaking_secret() -> None:
     calls: List[httpx.Request] = []
     handler = token_or({"rsp_cd": "0760", "rsp_msg": "bad request"})

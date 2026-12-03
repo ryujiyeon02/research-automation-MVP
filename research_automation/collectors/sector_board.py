@@ -66,7 +66,8 @@ def collect_sector_board(credentials: dict, config: dict, cutoff: datetime, news
                         result["prices"].append(return_record(security, prices, cutoff))
                     except (httpx.HTTPError, ValueError, RuntimeError) as exc:
                         result["prices"].append(dict(security, status="failed", error_type=type(exc).__name__))
-            result["status"] = "collected"
+            available = sum(row.get("session_match", False) for row in result["prices"])
+            result["status"] = "collected" if available == len(universe) else "partial" if available else "failed"
         except (httpx.HTTPError, ValueError, RuntimeError) as exc:
             result.update(status="failed", error_type=type(exc).__name__)
     # A current ranking nominates candidates only. Historical returns come from requested-day daily bars.

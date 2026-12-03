@@ -90,10 +90,17 @@ def collect_disclosures(key: str, watchlist: list[dict], cutoff: datetime, direc
     clocks = {}
     successful_lists = 0
     with httpx.Client(timeout=12, follow_redirects=True, transport=transport) as client:
+        def get_list(url, params):
+            try:
+                return client.get(url, params=params)
+            except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout, httpx.RemoteProtocolError):
+                time.sleep(0.5)
+                return client.get(url, params=params)
+
         for market in ("Y", "K"):
             for page in range(1, 9):
                 try:
-                    response = client.get("https://opendart.fss.or.kr/api/list.json", params={
+                    response = get_list("https://opendart.fss.or.kr/api/list.json", {
                         "crtfc_key": key, "bgn_de": start.strftime("%Y%m%d"),
                         "end_de": cutoff.strftime("%Y%m%d"), "corp_cls": market,
                         "page_count": 100, "page_no": page})
@@ -127,7 +134,7 @@ def collect_disclosures(key: str, watchlist: list[dict], cutoff: datetime, direc
                 seen = set()
                 for page in range(1, 9):
                     try:
-                        response = client.get(f"https://dart.fss.or.kr/dsac001/main{market}.do", params={
+                        response = get_list(f"https://dart.fss.or.kr/dsac001/main{market}.do", {
                             "selectDate": day.strftime("%Y.%m.%d"), "currentPage": page, "maxResults": 100})
                         response.raise_for_status()
                         times = parse_receipt_times(response.text, day)
@@ -162,7 +169,10 @@ def collect_disclosures(key: str, watchlist: list[dict], cutoff: datetime, direc
                 enrich_original(client, key, row, directory)
             except (httpx.HTTPError, ValueError, OSError, LookupError, zipfile.BadZipFile) as exc:
                 row.update(original_status="failed", error_type=type(exc).__name__)
-    result["status"] = "collected" if successful_lists else "failed"
+    if successful_lists:
+        result["status"] = "partial" if result["errors"] or result["coverage_truncated"] else "collected"
+    else:
+        result["status"] = "failed"
     result["receipt_time_matched"] = len(clocks)
     write_json(directory / "dart.json", result)
     return result

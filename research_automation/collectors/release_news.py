@@ -130,29 +130,57 @@ def collect_sec(start: datetime, cutoff: datetime, directory: Path, user_agent: 
     return result
 
 
+def material_supply_evidence(title: str, facts: list[dict]) -> list[dict]:
+    if "공급계약" not in title or re.search(r"정정|해지|해제", title):
+        return []
+    amount, sales, share = None, None, None
+    for row in facts:
+        cells = row.get("cells", [])
+        if len(cells) < 2 or len(row["evidence_text"]) > 110:
+            continue
+        label = re.sub(r"\s+", "", " ".join(cells[:-1]))
+        value = cells[-1].strip().rstrip("%").replace(",", "")
+        if not re.fullmatch(r"\d+(?:\.\d+)?", value) or float(value) <= 0:
+            continue
+        if "매출액대비" in label and float(value) >= 10:
+            share = row
+        elif "최근매출액" in label:
+            sales = row
+        elif "계약금액" in label:
+            amount = row
+    return [amount, *([sales] if sales else []), share] if amount and share else []
+
+
+def dart_news(start: datetime, cutoff: datetime, context: dict) -> list[dict]:
+    articles = []
+    for filing in context.get("dart", {}).get("filings", []):
+        title = filing["report_nm"]
+        published = datetime.fromisoformat(filing["received_at"])
+        if not start < published <= cutoff or not filing.get("disclosure_facts"):
+            continue
+        compact = re.sub(r"\s+", "", title)
+        facts = filing["disclosure_facts"]["facts"]
+        is_acquisition = "타법인주식및출자증권취득결정" in compact
+        watched = filing.get("watchlist") and re.search(r"영업\(잠정\)실적|공급계약|합병결정|신규시설투자", compact)
+        contract = material_supply_evidence(compact, facts)
+        if not (is_acquisition or watched or contract):
+            continue
+        title = f"{filing['corp_name']} {title}"
+        evidence = "\n".join(row["evidence_text"] for row in (contract or facts[:3]) if len(row["evidence_text"]) <= 110)
+        if not evidence:
+            continue
+        candidate = news_record(title, filing["url"], "DART", published, datetime.now(timezone.utc), filing["url"], evidence)
+        candidate.update(source_kind="filing", issuer=filing["corp_name"],
+                         content_level="article_excerpt", article_body=evidence,
+                         article_published_at=filing["received_at"])
+        articles.append(candidate)
+    return articles
+
+
 def official_news(region: str, start: datetime, cutoff: datetime, directory: Path, context: dict,
                   sec_user_agent: str) -> dict:
     result = collect_motir(start, cutoff, directory) if region == "kr" else collect_sec(start, cutoff, directory, sec_user_agent)
     if region == "kr":
-        for filing in context.get("dart", {}).get("filings", []):
-            title = filing["report_nm"]
-            published = datetime.fromisoformat(filing["received_at"])
-            if not start < published <= cutoff or not filing.get("disclosure_facts"):
-                continue
-            compact = re.sub(r"\s+", "", title)
-            is_acquisition = "타법인주식및출자증권취득결정" in compact
-            if not is_acquisition and not (filing.get("watchlist") and
-                                           re.search(r"영업\(잠정\)실적|공급계약|합병결정|신규시설투자", compact)):
-                continue
-            title = f"{filing['corp_name']} {title}"
-            facts = filing["disclosure_facts"]["facts"]
-            evidence = "\n".join(row["evidence_text"] for row in facts[:3] if len(row["evidence_text"]) <= 110)
-            if not evidence:
-                continue
-            candidate = news_record(title, filing["url"], "DART", published, datetime.now(timezone.utc), filing["url"], evidence)
-            candidate.update(source_kind="filing", issuer=filing["corp_name"],
-                             content_level="article_excerpt", article_body=evidence,
-                             article_published_at=filing["received_at"])
-            result["articles"].append(candidate)
+        result["articles"].extend(dart_news(start, cutoff, context))
     write_json(directory / "official.json", result)
     return result

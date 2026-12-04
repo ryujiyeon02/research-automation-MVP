@@ -147,7 +147,7 @@ def main() -> None:
     with local_server(root, port=0) as url:  # noqa: SIM117 -- endpoint exists only inside this scope
         with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
             for region, cutoff, directory, news, market, candidates, context in collected:
-                editorial = rank_news(client, candidates, args.max_news, directory)
+                editorial = rank_news(client, candidates, args.max_news, directory, region=region)
                 articles = {article["id"]: article for article in news["articles"]}
                 articles.update({article["id"]: article for article in candidates})
                 add_editorial_context(editorial, articles, cutoff)

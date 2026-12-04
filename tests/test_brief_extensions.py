@@ -16,6 +16,7 @@ from research_automation.collectors.calendar import (
 )
 from research_automation.collectors.dart import collect_disclosures, parse_receipt_times
 from research_automation.collectors.flows import collect_flows
+from research_automation.collectors.release_news import dart_news
 from research_automation.credentials import brief_credentials
 from research_automation.issues import scan_issues
 
@@ -87,6 +88,23 @@ def test_dart_receipt_clock_requires_matching_day():
     clocks = parse_receipt_times(html, date(2026, 11, 27))
     assert datetime.fromisoformat(clocks["20261127000001"]) > datetime(2026, 11, 27, 16, tzinfo=ZoneInfo("Asia/Seoul"))
     assert not parse_receipt_times(html, date(2026, 11, 26))
+
+
+def test_large_dart_contract_outside_watchlist_is_eligible_but_late_and_small_are_not():
+    cutoff = datetime.fromisoformat("2026-12-03T16:00:00+09:00")
+    start = datetime.fromisoformat("2026-12-02T16:00:00+09:00")
+
+    def filing(company, ratio, when):
+        facts = [["계약금액(원)", "989,200,000,000"], ["매출액대비(%)", ratio]]
+        return {"corp_name": company, "received_at": when, "watchlist": False,
+                "url": f"https://dart.fss.or.kr/{company}", "report_nm": "단일판매ㆍ공급계약체결",
+                "disclosure_facts": {"facts": [{"cells": cells, "evidence_text": " | ".join(cells)} for cells in facts]}}
+
+    context = {"dart": {"filings": [filing("large", "12.26", "2026-12-03T15:55:00+09:00"),
+                                     filing("small", "1.26", "2026-12-03T15:55:00+09:00"),
+                                     filing("late", "12.26", "2026-12-03T16:01:00+09:00")]}}
+    lead, = dart_news(start, cutoff, context)
+    assert lead["title"].startswith("large") and "12.26" in lead["article_body"]
 
 
 def test_flow_money_conversion_preserves_missing_values():

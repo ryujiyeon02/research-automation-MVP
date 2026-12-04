@@ -280,6 +280,41 @@ def test_issue_opening_keeps_market_snapshot_out_of_lead_slots():
     assert "원문으로 확인할 이슈" in text and "### 2." not in text
 
 
+def test_unclassified_articles_can_fill_vacant_editorial_slots_without_duplicates():
+    titles = ["건설사, 서울 정비사업 수주", "정년 연장 법안 추진", "방산 업체, 신규 공급 계약 체결",
+              "증안펀드 약정사 회동 예정", "증안펀드 후속 기사"]
+    articles = [{"id": str(index), "title": title, "text": title, "publisher": str(index),
+                 "article_body": f"{title}. 원문에서 확인된 사업의 규모와 일정입니다.",
+                 "content_level": "article_excerpt", "url": f"https://example.com/{index}",
+                 "published_at": "2026-12-03T06:30:00+00:00"} for index, title in enumerate(titles)]
+    audit = []
+    shortlist = select_news({"articles": articles}, "kr", limit=5, require_evidence=True, lead_only=True, audit=audit)
+    assert {item["id"] for item in shortlist} >= {"0", "1", "2"}
+    assert sum("증안펀드" in item["title"] for item in shortlist) == 1
+    assert sum(row["reason"] == "filled_unused_editorial_slot" for row in audit) == 1
+
+
+def test_stake_filing_without_control_evidence_stays_in_short_news(tmp_path):
+    from types import SimpleNamespace
+    from research_automation.briefing import rank_news
+
+    class Client:
+        last_audit_path = tmp_path / "model.json"
+
+        def use_base_model(self): return []
+        def restore_adapters(self, state): assert state == []
+
+        def generate_json(self, prompt, payload, schema, *args, **kwargs):
+            return SimpleNamespace(parsed=schema.model_validate({"main": [{
+                "id": 1, "evidence": "A", "reason": "업종 전반으로 파급 가능성"
+            }], "brief": []}))
+
+    filing = {"id": "stake", "title": "기업 타법인주식및출자증권취득결정", "source_kind": "filing",
+              "article_body": "회사는 전환사채 전환청구로 다른 상장사 지분 6.91%를 취득했습니다."}
+    selected = rank_news(Client(), [filing], 4, tmp_path, region="kr")
+    assert selected["main"] == [] and selected["brief"][0]["sources"][0]["source_id"] == "stake"
+
+
 def test_issue_editor_holds_invented_causality_and_preserves_qualified_facts(tmp_path):
     from types import SimpleNamespace
 

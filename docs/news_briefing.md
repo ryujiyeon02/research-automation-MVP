@@ -20,11 +20,15 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 두 기사 요약이 출력 한도에 걸리면 기사별로 최대 세 문장씩 한 번 다시 요청합니다. `summaries.json`에 출력 중단과 재시도 결과를 남깁니다.
 
+한국판은 주제가 분류되지 않은 본문 후보를 두 건 뽑은 뒤에도 후보 자리가 남으면, 해당 묶음의 다른 기사를 추가로 검토합니다. 같은 사건은 한 건으로 묶습니다. 관심 종목 밖 기업도 마감 전 DART 원문에서 계약금액과 최근 매출 대비 10% 이상 규모를 확인한 신규 공급계약이면 모델 후보에 포함합니다. 지배권 변경 근거가 없는 개별 지분 취득 공시는 짧은 소식에 둡니다.
+
 Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief attempts up to 12 public article fetches and records Python's shortlist filters and scores in `news/selection.json`. Routine dividends need evidence of a material change to qualify for lead consideration.
 
 The report opens with a compact market and release snapshot. Base Qwen, with the finance adapter disabled, selects lead and short items from up to eight candidates with source text. It considers what changed, whom it affects, and what readers can track next. Decisions and evidence go to `editorial_selection.json`. Paraphrases pass numeric and qualifier checks and a second local model call for source review. Bounded Korean quotations can supplement the summary, and items with insufficient support appear as source links.
 
 If a two-article summary hits the output limit, the workflow retries each article once with a three-sentence cap. The truncation and retry outcomes remain in `summaries.json`.
+
+The Korean brief uses spare shortlist slots for additional articles that could not be assigned to a specific topic. Duplicated events are grouped. A pre-cutoff DART announcement can nominate a new supply contract outside the watchlist when the filing confirms its amount and shows that it is at least 10% of recent sales. The model still reviews its editorial significance and source evidence.
 
 미국판은 ADP 공식 발표와 세일즈포스·스노우플레이크 IR 피드를 별도로 조회합니다. 원문 수집 후보 단계에서는 같은 사건의 서로 다른 매체를 최대 두 곳까지 시도합니다. `config/brief_watchlist.json`에 등록한 청문회는 현지 시작 시각을 KST로 변환해 표시합니다. 시작 전 기사나 결과 원문이 확보되지 않은 일정은 실제 결과로 요약하지 않습니다.
 

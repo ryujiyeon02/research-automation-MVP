@@ -294,6 +294,26 @@ def test_unclassified_articles_can_fill_vacant_editorial_slots_without_duplicate
     assert sum(row["reason"] == "filled_unused_editorial_slot" for row in audit) == 1
 
 
+def test_korean_news_keeps_confirmed_sidecar_and_diversifies_contracts():
+    titles = ["코스피 5% 급락 마감", "코스닥 매도 사이드카 발동 가능성에 4% 급락",
+              "코스닥 이어 코스피도 급락장에 매도 사이드카 발동",
+              "방산주, 연말 수주확대 기대감", "가사, 신규 선박 1조원 수주",
+              "나사, 신규 터빈 3000억원 수주", "다사, 신규 장비 공급 계약 체결",
+              "보로노이, ‘VRN11’ 국내 1b/2상 승인", "보로노이 VRN11 국내 임상 1b/2상 승인",
+              "금융위, 국민성장펀드 결성"]
+    articles = [{"id": str(i), "title": title, "text": title, "publisher": str(i),
+                 "content_level": "article_excerpt", "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-04T06:30:00+00:00"} for i, title in enumerate(titles)]
+    decisions = []
+    selected = select_news({"articles": articles}, "kr", 8, require_evidence=True, lead_only=True, audit=decisions)
+    assert [a["id"] for a in selected] == ["2", "9", "7", "4", "5"]
+    reasons = {row["id"]: row["reason"] for row in decisions}
+    assert reasons["0"] == reasons["1"] == "market_snapshot"
+    assert reasons["3"] == "contract_speculation"
+    assert reasons["6"] == "contract_candidate_limit"
+    assert reasons["8"] == "same_event"
+
+
 def test_stake_filing_without_control_evidence_stays_in_short_news(tmp_path):
     from types import SimpleNamespace
     from research_automation.briefing import rank_news
@@ -465,6 +485,39 @@ def test_editorial_selection_groups_two_contracts_and_keeps_a_deal_brief(tmp_pat
     assert "### 1. AI 데이터센터 공급 계약" in main
     assert "냉동기 160대" in main and "배전케이블 540억원" in main
     assert "경영권 인수 결정" in brief and "개정·입법안 단계" in brief
+
+
+def test_korean_editorial_limits_transaction_stories_in_both_sections(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import rank_news, render_editorial_issues
+
+    stories = ["한화시스템, 위성 개발 본계약", "조선사, LNG선 3척 수주",
+               "센트로이드, 테일러메이드 매각 계약 체결", "오픈AI 충격에…코스피·코스닥 매도 사이드카 발동"]
+    candidates = [{"id": str(i), "title": title, "publisher": "원문", "url": f"https://example.com/{i}",
+                   "article_body": f"{title} 사실을 회사와 거래소가 확인했다."}
+                  for i, title in enumerate(stories, 1)]
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self): return []
+
+        def restore_adapters(self, adapters): pass
+
+        def generate_json(self, prompt, payload, schema, *args, **kwargs):
+            return SimpleNamespace(parsed=schema.model_validate({"main": [
+                {"id": i, "evidence": "A", "reason": "본문에 확인된 사건"} for i in (1, 2, 4)
+            ], "brief": [3]}))
+
+    editorial = rank_news(Client(), candidates, 4, tmp_path, region="kr")
+    assert [item["sources"][0]["source_id"] for item in editorial["main"]] == ["1", "4"]
+    assert [item["sources"][0]["source_id"] for item in editorial["brief"]] == ["2"]
+    assert editorial["rejected"] == [{"id": 2, "reason": "contract_main_limit"}]
+    summary = {"editorial": editorial, "accepted": [{"source_id": "4", "summary_ko": "매도 사이드카가 발동됐다."}]}
+    rendered = "\n".join(render_editorial_issues(candidates, summary, [], region="kr"))
+    assert "국내 증시 장중 시장 안정 조치 발동" in rendered
+    assert "오픈AI 충격" not in rendered
 
 
 def test_official_acquisition_candidate_requires_a_timed_filing_with_source_rows(tmp_path, monkeypatch):

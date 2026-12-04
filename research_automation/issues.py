@@ -43,6 +43,18 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
 
 KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "채권·자금시장 안정", "정책금융", "거래소·상장제도"}
 SNAPSHOT_TOPICS = {"수출입 지표", "물가 지표", "고용·경기 지표", "지수 마감", "미국 국채금리"}
+MARKET_INTERRUPTION = re.compile(r"사이드\s*카|서킷\s*브레이커|프로그램\s*(?:매수|매도)\s*호가\s*일시\s*효력\s*정지")
+INTERRUPTION_PREVIEW = re.compile(
+    r"미발동|(?:경우|때)\s*발동|발동\s*(?:가능성|우려|요건|기준|조건|임박|검토|대비|예정|예고|안\s|되지\s*않|하지\s*않)"
+)
+CONTRACT_HEADLINE = re.compile(
+    r"(?<!공장)수주|본\s*계약|공급\s*(?:계약|하기로)|단일판매[·\s]*공급계약|"
+    r"(?:인수|매각).{0,22}계약|계약.{0,14}(?:체결|수주)"
+)
+CONTRACT_SPECULATION = re.compile(r"수주\s*(?:확대|증가|회복|개선)?\s*(?:기대|전망)")
+BROKER_INDUSTRY_RESULTS = re.compile(r"(?:증권사|증권회사|증권[·\s]*선물회사).{0,24}(?:순이익|순익|영업실적)")
+CLINICAL_APPROVAL = re.compile(r"(?:임상|\d[bB]?(?:[/·]\d)?상).{0,22}승인")
+DRUG_CODE = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,6})-?(\d{2,6})(?![A-Za-z0-9])")
 ISSUE_ACTION = re.compile(
     r"체결|본계약|수주|승인|집행|연장|결성|선임|공급(?:한다|하기로| 계약)|"
     r"approved|signed|awarded|agreed|acqui[rs]|orders?\b|contracts?\b", re.I)
@@ -66,6 +78,23 @@ def news_topic(title: str) -> str | None:
 
 def news_detail(title: str) -> bool:
     return DETAIL_SIGNALS.search(title) is not None
+
+
+def korean_contract(title: str) -> bool:
+    topic = news_topic(title)
+    return topic not in KOREAN_POLICY_TOPICS | {"기업 실적"} and (
+        topic == "기업 인수·합병" or bool(CONTRACT_HEADLINE.search(title))
+    )
+
+
+def korean_market_interruption(text: str) -> bool:
+    return any(
+        MARKET_INTERRUPTION.search(line)
+        and re.search(r"코스피|코스닥|유가증권시장|한국거래소", line)
+        and not INTERRUPTION_PREVIEW.search(line)
+        and re.search(r"발동|(?:사이드\s*카|서킷\s*브레이커)(?:가|이)\s*(?:작동|걸렸)|효력.{0,12}(?:정지됐|멈췄)", line)
+        for line in re.split(r"(?<=[.!?。])\s+|\n", text)
+    )
 
 
 ROUTINE_DIVIDEND = re.compile(r"결산\s*(?:현금\s*)?배당|현금[·\s]*현물배당|\b(?:cash|quarterly|regular) dividend\b", re.I)
@@ -107,6 +136,16 @@ def news_event(article: dict, region: str) -> str | None:
         return event
     title = article["title"]
     topic = news_topic(title)
+    if region == "kr":
+        focus = article.get("article_body") or article.get("text", "")
+        if korean_market_interruption(title + "\n" + focus[:600]):
+            return "kr_market_interruption"
+        if CLINICAL_APPROVAL.search(title) and (drug := DRUG_CODE.search(title)):
+            return f"kr_clinical_approval:{drug[1]}{drug[2]}"
+        if not topic and "펀드" in title and news_topic(focus[:600]) == "정책금융":
+            return "정책금융"
+        if BROKER_INDUSTRY_RESULTS.search(title + "\n" + focus[:350]):
+            return "kr_broker_industry_results"
     if region == "kr" and topic == "수출입 지표":
         return "kr_monthly_trade"
     if topic == "기업 실적":

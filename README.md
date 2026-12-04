@@ -72,6 +72,8 @@ S&P 500 **+0.06%**, 나스닥 종합 **+0.34%**, 필라델피아 반도체 **+3.
 
 실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 처음 고른 근거가 부족하고 같은 기사에 비교 근거가 있으면 모델이 한 번 더 고릅니다. 주요 이슈는 근거가 충분할 때 3~6문장으로 설명하고, 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
 
+한국판은 실제 발동한 사이드카·서킷브레이커를 주요 이슈 후보로 다룹니다. 수주·계약 기사에는 낮은 가점을 주고, 수주 기대 보도는 주요 뉴스 선별에서 제외합니다. 개별 수주·인수·매각은 매출 대비 규모나 업종 수요 등 본문 근거를 보고 판단하며, 주요 이슈와 짧게 볼 소식에 각각 최대 한 건을 싣습니다. 같은 임상 승인이나 시장 조치를 다룬 보도는 한 사건으로 묶습니다.
+
 12월 2일 한국판 재현에서는 국민성장펀드 정책성 펀드 결성, AI 데이터센터 냉각·배전 수주, 코스닥 상장 기준 개정안이 주요 이슈에 올랐고, 한일 통화스왑 연장은 짧은 소식에 실렸습니다. [수집 및 재현 방법](docs/news_briefing.md)
 
 ### 실제 실행 예시
@@ -176,6 +178,8 @@ The US and Korean windows use the five most recent completed regular sessions in
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
 
 Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. If the first citation is insufficient and another passage contains relevant comparison evidence, the model gets one targeted retry. Lead stories get three to six sentences when the evidence supports them. A second article about the same event can add context when its text was available by the cutoff.
+
+The Korean edition considers activated sidecars and circuit breakers for lead coverage. Contract headlines receive a smaller score bonus, and speculative order stories are excluded from editorial selection. Company-specific contracts, acquisitions, and sales are assessed using evidence such as scale relative to revenue or sector demand. Each of the lead and short-news sections can carry up to one transaction story. Reports of the same clinical approval or trading intervention are grouped together.
 
 The December 2 Korean-session replay led with the formation of the National Growth Fund's policy funds, data center cooling and electrical distribution orders, and a proposed change to KOSDAQ listing rules. The Korea–Japan currency swap renewal ran as a short item. [Collection and replay guide](docs/news_briefing.md)
 

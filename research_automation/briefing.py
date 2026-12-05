@@ -21,6 +21,7 @@ from research_automation.issues import (
     ISSUE_ACTION,
     KOREAN_POLICY_TOPICS,
     SNAPSHOT_TOPICS,
+    US_CONTRACT_HEADLINE,
     korean_contract,
     korean_market_interruption,
     lead_exclusion,
@@ -28,6 +29,7 @@ from research_automation.issues import (
     news_detail,
     news_event,
     news_topic,
+    us_priority_topic,
 )
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient, LlamaCppOutputLimitError
@@ -41,8 +43,11 @@ EDITORIAL_POOL_SIZE = 8
 ENGLISH_EDITORIAL_SENTENCE_LIMIT = 270
 KOREAN_PUBLIC_BUYER = re.compile(r"국방과학연구소|방위사업청|한국학중앙연구원|(?:국내|한국)\s*(?:공공기관|정부기관)")
 US_LINK = re.compile(r"미국|미\s*국방부|\bU\.?S\.?(?!\w)|\bAmerican\b", re.IGNORECASE)
+KOREAN_INDEX_HEADLINE = re.compile(r"코스피|코스닥|국내\s*증시")
+US_INDEX_HEADLINE = re.compile(r"뉴욕\s*증시|미국\s*증시|월가|나스닥|\b(?:wall street|s&p 500|nasdaq)\b", re.I)
 PROPOSAL = re.compile(r"입법\s*예고|예고한\s*개정안|개정안(?:을|이)?\s*(?:발의|예고)|"
                       r"발의하기로|\bproposed (?:rule|bill|amendment)\b", re.IGNORECASE)
+FILING_DELAY_REPORT = re.compile(r"넘길\s*듯|가능성|전망|예상|\b(?:may|could|would likely|expected to)\b", re.I)
 EDITORIAL_DETAIL = re.compile(r"전년|목표|당초|기존과|매출액\s*대비|\d[\d,.]*\s*(?:조|억|만달러|MW|%p)|"
                               r"납입|집행|본계약|취득|consen[s]us|previous|billion|disbursed", re.IGNORECASE)
 EARNINGS_CHANGE = re.compile(
@@ -249,7 +254,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         points = sum(term in text for term in TERMS[region])
         if topic:
             points += 8 + (13 if news_detail(article["title"]) or news_detail(focus) else 0)
-        if lead_only and action:
+        us_contract = region == "us" and (korean_contract(article["title"]) or US_CONTRACT_HEADLINE.search(article["title"]))
+        if lead_only and action and not us_contract:
             points += 3 if contract else (18 if ISSUE_ACTION.search(article["title"]) else 7)
         if contract and EDITORIAL_DETAIL.search(article["title"]):
             points += 5
@@ -267,6 +273,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         if dividend:
             points += 14
         if region == "us":
+            if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망"}:
+                points += 20
             if topic in KOREAN_POLICY_TOPICS:
                 return 0
             economic = ("stock", "market", "wall street", "nasdaq", "s&p", "gdp", "inflation",
@@ -335,6 +343,9 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         focus = (article.get("article_body") or article["text"].partition("\n")[2])[:600] if lead_only else ""
         focus_topic = news_topic(focus)
         topic = title_topic or focus_topic
+        priority_topic = us_priority_topic(article["title"]) if region == "us" and lead_only else None
+        if priority_topic:
+            topic = priority_topic
         contract = region == "kr" and lead_only and korean_contract(article["title"])
         market_event = region == "kr" and lead_only and korean_market_interruption(article["title"] + "\n" + focus)
         if market_event:
@@ -345,13 +356,16 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         points = score(article, topic, focus, action or contract, contract)
         source_kind = article.get("source_kind")
         reason = lead_exclusion(article)
+        if (not reason and region == "us" and lead_only and KOREAN_INDEX_HEADLINE.search(article["title"])
+                and not US_INDEX_HEADLINE.search(article["title"])):
+            reason = "korean_index_headline"
         if (not reason and region == "us" and lead_only and korean_contract(article["title"])
                 and KOREAN_PUBLIC_BUYER.search(article["title"] + "\n" + focus)
                 and not US_LINK.search(article["title"] + "\n" + focus)):
             reason = "korean_domestic_contract"
         if not reason and contract and CONTRACT_SPECULATION.search(article["title"]):
             reason = "contract_speculation"
-        if (not reason and lead_only and not market_event
+        if (not reason and lead_only and not market_event and not priority_topic
                 and (title_topic in SNAPSHOT_TOPICS or (not body_candidates and topic in SNAPSHOT_TOPICS))):
             reason = "market_snapshot"
         discovery_excerpt = body_candidates and source_kind == "publisher" and bool(focus)
@@ -466,7 +480,11 @@ def editorial_sentences(article: dict, *, earnings: bool = False) -> dict[str, s
 
 def editorial_ref(article: dict, sentences: dict[str, str], evidence_id: str) -> dict:
     proposal = PROPOSAL.search(article["title"]) or any(PROPOSAL.search(text) for text in sentences.values())
-    return {"source_id": article["id"], "stage": "proposal" if proposal else None,
+    stage = "proposal" if proposal else None
+    if (us_priority_topic(article["title"]) == "미국 공시·내부통제" and article.get("source_kind") != "filing"
+            and FILING_DELAY_REPORT.search(article["title"] + " " + sentences[evidence_id])):
+        stage = "reported_forecast"
+    return {"source_id": article["id"], "stage": stage,
             "evidence_id": evidence_id, "evidence": sentences[evidence_id]}
 
 
@@ -542,7 +560,12 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
         if sentences := editorial_sentences(article, earnings=earnings):
             index = len(inputs) + 1
             articles[index] = article
-            inputs.append({"id": index, "title": article["title"][:130], "earnings": earnings, "sentences": sentences})
+            row = {"id": index, "title": article["title"][:130], "earnings": earnings, "sentences": sentences}
+            if region == "us":
+                row["source"] = article.get("publisher", "")
+                if priority := us_priority_topic(article["title"]):
+                    row["topic"] = priority
+            inputs.append(row)
     result = {"status": "no_eligible_news", "main": [], "brief": [], "rejected": [],
               "candidate_ids": [article["id"] for article in articles.values()]}
     path = directory / "editorial_selection.json"
@@ -563,7 +586,10 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             "같은 사건을 다룬 id는 독립 이슈로 세지 않고 근거가 더 구체적인 기사를 고른다. "
             if region == "kr" else
             "미국 증시·거시·정책이나 미국 기업에 확인된 변화가 있는 사건을 main으로 고른다. "
-            "고용·물가 발표, 시장 전반에 영향을 준 뉴스, 공시에서 새로 확인된 사실을 우선한다. "
+            "발표된 고용·물가와 예상 또는 추세의 차이, AI 매출·수요에 대한 새 숫자, 공시가 밝힌 내부통제 문제를 중요도에 따라 평가한다. "
+            "당일 미국 시장과 관련이 큰 사건을 분야별로 검토한다. 공시로 확인된 사실과 보도 단계의 전망을 구별한다. "
+            "정책 집행이나 회사 결정이 수반되지 않은 인물 지지 발언은 짧은 소식 또는 제외로 판단한다. "
+            "reason에는 인용한 문장에 확인된 사건만 적고 파급효과를 추정하지 않는다. "
             "한국 기업의 국내 계약은 미국 수요나 매출과 직접 연결되는 근거가 있을 때만 검토한다. "
             "같은 사건을 다룬 기사 중 본문 근거가 더 구체적인 하나를 고른다. "
         )
@@ -581,7 +607,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             "그 변화와 관련 분야를 reason에 적는다. 개별 기업의 통상적인 실적은 brief로 처리한다. "
             "예고·전망은 확정과 구분한다. 같은 id를 두 번 쓰지 않는다.",
             json.dumps(inputs, ensure_ascii=False, separators=(",", ":")),
-            EditorialDraft, "news_editorial_selection", "news-editorial-v6" if region == "kr" else "news-editorial-v5-us",
+            EditorialDraft, "news_editorial_selection", "news-editorial-v6" if region == "kr" else "news-editorial-v6-us",
             max_output_tokens=580,
         )
         result["audit_path"] = str(client.last_audit_path)
@@ -1216,7 +1242,7 @@ def render_editorial_issues(selected: list[dict], summary: dict,
     articles = {article["id"]: article for article in selected}
     verified = {item["source_id"]: item for item in summary["accepted"]}
     lines, briefs = [], []
-    stage_labels = {"proposal": "개정·입법안 단계"}
+    stage_labels = {"proposal": "개정·입법안 단계", "reported_forecast": "제출 지연 가능성 보도"}
     count = 0
     for item in editorial["main"]:
         rendered = []

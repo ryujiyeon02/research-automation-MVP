@@ -9,6 +9,7 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
+from zoneinfo import ZoneInfo
 
 import httpx
 from bs4 import BeautifulSoup
@@ -23,6 +24,11 @@ TRADE_CLOCK = re.compile(r"보도시점\s*:?\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2
                          r"\s*(?:\([가-힣]+\))?\s*(\d{1,2}):(\d{2})")
 SEC_ISSUERS = {"1045810": "NVIDIA", "2488": "AMD", "1835632": "Marvell",
                "1769628": "CoreWeave", "1730168": "Broadcom", "789019": "Microsoft"}
+BLS_EMPLOYMENT = "https://www.bls.gov/news.release/empsit.nr0.htm"
+BLS_EMBARGO = re.compile(r"embargoed until\s*(?:USDL-[\d-]+\s+)?(\d{1,2}:\d{2}\s+[ap]\.m\.)\s*\(ET\)\s*"
+                         r"[A-Za-z]+,\s+([A-Za-z]+ \d{1,2}, \d{4})", re.I)
+BLS_EMPLOYMENT_FACTS = re.compile(r"^(?:Total nonfarm payroll employment|Both the unemployment rate|"
+                                  r"In \w+, average hourly earnings|The change in total nonfarm payroll employment)", re.I)
 
 
 def trade_release(raw: bytes) -> tuple[datetime, str]:
@@ -104,7 +110,7 @@ def collect_sec(start: datetime, cutoff: datetime, directory: Path, user_agent: 
                     result["checked"] += 1
                     table = data["filings"]["recent"]
                     lookup = {accession: i for i, accession in enumerate(table["accessionNumber"])}
-                    for filing in parse_recent_filings(data, forms={"10-K", "10-Q", "8-K"}, limit=12):
+                    for filing in parse_recent_filings(data, forms={"10-K", "10-Q", "8-K", "NT 10-Q", "NT 10-K"}, limit=12):
                         i = lookup[filing.accession_number]
                         published = datetime.fromisoformat(table["acceptanceDateTime"][i].replace("Z", "+00:00"))
                         if not published.tzinfo or not start < published <= cutoff:
@@ -112,10 +118,27 @@ def collect_sec(start: datetime, cutoff: datetime, directory: Path, user_agent: 
                         items = str(table.get("items", [""] * len(lookup))[i]).split(",")
                         if filing.form == "8-K" and "2.02" not in {item.strip() for item in items}:
                             continue
-                        title = f"{name} 실적 공시 ({filing.form})"
+                        late_filing = filing.form.startswith("NT ")
+                        title = (f"{name} 보고서 제출 지연 공시 ({filing.form})" if late_filing
+                                 else f"{name} 실적 공시 ({filing.form})")
                         candidate = news_record(title, filing.url, result["source"], published, datetime.now(timezone.utc), filing.url)
                         candidate.update(source_kind="filing", event_key=f"sec:{cik}:{published.astimezone(KST).date()}",
                                          issuer=name)
+                        if late_filing:
+                            candidate["event_key"] = f"filing_delay:{name.casefold()}"
+                            try:
+                                document = client.fetch_document(filing)
+                                write_json(directory / f"sec-{filing.accession_number}.json", document)
+                                text = " ".join(document["raw_text"].split())
+                                sentences = re.split(r"(?<=[.!?])\s+", text)
+                                evidence = [line for line in sentences if 25 <= len(line) <= 420 and re.search(
+                                    r"material weaknesses?|needs? additional time|within the extension period|"
+                                    r"re-evaluat|should no longer be relied upon|unable to file", line, re.I)]
+                                if evidence:
+                                    candidate.update(article_body="\n".join(evidence[:8]), content_level="article_excerpt",
+                                                     article_published_at=published.isoformat())
+                            except (RuntimeError, KeyError, ValueError) as error:
+                                result["errors"].append({"issuer": name, "form": filing.form, "type": type(error).__name__})
                         result["articles"].append(candidate)
                 except (RuntimeError, KeyError, IndexError, ValueError, TypeError) as error:
                     result["errors"].append({"issuer": name, "type": type(error).__name__})
@@ -127,6 +150,38 @@ def collect_sec(start: datetime, cutoff: datetime, directory: Path, user_agent: 
     result["status"] = "collected" if result["checked"] else "failed"
     if result["errors"] and result["checked"]:
         result["status"] = "partial"
+    return result
+
+
+def collect_us_employment(start: datetime, cutoff: datetime, directory: Path, *, transport=None) -> dict:
+    result = {"articles": [], "url": BLS_EMPLOYMENT, "status": "failed"}
+    try:
+        with httpx.Client(timeout=6, follow_redirects=True, transport=transport) as client:
+            response = client.get(BLS_EMPLOYMENT)
+            result["http_status"] = response.status_code
+            response.raise_for_status()
+        source = BeautifulSoup(response.text, "html.parser").pre
+        if source is None or not (match := BLS_EMBARGO.search(source.get_text())):
+            raise ValueError("BLS release time missing")
+        clock, day = match.groups()
+        published = datetime.strptime(f"{day} {clock.replace('.', '')}", "%B %d, %Y %I:%M %p").replace(
+            tzinfo=ZoneInfo("America/New_York"))
+        if not start < published <= cutoff:
+            return {**result, "status": "outside_window"}
+        paragraphs = (" ".join(part.split()) for part in re.split(r"\n\s*\n", source.get_text()))
+        facts = [paragraph for paragraph in paragraphs if BLS_EMPLOYMENT_FACTS.match(paragraph)]
+        if not facts:
+            raise ValueError("BLS employment findings missing")
+        title = "U.S. Bureau of Labor Statistics: The Employment Situation"
+        url = f"https://www.bls.gov/news.release/archives/empsit_{published:%m%d%Y}.htm"
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "bls-employment.html").write_bytes(response.content)
+        article = news_record(title, url, "BLS", published, datetime.now(timezone.utc), BLS_EMPLOYMENT)
+        article.update(source_kind="official", content_level="article_excerpt",
+                       article_body="\n".join(facts), article_published_at=published.isoformat())
+        return {**result, "articles": [article], "status": "collected"}
+    except (httpx.HTTPError, ValueError) as error:
+        result["error_type"] = type(error).__name__
     return result
 
 
@@ -182,5 +237,9 @@ def official_news(region: str, start: datetime, cutoff: datetime, directory: Pat
     result = collect_motir(start, cutoff, directory) if region == "kr" else collect_sec(start, cutoff, directory, sec_user_agent)
     if region == "kr":
         result["articles"].extend(dart_news(start, cutoff, context))
+    else:
+        employment = collect_us_employment(start, cutoff, directory)
+        result["articles"].extend(employment.pop("articles"))
+        result["employment_release"] = employment
     write_json(directory / "official.json", result)
     return result

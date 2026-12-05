@@ -52,6 +52,24 @@ CONTRACT_HEADLINE = re.compile(
     r"(?:인수|매각).{0,22}계약|계약.{0,14}(?:체결|수주)"
 )
 CONTRACT_SPECULATION = re.compile(r"수주\s*(?:확대|증가|회복|개선)?\s*(?:기대|전망)")
+US_CONTRACT_HEADLINE = re.compile(
+    r"\b(?:supply|purchase|procurement)\s+(?:contracts?|orders?|agreements?)\b|"
+    r"\b(?:wins?|awarded|signs?).{0,32}\b(?:contracts?|supply deals?)\b", re.I
+)
+US_PAYROLLS = re.compile(
+    r"\b(?:non[- ]?farm (?:payrolls?|employment)|employment situation|U\.?S\.? (?:economy )?.{0,20}(?:added|shed|lost) .{0,20}jobs)\b|"
+    r"(?:미국|美|미\s).{0,13}(?:\d{1,2}월\s*)?(?:비농업|고용|일자리)|\b(?:november|october|september|august|july|june|may|april|march|february|january|december) jobs report\b", re.I
+)
+US_PAYROLL_PREVIEW = re.compile(r"what to expect|ahead of|before (?:the )?release|preview|발표\s*(?:예정|앞두|전망)|대기\s*중|발표\s*전", re.I)
+FILING_DELAY = re.compile(
+    r"\bNT\s+10-[QK]\b|\b(?:delay\w*|miss\w*).{0,35}\b(?:10-[QK]|filing|quarterly report)\b|"
+    r"\bmaterial weaknesses?\b.{0,30}\b(?:financial reporting|internal control)\b|"
+    r"(?:분기|연차)\s*보고서.{0,23}제출.{0,8}(?:연기|지연|늦|넘)|(?:재무|내부)\s*통제.{0,12}(?:중대|결함|취약)", re.I
+)
+AI_REVENUE_TARGETS = re.compile(
+    r"(?:open\s*ai|anthropic|오픈\s*ai|앤트로픽).{0,80}"
+    r"(?:internal (?:revenue )?(?:target|forecast)|annualized revenue|revenue|매출.{0,18}(?:목표|미달|둔화|정체)|성장.{0,6}(?:정체|둔화))", re.I
+)
 BROKER_INDUSTRY_RESULTS = re.compile(r"(?:증권사|증권회사|증권[·\s]*선물회사).{0,24}(?:순이익|순익|영업실적)")
 CLINICAL_APPROVAL = re.compile(r"(?:임상|\d[bB]?(?:[/·]\d)?상).{0,22}승인")
 DRUG_CODE = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,6})-?(\d{2,6})(?![A-Za-z0-9])")
@@ -78,6 +96,16 @@ def news_topic(title: str) -> str | None:
 
 def news_detail(title: str) -> bool:
     return DETAIL_SIGNALS.search(title) is not None
+
+
+def us_priority_topic(title: str) -> str | None:
+    if FILING_DELAY.search(title):
+        return "미국 공시·내부통제"
+    if US_PAYROLLS.search(title) and not US_PAYROLL_PREVIEW.search(title):
+        return "미국 월간 고용"
+    if AI_REVENUE_TARGETS.search(title):
+        return "AI 기업 매출·전망"
+    return None
 
 
 def korean_contract(title: str) -> bool:
@@ -135,6 +163,13 @@ def news_event(article: dict, region: str) -> str | None:
     if event := article.get("event_key"):
         return event
     title = article["title"]
+    if region == "us" and (priority := us_priority_topic(title)):
+        if priority == "미국 월간 고용":
+            return "us_monthly_payrolls"
+        if priority == "AI 기업 매출·전망" and (name := re.search(r"open\s*ai|오픈\s*ai|anthropic|앤트로픽", title, re.I)):
+            return "ai_revenue:anthropic" if name[0].casefold() in {"anthropic", "앤트로픽"} else "ai_revenue:openai"
+        if priority == "미국 공시·내부통제" and re.search(r"nvidia|엔비디아", title, re.I):
+            return "filing_delay:nvidia"
     topic = news_topic(title)
     if region == "kr":
         focus = article.get("article_body") or article.get("text", "")

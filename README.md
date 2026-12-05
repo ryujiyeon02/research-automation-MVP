@@ -74,6 +74,8 @@ S&P 500 **-1.47%**, 나스닥 종합 **-2.37%**, 필라델피아 반도체 **-6.
 
 한국판은 실제 발동한 사이드카·서킷브레이커를 주요 이슈 후보로 다룹니다. 수주·계약 기사에는 낮은 가점을 주고, 수주 기대 보도는 주요 뉴스 선별에서 제외합니다. 개별 수주·인수·매각은 매출 대비 규모나 업종 수요 등 본문 근거를 보고 판단하며, 주요 이슈와 짧게 볼 소식에 각각 최대 한 건을 싣습니다. 같은 임상 승인이나 시장 조치를 다룬 보도는 한 사건으로 묶습니다.
 
+미국판은 공급 계약 키워드에 가점을 주지 않습니다. BLS 고용보고서와 SEC 제출 지연 공시도 조회하고, 미국 경제지표와 기업 주요 뉴스를 보도한 언론사 기사에서 본문을 보완합니다. 공시 전 제출 지연 가능성을 다룬 기사는 보도 단계로 표시합니다.
+
 12월 2일 한국판 재현에서는 국민성장펀드 정책성 펀드 결성, AI 데이터센터 냉각·배전 수주, 코스닥 상장 기준 개정안이 주요 이슈에 올랐고, 한일 통화스왑 연장은 짧은 소식에 실렸습니다. [수집 및 재현 방법](docs/news_briefing.md)
 
 ### 실제 실행 예시
@@ -180,6 +182,8 @@ The US and Korean windows use the five most recent completed regular sessions in
 Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. If the first citation is insufficient and another passage contains relevant comparison evidence, the model gets one targeted retry. Lead stories get three to six sentences when the evidence supports them. A second article about the same event can add context when its text was available by the cutoff.
 
 The Korean edition considers activated sidecars and circuit breakers for lead coverage. Contract headlines receive a smaller score bonus, and speculative order stories are excluded from editorial selection. Company-specific contracts, acquisitions, and sales are assessed using evidence such as scale relative to revenue or sector demand. Each of the lead and short-news sections can carry up to one transaction story. Reports of the same clinical approval or trading intervention are grouped together.
+
+The U.S. edition gives no score bonus for supply contract keywords. It checks BLS employment releases and SEC late-filing notices, alongside publisher coverage of U.S. economic releases and major corporate developments. It labels reports of a possible filing delay before official confirmation.
 
 The December 2 Korean-session replay led with the formation of the National Growth Fund's policy funds, data center cooling and electrical distribution orders, and a proposed change to KOSDAQ listing rules. The Korea–Japan currency swap renewal ran as a short item. [Collection and replay guide](docs/news_briefing.md)
 

@@ -328,6 +328,75 @@ def test_us_leads_exclude_domestic_korean_orders_and_keep_us_links():
     assert decisions[0]["reason"] == "korean_domestic_contract"
 
 
+def test_us_body_shortlist_keeps_payrolls_ai_revenue_and_filing_before_contracts():
+    titles = ["U.S. supplier signs a new supply contract", "美 11월 고용, 예상 밖 6천명 감소",
+              "WSJ 오픈AI 성장 정체…4분기 매출 내부 목표 20% 미달",
+              "엔비디아, 분기보고서 제출 연기", "코스피, 7거래일째 상승", "What to expect from the November jobs report"]
+    articles = [{"id": str(i), "title": title, "text": title, "publisher": "원문", "source_kind": "publisher",
+                 "content_level": "headline_only", "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-04T14:30:00+00:00"} for i, title in enumerate(titles)]
+    audit = []
+    selected = select_news({"articles": articles}, "us", limit=3, diversify=False, body_candidates=True,
+                           lead_only=True, audit=audit)
+    assert {a["id"] for a in selected} == {"1", "2", "3"}
+    contract = next(row for row in audit if row["id"] == "0")
+    assert contract["score"] < 18
+
+
+def test_issuer_notice_and_media_forecast_keep_distinct_stages():
+    from research_automation.briefing import editorial_ref
+
+    forecast = {"id": "report", "title": "엔비디아, 분기보고서 제출 마감시한 넘길듯"}
+    sentences = {"A": "현지 언론은 엔비디아가 보고서 제출을 연기할 가능성이 있다고 보도했다."}
+    assert editorial_ref(forecast, sentences, "A")["stage"] == "reported_forecast"
+    filing = {"id": "filing", "source_kind": "filing", "title": "NVIDIA 보고서 제출 지연 공시 (NT 10-Q)"}
+    assert editorial_ref(filing, {"A": "NVIDIA intends to file within the extension period."}, "A")["stage"] is None
+
+
+def test_us_employment_release_uses_official_timestamp_and_archived_link(tmp_path):
+    from research_automation.collectors.release_news import collect_us_employment
+
+    html = """<pre>Transmission of material is embargoed until        USDL-26-1747
+8:30 a.m. (ET) Friday, December 4, 2026
+
+Total nonfarm payroll employment was essentially unchanged in November (-6,000), and the
+unemployment rate changed little at 4.0 percent.
+
+The change in total nonfarm payroll employment for September was revised down.
+</pre>"""
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, text=html))
+    cutoff = datetime.fromisoformat("2026-12-05T07:00:00+09:00")
+    result = collect_us_employment(cutoff - timedelta(days=1), cutoff, tmp_path, transport=transport)
+    article, = result["articles"]
+    assert article["source_kind"] == "official" and article["url"].endswith("empsit_12042026.htm")
+    assert article["published_at"] == "2026-12-04T13:30:00+00:00"
+    assert "(-6,000)" in article["article_body"]
+    early = datetime.fromisoformat("2026-12-04T13:29:00+00:00")
+    assert collect_us_employment(early - timedelta(days=1), early, tmp_path, transport=transport)["status"] == "outside_window"
+
+
+def test_sec_late_filing_can_enter_us_editorial_pool_with_body(tmp_path, monkeypatch):
+    from research_automation.collectors import release_news
+
+    monkeypatch.setattr(release_news, "SEC_ISSUERS", {"1045810": "NVIDIA"})
+    table = {"form": ["NT 10-Q"], "accessionNumber": ["0001045810-26-000095"],
+             "primaryDocument": ["notice.htm"], "filingDate": ["2026-12-04"],
+             "reportDate": ["2026-12-04"], "acceptanceDateTime": ["2026-12-04T21:45:13Z"]}
+
+    def response(request):
+        if request.url.path.startswith("/submissions/"):
+            return httpx.Response(200, json={"cik": 1045810, "name": "NVIDIA", "filings": {"recent": table}})
+        return httpx.Response(200, text="<p>NVIDIA identified material weaknesses in its internal control over financial reporting.</p>")
+
+    cutoff = datetime.fromisoformat("2026-12-05T07:00:00+09:00")
+    data = release_news.collect_sec(cutoff - timedelta(days=1), cutoff, tmp_path, "Research reader data@example.org",
+                                    transport=httpx.MockTransport(response))
+    notice, = data["articles"]
+    selected, = select_news(data, "us", lead_only=True, require_evidence=True)
+    assert selected["id"] == notice["id"]
+    assert notice["event_key"] == "filing_delay:nvidia" and "material weaknesses" in notice["article_body"]
+
+
 def test_stake_filing_without_control_evidence_stays_in_short_news(tmp_path):
     from types import SimpleNamespace
     from research_automation.briefing import rank_news

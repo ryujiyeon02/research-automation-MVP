@@ -18,6 +18,7 @@ from research_automation.llm.audit import write_json
 
 KST = ZoneInfo("Asia/Seoul")
 YONHAP_ARCHIVE = "https://www.yna.co.kr/economy/all/"
+YONHAP_WORLD_ARCHIVE = "https://www.yna.co.kr/international/all/"
 HANKYUNG_SITEMAP = "https://www.hankyung.com/sitemap/latest-article.xml"
 OFFICIAL_FEEDS = {
     "https://apps.bea.gov/rss/rss.xml": "BEA",
@@ -54,7 +55,7 @@ def news_record(title, url, publisher, published, collected_at, feed_url, descri
 
 
 def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]:
-    if feed_url.startswith(YONHAP_ARCHIVE):
+    if feed_url.startswith((YONHAP_ARCHIVE, YONHAP_WORLD_ARCHIVE)):
         return parse_yonhap_archive(data, feed_url, collected_at)
     root = ET.fromstring(data)
     if feed_url == HANKYUNG_SITEMAP:
@@ -191,9 +192,12 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
     if region != "us":
         raise ValueError("region must be kr or us")
     query = f"(stocks OR \"Wall Street\" OR \"Federal Reserve\" OR economy OR tariffs OR inflation OR payrolls OR oil OR earnings) after:{after} before:{before}"
+    archive_pages = range(1, 9) if datetime.now(timezone.utc) - cutoff > timedelta(hours=4) else range(1, 3)
     return [*OFFICIAL_FEEDS, *ISSUER_FEEDS, "https://feeds.bbci.co.uk/news/business/rss.xml",
             "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
             "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+            "https://www.yna.co.kr/rss/international.xml", "https://www.yna.co.kr/rss/market.xml",
+            *(YONHAP_WORLD_ARCHIVE + str(page) for page in archive_pages),
             "https://www.hankyung.com/feed/finance",
             "https://www.hankyung.com/feed/international",
             "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=07&plink=RSSREADER",
@@ -213,6 +217,9 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
                 "hl": "en-US", "gl": "US", "ceid": "US:en"}),
             "https://news.google.com/rss/search?" + urlencode({
                 "q": f'(earnings OR results OR "credit risk" OR "free cash flow") ("after hours" OR "extended trading" OR acquisition OR "AI spending") after:{after} before:{before}',
+                "hl": "en-US", "gl": "US", "ceid": "US:en"}),
+            "https://news.google.com/rss/search?" + urlencode({
+                "q": f'("nonfarm payrolls" OR "employment situation" OR "filing delay" OR "NT 10-Q" OR (OpenAI revenue) OR (Anthropic revenue)) after:{after} before:{before}',
                 "hl": "en-US", "gl": "US", "ceid": "US:en"}),
             "https://news.google.com/rss/search?" + urlencode({
                 "q": f'("미국채" OR "미 국채" OR "국제유가" OR WTI OR 국방수권법 OR "최고준법감시인") (마감 OR 급등 OR 반도체 OR 청문회 OR 국채금리 OR 뉴욕채권) after:{after} before:{before}',

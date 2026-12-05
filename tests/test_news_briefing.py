@@ -314,6 +314,20 @@ def test_korean_news_keeps_confirmed_sidecar_and_diversifies_contracts():
     assert reasons["8"] == "same_event"
 
 
+def test_us_leads_exclude_domestic_korean_orders_and_keep_us_links():
+    articles = [{"id": str(i), "title": title, "text": title, "publisher": "원문", "source_kind": "publisher",
+                 "content_level": "article_excerpt", "article_body": body, "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-04T06:30:00+00:00"}
+                for i, (title, body) in enumerate([
+                    ("한화시스템, SAR 위성 개발 본계약", "국방과학연구소와 본계약을 체결했다."),
+                    ("한화시스템, SAR 위성 미국 공급 본계약", "한국 공공기관과 미국 공급을 위한 본계약을 체결했다."),
+                ])]
+    decisions = []
+    selected = select_news({"articles": articles}, "us", lead_only=True, require_evidence=True, audit=decisions)
+    assert [a["id"] for a in selected] == ["1"]
+    assert decisions[0]["reason"] == "korean_domestic_contract"
+
+
 def test_stake_filing_without_control_evidence_stays_in_short_news(tmp_path):
     from types import SimpleNamespace
     from research_automation.briefing import rank_news
@@ -441,6 +455,40 @@ def test_issue_token_limit_retries_each_article_once(tmp_path, failed_operation)
     assert [item["source_id"] for item in result["accepted"]] == ["second"]
     assert result["length_retries"][0]["operation"] == failed_operation
     assert result["status"] == "partial_draft"
+
+
+def test_issue_empty_draft_retries_the_omitted_story_and_skips_bylines(tmp_path):
+    import json
+    from types import SimpleNamespace
+
+    from research_automation.briefing import summarize_issues
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self): return []
+        def restore_adapters(self, adapters): assert adapters == []
+
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            rows = json.loads(payload)
+            assert "case@hankyung.com" not in payload
+            if operation == "issue_review":
+                data = {"items": [{"source_id": row["id"], "verdict": "supported"} for row in rows]}
+            elif isinstance(rows, dict):
+                assert rows["lead_evidence"] == "The board announced its decision."
+                data = {"lead_ko": "이사회가 결정을 발표했습니다.", "facts": [
+                    {"evidence_id": 2, "text_ko": "이사회는 세부 사항도 공개했습니다."},
+                ]}
+            else:
+                data = {"items": []}
+            return SimpleNamespace(parsed=schema.model_validate(data))
+
+    article = {"id": "omitted", "title": "Board announcement", "editorial_evidence": "The board announced its decision.",
+               "article_body": "The board announced its decision. It disclosed the details. 한경우 한경닷컴 기자 case@hankyung.com"}
+    result = summarize_issues(Client(), [article], tmp_path)
+    assert result["missing_draft_retries"] == ["omitted"]
+    accepted, = result["accepted"]
+    assert len(accepted["facts"]) == 2
 
 
 def test_editorial_selection_groups_two_contracts_and_keeps_a_deal_brief(tmp_path):

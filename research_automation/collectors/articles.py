@@ -173,6 +173,8 @@ def source_excerpt(title: str, body: str, budget: int = 440) -> str:
     parts = [part.replace("\ue000", ".") for part in re.split(r"(?<=[.!?。])\s+", protected)]
     text = title
     for part in parts:
+        if re.fullmatch(r"(?:[\w.·-]+\s+){0,5}(?:기자|특파원)(?:\s+[\w.+-]+@[\w.-]+)?", part.strip()):
+            continue
         if len(text) + len(part) + 1 > budget:
             continue
         text += "\n" + part

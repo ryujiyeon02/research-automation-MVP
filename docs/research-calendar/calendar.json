@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T16:04:32.247827+09:00",
+  "updated_at": "2026-12-05T16:03:09.469507+09:00",
   "start": "2026-11-22",
   "end": "2026-12-12",
   "partial": false,
@@ -862,7 +862,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/average-hourly-earnings-8"
+      "url": "https://kr.investing.com/economic-calendar/average-hourly-earnings-8",
+      "actual": "0.2%",
+      "forecast": "0.3%",
+      "previous": "0.4%"
     },
     {
       "id": "eventRowId_561487",
@@ -871,7 +874,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/average-hourly-earnings-1777"
+      "url": "https://kr.investing.com/economic-calendar/average-hourly-earnings-1777",
+      "actual": "3.0%",
+      "forecast": "3.0%",
+      "previous": "3.2%"
     },
     {
       "id": "eventRowId_561478",
@@ -880,7 +886,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/nonfarm-payrolls-227"
+      "url": "https://kr.investing.com/economic-calendar/nonfarm-payrolls-227",
+      "actual": "-6K",
+      "forecast": "92K",
+      "previous": "144K"
     },
     {
       "id": "eventRowId_561486",
@@ -889,7 +898,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/participation-rate-1581"
+      "url": "https://kr.investing.com/economic-calendar/participation-rate-1581",
+      "actual": "61.8%",
+      "previous": "61.9%"
     },
     {
       "id": "eventRowId_561476",
@@ -898,7 +909,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/private-nonfarm-payrolls-528"
+      "url": "https://kr.investing.com/economic-calendar/private-nonfarm-payrolls-528",
+      "actual": "6K",
+      "forecast": "86K",
+      "previous": "141K"
     },
     {
       "id": "eventRowId_561489",
@@ -907,7 +921,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/u6-unemployment-rate-1670"
+      "url": "https://kr.investing.com/economic-calendar/u6-unemployment-rate-1670",
+      "actual": "7.5%",
+      "previous": "7.9%"
     },
     {
       "id": "eventRowId_561485",
@@ -916,7 +932,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/unemployment-rate-300"
+      "url": "https://kr.investing.com/economic-calendar/unemployment-rate-300",
+      "actual": "4.0%",
+      "forecast": "4.1%",
+      "previous": "4.1%"
     },
     {
       "id": "eventRowId_561492",
@@ -925,7 +944,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/michigan-1-year-inflation-expectations-389"
+      "url": "https://kr.investing.com/economic-calendar/michigan-1-year-inflation-expectations-389",
+      "actual": "3.5%",
+      "forecast": "3.5%",
+      "previous": "3.7%"
     },
     {
       "id": "eventRowId_561496",
@@ -934,7 +956,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/michigan-5-year-inflation-expectations-1568"
+      "url": "https://kr.investing.com/economic-calendar/michigan-5-year-inflation-expectations-1568",
+      "actual": "3.2%",
+      "forecast": "3.3%",
+      "previous": "3.3%"
     },
     {
       "id": "eventRowId_561493",
@@ -943,7 +968,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/michigan-consumer-expectations-900"
+      "url": "https://kr.investing.com/economic-calendar/michigan-consumer-expectations-900",
+      "actual": "58.8",
+      "previous": "52.9"
     },
     {
       "id": "eventRowId_561495",
@@ -952,7 +979,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/michigan-consumer-sentiment-320"
+      "url": "https://kr.investing.com/economic-calendar/michigan-consumer-sentiment-320",
+      "actual": "55.7",
+      "forecast": "53.4",
+      "previous": "51.5"
     },
     {
       "id": "eventRowId_562194",
@@ -961,7 +991,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/baker-hughes-u.s.-rig-count-1652"
+      "url": "https://kr.investing.com/economic-calendar/baker-hughes-u.s.-rig-count-1652",
+      "actual": "470",
+      "forecast": "469",
+      "previous": "470"
     },
     {
       "id": "eventRowId_562195",
@@ -970,7 +1003,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/u.s.-baker-hughes-total-rig-count-1810"
+      "url": "https://kr.investing.com/economic-calendar/u.s.-baker-hughes-total-rig-count-1810",
+      "actual": "607",
+      "previous": "607"
     },
     {
       "id": "eventRowId_562597",
@@ -979,7 +1014,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-crude-oil-speculative-positions-1653"
+      "url": "https://kr.investing.com/economic-calendar/cftc-crude-oil-speculative-positions-1653",
+      "actual": "41.6K",
+      "previous": "52.4K"
     },
     {
       "id": "eventRowId_562595",
@@ -988,7 +1025,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-gold-speculative-positions-1618"
+      "url": "https://kr.investing.com/economic-calendar/cftc-gold-speculative-positions-1618",
+      "actual": "151.2K",
+      "previous": "157.3K"
     },
     {
       "id": "eventRowId_562587",
@@ -997,7 +1036,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-nasdaq-100-speculative-positions-1959"
+      "url": "https://kr.investing.com/economic-calendar/cftc-nasdaq-100-speculative-positions-1959",
+      "actual": "15.8K",
+      "previous": "14.4K"
     },
     {
       "id": "eventRowId_562585",
@@ -1006,7 +1047,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-s-p-500-speculative-positions-1619"
+      "url": "https://kr.investing.com/economic-calendar/cftc-s-p-500-speculative-positions-1619",
+      "actual": "-41.4K",
+      "previous": "-52.2K"
     },
     {
       "id": "eventRowId_562664",
@@ -1437,9 +1480,9 @@
       "eps_forecast": "$2.66"
     },
     {
-      "id": "Nasdaq:2026-12-02:SNOW",
-      "title": "Snowflake Inc.",
-      "symbol": "SNOW",
+      "id": "Nasdaq:2026-12-02:BNS",
+      "title": "Bank of Nova Scotia (The)",
+      "symbol": "BNS",
       "date": "2026-12-02",
       "local_date": "2026-12-02",
       "timezone": "ET",
@@ -1448,7 +1491,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "($0.32)"
+      "eps_forecast": "$1.54"
     },
     {
       "id": "DART:2026-12-02:034230",
@@ -1487,7 +1530,7 @@
       "date": "2026-12-03",
       "local_date": "2026-12-03",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1501,7 +1544,7 @@
       "date": "2026-12-03",
       "local_date": "2026-12-03",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1515,26 +1558,12 @@
       "date": "2026-12-03",
       "local_date": "2026-12-03",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": "$1.73"
-    },
-    {
-      "id": "Nasdaq:2026-12-04:KNOP",
-      "title": "KNOT Offshore Partners LP",
-      "symbol": "KNOP",
-      "date": "2026-12-04",
-      "local_date": "2026-12-04",
-      "timezone": "ET",
-      "session": "장 시작 전",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "$0.06"
     },
     {
       "id": "Nasdaq:2026-12-04:AREC",
@@ -1554,6 +1583,20 @@
       "id": "Nasdaq:2026-12-04:SIDU",
       "title": "Sidus Space, Inc.",
       "symbol": "SIDU",
+      "date": "2026-12-04",
+      "local_date": "2026-12-04",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": null
+    },
+    {
+      "id": "Nasdaq:2026-12-04:TORO",
+      "title": "Toro Corp.",
+      "symbol": "TORO",
       "date": "2026-12-04",
       "local_date": "2026-12-04",
       "timezone": "ET",
@@ -1730,7 +1773,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$4.89"
+      "eps_forecast": "$4.88"
     },
     {
       "id": "Nasdaq:2026-12-11:JOUT",

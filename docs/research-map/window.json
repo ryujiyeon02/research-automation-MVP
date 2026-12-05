@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-05T07:51+09:00",
+  "refreshed": "2026-12-05T16:02+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -86,10 +86,10 @@
       "links": [
         {
           "source": "news_d85b1fd2f98f1bb8",
-          "target": "news_6543b12b5d56223e",
+          "target": "news_b97d054100c0cb02",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.mk.co.kr/news/stock/12226046"
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wdE1GRE9jWFdYUjU4T3l6VXlOa3M2NlFvaVU1T1NhcG5VNWNQQ0tjbThEcHk1T1drdk9jcGFiVVdmYTlnY1F2RmJ1SllLY3VaeVpWaUxPdGtYaUxULWRXYw?oc=5"
         }
       ]
     },
@@ -208,6 +208,350 @@
       "links": [
         {
           "source": "news_ecb5857d11409aa8",
+          "target": "news_fc8aa07f04de6052",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9SVUszTVNWYUpjTFZJbjktbm1JRHBuN000RGJzNlpZNVFnVnduQ095UWhtMGpub3pBbFpNTGVJTGJ3RV9EbEZUVzNQRWZDSVNQcmNXZG9xOFPSAVhBVV95cUxPUlVLM01TVmFKY0xWSW45LW5tSURwbjdNNERiczZaWTVRZ1Z3bkNPeVFobTBqbm96QWxaTUxlSUxid0VfRGxGVFczUEVmQ0lTUHJjV2RvcThT?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_6695c5e4ca308fc5",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "반도체",
+      "title": "\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "\"삼성전자, 美 냉각업체 모덱서스 인수 막바지\"",
+          "url": "https://www.yna.co.kr/view/AKR20261205012700009",
+          "id": "source_6695c5e4ca308fc5"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_6695c5e4ca308fc5",
+          "target": "news_6543b12b5d56223e",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12226046"
+        }
+      ]
+    },
+    {
+      "id": "news_b97d054100c0cb02",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스 美투자 뒷걸음…반도체 공급망 딜레마 - 시사1",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "시사1",
+          "kind": "기사",
+          "note": "SK하이닉스 美투자 뒷걸음…반도체 공급망 딜레마 - 시사1",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wdE1GRE9jWFdYUjU4T3l6VXlOa3M2NlFvaVU1T1NhcG5VNWNQQ0tjbThEcHk1T1drdk9jcGFiVVdmYTlnY1F2RmJ1SllLY3VaeVpWaUxPdGtYaUxULWRXYw?oc=5",
+          "id": "source_b97d054100c0cb02"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_d85b1fd2f98f1bb8",
+          "target": "news_b97d054100c0cb02",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wdE1GRE9jWFdYUjU4T3l6VXlOa3M2NlFvaVU1T1NhcG5VNWNQQ0tjbThEcHk1T1drdk9jcGFiVVdmYTlnY1F2RmJ1SllLY3VaeVpWaUxPdGtYaUxULWRXYw?oc=5"
+        },
+        {
+          "source": "news_b97d054100c0cb02",
+          "target": "news_6543b12b5d56223e",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12226046"
+        }
+      ]
+    },
+    {
+      "id": "news_0e204671c7e07de1",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "[해임달] 강릉 AI데이터센터, 변전소 확인 전에 유치 발표 - 경남포스트",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "경남포스트",
+          "kind": "기사",
+          "note": "[해임달] 강릉 AI데이터센터, 변전소 확인 전에 유치 발표 - 경남포스트",
+          "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5vOE5JODBsZmZaM1hUTm5TY1FxMEFrdHZQZnFKN2tXdG92VVFnbThGcXgzTnJ6TTk3X3M2YmRtMmZMejRiRW11OWIzdWh0Rlhl?oc=5",
+          "id": "source_0e204671c7e07de1"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_0bdbe368e78ef42b",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "[데이터센터 REPORT ④ ] 빅테크 4대 기업의 데이터센터 전쟁…AI 패권은 누가 차지할 것인가 - www.climatepol.com",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "www.climatepol.com",
+          "kind": "기사",
+          "note": "[데이터센터 REPORT ④ ] 빅테크 4대 기업의 데이터센터 전쟁…AI 패권은 누가 차지할 것인가 - www.climatepol.com",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0xX0FSRDdaUF93QWJ3cmJZanVLN2Y4Y3o1VEt2UGxHOTZuT3NCc1EzT1pyR1BlYzZOby02c3hBeldiYTdWN3BfVmJXTi1ydGNZMTVreGJhSzhndmJ2N2dHa1BZV2J4NmFUek1KVQ?oc=5",
+          "id": "source_0bdbe368e78ef42b"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_3c9c09c556968569",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "바이오",
+      "title": "삼성바이오, 알테오젠 ‘아이럭스비’ 생산 수주…글로벌 공급망 확대 - 산경투데이",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "산경투데이",
+          "kind": "기사",
+          "note": "삼성바이오, 알테오젠 ‘아이럭스비’ 생산 수주…글로벌 공급망 확대 - 산경투데이",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBzTHlZbXpmUjlBZnhfaFNWUkxTbkF2Zm1PMkNVX3FDTzhiREpyTDkzOTRSVldvLVFPUWJ4N29zWGlHTzhxa2lHdER4WmFMWnlGcmlBa1RsQ0plVnBqSVJnWGM1bFQ4Z1NxdXpIZWV3YzPSAXRBVV95cUxQR2lzaGJ0RzVwR2ZheE9YLUJaX0xPUXFtcVpVSjB3amtPM3o0VXNRQm5vZnMyRkN6WHlQRHV5QUVzSWw3ZHBPbE4wcHJOZGNlOFhJRkNwa2tqbUd3cktaNjVWdEhZNGVBY3EzUi1fZkttajhxTQ?oc=5",
+          "id": "source_3c9c09c556968569"
+        }
+      ],
+      "stocks": [
+        "196170.KQ"
+      ],
+      "links": [
+        {
+          "source": "news_3c9c09c556968569",
+          "target": "news_428466a7cf186fc0",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1VYXBPWkpnQnk4ajVYY29NYnVraEdGSVh1X0JZcXluU0pkLWdFLWRnUXcyNTBZVlBrOHpSUlJBdG5oaDRMZEZFTkZLN3JvTWxlWHFFOHg1dGR0cnRpbmNFanRLdEI?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_080c60f6d6023d35",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "로봇",
+      "title": "에스피지, 美 빅테크 3사에 휴머노이드 액추에이터 샘플 공급 - 지디넷코리아",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "지디넷코리아",
+          "kind": "기사",
+          "note": "에스피지, 美 빅테크 3사에 휴머노이드 액추에이터 샘플 공급 - 지디넷코리아",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9oNnQ0a1pueVZxNVp1WW1lVmMtTF8yR0Y4dGVGVWdiZUl6MWV5bElQLXpWU0NVV2FIYmJYaHk5bm0wN3FGcVNHbHRhYnFzbVRXQXpWQkln?oc=5",
+          "id": "source_080c60f6d6023d35"
+        }
+      ],
+      "stocks": [
+        "058610.KQ"
+      ],
+      "links": [
+        {
+          "source": "news_080c60f6d6023d35",
+          "target": "news_32f60becb67a6c34",
+          "relation": "같은 종목 언급",
+          "note": "058610.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE10MUc0RDZDaDZCM2dNaFNoVTgtdkp2RDZkbmxMSk96T0lyRWZjVzVyQzRTRE5rWW1hN3pVcFpiOWYxYVEya05jazFXSXRGWWdiZW1ReGpyQUFrc2laWVNlWVBNSjhkWUNFR1RQcFMtdVdOa0U?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_428466a7cf186fc0",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "바이오",
+      "title": "삼성바이오로직스, 알테오젠 ‘아이럭스비’ 원료의약품 위탁생산 수주 - 서울경제TV",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "서울경제TV",
+          "kind": "기사",
+          "note": "삼성바이오로직스, 알테오젠 ‘아이럭스비’ 원료의약품 위탁생산 수주 - 서울경제TV",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1VYXBPWkpnQnk4ajVYY29NYnVraEdGSVh1X0JZcXluU0pkLWdFLWRnUXcyNTBZVlBrOHpSUlJBdG5oaDRMZEZFTkZLN3JvTWxlWHFFOHg1dGR0cnRpbmNFanRLdEI?oc=5",
+          "id": "source_428466a7cf186fc0"
+        }
+      ],
+      "stocks": [
+        "196170.KQ",
+        "207940.KS"
+      ],
+      "links": [
+        {
+          "source": "news_3c9c09c556968569",
+          "target": "news_428466a7cf186fc0",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1VYXBPWkpnQnk4ajVYY29NYnVraEdGSVh1X0JZcXluU0pkLWdFLWRnUXcyNTBZVlBrOHpSUlJBdG5oaDRMZEZFTkZLN3JvTWxlWHFFOHg1dGR0cnRpbmNFanRLdEI?oc=5"
+        },
+        {
+          "source": "news_428466a7cf186fc0",
+          "target": "news_255c3a394e9f3b49",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVNIBYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVA?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_052991d505a0db53",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "오픈AI 매출 부진에 글로벌 AI주 급락…반도체·네오클라우드 직격탄 - AI타임스",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "AI타임스",
+          "kind": "기사",
+          "note": "오픈AI 매출 부진에 글로벌 AI주 급락…반도체·네오클라우드 직격탄 - AI타임스",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9GSWJ5akI5dGhtWmZZemlpNFc1T1BBME1kRmNDaXFCUWYzUUQwVUt5SEx2R05DT3R1R3VFbl9ubG13ajVUdF9BdWd4QVdFSU82UlNwbXhRaXpjb0p0c0lnZXRQMWN3S3dic2c?oc=5",
+          "id": "source_052991d505a0db53"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_255c3a394e9f3b49",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "바이오",
+      "title": "삼성바이오로직스, 알테오젠 '아이럭스비' 원료 위탁생산 - 연합뉴스",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "연합뉴스",
+          "kind": "기사",
+          "note": "삼성바이오로직스, 알테오젠 '아이럭스비' 원료 위탁생산 - 연합뉴스",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVNIBYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVA?oc=5",
+          "id": "source_255c3a394e9f3b49"
+        }
+      ],
+      "stocks": [
+        "196170.KQ",
+        "207940.KS"
+      ],
+      "links": [
+        {
+          "source": "news_428466a7cf186fc0",
+          "target": "news_255c3a394e9f3b49",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVNIBYEFVX3lxTE1DU2RDc0FZLTFnRWZNSmlGbG9nLThhQlllZXFJMUp5RjBuOUdVNVpKNFdlRExhTFFBbUVnUUc0dDREWTQyYThSLTYtaWdPZkdEVFEwNkZ2dHdJRHBTT09wVA?oc=5"
+        },
+        {
+          "source": "news_255c3a394e9f3b49",
+          "target": "news_1ae12021c73d2adc",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GR01DcUlvdGhNTlE1N21sclZLMjBKY2FyMENDak1MYkVnZjg2R3d5SXVmVnA3bm9XczAxbk9QODlKUE1NRTltaTVVQkluSUQwWWk5SjIzQWVGSG5yNkxlQ0JiRFIxQnV6dzBKNTBR?oc=5"
+        },
+        {
+          "source": "news_255c3a394e9f3b49",
+          "target": "news_6ad4df75514dabb4",
+          "relation": "같은 종목 언급",
+          "note": "207940.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xcnRxalJhZ1JZVlUwM1ZyVnp4d1NMVkVuREpUTEo5a2Nwd21hVGJMZFlRQV9WQjJRc0JFeG9ub3B2b1FBZi1oN0M5STZITmxsY0pYbWU0dzhDZjV3?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_fc8aa07f04de6052",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "[美증시] 데이터센터 테마 오픈AI·엔비디아 악재에 '휘청'…코어위브 폭락 - 미디어펜",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "미디어펜",
+          "kind": "기사",
+          "note": "[美증시] 데이터센터 테마 오픈AI·엔비디아 악재에 '휘청'…코어위브 폭락 - 미디어펜",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9SVUszTVNWYUpjTFZJbjktbm1JRHBuN000RGJzNlpZNVFnVnduQ095UWhtMGpub3pBbFpNTGVJTGJ3RV9EbEZUVzNQRWZDSVNQcmNXZG9xOFPSAVhBVV95cUxPUlVLM01TVmFKY0xWSW45LW5tSURwbjdNNERiczZaWTVRZ1Z3bkNPeVFobTBqbm96QWxaTUxlSUxid0VfRGxGVFczUEVmQ0lTUHJjV2RvcThT?oc=5",
+          "id": "source_fc8aa07f04de6052"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_ecb5857d11409aa8",
+          "target": "news_fc8aa07f04de6052",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9SVUszTVNWYUpjTFZJbjktbm1JRHBuN000RGJzNlpZNVFnVnduQ095UWhtMGpub3pBbFpNTGVJTGJ3RV9EbEZUVzNQRWZDSVNQcmNXZG9xOFPSAVhBVV95cUxPUlVLM01TVmFKY0xWSW45LW5tSURwbjdNNERiczZaWTVRZ1Z3bkNPeVFobTBqbm96QWxaTUxlSUxid0VfRGxGVFczUEVmQ0lTUHJjV2RvcThT?oc=5"
+        },
+        {
+          "source": "news_fc8aa07f04de6052",
+          "target": "news_35e46acae5b795d2",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVDRfcmtsUmNYLUl4S2JFWlBsb0p1eXRUcklmSmc3MEdoSVAtVHlEcFplRVJBNm9POHJmcVRMVUthTWt0WkRRbjdiMVZOOUN2ekNyc0h0WXFKWnhHMDRYSWo1TW5KUElQZS10YjQyMXZjZUFFTGhUejUzM0JDN3hjYQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_35e46acae5b795d2",
+      "day": "2026-12-05",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "[美특징주]코어위브, 오픈AI 매출 목표 미달 우려…주가 11% 급락 - 이데일리",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-05",
+          "publisher": "이데일리",
+          "kind": "기사",
+          "note": "[美특징주]코어위브, 오픈AI 매출 목표 미달 우려…주가 11% 급락 - 이데일리",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVDRfcmtsUmNYLUl4S2JFWlBsb0p1eXRUcklmSmc3MEdoSVAtVHlEcFplRVJBNm9POHJmcVRMVUthTWt0WkRRbjdiMVZOOUN2ekNyc0h0WXFKWnhHMDRYSWo1TW5KUElQZS10YjQyMXZjZUFFTGhUejUzM0JDN3hjYQ?oc=5",
+          "id": "source_35e46acae5b795d2"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_fc8aa07f04de6052",
+          "target": "news_35e46acae5b795d2",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNVDRfcmtsUmNYLUl4S2JFWlBsb0p1eXRUcklmSmc3MEdoSVAtVHlEcFplRVJBNm9POHJmcVRMVUthTWt0WkRRbjdiMVZOOUN2ekNyc0h0WXFKWnhHMDRYSWo1TW5KUElQZS10YjQyMXZjZUFFTGhUejUzM0JDN3hjYQ?oc=5"
+        },
+        {
+          "source": "news_35e46acae5b795d2",
           "target": "news_cfc85e4730d1fbde",
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
@@ -425,7 +769,15 @@
       "stocks": [
         "010120.KS"
       ],
-      "links": []
+      "links": [
+        {
+          "source": "news_6e3e8f5212be2b71",
+          "target": "news_c8640d3708c4ff4e",
+          "relation": "같은 종목 언급",
+          "note": "010120.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261204142800008"
+        }
+      ]
     },
     {
       "id": "news_6543b12b5d56223e",
@@ -450,7 +802,7 @@
       ],
       "links": [
         {
-          "source": "news_d85b1fd2f98f1bb8",
+          "source": "news_b97d054100c0cb02",
           "target": "news_6543b12b5d56223e",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -462,6 +814,13 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.mk.co.kr/news/stock/12225997"
+        },
+        {
+          "source": "news_6695c5e4ca308fc5",
+          "target": "news_6543b12b5d56223e",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12226046"
         }
       ]
     },
@@ -619,6 +978,13 @@
       ],
       "links": [
         {
+          "source": "news_255c3a394e9f3b49",
+          "target": "news_6ad4df75514dabb4",
+          "relation": "같은 종목 언급",
+          "note": "207940.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xcnRxalJhZ1JZVlUwM1ZyVnp4d1NMVkVuREpUTEo5a2Nwd21hVGJMZFlRQV9WQjJRc0JFeG9ub3B2b1FBZi1oN0M5STZITmxsY0pYbWU0dzhDZjV3?oc=5"
+        },
+        {
           "source": "news_6ad4df75514dabb4",
           "target": "news_33d020a1724dbf48",
           "relation": "같은 종목 언급",
@@ -649,6 +1015,13 @@
         "108490.KQ"
       ],
       "links": [
+        {
+          "source": "news_080c60f6d6023d35",
+          "target": "news_32f60becb67a6c34",
+          "relation": "같은 종목 언급",
+          "note": "058610.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE10MUc0RDZDaDZCM2dNaFNoVTgtdkp2RDZkbmxMSk96T0lyRWZjVzVyQzRTRE5rWW1hN3pVcFpiOWYxYVEya05jazFXSXRGWWdiZW1ReGpyQUFrc2laWVNlWVBNSjhkWUNFR1RQcFMtdVdOa0U?oc=5"
+        },
         {
           "source": "news_32f60becb67a6c34",
           "target": "news_dd954db34928f79e",
@@ -829,7 +1202,7 @@
           "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSEFIek1UczFRYVp5b3BGVzNLbFhVMkpGejVfNm5sUzZfYlpIQkZZRVl3X1A4UkJwdl93cldEVlBMT3doVVVYSkVOZVE1dklnLVBQSTNwQ1JMRmlaVnlOZVRNcVhMRnh4YkRTSkVMRXF4U3F5MmUzQ0c2UERGazNQM0tFaW5hWGp3cllMX2NzTW9NWjF6ZVdhN2kycnVLenpGdFRiVEI1aVBJeFNjTlVSRkFTbDl1S3QtSGpXVU9zaw?oc=5"
         },
         {
-          "source": "news_ecb5857d11409aa8",
+          "source": "news_35e46acae5b795d2",
           "target": "news_cfc85e4730d1fbde",
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
@@ -1051,12 +1424,326 @@
         },
         {
           "source": "news_cbbc668ee7dac7ac",
+          "target": "news_252fcf394a0c1001",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12226648"
+        }
+      ]
+    },
+    {
+      "id": "news_57cb425bd2be0906",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "수도권 지하철 2·6·8호선 연장",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "수도권 지하철 2·6·8호선 연장",
+          "url": "https://www.hankyung.com/article/2026120406341",
+          "id": "source_57cb425bd2be0906"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_04ea6529b1579b62",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "GTX 6개 노선 구축·지하철 연장 … 수도권 30분 출퇴근권 넓어진다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "GTX 6개 노선 구축·지하철 연장 … 수도권 30분 출퇴근권 넓어진다",
+          "url": "https://www.mk.co.kr/news/economy/12226450",
+          "id": "source_04ea6529b1579b62"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_4e9fe2531a302188",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "노동부, 특별연장근로 운영개선 검토...노사정은 사회적대화",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "노동부, 특별연장근로 운영개선 검토...노사정은 사회적대화",
+          "url": "https://www.mk.co.kr/news/economy/12226392",
+          "id": "source_4e9fe2531a302188"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_7e5080ca198dadb6",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "청년 반발에 … 與 \"정년연장, 공식입장아냐\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "청년 반발에 … 與 \"정년연장, 공식입장아냐\"",
+          "url": "https://www.mk.co.kr/news/economy/12226419",
+          "id": "source_7e5080ca198dadb6"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_252fcf394a0c1001",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스, 美 뉴욕주 59조원 규모 낸드공장 건설 계획 철회 <로이터>",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "SK하이닉스, 美 뉴욕주 59조원 규모 낸드공장 건설 계획 철회 <로이터>",
+          "url": "https://www.mk.co.kr/news/stock/12226648",
+          "id": "source_252fcf394a0c1001"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_cbbc668ee7dac7ac",
+          "target": "news_252fcf394a0c1001",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12226648"
+        },
+        {
+          "source": "news_252fcf394a0c1001",
           "target": "news_f9448bc0177bd969",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261203119451003"
         }
       ]
+    },
+    {
+      "id": "news_c8640d3708c4ff4e",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "LS ELECTRIC \"엘에스파워솔루션 주식 592억원에 추가취득\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "LS ELECTRIC \"엘에스파워솔루션 주식 592억원에 추가취득\"",
+          "url": "https://www.yna.co.kr/view/AKR20261204142800008",
+          "id": "source_c8640d3708c4ff4e"
+        }
+      ],
+      "stocks": [
+        "010120.KS"
+      ],
+      "links": [
+        {
+          "source": "news_6e3e8f5212be2b71",
+          "target": "news_c8640d3708c4ff4e",
+          "relation": "같은 종목 언급",
+          "note": "010120.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261204142800008"
+        }
+      ]
+    },
+    {
+      "id": "news_4e59aaec9b107318",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "화장품",
+      "title": "주가로 읽는 K-뷰티 대표주: 코스맥스, 외국인 매수 강세…LG생활건강 시총 추월 - 뷰티경제",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "뷰티경제",
+          "kind": "기사",
+          "note": "주가로 읽는 K-뷰티 대표주: 코스맥스, 외국인 매수 강세…LG생활건강 시총 추월 - 뷰티경제",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzelRWQmxFSFlycVhURThQSEotbVFQZFNkUWtvbXZJWDY5bzlRX2tRM2ZvbHo2S0d1VmN0OWJuM0tvSXlqOFVNcFNQeS1nLV9SVFFTUnBkU0wyQW1iemJoZUtqckJyWjRUb2c?oc=5",
+          "id": "source_4e59aaec9b107318"
+        }
+      ],
+      "stocks": [
+        "192820.KS"
+      ],
+      "links": [
+        {
+          "source": "news_4e59aaec9b107318",
+          "target": "news_4b09677811282a74",
+          "relation": "같은 종목 언급",
+          "note": "192820.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612040266i"
+        }
+      ]
+    },
+    {
+      "id": "news_4b09677811282a74",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "화장품",
+      "title": "이경수 코스맥스 회장, 금탑산업훈장…K뷰티 수출 확대 공로",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "이경수 코스맥스 회장, 금탑산업훈장…K뷰티 수출 확대 공로",
+          "url": "https://www.hankyung.com/article/202612040266i",
+          "id": "source_4b09677811282a74"
+        }
+      ],
+      "stocks": [
+        "192820.KS"
+      ],
+      "links": [
+        {
+          "source": "news_4e59aaec9b107318",
+          "target": "news_4b09677811282a74",
+          "relation": "같은 종목 언급",
+          "note": "192820.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612040266i"
+        },
+        {
+          "source": "news_4b09677811282a74",
+          "target": "news_0bc2002c7fc5c848",
+          "relation": "같은 종목 언급",
+          "note": "192820.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9FXy1sOUlTeDdRbTZHQThvMlk2bFNKdkIzaklHeG5CUWl6c0hab1Y5XzFNeDRtM1NpSzlDZmxoR0dmNFdjMWZfNkRWYnZCWVFmSi1zNVBDcE0?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "dart_12e99a3d5b06bf08",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "비츠로시스 [기재정정]단일판매ㆍ공급계약체결",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "비츠로시스 [기재정정]단일판매ㆍ공급계약체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204900746",
+          "id": "source_0d7e1240d2144959"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_3862c826df7abb72",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "서울전자통신 주요사항보고서(유상증자결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "서울전자통신 주요사항보고서(유상증자결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000597",
+          "id": "source_35aa6018a5e53092"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_a12d86f66cb6bc83",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "서울전자통신 주요사항보고서(유상증자결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "서울전자통신 주요사항보고서(유상증자결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000594",
+          "id": "source_755bb9de69147576"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_d96e6b624bf7ed4b",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "서울전자통신 [기재정정]주요사항보고서(유상증자결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "서울전자통신 [기재정정]주요사항보고서(유상증자결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000571",
+          "id": "source_11579a21ae6b7cf5"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_e522cd16aa375a42",
+      "day": "2026-12-04",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "KB금융 주요사항보고서(상각형조건부자본증권발행결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-04",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "KB금융 주요사항보고서(상각형조건부자본증권발행결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204000652",
+          "id": "source_9a9e49b0d2ded07c"
+        }
+      ],
+      "stocks": [],
+      "links": []
     },
     {
       "id": "news_b694bb8e2b65d660",
@@ -1308,7 +1995,7 @@
       ],
       "links": [
         {
-          "source": "news_cbbc668ee7dac7ac",
+          "source": "news_252fcf394a0c1001",
           "target": "news_f9448bc0177bd969",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -3033,7 +3720,15 @@
       "stocks": [
         "196170.KQ"
       ],
-      "links": []
+      "links": [
+        {
+          "source": "news_255c3a394e9f3b49",
+          "target": "news_1ae12021c73d2adc",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5GR01DcUlvdGhNTlE1N21sclZLMjBKY2FyMENDak1MYkVnZjg2R3d5SXVmVnA3bm9XczAxbk9QODlKUE1NRTltaTVVQkluSUQwWWk5SjIzQWVGSG5yNkxlQ0JiRFIxQnV6dzBKNTBR?oc=5"
+        }
+      ]
     },
     {
       "id": "news_0bc2002c7fc5c848",
@@ -3055,7 +3750,15 @@
       "stocks": [
         "192820.KS"
       ],
-      "links": []
+      "links": [
+        {
+          "source": "news_4b09677811282a74",
+          "target": "news_0bc2002c7fc5c848",
+          "relation": "같은 종목 언급",
+          "note": "192820.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9FXy1sOUlTeDdRbTZHQThvMlk2bFNKdkIzaklHeG5CUWl6c0hab1Y5XzFNeDRtM1NpSzlDZmxoR0dmNFdjMWZfNkRWYnZCWVFmSi1zNVBDcE0?oc=5"
+        }
+      ]
     },
     {
       "id": "news_7bc712d3cc4ba1d6",
@@ -4707,9 +5410,10 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
   ],
-  "source_count": 145,
-  "edge_count": 416,
-  "comparison_links": 57
+  "source_count": 169,
+  "edge_count": 482,
+  "comparison_links": 70
 }

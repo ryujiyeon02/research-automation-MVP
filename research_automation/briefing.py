@@ -38,6 +38,7 @@ EASTERN = ZoneInfo("America/New_York")
 ARTICLE_EXCERPT_BUDGET = 750
 QUOTE_WORD_LIMIT = 25
 EDITORIAL_POOL_SIZE = 8
+ENGLISH_EDITORIAL_SENTENCE_LIMIT = 270
 KOREAN_PUBLIC_BUYER = re.compile(r"국방과학연구소|방위사업청|한국학중앙연구원|(?:국내|한국)\s*(?:공공기관|정부기관)")
 US_LINK = re.compile(r"미국|미\s*국방부|\bU\.?S\.?(?!\w)|\bAmerican\b", re.IGNORECASE)
 PROPOSAL = re.compile(r"입법\s*예고|예고한\s*개정안|개정안(?:을|이)?\s*(?:발의|예고)|"
@@ -446,8 +447,12 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
 def editorial_sentences(article: dict, *, earnings: bool = False) -> dict[str, str]:
     """Keep enough context to see a concrete development beneath a market-reaction lead."""
     excerpt = source_excerpt(article["title"], article.get("article_body") or "", budget=1800)
-    sentences = {index: line.strip() for index, line in enumerate(excerpt.splitlines()[1:], 1)
-                 if 12 <= len(line.strip()) <= 150}
+    sentences = {}
+    for index, line in enumerate(excerpt.splitlines()[1:], 1):
+        line = line.strip()
+        limit = 150 if re.search(r"[가-힣]", line) else ENGLISH_EDITORIAL_SENTENCE_LIMIT
+        if 12 <= len(line) <= limit:
+            sentences[index] = line
     ranked = sorted(sentences, key=lambda index: (
         -bool(PROPOSAL.search(sentences[index])),
         -korean_market_interruption(sentences[index]),
@@ -930,7 +935,7 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
     # Bounded batches keep each story's source context independent of the number selected.
     batches = []
     length_retries = []
-    missing_draft_retries = []
+    missing_draft_retries, unverified_summary_retries = [], []
     for index in range(0, len(candidates), 2):
         group = candidates[index:index + 2]
         batch = _summarize_issue_batch(client, group)
@@ -942,13 +947,14 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
         else:
             batches.append(batch)
             missing = set(batch.get("missing_draft_source_ids", []))
+            accepted = {item["source_id"] for item in batch["accepted"]}
             for article in group:
-                if article["id"] in missing and article.get("editorial_evidence"):
-                    missing_draft_retries.append(article["id"])
-                    retry = _summarize_issue_batch(client, [article], length_retry=True)
-                    if retry["accepted"]:
-                        batch["accepted"] = [item for item in batch["accepted"] if item["source_id"] != article["id"]]
-                    batches.append(retry)
+                source_id = article["id"]
+                if (batch["status"] != "draft_generated" or source_id in accepted
+                        or not article.get("editorial_evidence")):
+                    continue
+                (missing_draft_retries if source_id in missing else unverified_summary_retries).append(source_id)
+                batches.append(_summarize_issue_batch(client, [article], length_retry=True))
     result = {"accepted": [], "rejected": [], "method": "reviewed_issue_paragraph",
               "status": "no_eligible_news"}
     if len(batches) == 1:
@@ -966,6 +972,8 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
         result["length_retries"] = length_retries
     if missing_draft_retries:
         result["missing_draft_retries"] = missing_draft_retries
+    if unverified_summary_retries:
+        result["unverified_summary_retries"] = unverified_summary_retries
     write_json(directory / "summaries.json", result)
     return result
 

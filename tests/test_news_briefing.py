@@ -457,7 +457,8 @@ def test_issue_token_limit_retries_each_article_once(tmp_path, failed_operation)
     assert result["status"] == "partial_draft"
 
 
-def test_issue_empty_draft_retries_the_omitted_story_and_skips_bylines(tmp_path):
+@pytest.mark.parametrize("missing_draft", [True, False])
+def test_issue_retries_a_story_with_no_summary_and_skips_bylines(tmp_path, missing_draft):
     import json
     from types import SimpleNamespace
 
@@ -479,14 +480,19 @@ def test_issue_empty_draft_retries_the_omitted_story_and_skips_bylines(tmp_path)
                 data = {"lead_ko": "이사회가 결정을 발표했습니다.", "facts": [
                     {"evidence_id": 2, "text_ko": "이사회는 세부 사항도 공개했습니다."},
                 ]}
-            else:
+            elif missing_draft:
                 data = {"items": []}
+            else:
+                data = {"items": [{"source_id": "omitted", "facts": [
+                    {"evidence_id": 2, "text_ko": "이사회는 세부 사항도 공개했습니다."},
+                ]}]}
             return SimpleNamespace(parsed=schema.model_validate(data))
 
     article = {"id": "omitted", "title": "Board announcement", "editorial_evidence": "The board announced its decision.",
                "article_body": "The board announced its decision. It disclosed the details. 한경우 한경닷컴 기자 case@hankyung.com"}
     result = summarize_issues(Client(), [article], tmp_path)
-    assert result["missing_draft_retries"] == ["omitted"]
+    retry_key = "missing_draft_retries" if missing_draft else "unverified_summary_retries"
+    assert result[retry_key] == ["omitted"]
     accepted, = result["accepted"]
     assert len(accepted["facts"]) == 2
 

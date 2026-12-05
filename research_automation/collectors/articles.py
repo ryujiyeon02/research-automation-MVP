@@ -168,7 +168,7 @@ def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
 def source_excerpt(title: str, body: str, budget: int = 440) -> str:
     """Keep complete sentences; fall back to a title rather than inventing a sentence ending."""
     protected = re.sub(
-        r"\b(?:Mr|Mrs|Ms|Dr|Prof|Jr|Sr|vs|etc|U\.S|U\.K|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Inc|Corp)\.",
+        r"\b(?:Mr|Mrs|Ms|Dr|Prof|Sen|Rep|Gov|Jr|Sr|vs|etc|U\.S|U\.K|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|Inc|Corp)\.",
         lambda match: match[0].replace(".", "\ue000"), body)
     parts = [part.replace("\ue000", ".") for part in re.split(r"(?<=[.!?。])\s+", protected)]
     text = title

@@ -356,6 +356,44 @@ def test_korean_policy_rewrites_share_events_and_weekend_is_labelled():
     assert "주말 휴장" in "\n".join(lines)
 
 
+def test_korea_shortlist_prioritizes_market_developments_over_routine_policy_discussion():
+    topics = ["수도권 지하철 연장안 공청회 개최", "청년 반발에 與 정년연장 공식 입장 아냐",
+              "OECD, 한국 성장률 전망 올해 3.8%로 상향", "美 11월 고용, 예상 밖 6천명 감소",
+              "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓",
+              "한-메르코수르 무역협정 협상 5년만에 재개 결정"]
+    articles = [{"id": str(i), "title": title, "text": title, "source_kind": "publisher", "publisher": "원문",
+                 "content_level": "headline_only", "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-05T06:30:00+00:00"} for i, title in enumerate(topics)]
+    selected = select_news({"articles": articles}, "kr", 4, body_candidates=True, lead_only=True)
+    assert {a["id"] for a in selected} == {"2", "3", "4", "5"}
+
+
+def test_korean_editor_keeps_railway_hearing_as_background(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import rank_news
+
+    articles = [{"id": "rail", "title": "수도권 지하철 연장",
+                 "article_body": "국토교통부는 공청회에서 제5차 국가철도망 구축계획을 공개했습니다."},
+                {"id": "growth", "title": "OECD 한국 성장률 전망 상향",
+                 "article_body": "OECD는 한국 성장률 전망을 3.8%로 높였습니다."}]
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self): return []
+        def restore_adapters(self, adapters): pass
+
+        def generate_json(self, prompt, payload, schema, *args, **kwargs):
+            return SimpleNamespace(parsed=schema.model_validate({"main": [
+                {"id": i, "evidence": "A", "reason": "새로 공개된 소식"} for i in (1, 2)
+            ], "brief": []}))
+
+    selection = rank_news(Client(), articles, 4, tmp_path, region="kr")
+    assert [row["sources"][0]["source_id"] for row in selection["main"]] == ["growth"]
+    assert [row["sources"][0]["source_id"] for row in selection["brief"]] == ["rail"]
+
+
 def test_issuer_notice_and_media_forecast_keep_distinct_stages():
     from research_automation.briefing import editorial_ref
 

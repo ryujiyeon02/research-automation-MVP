@@ -72,6 +72,12 @@ AI_REVENUE_TARGETS = re.compile(
     r"(?:open\s*ai|anthropic|오픈\s*ai|앤트로픽).{0,80}"
     r"(?:internal (?:revenue )?(?:target|forecast)|annualized revenue|revenue|매출.{0,18}(?:목표|미달|둔화|정체)|성장.{0,6}(?:정체|둔화))", re.I
 )
+KR_GROWTH_FORECAST = re.compile(
+    r"(?:OECD|IMF|한국은행|KDI).{0,28}(?:한국|韓|국내|우리나라).{0,16}성장률|"
+    r"(?:한국|韓|국내).{0,16}성장률.{0,28}(?:OECD|IMF|한국은행|KDI)", re.I
+)
+KR_TRADE_DEVELOPMENT = re.compile(r"(?:무역협정|자유무역협정|\bFTA\b).{0,22}(?:재개|타결|발효|협상\s*개시)", re.I)
+KR_OVERNIGHT_CHIPS = re.compile(r"뉴욕\s*증시|나스닥|필라델피아\s*반도체|AI\s*인프라주", re.I)
 BROKER_INDUSTRY_RESULTS = re.compile(r"(?:증권사|증권회사|증권[·\s]*선물회사).{0,24}(?:순이익|순익|영업실적)")
 CLINICAL_APPROVAL = re.compile(r"(?:임상|\d[bB]?(?:[/·]\d)?상).{0,22}승인")
 DRUG_CODE = re.compile(r"(?<![A-Za-z0-9])([A-Z]{2,6})-?(\d{2,6})(?![A-Za-z0-9])")
@@ -108,6 +114,31 @@ def us_priority_topic(title: str) -> str | None:
     if AI_REVENUE_TARGETS.search(title):
         return "AI 기업 매출·전망"
     return None
+
+
+def kr_priority_topic(title: str) -> str | None:
+    if KR_GROWTH_FORECAST.search(title):
+        return "한국 성장률 전망"
+    if KR_TRADE_DEVELOPMENT.search(title) and re.search(r"한국|\b한[·\s-]|한미|한중|한일|한EU|한-", title, re.I):
+        return "한국 통상 정책"
+    if (KR_OVERNIGHT_CHIPS.search(title) and re.search(r"엔비디아|오픈\s*AI|\bNVIDIA\b", title, re.I)
+            and not re.search(r"개장|출발|장중", title)):
+        return "미국 반도체 후속 동향"
+    if (topic := us_priority_topic(title)) == "미국 월간 고용":
+        return topic
+    if topic == "미국 공시·내부통제" and re.search(r"엔비디아|\bNVIDIA\b|반도체", title, re.I):
+        return "미국 반도체 후속 동향"
+    return None
+
+
+def korean_policy_background(article: dict) -> bool:
+    title = article["title"]
+    text = title + "\n" + (article.get("article_body") or article.get("text", ""))[:600]
+    return bool(
+        (RAIL_NETWORK_PLAN.search(text) and re.search(r"공청회|계획안|계획\s*수립안", text))
+        or (RETIREMENT_AGE.search(title) and re.search(r"공식\s*입장|청년\s*달래기", title))
+        or (re.search(r"특별\s*연장근로|노동특례", title) and re.search(r"개선\s*검토|사회적\s*대화", title))
+    )
 
 
 def korean_contract(title: str) -> bool:
@@ -175,6 +206,15 @@ def news_event(article: dict, region: str) -> str | None:
     topic = news_topic(title)
     if region == "kr":
         focus = article.get("article_body") or article.get("text", "")
+        priority = kr_priority_topic(title)
+        if priority == "한국 성장률 전망" and (publisher := re.search(r"OECD|IMF|한국은행|KDI", title, re.I)):
+            return f"kr_growth_outlook:{publisher[0].casefold()}"
+        if priority == "한국 통상 정책" and "메르코수르" in title:
+            return "kr_trade:mercosur"
+        if priority == "미국 월간 고용":
+            return "us_monthly_payrolls"
+        if priority == "미국 반도체 후속 동향":
+            return "us_chip_follow_up"
         if rail_plan := RAIL_NETWORK_PLAN.search(title + "\n" + focus[:600]):
             return f"kr_rail_network_plan:{rail_plan[1]}"
         if RETIREMENT_AGE.search(title) and re.search(r"당정|\b與|민주당|여당|정년연장특위|민병덕", title + "\n" + focus[:320]):

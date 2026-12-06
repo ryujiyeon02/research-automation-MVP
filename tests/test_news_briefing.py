@@ -372,13 +372,16 @@ def test_korean_editor_keeps_hearing_and_weekly_prices_as_background(tmp_path):
     from types import SimpleNamespace
 
     from research_automation.briefing import rank_news
+    from research_automation.db import connect, init_db, save_news_editorial_decisions
 
     articles = [{"id": "rail", "title": "수도권 지하철 연장",
                  "article_body": "국토교통부는 공청회에서 제5차 국가철도망 구축계획을 공개했습니다."},
                 {"id": "growth", "title": "OECD 한국 성장률 전망 상향",
                  "article_body": "OECD는 한국 성장률 전망을 3.8%로 높였습니다."},
                 {"id": "recap", "title": "보안주, 일주일 새 134% 폭등",
-                 "article_body": "네트워크 보안 업체 주가가 지난 일주일 동안 크게 올랐습니다."}]
+                 "article_body": "네트워크 보안 업체 주가가 지난 일주일 동안 크게 올랐습니다."},
+                {"id": "opinion", "title": "증시 상승 가능성",
+                 "article_body": "전문가는 다음주 주가가 오를 수 있다고 말했습니다."}]
 
     class Client:
         last_audit_path = tmp_path / "audit.json"
@@ -386,14 +389,36 @@ def test_korean_editor_keeps_hearing_and_weekly_prices_as_background(tmp_path):
         def use_base_model(self): return []
         def restore_adapters(self, adapters): pass
 
-        def generate_json(self, prompt, payload, schema, *args, **kwargs):
-            return SimpleNamespace(parsed=schema.model_validate({"main": [
-                {"id": i, "evidence": "A", "reason": "새로 공개된 소식"} for i in (1, 2, 3)
-            ], "brief": []}))
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            if operation == "news_editorial_decision_retry":
+                import json
 
-    selection = rank_news(Client(), articles, 4, tmp_path, region="kr")
+                assert [row["id"] for row in json.loads(payload)] == [4]
+                return SimpleNamespace(parsed=schema.model_validate({"items": [
+                    {"id": 4, "decision": "exclude", "evidence": "A", "reason": "전망만 제시함"}
+                ]}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"id": i, "decision": "main", "evidence": "A", "reason": "새로 공개된 소식"} for i in (1, 3, 2)
+            ]}))
+
+    selection = rank_news(Client(), articles, 1, tmp_path, region="kr")
     assert [row["sources"][0]["source_id"] for row in selection["main"]] == ["growth"]
     assert [row["sources"][0]["source_id"] for row in selection["brief"]] == ["rail", "recap"]
+    path = tmp_path / "research.db"
+    init_db(path)
+    for _ in range(2):
+        save_news_editorial_decisions(path, "run-1", "kr", "2026-12-05T16:00:00+09:00", selection)
+    with connect(path) as connection:
+        rows = connection.execute("""
+            SELECT source_id, model_decision, model_reason, final_decision, final_reason
+            FROM news_editorial_decisions ORDER BY source_id
+        """).fetchall()
+    assert [tuple(row) for row in rows] == [
+        ("growth", "main", "새로 공개된 소식", "main", "as_ranked"),
+        ("opinion", "exclude", "전망만 제시함", "exclude", "model_excluded"),
+        ("rail", "main", "새로 공개된 소식", "brief", "policy_background_only"),
+        ("recap", "main", "새로 공개된 소식", "brief", "weekly_price_recap_without_new_development"),
+    ]
 
 
 def test_korean_news_can_reach_editor_without_matching_a_topic():
@@ -497,9 +522,9 @@ def test_stake_filing_without_control_evidence_stays_in_short_news(tmp_path):
         def restore_adapters(self, state): assert state == []
 
         def generate_json(self, prompt, payload, schema, *args, **kwargs):
-            return SimpleNamespace(parsed=schema.model_validate({"main": [{
-                "id": 1, "evidence": "A", "reason": "업종 전반으로 파급 가능성"
-            }], "brief": []}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                "id": 1, "decision": "main", "evidence": "A", "reason": "업종 전반으로 파급 가능성"
+            }]}))
 
     filing = {"id": "stake", "title": "기업 타법인주식및출자증권취득결정", "source_kind": "filing",
               "article_body": "회사는 전환사채 전환청구로 다른 상장사 지분 6.91%를 취득했습니다."}
@@ -680,11 +705,12 @@ def test_editorial_selection_groups_two_contracts_and_keeps_a_deal_brief(tmp_pat
             assert adapters == []
 
         def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
-            return SimpleNamespace(parsed=schema.model_validate({"main": [
-                {"id": 1, "evidence": "A", "reason": "냉각 장비 공급 계약"},
-                {"id": 2, "evidence": "A", "reason": "배전 장비 공급 계약"},
-                {"id": 3, "evidence": "C", "reason": "근거 오류"},
-            ], "brief": [3, 4]}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"id": 1, "decision": "main", "evidence": "A", "reason": "냉각 장비 공급 계약"},
+                {"id": 2, "decision": "main", "evidence": "A", "reason": "배전 장비 공급 계약"},
+                {"id": 3, "decision": "main", "evidence": "C", "reason": "근거 오류"},
+                {"id": 4, "decision": "brief", "evidence": "A", "reason": "아직 개정안 단계"},
+            ]}))
 
     editorial = rank_news(Client(), candidates, 4, tmp_path)
     assert len(editorial["main"]) == 1
@@ -718,9 +744,10 @@ def test_korean_editorial_limits_transaction_stories_in_both_sections(tmp_path):
         def restore_adapters(self, adapters): pass
 
         def generate_json(self, prompt, payload, schema, *args, **kwargs):
-            return SimpleNamespace(parsed=schema.model_validate({"main": [
-                {"id": i, "evidence": "A", "reason": "본문에 확인된 사건"} for i in (1, 2, 4)
-            ], "brief": [3]}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"id": i, "decision": "brief" if i == 3 else "main", "evidence": "A",
+                 "reason": "본문에 확인된 사건"} for i in (1, 2, 4, 3)
+            ]}))
 
     editorial = rank_news(Client(), candidates, 4, tmp_path, region="kr")
     assert [item["sources"][0]["source_id"] for item in editorial["main"]] == ["1", "4"]
@@ -920,10 +947,10 @@ def test_routine_earnings_fall_back_to_brief_even_if_model_promotes_them(tmp_pat
             assert adapters == []
 
         def generate_json(self, prompt, payload, schema, operation, version, **kwargs):
-            return SimpleNamespace(parsed=schema.model_validate({"main": [
-                {"id": 1, "evidence": "A", "reason": "분기 매출 증가"},
-                {"id": 2, "evidence": "A", "reason": "반도체 업체가 수요 둔화를 반영했다"},
-            ], "brief": []}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [
+                {"id": 1, "decision": "main", "evidence": "A", "reason": "분기 매출 증가"},
+                {"id": 2, "decision": "main", "evidence": "A", "reason": "반도체 업체가 수요 둔화를 반영했다"},
+            ]}))
 
     candidates = [
         {"id": "routine", "title": "기업 실적 발표", "article_body": "회사의 이번 분기 매출은 전년 동기 대비 12% 증가했다."},
@@ -956,9 +983,9 @@ def test_earnings_retries_with_only_relevant_original_sentences(tmp_path):
             if operation == "news_earnings_evidence_retry":
                 assert json.loads(payload)[0]["sentences"] == {"B": "회사의 매출 가이던스가 시장 예상치를 웃돌았습니다."}
                 return SimpleNamespace(parsed=schema.model_validate({"items": [{"id": 1, "evidence": "B"}]}))
-            return SimpleNamespace(parsed=schema.model_validate({"main": [{
-                "id": 1, "evidence": "A", "reason": "매출 가이던스가 예상치를 웃돌았습니다."
-            }], "brief": []}))
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                "id": 1, "decision": "main", "evidence": "A", "reason": "매출 가이던스가 예상치를 웃돌았습니다."
+            }]}))
 
     client = Client()
     result = rank_news(client, [{"id": "earnings", "title": "데이터 플랫폼 기업 실적 발표",

@@ -70,6 +70,8 @@ S&P 500 **-1.47%**, 나스닥 종합 **-2.37%**, 필라델피아 반도체 **-6.
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
+모델에 전달한 기사마다 **주요·단신·제외 사유**, 근거 문장, Python 검사 후 결과를 로컬 SQLite의 `news_editorial_decisions`에 저장합니다. Qwen이 판정을 빠뜨린 기사만 한 번 다시 묻습니다. 주요 후보가 검사를 통과하지 못하면 같은 선정 기준을 충족한 다음 우선순위 기사를 확인합니다.
+
 실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 처음 고른 근거가 부족하고 같은 기사에 비교 근거가 있으면 모델이 한 번 더 고릅니다. 주요 이슈는 근거가 충분할 때 3~6문장으로 설명하고, 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
 
 한국판은 실제 발동한 사이드카·서킷브레이커를 주요 이슈 후보로 다룹니다. 수주·계약 기사에는 낮은 가점을 주고, 수주 기대 보도는 주요 뉴스 선별에서 제외합니다. 개별 수주·인수·매각은 매출 대비 규모나 업종 수요 등 본문 근거를 보고 판단하며, 주요 이슈와 짧게 볼 소식에 각각 최대 한 건을 싣습니다. 같은 임상 승인이나 시장 조치를 다룬 보도는 한 사건으로 묶습니다.
@@ -178,6 +180,8 @@ The US and Korean windows use the five most recent completed regular sessions in
 1. **Python builds the shortlist.** Each briefing attempts to fetch up to 12 publisher articles. The Korean edition reserves up to four requests for articles from publisher economy or industry feeds that fall outside the existing topic rules. Python checks timestamps and duplicates, then sends up to eight candidates with source text to Qwen, with up to two places for articles found this way. Official releases and filings also enter the pool. Index closes and release figures appear in the market snapshot.
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
+
+For each editorial candidate, the local SQLite table `news_editorial_decisions` stores Qwen's verdict and reason, the cited sentence, and the outcome after Python checks. A targeted retry covers any candidates the model omitted. When a lead fails a check, the workflow considers the next qualifying story in the ranked list.
 
 Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. If the first citation is insufficient and another passage contains relevant comparison evidence, the model gets one targeted retry. Lead stories get three to six sentences when the evidence supports them. A second article about the same event can add context when its text was available by the cutoff.
 

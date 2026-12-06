@@ -88,6 +88,25 @@ CREATE INDEX IF NOT EXISTS idx_documents_published_at ON documents(published_at)
 CREATE INDEX IF NOT EXISTS idx_documents_company_id ON documents(company_id);
 CREATE INDEX IF NOT EXISTS idx_claims_document_id ON causal_claims(document_id);
 CREATE INDEX IF NOT EXISTS idx_claims_cause_effect ON causal_claims(cause_variable, effect_variable);
+
+CREATE TABLE IF NOT EXISTS news_editorial_decisions (
+    run_id TEXT NOT NULL,
+    region TEXT NOT NULL,
+    cutoff TEXT NOT NULL,
+    source_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    url TEXT NOT NULL,
+    model TEXT,
+    prompt_version TEXT NOT NULL,
+    model_decision TEXT NOT NULL,
+    model_reason TEXT,
+    model_evidence TEXT,
+    final_decision TEXT NOT NULL,
+    final_reason TEXT NOT NULL,
+    final_evidence TEXT,
+    PRIMARY KEY(run_id, region, source_id)
+);
+CREATE INDEX IF NOT EXISTS idx_news_editorial_cutoff ON news_editorial_decisions(region, cutoff);
 """
 
 CLAIM_GRAPH_SCHEMA = """
@@ -119,6 +138,23 @@ def init_db(path: Path) -> None:
     with connect(path) as connection:
         connection.executescript(SCHEMA)
         connection.executescript(CLAIM_GRAPH_SCHEMA)
+
+
+def save_news_editorial_decisions(path: Path, run_id: str, region: str, cutoff: str, editorial: dict) -> None:
+    rows = [{**row, "run_id": run_id, "region": region, "cutoff": cutoff,
+             "model": editorial["model"], "prompt_version": editorial["prompt_version"]}
+            for row in editorial["decisions"]]
+    with connect(path) as connection:
+        connection.execute("DELETE FROM news_editorial_decisions WHERE run_id = ? AND region = ?", (run_id, region))
+        connection.executemany("""
+            INSERT INTO news_editorial_decisions (
+                run_id, region, cutoff, source_id, title, url, model, prompt_version, model_decision,
+                model_reason, model_evidence, final_decision, final_reason, final_evidence
+            ) VALUES (
+                :run_id, :region, :cutoff, :source_id, :title, :url, :model, :prompt_version, :model_decision,
+                :model_reason, :model_evidence, :final_decision, :final_reason, :final_evidence
+            )
+        """, rows)
 
 
 def upsert_document(path: Path, document: Dict[str, Any]) -> int:

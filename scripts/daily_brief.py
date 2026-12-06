@@ -22,7 +22,9 @@ from research_automation.collectors.market_snapshot import EQUITY_INDICES, colle
 from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
 from research_automation.collectors.release_news import official_news
+from research_automation.config import load_settings
 from research_automation.credentials import brief_credentials
+from research_automation.db import init_db, save_news_editorial_decisions
 from research_automation.issues import mark_hearing_coverage
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
@@ -152,10 +154,14 @@ def main() -> None:
     if args.collect_only:
         print(f"collected_run={run}")
         return
+    database_path = load_settings(root).database_path
+    init_db(database_path)
     with local_server(root, port=0) as url:  # noqa: SIM117 -- endpoint exists only inside this scope
         with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
             for region, cutoff, directory, news, market, candidates, context in collected:
                 editorial = rank_news(client, candidates, args.max_news, directory, region=region)
+                save_news_editorial_decisions(database_path, run.relative_to(root / "data" / "daily_briefs").as_posix(),
+                                              region, cutoff.isoformat(), editorial)
                 articles = {article["id"]: article for article in news["articles"]}
                 articles.update({article["id"]: article for article in candidates})
                 add_editorial_context(editorial, articles, cutoff)

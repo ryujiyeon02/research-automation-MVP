@@ -66,7 +66,7 @@ S&P 500 **-1.47%**, 나스닥 종합 **-2.37%**, 필라델피아 반도체 **-6.
 
 ### 주요 뉴스 선별 기준
 
-1. **본문 수집과 후보 정리**는 Python이 맡습니다. 브리핑 한 편당 언론사 기사 본문을 최대 12건 요청합니다. 확보한 본문과 별도로 수집한 공식 발표·공시의 마감 시각과 중복을 확인한 뒤, 본문 근거가 있는 후보를 최대 8건 Qwen에 전달합니다. 지수 마감과 발표 수치는 ‘한눈에 보기’에서 보여줍니다.
+1. **본문 수집과 후보 정리**는 Python이 맡습니다. 브리핑 한 편당 언론사 기사 본문을 최대 12건 요청합니다. 한국판은 이 중 최대 4건을 별도 확보합니다. 기존 주제어로 분류되지 않아도 언론사 경제·산업 피드의 기사라면 이 범위에서 본문을 확인합니다. 마감 시각과 중복을 확인한 후보를 최대 8건 Qwen에 전달하며, 별도로 확보한 기사에 최대 2자리를 배정합니다. 별도 수집한 공식 발표·공시도 후보에 포함합니다. 지수 마감과 발표 수치는 ‘한눈에 보기’에서 보여줍니다.
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
@@ -175,7 +175,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 ### How the brief selects lead news
 
-1. **Python builds the shortlist.** Each briefing attempts to fetch up to 12 publisher articles. Python checks timestamps and duplicates across the retrieved articles and separately collected official releases and filings, then sends up to eight candidates with source text to Qwen. Index closes and release figures appear in the market snapshot.
+1. **Python builds the shortlist.** Each briefing attempts to fetch up to 12 publisher articles. The Korean edition reserves up to four requests for articles from publisher economy or industry feeds that fall outside the existing topic rules. Python checks timestamps and duplicates, then sends up to eight candidates with source text to Qwen, with up to two places for articles found this way. Official releases and filings also enter the pool. Index closes and release figures appear in the market snapshot.
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
 

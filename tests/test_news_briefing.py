@@ -368,7 +368,7 @@ def test_korea_shortlist_prioritizes_market_developments_over_routine_policy_dis
     assert {a["id"] for a in selected} == {"2", "3", "4", "5"}
 
 
-def test_korean_editor_keeps_railway_hearing_as_background(tmp_path):
+def test_korean_editor_keeps_hearing_and_weekly_prices_as_background(tmp_path):
     from types import SimpleNamespace
 
     from research_automation.briefing import rank_news
@@ -376,7 +376,9 @@ def test_korean_editor_keeps_railway_hearing_as_background(tmp_path):
     articles = [{"id": "rail", "title": "수도권 지하철 연장",
                  "article_body": "국토교통부는 공청회에서 제5차 국가철도망 구축계획을 공개했습니다."},
                 {"id": "growth", "title": "OECD 한국 성장률 전망 상향",
-                 "article_body": "OECD는 한국 성장률 전망을 3.8%로 높였습니다."}]
+                 "article_body": "OECD는 한국 성장률 전망을 3.8%로 높였습니다."},
+                {"id": "recap", "title": "보안주, 일주일 새 134% 폭등",
+                 "article_body": "네트워크 보안 업체 주가가 지난 일주일 동안 크게 올랐습니다."}]
 
     class Client:
         last_audit_path = tmp_path / "audit.json"
@@ -386,12 +388,48 @@ def test_korean_editor_keeps_railway_hearing_as_background(tmp_path):
 
         def generate_json(self, prompt, payload, schema, *args, **kwargs):
             return SimpleNamespace(parsed=schema.model_validate({"main": [
-                {"id": i, "evidence": "A", "reason": "새로 공개된 소식"} for i in (1, 2)
+                {"id": i, "evidence": "A", "reason": "새로 공개된 소식"} for i in (1, 2, 3)
             ], "brief": []}))
 
     selection = rank_news(Client(), articles, 4, tmp_path, region="kr")
     assert [row["sources"][0]["source_id"] for row in selection["main"]] == ["growth"]
-    assert [row["sources"][0]["source_id"] for row in selection["brief"]] == ["rail"]
+    assert [row["sources"][0]["source_id"] for row in selection["brief"]] == ["rail", "recap"]
+
+
+def test_korean_news_can_reach_editor_without_matching_a_topic():
+    from research_automation.collectors.news import KR_ECONOMY_FEEDS
+
+    feed = KR_ECONOMY_FEEDS[0]
+    base = {"published_at": "2026-12-05T06:30:00+00:00", "source_kind": "publisher",
+            "publisher": "Economy desk", "content_level": "headline_only", "feed_url": feed}
+    titles = {
+        "untagged": "세계식량가격지수 두 달 연속 하락",
+        "known": "OECD, 한국 성장률 전망 올해 3.8%로 상향",
+        "rail": "GTX 6개 노선 구축·지하철 연장",
+        "general_feed": "파나마운하 하루 통항 한도 급감",
+    }
+    articles = [{**base, "id": key, "title": title, "text": title, "url": f"https://example.com/{key}"}
+                for key, title in titles.items()]
+    articles[-1] = {**articles[-1], "feed_url": "https://example.com/general"}
+    news = {"articles": articles}
+    audit = []
+    selected = select_news(news, "kr", 2, False, body_candidates=True, lead_only=True,
+                           discovery_slots=1, audit=audit)
+    assert [row["id"] for row in selected] == ["untagged", "known"]
+    assert next(row for row in audit if row["id"] == "untagged")["reason"] == "source_discovery"
+    assert next(row for row in audit if row["id"] == "rail")["score"] == 0
+
+    with_bodies = [{**row, "content_level": "article_excerpt", "article_body": body}
+                   for row, body in zip(selected, (
+                       "유엔 식량농업기구의 세계식량가격지수는 한 달 전보다 2.1% 낮아졌습니다.",
+                       "OECD는 한국 성장률 전망을 3.8%로 올렸습니다.",
+                   ))]
+    qualified = select_news({"articles": with_bodies}, "kr", 2, require_evidence=True, lead_only=True,
+                            discovery_slots=1)
+    assert [row["id"] for row in qualified] == ["known", "untagged"]
+    with_bodies[0]["body_status"] = "excluded_after_cutoff"
+    assert [row["id"] for row in select_news({"articles": with_bodies}, "kr", 2, require_evidence=True,
+                                            lead_only=True, discovery_slots=1)] == ["known"]
 
 
 def test_issuer_notice_and_media_forecast_keep_distinct_stages():

@@ -30,6 +30,10 @@ from research_automation.llm.local_runtime import local_server
 from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
 from research_automation.sector_commentary import draft_commentary
 
+ARTICLE_REQUEST_LIMIT = 12
+KR_DISCOVERY_REQUEST_SLOTS = 4
+KR_DISCOVERY_EDITORIAL_SLOTS = 2
+
 
 def require_publishable_inputs(news: dict, market: dict) -> None:
     if not news["articles"] and not any(
@@ -92,19 +96,22 @@ def main() -> None:
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
             fetch_decisions = []
-            candidates = select_news(news, region, limit=24, diversify=False, body_candidates=True,
-                                     lead_only=True, audit=fetch_decisions)
+            candidates = select_news(news, region, limit=ARTICLE_REQUEST_LIMIT if region == "kr" else 24,
+                                     diversify=False, body_candidates=True, lead_only=True, audit=fetch_decisions,
+                                     discovery_slots=KR_DISCOVERY_REQUEST_SLOTS if region == "kr" else 0)
+            discovery_ids = {article["id"] for article in candidates if article.get("source_discovery")}
             write_json(directory / "news" / "body_selection.json", fetch_decisions)
             if args.reuse_articles and args.from_run:
                 bodies = replay_articles(args.from_run / region / "articles", cutoff, window_start)
                 write_json(directory / "articles" / "articles.json", bodies)
             else:
                 bodies = enrich_articles(candidates, cutoff, directory / "articles",
-                                         max_requests=12, window_start=window_start)
+                                         max_requests=ARTICLE_REQUEST_LIMIT, window_start=window_start)
             for article in news["articles"]:
                 body = bodies.get(article["id"], {})
                 article["body_status"] = body.get("status", "not_fetched")
                 if body.get("status") == "body_available":
+                    article["source_discovery"] = article["id"] in discovery_ids
                     article.update(article_body=body["body"], content_level="article_excerpt",
                                    article_published_at=body.get("article_published_at"),
                                    article_modified_at=body.get("article_modified_at"),
@@ -132,7 +139,8 @@ def main() -> None:
         pool_news = news if args.headlines_only else {
             "articles": [article for article in news["articles"] if article.get("article_body")]}
         selected = select_news(pool_news, region, EDITORIAL_POOL_SIZE, require_evidence=not args.headlines_only,
-                               audit=decisions, lead_only=True)
+                               audit=decisions, lead_only=True,
+                               discovery_slots=KR_DISCOVERY_EDITORIAL_SLOTS if region == "kr" else 0)
         write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)
         write_json(directory / "editorial_candidates.json", selected)

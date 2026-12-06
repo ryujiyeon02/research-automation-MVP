@@ -20,6 +20,13 @@ KST = ZoneInfo("Asia/Seoul")
 YONHAP_ARCHIVE = "https://www.yna.co.kr/economy/all/"
 YONHAP_WORLD_ARCHIVE = "https://www.yna.co.kr/international/all/"
 HANKYUNG_SITEMAP = "https://www.hankyung.com/sitemap/latest-article.xml"
+KR_ECONOMY_FEEDS = (
+    "https://www.mk.co.kr/rss/50200011/", "https://www.mk.co.kr/rss/30100041/",
+    "https://www.hankyung.com/feed/finance", "https://www.hankyung.com/feed/economy",
+    "https://www.yna.co.kr/rss/economy.xml", "https://www.yna.co.kr/rss/market.xml",
+    "https://www.thelec.kr/rss/allArticle.xml",
+    "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=02&plink=RSSREADER",
+)
 OFFICIAL_FEEDS = {
     "https://apps.bea.gov/rss/rss.xml": "BEA",
     "https://www.federalreserve.gov/feeds/press_monetary.xml": "Federal Reserve",
@@ -166,12 +173,8 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
         query = f"(코스피 OR 코스닥 OR 한국은행 OR 원달러 OR 증시 OR 관세 OR 반도체 OR 바이오 OR 로봇 OR 화장품 OR 이차전지 OR 물가 OR 고용) after:{after} before:{before}"
         late = datetime.now(timezone.utc) - cutoff > timedelta(hours=12)
         archive_pages = range(1, 21 if late else 10)
-        return ["https://www.mk.co.kr/rss/50200011/", "https://www.mk.co.kr/rss/30100041/",
-                "https://www.hankyung.com/feed/finance", "https://www.hankyung.com/feed/economy",
-                "https://www.yna.co.kr/rss/economy.xml", "https://www.yna.co.kr/rss/market.xml",
-                "https://www.thelec.kr/rss/allArticle.xml", HANKYUNG_SITEMAP,
+        return [*KR_ECONOMY_FEEDS, HANKYUNG_SITEMAP,
                 *(YONHAP_ARCHIVE + str(page) for page in archive_pages),
-                "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=02&plink=RSSREADER",
                 "https://news.google.com/rss/search?" + urlencode({
                     "q": query, "hl": "ko", "gl": "KR", "ceid": "KR:ko"}),
                 "https://news.google.com/rss/search?" + urlencode({

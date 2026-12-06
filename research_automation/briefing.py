@@ -25,6 +25,7 @@ from research_automation.issues import (
     SNAPSHOT_TOPICS,
     US_CONTRACT_HEADLINE,
     korean_contract,
+    korean_editorial_exclusion,
     korean_market_interruption,
     korean_policy_background,
     kr_priority_topic,
@@ -375,6 +376,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         points = score(article, topic, focus, action_in_title or action_in_body or contract, action_in_title, contract)
         source_kind = article.get("source_kind")
         reason = lead_exclusion(article)
+        if not reason and region == "kr" and lead_only:
+            reason = korean_editorial_exclusion(article["title"])
         if (not reason and region == "us" and lead_only and KOREAN_INDEX_HEADLINE.search(article["title"])
                 and not US_INDEX_HEADLINE.search(article["title"])):
             reason = "korean_index_headline"
@@ -675,7 +678,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             if index in brief_only_reasons:
                 row["brief_only"] = True
             inputs.append(row)
-    version = f"news-editorial-v9-{region}"
+    version = "news-editorial-v10-kr" if region == "kr" else "news-editorial-v9-us"
     result = {"status": "no_eligible_news", "main": [], "brief": [], "rejected": [],
               "candidate_ids": [article["id"] for article in articles.values()],
               "model": getattr(client, "model", None), "prompt_version": version}
@@ -691,6 +694,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
         previous_adapters = client.use_base_model()
         criteria = (
             "한국 성장률·수출·금리·수급의 새 수치, 산업 수요와 기업 실적에 영향이 있는 새 사실을 main 후보로 우선 평가한다. "
+            "단신도 국내 시장·기업·경제와 직접 관련된 새 정보가 있어야 한다. 경제 키워드만 겹치는 방문, 행사, 사회면 사건은 exclude다. "
+            "조사에서 응답한 전망은 실제 고용이나 수요 변화와 구분한다. 국내 증시 안정 조치나 출자 여건의 변화를 회사 방문보다 우선한다. "
             "topic이 없어도 본문이 시장이나 업종의 새 변화를 보여주면 같은 기준으로 평가한다. "
             "한국장 종료 후 미국 월간 고용과 반도체 공시는 다음 거래일을 위한 후속 변수다. "
             "국내 업종과 연결되는 해외 반도체 핵심 기업의 신규 정식 공시를 단순 주가 해설보다 우선 평가한다. "
@@ -1608,7 +1613,7 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         lines.append("")
     if context is not None:
         from research_automation.brief_context import render_context
-        lines += render_context(context)
+        lines += render_context(context, show_discovery=region != "kr")
     failures = [x for x in news["feeds"] if "error_type" in x]
     excluded = sum(x.get("excluded_outside_window", 0) for x in news["feeds"])
     window_start = news.get("window_start")

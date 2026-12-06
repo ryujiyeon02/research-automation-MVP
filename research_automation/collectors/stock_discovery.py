@@ -12,6 +12,7 @@ from pathlib import Path
 
 import httpx
 
+from research_automation.issues import korean_editorial_exclusion
 from research_automation.llm.audit import write_json
 
 MASTER_BASE = "https://new.real.download.dws.co.kr/common/master/"
@@ -90,6 +91,8 @@ def count_mentions(news: dict, securities: list[dict]) -> list[dict]:
         headline = article["title"]
         suffix = " - " + article["publisher"]
         headline = headline.removesuffix(suffix)
+        if korean_editorial_exclusion(headline):
+            continue
         title_spans = company_spans(headline, patterns)
         quoted_sources = set()
         if title_spans:

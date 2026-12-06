@@ -3,7 +3,7 @@
 - 정보 마감: **2026-12-06 16:00 KST**
 - 실제 수집·생성: 2026-12-06 16:03 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 주요 이슈는 발행 뒤 최초 실행의 원문과 보도를 대조해 다시 편집했습니다.
 
 ## 한눈에 보기
 
@@ -11,27 +11,26 @@
 
 ## 주요 이슈
 
-### 1. 잘나가던 K방산 수주 급감…시총 약 100조 감소
+### 1. 무역협회, 2027년 한국 수출 1조 4,000억 달러 전망
 
-**한화에어로스페이스**, **현대로템**, **LIG디펜스앤에어로스페이스**, **한국항공우주**산업 등 방산 4사의 지난해 연간 신규 수주액은 39조 2천억 원이었으나, 올해 10월까지는 6조 5천억 원으로 감소했다. **한화에어로스페이스**의 신규 수주액은 지난해 13조 9천억 원에서 올해 10월까지 3조 2천억 원으로 줄었다. 방산 4사의 합산 시가총액은 약 65조 3천억 원으로 각 사의 52주 최고가 기준 합계보다 약 96조 4천억 원 적었다. [news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008879454&plink=RSSLINK&cooper=RSSREADER)
+한국무역협회 국제무역통상연구원은 6일 발표한 보고서에서 2027년 한국 수출이 2026년 추정치 대비 **18.6% 증가**할 것으로 예상했습니다. 품목별로는 메모리 수급과 단가를 근거로 **반도체 +36.7%**, 고가에 수주한 선박 인도를 반영해 **선박 +26.5%**를 전망했습니다. 자동차 수출은 미국·유럽의 현지 생산 확대를 반영해 **1.4% 감소**할 것으로 봤습니다. 총수출 전망을 볼 때 반도체 수출 단가와 자동차의 해외 생산 전환을 함께 확인할 사안입니다. [매일경제](https://m.mk.co.kr/news/economy/12227082) · [연합인포맥스](https://news.einfomax.co.kr/news/articleViewAmp.html?idxno=4448208)
 
-### 2. AI가 일자리 진짜 뺏을까…"44%가 채용 축소 전망"
+### 2. 증안펀드 출자 은행의 자본·유동성 부담 완화 논의
 
-AI를 활용하는 기업 10곳 중 4곳이 향후 청년 및 신입 채용 규모가 줄어들 것이라고 전망하고 있다. 대기업은 채용 축소 전망을 49.5%, 중견기업은 46.3%로 나타내며 채용 규모 감소를 기대하고 있다. AI 활용 기업의 90.1%는 신규 채용 시 지원자의 AI 활용 역량을 평가에 반영하거나 준비 중이다. 대기업의 경우 96.1%가 채용 전형에 AI 역량 평가를 도입하거나 준비 중이다. [news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008879787&plink=RSSLINK&cooper=RSSREADER)
+금융당국이 증권시장안정펀드 출자기관의 규제 부담을 줄이는 방안을 놓고 은행·금융지주 실무자와 의견을 나눴다고 연합뉴스가 보도했습니다. 금융권은 기존 약정액 **10조 7,600억원의 10%**를 12월 2일 납입했고, 확대 규모는 아직 합의되지 않았습니다. 유동성커버리지비율(LCR)과 위험가중치(RWA) 기준 완화가 선택지로 거론됩니다. 실제 추가 출자 여력에 영향을 줄 항목은 완화 대상·수준과 확정된 약정 규모입니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261205047900002) · [금융위원회 발표](https://www.korea.kr/news/policyNewsView.do?newsId=148976794)
 
-### 3. 오세훈, ‘미래도시’ 선전서 첨단교통·로봇 기술 살펴… 서울 적용점 모색
+### 3. 의무공개매수제 수정 논의, 매수 범위와 시행 시점이 쟁점
 
-“고사양 그래픽 게임 속 캐릭터를 닮은 로봇이 눈을 깜박이더니 주변의 움직임에 반응해 고개를 돌렸다.” “질문에는 간단한 대답도 했다.” “중국 선전의 로봇 기업 ‘유비테크’가 개발한 휴머노이드다.” [www.mk.co.kr](https://www.mk.co.kr/news/politics/12227035)
+국회 본회의에 계류 중인 기존 법안은 인수자가 공개매수를 통해 **50%+1주**를 확보하도록 하는 내용입니다. 매일경제는 여당 측에서 이 기준을 유지하면서 선행매수를 금지하고 **2년 유예**를 두는 방안과, 남은 주식 전체를 공개매수하게 하는 방안을 제시했다고 보도했습니다. 여야는 기존안 수정에 합의하지 않았습니다. 공개매수 범위에 따라 인수자의 자금 부담과 일반 주주가 지분을 매각할 기회가 달라질 수 있어, 본회의에 제출되는 문구를 확인할 사안입니다. [매일경제](https://www.mk.co.kr/news/politics/12227106)
 
-### 4. “행여 주가 더 빠질라”…與, 의무공개매수제 수정 검토
+### 4. 국내 방산업체의 1~3분기 신규 수주, 전년 동기 대비 감소
 
-의무공개 매수 기준을 ‘50%+1주’로 설정한 제도가 주식시장에 부정적 영향을 줄 수 있다는 우려가 커지면서 여당 내부에서도 이를 수정할 필요성이 제기되고 있다. 더불어민주당은 인수합병 과정에서의 경영권 거래 부작용을 방지하기 위해 법안을 보완하는 방안을 제시하고 있으며, 현재 본회의에 “첫 번째는 공개매수 기준을 ‘50%+1주’로 유지하되 경영권 인수 전 주식을 미리 확보하는 선행매수를 금지하고, 제도 시행에 2년의 유예기간을 두는 방안이다.” [www.mk.co.kr](https://www.mk.co.kr/news/politics/12227106)
+SBS가 인용한 현대차증권 집계에서 국내 방산 **5개사**의 올해 1~3분기 신규 수주액은 전년 같은 기간보다 **64% 감소**했습니다. 같은 보도에서 별도 표본인 국내 방산 **4개사**의 3분기 말 수주잔고는 약 **95조 2,600억원**으로 지난해 말보다 약 **6% 줄었습니다**. 신규 수주와 기존 수주잔고의 변화 폭이 다른 만큼, 다음에 볼 지표는 미뤄진 해외 계약의 실제 체결과 신규 수주가 잔고에 반영되는 시점입니다. [SBS](https://news.sbs.co.kr/news/endPage.do?news_id=N1008879454)
 
 ### 짧게 볼 소식
 
-- [증시 안정·개혁 투트랙 본격화…증안펀드 출자사 규제완화 고심](https://www.yna.co.kr/view/AKR20261205047900002)
-- [미군, '군기지 난사' 니달 하산 총살형 집행…2차대전 이후 처음](https://www.hankyung.com/article/2026120618527)
-- [연합뉴스 이 시각 헤드라인 - 15:00](https://www.yna.co.kr/view/AKR20261206031800011)
+- **AI 활용 기업의 신규 채용 전망.** 경총 조사에서 AI 활용 기업 응답의 **43.7%**는 청년·신입 채용 축소를, **38.2%**는 확대를 예상했습니다. 전국 100인 이상 기업을 대상으로 한 설문입니다. [SBS](https://news.sbs.co.kr/news/endPagePrintPopup.do?news_id=N1008879775)
+- **삼성전자와 데이터센터 냉각.** 전날 국내에 알려진 모덱서스 솔루션스 인수 협상 보도를 6일 국내 매체가 후속 보도했습니다. 블룸버그가 보도한 거래 규모는 약 **150억 달러**로, 마감 기준 체결 여부는 공개되지 않았습니다. [블룸버그](https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions) · [매일경제](https://www.mk.co.kr/en/world/12227043)
 
 ## 시장 데이터
 
@@ -130,16 +129,16 @@ AI를 활용하는 기업 10곳 중 4곳이 향후 청년 및 신입 채용 규�
 
 ### 수집 뉴스의 주요 종목
 
-정보창 안의 기사 제목과 확보한 본문에서 종목명을 찾았습니다. 제목이나 본문에 의견 출처로 표시된 증권사는 집계에서 제외하며, 같은 기사에서는 한 번만 셉니다.
+정보창 내 기사에서 종목명을 찾았습니다. 종합 헤드라인·단순 행사와 의견 출처로 등장한 증권사는 집계에서 제외하고, 같은 기사에서는 한 번만 셉니다.
 
 | 종목 | 기사 수 | 매체 수 | 예시 기사 |
 |---|---:|---:|---|
 | **삼성전자** | 26 | 25 | [삼성전자 전삼노 노조, 반도체 성과급 지급 제동…DX 위주 전환](https://news.sbs.co.kr/news/endPage.do?news_id=N1008879556&plink=RSSLINK&cooper=RSSREADER) |
 | **대한항공** | 5 | 5 | [대한항공, 방산사업 성장축 부상…항공우주 매출 1조원 돌파 눈앞](https://www.hankyung.com/article/202612062090g) |
-| **현대차** | 4 | 3 | [23년 만의 가족여행…현대차그룹 '더 무빙 룸', 광고·CSR 어워드 수상](https://www.hankyung.com/article/202612061819g) |
 | **SK하이닉스** | 3 | 3 | [미국에 공장 지으라면서…하이닉스 구상엔 제동](https://news.sbs.co.kr/news/endPage.do?news_id=N1008879161&plink=RSSLINK&cooper=RSSREADER) |
-| **카카오** | 3 | 1 | [[연합뉴스 이 시각 헤드라인] - 15:00](https://www.yna.co.kr/view/AKR20261206031800011) |
+| **현대차** | 3 | 3 | [현대차, 미국서 또 일냈다…'7만대 판매' 신기록 예고한 車](https://www.hankyung.com/article/2026120616407) |
 | **셀트리온** | 2 | 2 | ["반등장서 뭘 살까"…증권가가 다시 본 셀트리온·삼성SDS](https://www.hankyung.com/article/202612037113i) |
+| **카카오** | 2 | 1 | [증시 안정·개혁 투트랙 본격화…증안펀드 출자사 규제완화 고심](https://www.yna.co.kr/view/AKR20261205047900002) |
 | **현대차증권** | 1 | 1 | [잘나가던 K방산 수주 급감…시총 약 100조 감소](https://news.sbs.co.kr/news/endPage.do?news_id=N1008879454&plink=RSSLINK&cooper=RSSREADER) |
 | **삼성SDI** | 1 | 1 | [에코프로비엠·삼성SDI 개미들 '한숨'…증권가 전망 어떻길래](https://www.hankyung.com/article/202612037116i) |
 | **미래에셋증권** | 1 | 1 | ["삼전닉스 이제 엔비디아와 경쟁"…나스닥 23시간 거래 시대 [노정동의 어쩌다 투자자]](https://www.hankyung.com/article/2026120512396) |
@@ -259,93 +258,14 @@ Investing.com 일정과 BEA 공식 일정을 함께 확인합니다. 별점 2~3 
 
 일정 조회 시각 2026-12-06 16:00 KST. 당일 일정은 이미 발표됐을 수 있습니다.
 
-## 그밖의 주요 이슈 탐색
-
-시간창 안의 RSS 제목을 주제별로 최대 2건씩 표시합니다. 제목 분류이며 본문 검증·인과 판단은 아닙니다.
-
-**수출통제·입법**
-- 해당 키워드로 확보한 기사가 없습니다.
-
-**실적·주가 반응**
-- 해당 키워드로 확보한 기사가 없습니다.
-
-**AI 투자·신용 위험**
-- 해당 키워드로 확보한 기사가 없습니다.
-
-**미국 국채 시황**
-- 12-06 13:00 [[뉴욕채권-주간] 매파적 구석 있었던 고용보고서…FOMC의 선택은 - 연합인포맥스](https://news.google.com/rss/articles/CBMicEFVX3lxTE92aURfUHRCWGNQZVZnZF96cDZsM3hyUTJsdkE0Y3l6Tm9xcnBKXy01ZmlYYTlXNmpxdUxiQlJGSlFGcldqVjVQR3VpNi1yeE1TU05VSW14blk2anlMM2RJR25xTVowOEcta21nVVVpMzA?oc=5) (연합인포맥스)
-
-**국제유가 마감**
-- 해당 키워드로 확보한 기사가 없습니다.
-
-**중앙은행·물가·고용**
-- 12-06 15:50 [인천항만공사, '2026 대한민국 고용진흥대상'고용노동부 장관상 수상 - 한국미디어뉴스](https://news.google.com/rss/articles/CBMiZkFVX3lxTFBrS2Frcy13M2FpLTdlS29RSy1KUFVEVjlXam92R25VcTdLb01Pbl9YbFIxN3lDRjZyX2x0aTZmVVZCUEMwV1RZRlpGS0FzUjVGMW9qMGY5S3V5enR5UUl1MGNQaERJdw?oc=5) (한국미디어뉴스)
-- 12-06 15:23 [고금리에 20조 증안펀드까지…채권시장 '복병' [fn마켓워치] - 파이낸셜뉴스](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WTFV0cnZIeDVFQ01uY3dacXNheTByTnVlZWZwSU9hNnFZMF9jQ1BVTS0yOVB3SUtEVWpCQmUwLVpneEo2Nl9lZHJBSTJtdWMzZzg3UU5YYlhSdw?oc=5) (파이낸셜뉴스)
-
-**정책·관세**
-- 12-06 14:45 [증안펀드 출자 부담 커진 금융권…당국, 규제 완화 검토 - 브릿지경제](https://news.google.com/rss/articles/CBMiWkFVX3lxTE8tb3ZzdksxdWprN3A4QmFWdFFiNGd1N0Q1eEdrb1dEdHdHU2pibnBsNFNDem5YT0NBQW10d3ZoR0RNV2lhemdhMGdqV0F0azc3dTYtdzljb1RSdw?oc=5) (브릿지경제)
-- 12-06 13:51 [[위클리 인텔리전스 #32] 정책 자금은 늘고 11월 투자는 최저, 코그니션 780억 달러 - 와우테일](https://news.google.com/rss/articles/CBMiT0FVX3lxTE9aMWROcGQtZVQ1czh4NXQ2aUtfMnEzMFdUck9uWmFrLXFPdW9qMHJZY0dvbEJrTVB2bmQtM1QteDQ3cExoODc2LVR1M0lLOXM?oc=5) (와우테일)
-
-**주요 기업 실적·AI**
-- 12-06 15:14 [삼성전자, 美 데이터센터 냉각업체 인수 추진…사상 최대 20조원 빅딜 - 메트로신문](https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LN2JEX1pRN25ZLVlZYXo2TGZCak04WVpkNERwMkpyejNiQklhYzZ1SkxpZ3ZpVHlpNGtzLWVlQm52TE5rQWI3UjVDbjlRVDVTblN4bTQ0R3E5UURvQ2pyUA?oc=5) (메트로신문)
-- 12-06 14:36 [삼성전자 노조, 반도체·완제품으로 쪼개져…임단협 앞두고 성과급 갈등 확산 - 산경일보](https://news.google.com/rss/articles/CBMicEFVX3lxTE5uR2xDQ2NBNlFSbWhmbGFyTGpCMWVscUw0WTBnNGN1U3ZNekt2RU9LNVRyeXZtT1R0WHhJVi1GZUtGdkdIRm45ZWctZ1RndzMyUm5qcy1MLWFCdDczM1JiOXhnbGZIWjJWd2J2MldQTkw?oc=5) (산경일보)
-
-**반도체**
-- 12-06 15:50 [경기 광주시의회, 본회의서 임기제 채용·반도체 상생·개발사업 현안 집중 점검 - 경기일보](https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwUEI3YV8tekR4ODF2THRFLWoxOUFRcGZRU1dfSVg2NE1xNlRoVjVuN25sWF9hdzZTS2w4aG5Td2JCQ2VuR1lkY2k0TUdXQWhPMm1QN2wxWXFCSVE?oc=5) (경기일보)
-- 12-06 15:14 [삼성전자, 美 데이터센터 냉각업체 인수 추진…사상 최대 20조원 빅딜 - 메트로신문](https://news.google.com/rss/articles/CBMiYEFVX3lxTE1LN2JEX1pRN25ZLVlZYXo2TGZCak04WVpkNERwMkpyejNiQklhYzZ1SkxpZ3ZpVHlpNGtzLWVlQm52TE5rQWI3UjVDbjlRVDVTblN4bTQ0R3E5UURvQ2pyUA?oc=5) (메트로신문)
-
-**바이오**
-- 12-06 14:50 [인천경제청, K-바이오랩허브 멤버스 데이 개최…스타트업 성장 토대 마련 - 경기일보](https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXT3NoMmlKUndZSk0zYkJWUm1iZnhVNTlsUE9hSHJiVFN0eUVwY1VjX2I0aDgzTDNrNHNwS0YyMlVmSmdRbUlCTWhMeFhkRTRSNkp5aVoxWVprRVE?oc=5) (경기일보)
-- 12-06 14:46 [차바이오그룹, 세포치료제 개발 전주기 공략…'K-Cell' 승부수 - 뉴스핌](https://news.google.com/rss/articles/CBMiXEFVX3lxTFB6Q0ZOQVVPT1JlTTExZWRMQTk5eUZ1bWdueVJPWVZ6d1dLUEpaOUVtMXNmSlR2MExKY19GS2RlTHNpS205V2gxSkFZcjgwY1hWdWtLOXlYZW9LeFZn?oc=5) (뉴스핌)
-
-**로봇**
-- 12-06 15:51 ["어제 동지 오늘 적"…로봇개 시장서 맞붙은 두 방산기업](https://www.hankyung.com/article/202612062164i) (한국경제)
-- 12-06 15:32 [[봇규의 헬로BOT] AI, 로봇이 보내는 ‘이상 신호’ 찾았다...그래서 어디가 고장 났는데? - 헬로티](https://news.google.com/rss/articles/CBMiX0FVX3lxTFA5b2l2WnZzaThOOWVGVTlQYV96WmRrODNsa2lYM3NRVzBDUkZGMUhBaHJLbXU1MzA1MW9FWS1oRFRXQUlJaU43WWRqWUhZeFZBbDFVOVBQSi1ncTNCdVBB?oc=5) (헬로티)
-
-**화장품**
-- 12-06 15:13 [도청 로비 자투리 공간이 지역기업 상설 전시장으로 변신···먹거리부터 화장품까지 ‘한눈에’ - 경향신문](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5wQUY3X2FzUjRQTnRuWk5UeW5PUU9LdjhLcnpOZ0lEdUJrTnBZNEZZMnRJMFVuNGJrb083YmJyeWEyaHZoUUJUWW5hVVIxTUxkUk53dlF6ckdOd9IBX0FVX3lxTFBnV1ZBM191OF9ZaG9qOUo2OEx1QkpHdzdxa0dxZG1aQlNTQWdHc3NNbHYwWmN5WlkyVXRZRnVrX0J2WmlDNW03bUpwRjMxVG9qal9yQzVCRWVKS3Q4SE5V?oc=5) (경향신문)
-- 12-06 14:14 [경북 유통 세정용 화장품, 중금속·메탄올 모두 기준 적합…경북보건환경연구원 120건 검사, 폼 클렌저·바디 클렌저 등 5개 품목 안전성 확인 - 경북도민일보](https://news.google.com/rss/articles/CBMiakFVX3lxTE1CYjdwWGFYX0ZXS1VLd0YxVGtoc3VVTjdwYmpOVnpQMkRBVGtUbEctbFRPeVlnUmNBOEVoT3VfVGtsdEpqWldNZmdPUWdNcWYxTjk5NldWUnJHb09IVDU3NXhMR3BDTW5uUXc?oc=5) (경북도민일보)
-
-**이차전지**
-- 12-06 14:15 [에코프로비엠·삼성SDI 개미들 '한숨'…증권가 전망 어떻길래](https://www.hankyung.com/article/202612037116i) (www.hankyung.com)
-- 12-06 09:54 [中 전기차의 '탈CATL' 가속…배터리 제왕의 독주 흔들린다 [차이나 워치]](https://www.hankyung.com/article/202612038409i) (www.hankyung.com)
-
-**지정학·원자재**
-- 12-05 18:11 [원유 도입 시점에 갈린 정유사 손실보전액…결국 ‘조삼모사’ 되나?](https://www.mk.co.kr/news/economy/12226916) (www.mk.co.kr)
-
-**금융 불안**
-- 해당 키워드로 확보한 기사가 없습니다.
-
-**물가 지표**
-- 12-06 13:06 [[외환-주간] 다가온 연말, 연저점 또 낮출까…'美 FOMC·CPI' 대기 \| - 연합인포맥스](https://news.google.com/rss/articles/CBMidEFVX3lxTE90cXd6Y2tHeTdWbnUyeXZQQ2QwRTB0MVpRNTVBeUJyWks4WUkzNFFIZEJHekdXMWkybm9ncE93RGNJQVV5aWd3dmtGblN2QXhHODNqYUtKSkRHeVJieDExa1g5NlZwRDBmV0N0VTFxWWItTmtk?oc=5) (연합인포맥스)
-
-**증시 안정 정책**
-- 12-06 15:23 [고금리에 20조 증안펀드까지…채권시장 '복병' [fn마켓워치] - 파이낸셜뉴스](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WTFV0cnZIeDVFQ01uY3dacXNheTByTnVlZWZwSU9hNnFZMF9jQ1BVTS0yOVB3SUtEVWpCQmUwLVpneEo2Nl9lZHJBSTJtdWMzZzg3UU5YYlhSdw?oc=5) (파이낸셜뉴스)
-
-**지수 마감**
-- 12-06 14:07 [코스피 반등할때 부자들은 '지수'를 샀다...초고수는 바이오주 담아](https://www.hankyung.com/article/202612062064i) (www.hankyung.com)
-
-**정책금융**
-- 12-06 13:13 [스틱, 1조 규모 국민성장펀드 스케일업 펀드 결성 : 네이버 블로그 - Naver Blog](https://news.google.com/rss/articles/CBMijwFBVV95cUxNeEFveEpuVmlibGExNzNTb1BURERlaUhYLWoxMXBmZGdlSzR4bl9TVk5tYnd2WjcxWkxCMXRGcFNSRndsNTl3bmpFcjdwOHpiZzZsOXlQa25JVmxWX29RVHlwNk82MXhvUXVPSUN5ME1ZUFpSS2x0MFNlQ2trNEIyV1o5eHZieWNTU29qTVo5Zw?oc=5) (Naver Blog)
-
-**휴머노이드**
-- 12-06 06:59 [中, 군사용 휴머노이드 로봇 첫 공개…'로봇 늑대'와 협동작전 훈련 - 이슈밸리](https://news.google.com/rss/articles/CBMibkFVX3lxTFBKNUhwSm5oalFNZ1lFTVRJM05mZkxVd3pac2tYdkhaU2xKSGEzY01RTW1xN0ZlTnB6RjhwMjZyOXE5emxBOFd3S1dVdHlTN19PNXFoLXZpN1pCN0hwX3A3eTBMQnFIZ19PR0UxZ2hR?oc=5) (이슈밸리)
-
-**데이터센터 공급 계약**
-- 12-06 11:25 [구자균 10년 공략…LS일렉트릭, 북미 데이터센터서 잇따른 수주 - 부산일보](https://news.google.com/rss/articles/CBMidEFVX3lxTFBaWU1ObFN2VkpNSU8tck9uVG55RGNqYUpQUENXM2o1NTYweDk1V1FoY0lKWGNCZXBKOEZRYXpNYW5iWHg4aHZqWHgxZnQ1MzlMMkEzOXAtOFpGNlhmb056NlQ5Wnd0S2NwSmdLVkhpMXBobFFr?oc=5) (부산일보)
-
-**통신 인프라**
-- 12-06 07:53 [스페이스X가 쏘아올린 공…국내 통신장비주 성장 기회[주末머니] - 아시아경제](https://news.google.com/rss/articles/CBMiYEFVX3lxTFBCVEx5YzY2eUtZVmluMmxVdTNnMG9RSlY3WjN6UkE3Mmg1VTU4SDFwWXJiclVDNzVCN0w5clBqTFFzOER5SVRVQ21QaktfQjBrSW9GbW5mQUM0M1dqSTFtVA?oc=5) (아시아경제)
-
-**거래소·상장제도**
-- 12-05 20:26 [합병 공정가치·의무공개매수·상장폐지 요건…M&A 제도 개선 과제 한자리서 논의 - :: 위즈경제 ::](https://news.google.com/rss/articles/CBMiVEFVX3lxTFBfN3VtUEx1MDQxVlpSbmNuWmN4TUVlYkJjeEppUGVWTGV2NkE2QTVISlFBZ2s1WjdhYzJwWEw2ZUx1TGFvQWRyRE8tR1Y0WjNvYVhEWQ?oc=5) (:: 위즈경제 ::)
+## 직전 거래일 지수 변동
 
 - 변동 점검: [코스피](https://finance.yahoo.com/quote/%5EKS11/history/) 2026-12-04 -5.01% (초기 알림 기준 ±2%). 원인 설명을 자동으로 붙이지 않았습니다.
 - 변동 점검: [코스닥](https://finance.yahoo.com/quote/%5EKQ11/history/) 2026-12-04 -5.92% (초기 알림 기준 ±2%). 원인 설명을 자동으로 붙이지 않았습니다.
 
 ## 수집 범위와 누락
 
-- 24시간 창 안의 기사·공식 발표 후보: 440개. 주요 이슈 후보 4건, 짧게 볼 소식 후보 3건.
+- 최초 자동 실행의 24시간 창 내 RSS·공식 발표 기록은 440건입니다. 아래 자동 실행 건수는 최초 발행 기록이며, 상단은 원문을 대조해 정정한 내용입니다.
 - 시간창 밖에서 제외한 RSS 항목: 931개. 수집 실패 피드: 0개.
 - 원문 근거를 대조한 주요 이슈 요약: 4건. 근거 검사 제외 기록: 3개.
 - 확인한 주요 이슈 사실: 12개.

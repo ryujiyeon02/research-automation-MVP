@@ -98,7 +98,7 @@ def render_sector_board(board: dict) -> list[str]:
         lines.append(f"- {label}({row['code']}) {pct(row['current_change_pct'])}")
     if ranking["status"] != "collected":
         lines += [f"- 수집 실패 또는 키 미설정: {ranking['status']}. 지정 종목의 순위를 시장 전체 순위로 대체하지 않았습니다."]
-    lines += ["", "### 수집 뉴스의 주요 종목", "", "정보창 안의 기사 제목과 확보한 본문에서 종목명을 찾았습니다. 제목이나 본문에 의견 출처로 표시된 증권사는 집계에서 제외하며, 같은 기사에서는 한 번만 셉니다.", "",
+    lines += ["", "### 수집 뉴스의 주요 종목", "", "정보창 내 기사에서 종목명을 찾았습니다. 종합 헤드라인·단순 행사와 의견 출처로 등장한 증권사는 집계에서 제외하고, 같은 기사에서는 한 번만 셉니다.", "",
               "| 종목 | 기사 수 | 매체 수 | 예시 기사 |", "|---|---:|---:|---|"]
     for row in board["mentions"]:
         example = row["articles"][0]

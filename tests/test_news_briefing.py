@@ -368,6 +368,35 @@ def test_korea_shortlist_prioritizes_market_developments_over_routine_policy_dis
     assert {a["id"] for a in selected} == {"2", "3", "4", "5"}
 
 
+def test_korean_editorial_scope_checks_new_developments_before_fetch():
+    from research_automation.brief_context import render_context
+    from research_automation.collectors.news import KR_ECONOMY_FEEDS
+
+    headlines = [
+        "오세훈, 선전서 로봇 기술 살펴…서울 적용점 모색",
+        "미군, 군기지 난사 범인 총살형 집행",
+        "[연합뉴스 이 시각 헤드라인] - 15:00",
+        "하나은행 ‘외국환 골든벨’ 개최",
+        "당국, 증안펀드 출자사 규제 완화 검토",
+        "거래소, 의무공개매수 제도 보완 논의",
+        "삼성전자 로봇 공장 현장 견학…신규 투자 승인",
+    ]
+    articles = [{"id": str(i), "title": title, "text": title + "\n언론사 기사 요약입니다.",
+                 "source_kind": "publisher", "publisher": "원문", "content_level": "rss_excerpt",
+                 "feed_url": KR_ECONOMY_FEEDS[0], "url": f"https://example.com/{i}",
+                 "published_at": "2026-12-06T06:30:00+00:00"} for i, title in enumerate(headlines)]
+    audit = []
+    select_news({"articles": articles}, "kr", limit=12, diversify=False, body_candidates=True,
+                lead_only=True, discovery_slots=4, audit=audit)
+    by_id = {row["id"]: row for row in audit}
+    assert [by_id[str(i)]["reason"] for i in range(4)] == [
+        "visit_or_routine_event", "crime_without_market_link", "headline_digest", "visit_or_routine_event",
+    ]
+    assert all(by_id[str(i)]["decision"] == "selected" for i in (4, 5, 6))
+    context = {"issues": {"topics": {"로봇": [articles[0]]}}}
+    assert headlines[0] not in "\n".join(render_context(context, show_discovery=False))
+
+
 def test_korean_editor_keeps_hearing_and_weekly_prices_as_background(tmp_path):
     from types import SimpleNamespace
 

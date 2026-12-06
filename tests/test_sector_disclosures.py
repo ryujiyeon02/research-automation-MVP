@@ -61,7 +61,9 @@ def test_news_counts_unique_articles_and_longest_company_alias():
     stocks = [{"code": "1", "name": "에코프로"}, {"code": "2", "name": "에코프로비엠"},
               {"code": "3", "name": "LG에너지솔루션", "aliases": ["LG엔솔"]}]
     articles = [{"id": "a", "title": "에코프로비엠과 LG엔솔·LG에너지솔루션", "publisher": "P", "url": "https://a", "published_at": "2026-11-27T01:00:00+00:00"}]
-    result = count_mentions({"articles": articles + articles}, stocks)
+    digest = {**articles[0], "id": "b", "title": "연합뉴스 이 시각 헤드라인",
+              "article_body": "에코프로가 본문의 다른 기사 제목에 등장했습니다."}
+    result = count_mentions({"articles": [*articles, *articles, digest]}, stocks)
     assert {x["code"]: x["article_count"] for x in result} == {"2": 1, "3": 1}
 
 

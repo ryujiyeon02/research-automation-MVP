@@ -80,7 +80,7 @@ def render_earnings(earnings: dict) -> list[str]:
     return lines + [""]
 
 
-def render_context(context: dict) -> list[str]:
+def render_context(context: dict, *, show_discovery: bool = True) -> list[str]:
     lines = []
     board = context.get("sector_board", {})
     mentioned_codes = {x["code"] for x in board.get("mentioned_securities", board.get("mentions", []))}
@@ -183,15 +183,18 @@ def render_context(context: dict) -> list[str]:
     if "earnings" in context:
         lines += render_earnings(context["earnings"])
     issues = context.get("issues", {})
-    lines += ["## 그밖의 주요 이슈 탐색", "", "시간창 안의 RSS 제목을 주제별로 최대 2건씩 표시합니다. 제목 분류이며 본문 검증·인과 판단은 아닙니다.", ""]
-    for topic, articles in issues.get("topics", {}).items():
-        lines.append(f"**{topic}**")
-        if not articles:
-            lines.append("- 해당 키워드로 확보한 기사가 없습니다.")
-        for x in articles:
-            when = datetime.fromisoformat(x["published_at"]).astimezone(KST)
-            lines.append(f"- {when:%m-%d %H:%M} [{safe_cell(x['title'])}]({x['url']}) ({x['publisher']})")
-        lines.append("")
+    if show_discovery:
+        lines += ["## 그밖의 주요 이슈 탐색", "", "시간창 안의 RSS 제목을 주제별로 최대 2건씩 표시합니다. 제목 분류이며 본문 검증·인과 판단은 아닙니다.", ""]
+        for topic, articles in issues.get("topics", {}).items():
+            lines.append(f"**{topic}**")
+            if not articles:
+                lines.append("- 해당 키워드로 확보한 기사가 없습니다.")
+            for x in articles:
+                when = datetime.fromisoformat(x["published_at"]).astimezone(KST)
+                lines.append(f"- {when:%m-%d %H:%M} [{safe_cell(x['title'])}]({x['url']}) ({x['publisher']})")
+            lines.append("")
+    elif issues.get("market_alerts"):
+        lines += ["## 직전 거래일 지수 변동", ""]
     for x in issues.get("market_alerts", []):
         lines.append(f"- 변동 점검: [{x['name']}]({x['url']}) {x['date']} {x['change_pct']:+.2f}% (초기 알림 기준 ±{x['threshold_pct']}%). 원인 설명을 자동으로 붙이지 않았습니다.")
     return lines + [""]

@@ -27,6 +27,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("정책금융", r"국민성장펀드|새만금.{0,15}(?:ai|인공지능|gpu)"),
     ("데이터센터 공급 계약", r"데이터센터.{0,60}(?:수주|공급|본계약)|(?:수주|공급|본계약).{0,46}데이터센터"),
     ("거래소·상장제도", r"(?:시총|시가총액|동전주|관리종목).{0,35}(?:상폐|상장폐지|퇴출)|상장규정.{0,6}개정|상장폐지.{0,10}(?:기준|요건)|delisting"),
+    ("기업 지배구조 제도", r"의무\s*공개\s*매수"),
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
     ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
@@ -41,7 +42,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("지수 마감", r"(?:뉴욕증시|코스피|코스닥).{0,55}(?:마감|반등|하락|상승|급등|급락)|(?:마감|반등|하락|상승|급등|급락).{0,55}(?:뉴욕증시|코스피|코스닥)|close out|ends? (?:higher|lower)|stocks? (?:jump|rise|fall)"),
 ))
 
-KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "채권·자금시장 안정", "정책금융", "거래소·상장제도"}
+KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "채권·자금시장 안정", "정책금융", "거래소·상장제도", "기업 지배구조 제도"}
 RAIL_NETWORK_PLAN = re.compile(r"제?\s*(\d+)\s*차\s*(?:국가\s*)?철도망(?:\s*구축\s*계획)?")
 RETIREMENT_AGE = re.compile(r"정년\s*(?:연장|65세)|65세\s*정년")
 SNAPSHOT_TOPICS = {"수출입 지표", "물가 지표", "고용·경기 지표", "지수 마감", "미국 국채금리"}
@@ -189,6 +190,17 @@ def lead_exclusion(article: dict) -> str | None:
         return "routine_dividend_without_comparison"
     if article.get("body_status") in {"excluded_after_cutoff", "excluded_outside_window"}:
         return "outside_article_cutoff"
+    return None
+
+
+def korean_editorial_exclusion(title: str) -> str | None:
+    if re.search(r"이\s*시각\s*헤드라인|주요뉴스\s*종합|뉴스\s*브리핑\s*모음", title):
+        return "headline_digest"
+    if re.search(r"(?:사형|총살형|교수형).{0,12}집행", title) and not re.search(r"제재|공급망|주가|금리", title):
+        return "crime_without_market_link"
+    if (re.search(r"기술\s*(?:을\s*)?살펴|적용점\s*모색|현장\s*견학|골든벨.{0,7}개최|(?:장관상|대상|어워드)\s*수상", title)
+            and not re.search(r"신규\s*투자|투자.{0,8}(?:확정|발표|승인)|협약\s*체결|수요\s*전망", title)):
+        return "visit_or_routine_event"
     return None
 
 

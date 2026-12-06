@@ -44,8 +44,8 @@ def main() -> None:
     now = datetime.now(ZoneInfo("Asia/Seoul"))
     if args.self_test:
         # Verify the newly deployed collection path imports without network/model execution.
-        from research_automation.brief_context import collect_context
-        assert callable(collect_context)
+        from scripts.daily_brief import main as daily_brief
+        assert callable(daily_brief)
         assert (root / "config" / "brief_watchlist.json").exists()
         model = root / "data" / "models" / "krx-finance-4b" / "base.gguf"
         with model.open("rb") as source:

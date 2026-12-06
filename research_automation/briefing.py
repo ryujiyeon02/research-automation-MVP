@@ -47,6 +47,8 @@ KOREAN_INDEX_HEADLINE = re.compile(r"코스피|코스닥|국내\s*증시")
 US_INDEX_HEADLINE = re.compile(r"뉴욕\s*증시|미국\s*증시|월가|나스닥|\b(?:wall street|s&p 500|nasdaq)\b", re.I)
 PROPOSAL = re.compile(r"입법\s*예고|예고한\s*개정안|개정안(?:을|이)?\s*(?:발의|예고)|"
                       r"발의하기로|\bproposed (?:rule|bill|amendment)\b", re.IGNORECASE)
+BILL_WITHDRAWAL = re.compile(r"(?:법안|개정안|법률안|발의).{0,28}(?:철회|취소|폐기)\s*(?:했|됐다|되었|했다|함|발표)")
+WITHDRAWAL_EVIDENCE = re.compile(r"철회|취소|폐기|\b(?:withdrawn|withdrew|rescinded)\b", re.I)
 FILING_DELAY_REPORT = re.compile(r"넘길\s*듯|가능성|전망|예상|\b(?:may|could|would likely|expected to)\b", re.I)
 EDITORIAL_DETAIL = re.compile(r"전년|목표|당초|기존과|매출액\s*대비|\d[\d,.]*\s*(?:조|억|만달러|MW|%p)|"
                               r"납입|집행|본계약|취득|consen[s]us|previous|billion|disbursed", re.IGNORECASE)
@@ -1122,6 +1124,7 @@ def _summarize_issue_batch(client: LlamaCppClient, candidates: list[dict], *, le
                         or "\n" in statement
                         or dropped_estimate or rounded_comparison or supply_stage_changed or signed_without_evidence
                         or attribution_lost or reinstatement_reversed
+                        or (BILL_WITHDRAWAL.search(statement) and not WITHDRAWAL_EVIDENCE.search(evidence))
                         or (PROPOSAL.search(evidence) and not re.search(r"개정안|예고|발의|제안", statement))
                         or ("으로 구성된다" in evidence and re.search(
                             r"(?:은|는|이|가)\s+\d[^,.]{1,22}(?:으로|로)\s*구성되", statement))
@@ -1295,6 +1298,8 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
                    + (f" ({row['change_pct']:+.2f}%)" if row.get("change_pct") is not None else "")
                    for row in index_rows]
         lines.append("- **증시** " + " · ".join(indices))
+    elif region == "kr" and datetime.fromisoformat(session_date).weekday() >= 5:
+        lines.append("- **한국 증시** 주말 휴장. 시장 데이터 표에 직전 거래일의 관측일을 표시합니다.")
     country = {"한국", "대한민국"} if region == "kr" else {"미국"}
     releases = [r for r in context.get("calendar", {}).get("releases", [])
                 if r["country"] in country and r["importance"] >= 2 and r.get("actual")]
@@ -1344,6 +1349,8 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
     main_rows = [x for x in market["series"] if x.get("symbol") in main_symbols and x.get("status") == "ok"]
     if not any(x.get("date") == session_date for x in main_rows):
         title = ("한국" if region == "kr" else "미국") + " 시장 점검(당일 종가 자료 없음)"
+        if region == "kr" and datetime.fromisoformat(session_date).weekday() >= 5:
+            title = "한국 시장 점검(주말 휴장)"
     edition = "사후 재현 시험본" if historical else "자동 브리핑"
     detailed_issues = summary.get("method") == "reviewed_issue_paragraph"
     lines = [f"# {session_date} {title} — {edition}", "",

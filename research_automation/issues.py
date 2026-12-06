@@ -42,6 +42,8 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
 ))
 
 KOREAN_POLICY_TOPICS = {"시장 안정 발언", "증시 안정 정책", "채권·자금시장 안정", "정책금융", "거래소·상장제도"}
+RAIL_NETWORK_PLAN = re.compile(r"제?\s*(\d+)\s*차\s*(?:국가\s*)?철도망(?:\s*구축\s*계획)?")
+RETIREMENT_AGE = re.compile(r"정년\s*(?:연장|65세)|65세\s*정년")
 SNAPSHOT_TOPICS = {"수출입 지표", "물가 지표", "고용·경기 지표", "지수 마감", "미국 국채금리"}
 MARKET_INTERRUPTION = re.compile(r"사이드\s*카|서킷\s*브레이커|프로그램\s*(?:매수|매도)\s*호가\s*일시\s*효력\s*정지")
 INTERRUPTION_PREVIEW = re.compile(
@@ -173,6 +175,10 @@ def news_event(article: dict, region: str) -> str | None:
     topic = news_topic(title)
     if region == "kr":
         focus = article.get("article_body") or article.get("text", "")
+        if rail_plan := RAIL_NETWORK_PLAN.search(title + "\n" + focus[:600]):
+            return f"kr_rail_network_plan:{rail_plan[1]}"
+        if RETIREMENT_AGE.search(title) and re.search(r"당정|\b與|민주당|여당|정년연장특위|민병덕", title + "\n" + focus[:320]):
+            return "kr_retirement_age_ruling_party"
         if korean_market_interruption(title + "\n" + focus[:600]):
             return "kr_market_interruption"
         if CLINICAL_APPROVAL.search(title) and (drug := DRUG_CODE.search(title)):

@@ -343,6 +343,19 @@ def test_us_body_shortlist_keeps_payrolls_ai_revenue_and_filing_before_contracts
     assert contract["score"] < 18
 
 
+def test_korean_policy_rewrites_share_events_and_weekend_is_labelled():
+    from research_automation.briefing import render_issue_opening
+    from research_automation.issues import news_event
+
+    railway = [{"title": "수도권 지하철 2·6·8호선 연장", "article_body": "국토교통부는 제5차 국가철도망 구축계획안을 공개했다."},
+               {"title": "GTX 6개 노선 구축과 지하철 연장", "article_body": "제5차 철도망 구축계획 공청회가 열렸다."}]
+    retirement = [{"title": "청년 반발에 與 정년연장 공식입장 아냐"}, {"title": "정년연장 추진 속 청년 달래기 나선 민주당"}]
+    assert [news_event(a, "kr") for a in railway] == ["kr_rail_network_plan:5"] * 2
+    assert [news_event(a, "kr") for a in retirement] == ["kr_retirement_age_ruling_party"] * 2
+    lines = render_issue_opening("kr", "2026-12-05", {"series": []}, {}, [], {"accepted": []})
+    assert "주말 휴장" in "\n".join(lines)
+
+
 def test_issuer_notice_and_media_forecast_keep_distinct_stages():
     from research_automation.briefing import editorial_ref
 
@@ -692,6 +705,32 @@ def test_grouped_issue_keeps_contract_stage_and_drops_price_attribution(tmp_path
     accepted, = result["accepted"]
     assert accepted["summary_ko"] == f"“{contract}”"
     assert result["rejected"][0]["reason"] == "unsupported_framing_or_qualifier"
+
+
+def test_issue_does_not_turn_an_unendorsed_bill_into_a_withdrawal(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import summarize_issues
+
+    evidence = "당정은 전날 발의된 정년 연장 법안이 당과 정부의 공식 입장은 아니라고 밝혔다."
+    story = {"id": "bill", "title": "정년 연장 법안 당정 공식 입장 아냐", "article_body": evidence,
+             "editorial_evidence": evidence, "editorial_grouped": True}
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self): return []
+        def restore_adapters(self, adapters): pass
+
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            assert operation == "issue_draft"
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{"source_id": "bill", "facts": [
+                {"evidence_id": 1, "text_ko": "당정은 정년 연장 법안 발의를 취소했다."}
+            ]}]}))
+
+    result = summarize_issues(Client(), [story], tmp_path)
+    assert result["rejected"] == [{"id": "bill:1", "reason": "unsupported_framing_or_qualifier"}]
+    assert result["accepted"][0]["summary_ko"] == f"“{evidence}”"
 
 
 def test_issue_numbers_compares_equivalent_usd_units():

@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 from research_automation.disclosure_facts import (
     filing_priority,
+    is_query_disclosure_reply,
     parse_disclosure_html,
     parse_disclosure_zip,
 )
@@ -58,6 +59,10 @@ def enrich_original(client, key: str, row: dict, directory: Path) -> None:
         response.raise_for_status()
         (directory / (receipt + ".html")).write_bytes(response.content)
         facts = parse_disclosure_html(response.content, receipt)
+    if is_query_disclosure_reply(row.get("report_nm", "")):
+        labels = {"제목", "내용", "재공시예정일"}
+        facts["facts"] = [item for item in facts["all_rows"] if len(item["cells"]) == 2
+                          and re.sub(r"^\d+\.|\s+", "", item["cells"][0]) in labels]
     (directory / (receipt + ".txt")).write_text(facts.pop("text"), encoding="utf-8")
     write_json(directory / (receipt + "-facts.json"), facts)
     facts.pop("all_rows")

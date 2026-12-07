@@ -321,7 +321,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             points += 10
         if topic == "증권업 실적":
             points += 12 + 4 * bool(BROKER_INDUSTRY_RESULTS.search(article["title"]))
-        if region == "kr" and topic in {"한국 성장률 전망", "한국 통상 정책", "미국 월간 고용", "미국 반도체 후속 동향"}:
+        if region == "kr" and topic in {"한국 성장률 전망", "한국 통상 정책", "미국 월간 고용", "미국 반도체 후속 동향",
+                                         "금융 제재 면책", "기업 주요 조회공시 답변", "기업 합병 절차", "기업 지배구조 제도"}:
             points += 25
             if "내부통제" in article["title"] or "재무통제" in article["title"]:
                 points += 4
@@ -548,7 +549,7 @@ def editorial_sentences(article: dict, *, earnings: bool = False) -> dict[str, s
 
 def editorial_ref(article: dict, sentences: dict[str, str], evidence_id: str) -> dict:
     proposal = PROPOSAL.search(article["title"]) or any(PROPOSAL.search(text) for text in sentences.values())
-    stage = "proposal" if proposal else None
+    stage = article.get("disclosure_stage") or ("proposal" if proposal else None)
     if (us_priority_topic(article["title"]) == "미국 공시·내부통제" and article.get("source_kind") != "filing"
             and FILING_DELAY_REPORT.search(article["title"] + " " + sentences[evidence_id])):
         stage = "reported_forecast"
@@ -669,6 +670,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 row["source"] = article.get("publisher", "")
             if priority:
                 row["topic"] = priority
+            if article.get("disclosure_stage"):
+                row["disclosure_stage"] = article["disclosure_stage"]
             if region == "kr" and korean_policy_background(article):
                 brief_only_reasons[index] = "policy_background_only"
             elif (region == "kr" and WEEKLY_PRICE_RECAP.search(article["title"])
@@ -678,7 +681,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             if index in brief_only_reasons:
                 row["brief_only"] = True
             inputs.append(row)
-    version = "news-editorial-v10-kr" if region == "kr" else "news-editorial-v9-us"
+    version = "news-editorial-v11-kr" if region == "kr" else "news-editorial-v9-us"
     result = {"status": "no_eligible_news", "main": [], "brief": [], "rejected": [],
               "candidate_ids": [article["id"] for article in articles.values()],
               "model": getattr(client, "model", None), "prompt_version": version}
@@ -695,6 +698,9 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
         criteria = (
             "한국 성장률·수출·금리·수급의 새 수치, 산업 수요와 기업 실적에 영향이 있는 새 사실을 main 후보로 우선 평가한다. "
             "단신도 국내 시장·기업·경제와 직접 관련된 새 정보가 있어야 한다. 경제 키워드만 겹치는 방문, 행사, 사회면 사건은 exclude다. "
+            "금융당국의 적용 기준 변경, 관심 대형주의 주요 거래 관련 공식 답변을 개별 IPO 간담회나 위원 개인 발언보다 우선한다. "
+            "상장사 합병의 절차 진전과 감독 당국의 일반주주 보호 제도 관련 공식 입장도 시장 영향과 새 사실을 비교한다. "
+            "disclosure_stage가 unconfirmed인 공시는 당사자의 미확정 답변 자체가 새 정보다. 거래가 확정됐다는 뜻으로 읽지 않는다. "
             "조사에서 응답한 전망은 실제 고용이나 수요 변화와 구분한다. 국내 증시 안정 조치나 출자 여건의 변화를 회사 방문보다 우선한다. "
             "topic이 없어도 본문이 시장이나 업종의 새 변화를 보여주면 같은 기준으로 평가한다. "
             "한국장 종료 후 미국 월간 고용과 반도체 공시는 다음 거래일을 위한 후속 변수다. "
@@ -765,6 +771,12 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                                     if index not in model_decisions]
         main_picks = [decision for decision in model_decisions.values()
                       if decision.decision == "main" and decision.evidence != "NONE"]
+        if region == "kr":
+            # A reply assessed on retry should not lose its place to lower-priority news
+            # simply because its model response arrived in the second batch.
+            main_picks.sort(key=lambda pick: not (
+                articles[pick.id].get("source_kind") == "filing"
+                and inputs[pick.id - 1].get("topic") == "기업 주요 조회공시 답변"))
         retries = retry_earnings_evidence(client, main_picks, inputs, result)
         supply_group = None
         main_contract_used = False
@@ -809,6 +821,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                     supply_group = item
             else:
                 result["brief"].append({"sources": [ref]})
+                result["rejected"].append({"id": pick.id, "reason": "main_slot_limit"})
         for index, decision in model_decisions.items():
             sentences = inputs[index - 1]["sentences"]
             if decision.decision == "brief" or (decision.decision == "main" and decision.evidence not in sentences):
@@ -1399,7 +1412,8 @@ def render_editorial_issues(selected: list[dict], summary: dict,
     articles = {article["id"]: article for article in selected}
     verified = {item["source_id"]: item for item in summary["accepted"]}
     lines, briefs = [], []
-    stage_labels = {"proposal": "개정·입법안 단계", "reported_forecast": "제출 지연 가능성 보도"}
+    stage_labels = {"proposal": "개정·입법안 단계", "reported_forecast": "제출 지연 가능성 보도",
+                    "unconfirmed": "미확정 답변"}
     count = 0
     for item in editorial["main"]:
         rendered = []

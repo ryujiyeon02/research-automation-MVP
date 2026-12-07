@@ -17,6 +17,11 @@ FIELD_WORDS = ("계약금액", "계약상대", "매출액대비", "매출액 대
                "청약결과", "청약률", "청약금액", "발행가", "증여", "권면", "총액")
 
 
+def is_query_disclosure_reply(title: str) -> bool:
+    compact = re.sub(r"\s+", "", title)
+    return "조회공시요구" in compact and "에대한답변" in compact
+
+
 def parse_disclosure_zip(raw: bytes, receipt: str) -> dict:
     facts, all_rows, units, documents = [], [], [], []
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -66,7 +71,9 @@ def filing_priority(row: dict) -> tuple:
     title = row["report_nm"]
     actionable = any(x in title for x in ("주요사항", "공급계약", "영업실적", "잠정", "유상증자",
                                          "전환사채", "자기주식", "임상", "허가", "기술이전", "취득결정"))
-    return (bool(row.get("watchlist")) and actionable, actionable, bool(row.get("watchlist")), row.get("received_at") or "")
+    watched = bool(row.get("watchlist"))
+    return (watched and is_query_disclosure_reply(title), watched and actionable, actionable,
+            watched, row.get("received_at") or "")
 
 
 def parse_disclosure_html(raw: bytes, receipt: str) -> dict:

@@ -72,7 +72,7 @@ S&P 500 **-1.47%** (2026-12-04), 나스닥 종합 **-2.37%** (2026-12-04), 필�
 
 모델에 전달한 기사마다 **주요·단신·제외 사유**, 근거 문장, Python 검사 후 결과를 로컬 SQLite의 `news_editorial_decisions`에 저장합니다. Qwen이 판정을 빠뜨린 기사만 한 번 다시 묻습니다. 주요 후보가 검사를 통과하지 못하면 같은 선정 기준을 충족한 다음 우선순위 기사를 확인합니다.
 
-한국판은 시장에 새 정보가 없는 방문·행사 기사와 종합 헤드라인을 본문 후보에서 제외합니다. 주제어만으로 모은 제목은 로컬 수집 기록에 남깁니다.
+한국판은 시장에 새 정보가 없는 방문·행사 기사와 종합 헤드라인을 본문 후보에서 제외합니다. 금융당국의 제재 면책 범위 변경 보도를 우선 확인하고, 관심 기업의 주요 거래에 관한 DART 조회공시 답변은 원문과 확정 여부를 함께 확인합니다. 주제어만으로 모은 제목은 로컬 수집 기록에 남깁니다.
 
 실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 처음 고른 근거가 부족하고 같은 기사에 비교 근거가 있으면 모델이 한 번 더 고릅니다. 주요 이슈는 근거가 충분할 때 3~6문장으로 설명하고, 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
 
@@ -185,7 +185,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 For each editorial candidate, the local SQLite table `news_editorial_decisions` stores Qwen's verdict and reason, the cited sentence, and the outcome after Python checks. A targeted retry covers any candidates the model omitted. When a lead fails a check, the workflow considers the next qualifying story in the ranked list.
 
-The Korean edition filters routine visits, events, and general headline digests before fetching article bodies. Titles matched only by topic keywords stay in the local collection record.
+The Korean edition filters routine visits, events, and general headline digests before fetching article bodies. It prioritizes reporting on regulatory changes to sanctions exemptions and checks the source text and confirmation status of watched companies’ material DART inquiry responses. Titles matched only by topic keywords stay in the local collection record.
 
 Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. If the first citation is insufficient and another passage contains relevant comparison evidence, the model gets one targeted retry. Lead stories get three to six sentences when the evidence supports them. A second article about the same event can add context when its text was available by the cutoff.
 

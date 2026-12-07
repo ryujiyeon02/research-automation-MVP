@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 
 from research_automation.collectors.news import KST, news_record
 from research_automation.collectors.sec_edgar import SECEdgarClient, parse_recent_filings
+from research_automation.disclosure_facts import is_query_disclosure_reply
 from research_automation.llm.audit import write_json
 
 MOTIR_LIST = "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/"
@@ -215,19 +216,35 @@ def dart_news(start: datetime, cutoff: datetime, context: dict) -> list[dict]:
             continue
         compact = re.sub(r"\s+", "", title)
         facts = filing["disclosure_facts"]["facts"]
+        query_reply = filing.get("watchlist") and is_query_disclosure_reply(title)
+        subject = None
+        if query_reply:
+            subject = next((row["cells"][1] for row in facts if len(row.get("cells", [])) == 2
+                            and re.sub(r"^\d+\.|\s+", "", row["cells"][0]) == "제목"), None)
+            if not subject or not re.search(r"인수|합병|매각|투자|거래정지|상장폐지|공급계약", subject):
+                continue
         is_acquisition = "타법인주식및출자증권취득결정" in compact
         watched = filing.get("watchlist") and re.search(r"영업\(잠정\)실적|공급계약|합병결정|신규시설투자", compact)
         contract = material_supply_evidence(compact, facts)
-        if not (is_acquisition or watched or contract):
+        if not (is_acquisition or watched or contract or query_reply):
             continue
-        title = f"{filing['corp_name']} {title}"
-        evidence = "\n".join(row["evidence_text"] for row in (contract or facts[:3]) if len(row["evidence_text"]) <= 110)
+        stage = "unconfirmed" if query_reply and "미확정" in compact else None
+        if query_reply:
+            answered = [row for row in facts if len(row.get("cells", [])) == 2
+                        and re.sub(r"^\d+\.|\s+", "", row["cells"][0]) == "내용"]
+            if not any(12 <= len(row["cells"][1]) <= 450 for row in answered):
+                continue
+        title = f"{filing['corp_name']} {subject or title}"
+        evidence = "\n".join(row["evidence_text"] for row in (contract or facts[:3])
+                             if len(row["evidence_text"]) <= (480 if query_reply else 110))
         if not evidence:
             continue
         candidate = news_record(title, filing["url"], "DART", published, datetime.now(timezone.utc), filing["url"], evidence)
         candidate.update(source_kind="filing", issuer=filing["corp_name"],
                          content_level="article_excerpt", article_body=evidence,
                          article_published_at=filing["received_at"])
+        if stage:
+            candidate["disclosure_stage"] = stage
         articles.append(candidate)
     return articles
 

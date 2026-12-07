@@ -78,6 +78,12 @@ KR_GROWTH_FORECAST = re.compile(
     r"(?:한국|韓|국내).{0,16}성장률.{0,28}(?:OECD|IMF|한국은행|KDI)", re.I
 )
 KR_TRADE_DEVELOPMENT = re.compile(r"(?:무역협정|자유무역협정|\bFTA\b).{0,22}(?:재개|타결|발효|협상\s*개시)", re.I)
+KR_FINANCIAL_EXEMPTION = re.compile(
+    r"(?:금융위|금융당국|신산업|정책성?\s*펀드|모태펀드).{0,64}면책(?:\s*(?:특례|대상|확대|적용|의결)|…)"
+)
+KR_QUERY_REPLY = re.compile(r"(?:인수|합병|매각|투자|공급계약|거래정지|상장폐지).{0,42}조회공시.{0,12}답변")
+KR_MERGER_MILESTONE = re.compile(r"합병.{0,25}(?:신고서.{0,8}효력|금감원\s*승인|주총.{0,8}(?:승인|가결))")
+KR_GOVERNANCE_UPDATE = re.compile(r"(?:자본시장대전환위|금융위|금융당국).{0,64}(?:일반주주|의무\s*공개\s*매수)")
 KR_OVERNIGHT_CHIPS = re.compile(r"뉴욕\s*증시|나스닥|필라델피아\s*반도체|AI\s*인프라주", re.I)
 BROKER_INDUSTRY_RESULTS = re.compile(r"(?:증권사|증권회사|증권[·\s]*선물회사).{0,24}(?:순이익|순익|영업실적)")
 CLINICAL_APPROVAL = re.compile(r"(?:임상|\d[bB]?(?:[/·]\d)?상).{0,22}승인")
@@ -118,6 +124,14 @@ def us_priority_topic(title: str) -> str | None:
 
 
 def kr_priority_topic(title: str) -> str | None:
+    if KR_FINANCIAL_EXEMPTION.search(title):
+        return "금융 제재 면책"
+    if KR_QUERY_REPLY.search(title):
+        return "기업 주요 조회공시 답변"
+    if KR_MERGER_MILESTONE.search(title):
+        return "기업 합병 절차"
+    if KR_GOVERNANCE_UPDATE.search(title):
+        return "기업 지배구조 제도"
     if KR_GROWTH_FORECAST.search(title):
         return "한국 성장률 전망"
     if KR_TRADE_DEVELOPMENT.search(title) and re.search(r"한국|\b한[·\s-]|한미|한중|한일|한EU|한-", title, re.I):
@@ -194,7 +208,7 @@ def lead_exclusion(article: dict) -> str | None:
 
 
 def korean_editorial_exclusion(title: str) -> str | None:
-    if re.search(r"이\s*시각\s*헤드라인|주요뉴스\s*종합|뉴스\s*브리핑\s*모음", title):
+    if re.search(r"^\[표\]|이\s*시각\s*헤드라인|주요뉴스\s*종합|뉴스\s*브리핑\s*모음", title):
         return "headline_digest"
     if re.search(r"(?:사형|총살형|교수형).{0,12}집행", title) and not re.search(r"제재|공급망|주가|금리", title):
         return "crime_without_market_link"
@@ -223,6 +237,8 @@ def news_event(article: dict, region: str) -> str | None:
             return f"kr_growth_outlook:{publisher[0].casefold()}"
         if priority == "한국 통상 정책" and "메르코수르" in title:
             return "kr_trade:mercosur"
+        if priority == "금융 제재 면책":
+            return "kr_financial_exemption"
         if priority == "미국 월간 고용":
             return "us_monthly_payrolls"
         if priority == "미국 반도체 후속 동향":

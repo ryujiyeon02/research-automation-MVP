@@ -804,6 +804,65 @@ def test_official_acquisition_candidate_requires_a_timed_filing_with_source_rows
     assert candidate["source_kind"] == "filing" and candidate["article_body"] == "취득금액(원) | 30억원"
 
 
+def test_korean_finance_policy_and_watchlist_query_reply_reach_editorial_pool(tmp_path):
+    import io
+    import zipfile
+    from types import SimpleNamespace
+
+    from research_automation.briefing import editorial_ref, editorial_sentences, rank_news
+    from research_automation.collectors.dart import enrich_original
+    from research_automation.collectors.release_news import dart_news
+    from research_automation.disclosure_facts import filing_priority
+
+    cutoff = datetime.fromisoformat("2026-12-07T16:00:00+09:00")
+    title = "금융위, 신산업·정책펀드 투융자 면책 확대…대상 442조원"
+    policy = {"id": "policy", "title": title, "text": title, "source_kind": "publisher",
+              "publisher": "연합뉴스", "url": "https://example.com/policy",
+              "content_level": "headline_only", "published_at": "2026-12-07T03:00:00+00:00"}
+    shortlist = select_news({"articles": [policy]}, "kr", lead_only=True, body_candidates=True)
+    assert [row["id"] for row in shortlist] == ["policy"]
+
+    filing = {"corp_name": "삼성전자", "rcept_no": "20261207800533", "watchlist": True,
+              "report_nm": "조회공시요구(풍문또는보도)에대한답변(미확정)",
+              "url": "https://example.com/reply", "received_at": "2026-12-07T15:42:00+09:00"}
+    ordinary = {**filing, "report_nm": "단일판매ㆍ공급계약체결"}
+    assert filing_priority(filing) > filing_priority(ordinary)
+    source = io.BytesIO()
+    with zipfile.ZipFile(source, "w") as archive:
+        archive.writestr("reply.xml", """<table>
+            <tr><td>1. 제목</td><td>데이터센터 냉각업체 인수 보도에 대한 조회공시 답변</td></tr>
+            <tr><td>2. 내용</td><td>아직 확정된 사항은 없습니다. 한 달 이내 다시 공시하겠습니다.</td></tr>
+            <tr><td>3. 재공시예정일</td><td>2027-01-06</td></tr>
+        </table>""")
+    (tmp_path / "20261207800533.zip").write_bytes(source.getvalue())
+    enrich_original(None, "", filing, tmp_path)
+    late = {**filing, "received_at": "2026-12-07T16:01:00+09:00"}
+    reply, = dart_news(cutoff - timedelta(hours=24), cutoff, {"dart": {"filings": [filing, late]}})
+    assert "아직 확정된 사항은 없습니다" in reply["article_body"]
+    assert reply["disclosure_stage"] == "unconfirmed"
+    selected, = select_news({"articles": [reply]}, "kr", lead_only=True, require_evidence=True)
+    sentences = editorial_sentences(selected)
+    assert editorial_ref(selected, sentences, next(iter(sentences)))["stage"] == "unconfirmed"
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def use_base_model(self): return []
+        def restore_adapters(self, adapters): pass
+
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            index = 2 if operation == "news_editorial_decision_retry" else 1
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                "id": index, "decision": "main", "evidence": "A", "reason": "당일 새로 확인된 내용",
+            }]}))
+
+    ipo = {"id": "ipo", "title": "전력 업체 코스닥 IPO 간담회",
+           "article_body": "회사는 미국 데이터센터용 장비를 공급할 계획이라고 밝혔습니다."}
+    result = rank_news(Client(), [ipo, selected], 1, tmp_path, region="kr")
+    assert result["main"][0]["sources"][0]["source_id"] == selected["id"]
+    assert result["rejected"] == [{"id": 1, "reason": "main_slot_limit"}]
+
+
 def test_grouped_issue_keeps_contract_stage_and_drops_price_attribution(tmp_path):
     from types import SimpleNamespace
 

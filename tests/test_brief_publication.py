@@ -1,5 +1,6 @@
 from datetime import date, datetime
 import json
+import subprocess
 
 import pytest
 
@@ -8,6 +9,7 @@ from research_automation.collectors.calendar import macro_release_context
 from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
 from scripts.daily_brief import require_publishable_inputs
 from scripts.publish_briefs import CALENDAR_PUBLICATIONS, refresh_preview, stage_calendar
+from scripts.scheduled_brief import sync_workspace_reports
 from scripts.weekly_calendar import PUBLIC_CALENDAR, earnings_entries
 
 
@@ -23,6 +25,47 @@ def test_scheduled_brief_rejects_missing_news_and_equity_indices():
 
     market["series"][0]["status"] = "missing"
     require_publishable_inputs({"articles": [{"title": "Market news"}]}, market)
+
+
+def test_scheduled_reports_arrive_locally_without_overwriting_work(tmp_path):
+    def git(path, *args):
+        return subprocess.check_output(
+            ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", *args],
+            cwd=path, text=True,
+        ).strip()
+
+    remote = tmp_path / "publisher"
+    project = tmp_path / "workspace"
+    runtime = tmp_path / "runtime" / "app"
+    (remote / "reports").mkdir(parents=True)
+    (runtime / "reports").mkdir(parents=True)
+    git(remote, "init", "-b", "main")
+    (remote / "reports" / ".keep").touch()
+    (remote / ".gitignore").write_text("reports/local/\n")
+    (remote / "code.py").write_text("original\n")
+    git(remote, "add", ".")
+    git(remote, "commit", "-m", "base")
+    git(tmp_path, "clone", str(remote), str(project))
+    (project / "code.py").write_text("local edit\n")
+    (runtime.parent / "installation.json").write_text(json.dumps({"source_project": str(project)}))
+
+    name = "2026-12-08_kr_auto_brief.md"
+    body = "# 2026-12-08 한국 장 마감\n- 정보 마감: **2026-12-08 16:00 KST**\n- 실제 수집·생성: 2026-12-08 16:01 KST\n"
+    (runtime / "reports" / name).write_text(body)
+    sync_workspace_reports(runtime, published=False)
+    assert (project / "reports" / "local" / name).read_text() == body
+    assert not (project / "reports" / name).exists()
+
+    (remote / "reports" / name).write_text(body)
+    git(remote, "add", "reports")
+    git(remote, "commit", "-m", "publish")
+    sync_workspace_reports(runtime, published=True)
+    assert (project / "reports" / name).read_text() == body
+    assert (project / "code.py").read_text() == "local edit\n"
+
+    (project / "reports" / name).write_text("editorial correction\n")
+    sync_workspace_reports(runtime, published=True)
+    assert (project / "reports" / name).read_text() == "editorial correction\n"
 
 
 def test_calendar_publication_keeps_the_newer_snapshot(tmp_path):

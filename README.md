@@ -309,9 +309,9 @@ uv run python -m research_automation extract-claims --document-id 1 --semantic-f
 uv run python -m research_automation claim-graph --document-id 1
 ```
 
-Mac의 `launchd`가 보고서를 생성합니다. GitHub 업로드를 켜면 보고서 Markdown과 한·영 README 최신호 미리보기를 같은 커밋으로 올립니다. 전원이 꺼져 누락된 실행은 부팅 후 자동 보충하지 않습니다.
+Mac의 `launchd`가 보고서를 생성합니다. GitHub 업로드를 켜면 보고서 Markdown과 한·영 README 최신호 미리보기를 같은 커밋으로 올립니다. 발행 변경만 들어 있고 작업 폴더의 `main`을 충돌 없이 갱신할 수 있으면 새 보고서를 `reports/`에서 바로 볼 수 있습니다. GitHub 연결이 실패하거나 작업 폴더를 갱신할 수 없으면 `reports/local/`에 복사합니다. 전원이 꺼져 누락된 실행은 부팅 후 자동 보충하지 않습니다.
 
-Mac `launchd` generates the reports. With GitHub publishing enabled, each upload updates its Markdown and the bilingual README previews in one commit. Runs missed while the machine is powered off are not backfilled at boot.
+Mac `launchd` generates the reports. With GitHub publishing enabled, each upload updates its Markdown and the bilingual README previews in one commit. The working checkout fast-forwards publication-only updates on `main` so reports appear in `reports/`. If publishing or the local fast-forward is unavailable, the report is copied to `reports/local/`. Runs missed while the machine is powered off are not backfilled at boot.
 
 ## 코드와 결과 / Code and results
 

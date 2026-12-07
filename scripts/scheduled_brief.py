@@ -4,15 +4,80 @@ from __future__ import annotations
 import argparse
 import fcntl
 import json
+import os
 import subprocess
 import sys
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from research_automation.llm.audit import write_json
-from scripts.publish_briefs import publish
+from scripts.publish_briefs import (
+    CALENDAR_PREVIEW,
+    CALENDAR_PUBLICATIONS,
+    MAP_FILES,
+    PUBLIC_CALENDAR,
+    REPORT,
+    publish,
+    report_info,
+)
 
+
+
+def sync_workspace_reports(root: Path, *, published: bool) -> None:
+    installation = root.parent / "installation.json"
+    if not installation.is_file():
+        return
+    project = Path(json.loads(installation.read_text(encoding="utf-8"))["source_project"])
+    reports = project / "reports"
+    if not project.is_absolute() or not reports.is_dir() or reports.resolve() == (root / "reports").resolve():
+        return
+
+    sources = sorted((root / "reports").glob("*_auto_brief*.md"))
+    missing = [source for source in sources if not (reports / source.name).exists()]
+    if not missing:
+        return
+    if published:
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=project, text=True, timeout=40,
+                                           stderr=subprocess.STDOUT, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+
+        try:
+            if git("branch", "--show-current").strip() == "main":
+                git("fetch", "origin", "main")
+                changed = git("diff", "--name-only", "-z", "HEAD", "origin/main").strip("\0").split("\0")
+                map_names = (*MAP_FILES, "preview.png", "dashboard-preview.png")
+                publication_paths = {Path("README.md"), PUBLIC_CALENDAR, CALENDAR_PUBLICATIONS, CALENDAR_PREVIEW,
+                                     *(Path("docs/research-map") / name for name in map_names)}
+                if all(Path(path) in publication_paths or (
+                    Path(path).parent == Path("reports") and REPORT.fullmatch(Path(path).name)
+                ) for path in changed if path):
+                    git("merge", "--ff-only", "origin/main")
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f"Workspace Git sync unavailable ({type(exc).__name__})", flush=True)
+
+    for source in missing:
+        destination = reports / source.name
+        if destination.exists():
+            print(f"Saved workspace report: {destination}", flush=True)
+            continue
+        info = report_info(source)
+        if not info or not info[2]:
+            continue
+        # Use an ignored subfolder until Git can add the published filename.
+        fallback = reports / "local" / source.name
+        fallback.parent.mkdir(exist_ok=True)
+        if fallback.exists() or fallback.is_symlink():
+            continue
+        with tempfile.NamedTemporaryFile(dir=fallback.parent) as pending:
+            pending.write(info[-1].encode("utf-8"))
+            pending.flush()
+            try:
+                os.link(pending.name, fallback)
+            except FileExistsError:
+                continue
+        print(f"Saved workspace report: {fallback}", flush=True)
 
 
 def refresh_map(root: Path) -> None:
@@ -83,15 +148,23 @@ def main() -> None:
             if returncode == 0:
                 write_json(finished, result)
             (state / (key + ".running.json")).unlink(missing_ok=True)
-        refresh_map(root)
-        publishing = root / "config" / "github_publication.json"
-        if publishing.exists():
+        published = False
+        try:
+            refresh_map(root)
+            publishing = root / "config" / "github_publication.json"
+            if publishing.exists():
+                try:
+                    subprocess.run([sys.executable, "-m", "scripts.weekly_calendar"],
+                                   cwd=root, timeout=70, check=True)
+                except (OSError, subprocess.SubprocessError) as exc:
+                    print(f"Calendar refresh failed ({type(exc).__name__}); retaining the previous calendar", flush=True)
+                publish(root, json.loads(publishing.read_text(encoding="utf-8")))
+                published = True
+        finally:
             try:
-                subprocess.run([sys.executable, "-m", "scripts.weekly_calendar"],
-                               cwd=root, timeout=70, check=True)
-            except (OSError, subprocess.SubprocessError) as exc:
-                print(f"Calendar refresh failed ({type(exc).__name__}); retaining the previous calendar", flush=True)
-            publish(root, json.loads(publishing.read_text(encoding="utf-8")))
+                sync_workspace_reports(root, published=published)
+            except (OSError, KeyError, ValueError) as exc:
+                print(f"Workspace report copy failed ({type(exc).__name__}): {exc}", flush=True)
         if returncode != 0:
             raise SystemExit(returncode)
 

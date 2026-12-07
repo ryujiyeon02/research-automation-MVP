@@ -18,11 +18,11 @@ S&P 500 **-1.47%** (2026-12-04), 나스닥 종합 **-2.37%** (2026-12-04), 필�
 
 [미국 브리핑 자세히 보기](reports/2026-12-06_us_auto_brief.md)
 
-**한국** · 2026-12-06 16:00 KST
+**한국** · 2026-12-07 16:00 KST
 
-코스피 **-5.01%** (2026-12-04), 코스닥 **-5.92%** (2026-12-04), 원/달러 **-0.69%** (2026-12-04) · 주말 휴장
+코스피 **-0.34%**, 코스닥 **-0.58%**, 원/달러 **-0.63%**
 
-[한국 브리핑 자세히 보기](reports/2026-12-06_kr_auto_brief.md)
+[한국 브리핑 자세히 보기](reports/2026-12-07_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
@@ -133,11 +133,11 @@ S&P 500 **-1.47%** (2026-12-04), Nasdaq Composite **-2.37%** (2026-12-04), Phila
 
 [Read the US briefing (Korean)](reports/2026-12-06_us_auto_brief.md)
 
-**Korea** · 2026-12-06 16:00 KST
+**Korea** · 2026-12-07 16:00 KST
 
-KOSPI **-5.01%** (2026-12-04), KOSDAQ **-5.92%** (2026-12-04), USD/KRW **-0.69%** (2026-12-04) · Weekend closure
+KOSPI **-0.34%**, KOSDAQ **-0.58%**, USD/KRW **-0.63%**
 
-[Read the Korea briefing (Korean)](reports/2026-12-06_kr_auto_brief.md)
+[Read the Korea briefing (Korean)](reports/2026-12-07_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 

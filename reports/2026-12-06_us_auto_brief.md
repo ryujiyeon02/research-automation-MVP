@@ -7,7 +7,8 @@
 
 ## 한눈에 보기
 
-당일 종가와 주요 경제지표를 확인하지 못했습니다.
+- 미국 정규장은 주말 휴장입니다. 이번 호는 **12월 4일 정규장 종가**와 주말 사이 확인한 소식을 기준으로 정리했습니다.
+- 이번 주 FOMC 금리 결정은 **12월 10일 04:00 KST**, 기자회견은 **04:30 KST** 예정입니다. [연준 공식 일정](https://www.federalreserve.gov/newsevents/2026-december.htm)
 
 ## 주요 이슈
 
@@ -38,8 +39,8 @@
 
 ### 시장 해석과 확인할 점
 
-- **해석** 미국 ISM 제조업 가격지수는 예상보다 낮은 수치를 기록했으며, 이는 제조업의 가격 상승 압력이 감소했음을 나타냅니다. 또한, 근원 PCE 물가가 이전보다 상승세를 유지하고 있지만, 예상보다 낮은 수치로 나타났습니다. 실질 GDP 성장률은 예상보다 높은 수치를 기록했으나, 이전보다는 상승세가 둔화된 것으로 해석됩니다. 이러한 조합은 미국 경제의 성장세가 여 [미국 ISM 제조업 가격지수 (11월)](https://kr.investing.com/economic-calendar/ism-manufacturing-prices-174) [미국 근원 PCE 물가 (전년 동월 대비) (10월)](https://kr.investing.com/economic-calendar/core-pce-price-index-905) [미국 실질 GDP 성장률 (전분기 대비 연율) (3분기)](https://kr.investing.com/economic-calendar/gdp-375)
-  **확인할 점** 미국의 금리 정책에 대한 시장의 기대가 변화할 수 있으며, 특히 실질 GDP 성장률이 높은 상황에서 금리 인상 여부가 중요한 지표가 될 것입니다. 이를 확인하기 위해, 다음 분기 실질 GDP 성장률과 물가 상승률을 지속적으로 모니터링해야 합니다.
+- **해석** 12월 4일 발표에서 11월 비농업 고용은 **6,000명 감소**했고, 9~10월 고용 증가분은 합계 **7만 8,000명 하향 수정**됐습니다. 같은 날 미 재무부 10년물 금리는 **5.01%**로 직전 관측보다 **7bp 하락**했습니다. [미 노동통계국](https://www.bls.gov/news.release/archives/empsit_12042026.htm) · [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
+- **확인할 점** 이번 FOMC 경제전망에서 정책금리와 물가 경로가 어떻게 바뀌는지, 발표 전후 2년물과 10년물이 같은 방향으로 움직이는지 확인할 수 있습니다. [연준 공식 일정](https://www.federalreserve.gov/newsevents/2026-december.htm)
 
 ## 시장 데이터
 

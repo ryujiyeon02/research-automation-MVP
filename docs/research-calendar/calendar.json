@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T16:03:30.056818+09:00",
+  "updated_at": "2026-12-09T08:00:28.825461+09:00",
   "start": "2026-11-29",
   "end": "2026-12-19",
   "partial": false,
@@ -616,13 +616,26 @@
       "previous": "4.627%"
     },
     {
+      "id": "eventRowId_563042",
+      "title": "ADP 주간 고용변화 보고서",
+      "when": "2026-12-08T22:14:00+09:00",
+      "country": "미국",
+      "importance": 2,
+      "source": "Investing.com",
+      "url": "https://kr.investing.com/economic-calendar/adp-employment-change-weekly-2295",
+      "actual": "16.50K",
+      "previous": "21.00K"
+    },
+    {
       "id": "eventRowId_562679",
       "title": "ADP 주간 고용변화 보고서",
       "when": "2026-12-08T22:15:00+09:00",
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/adp-employment-change-weekly-2295"
+      "url": "https://kr.investing.com/economic-calendar/adp-employment-change-weekly-2295",
+      "actual": "9.00K",
+      "previous": "16.50K"
     },
     {
       "id": "eventRowId_562680",
@@ -631,7 +644,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/exports-1762"
+      "url": "https://kr.investing.com/economic-calendar/exports-1762",
+      "actual": "331.40B",
+      "previous": "321.50B"
     },
     {
       "id": "eventRowId_562681",
@@ -640,7 +655,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/imports-1763"
+      "url": "https://kr.investing.com/economic-calendar/imports-1763",
+      "actual": "451.60B",
+      "previous": "426.60B"
     },
     {
       "id": "eventRowId_561702",
@@ -649,7 +666,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/nonfarm-productivity-228"
+      "url": "https://kr.investing.com/economic-calendar/nonfarm-productivity-228",
+      "actual": "4.9%",
+      "forecast": "3.6%",
+      "previous": "1.4%"
     },
     {
       "id": "eventRowId_561701",
@@ -658,7 +678,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/trade-balance-286"
+      "url": "https://kr.investing.com/economic-calendar/trade-balance-286",
+      "actual": "-120.30B",
+      "forecast": "-119.30B",
+      "previous": "-104.50B"
     },
     {
       "id": "eventRowId_561703",
@@ -667,16 +690,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/unit-labor-costs-303"
-    },
-    {
-      "id": "fcb9a791-4080-4f4b-87cf-b5f189e6d1a2",
-      "title": "U.S. International Trade in Goods and Services, October 2026",
-      "when": "2026-12-08T22:30:00+09:00",
-      "country": "미국",
-      "importance": 3,
-      "source": "BEA 공식 일정",
-      "url": "https://www.bea.gov/news/schedule"
+      "url": "https://kr.investing.com/economic-calendar/unit-labor-costs-303",
+      "actual": "-2.0%",
+      "forecast": "-0.7%",
+      "previous": "1.2%"
     },
     {
       "id": "eventRowId_561157",
@@ -685,7 +702,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/atlanta-fed-gdpnow-2260"
+      "url": "https://kr.investing.com/economic-calendar/atlanta-fed-gdpnow-2260",
+      "actual": "1.6%",
+      "forecast": "3.1%",
+      "previous": "3.1%"
     },
     {
       "id": "eventRowId_562835",
@@ -703,7 +723,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/10-year-note-auction-571"
+      "url": "https://kr.investing.com/economic-calendar/10-year-note-auction-571",
+      "actual": "4.977%",
+      "previous": "5.020%"
     },
     {
       "id": "eventRowId_562744",
@@ -712,7 +734,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/api-weekly-crude-stock-656"
+      "url": "https://kr.investing.com/economic-calendar/api-weekly-crude-stock-656",
+      "actual": "2.231M",
+      "forecast": "1.500M",
+      "previous": "-1.191M"
     },
     {
       "id": "eventRowId_561707",
@@ -721,7 +746,10 @@
       "country": "한국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/south-korean-gdp-471"
+      "url": "https://kr.investing.com/economic-calendar/south-korean-gdp-471",
+      "actual": "1.1%",
+      "forecast": "1.0%",
+      "previous": "0.6%"
     },
     {
       "id": "eventRowId_561706",
@@ -730,7 +758,10 @@
       "country": "한국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/south-korean-gdp-745"
+      "url": "https://kr.investing.com/economic-calendar/south-korean-gdp-745",
+      "actual": "3.5%",
+      "forecast": "3.4%",
+      "previous": "3.7%"
     },
     {
       "id": "eventRowId_561789",
@@ -1019,15 +1050,6 @@
       "importance": 2,
       "source": "Investing.com",
       "url": "https://kr.investing.com/economic-calendar/cftc-s-p-500-speculative-positions-1619"
-    },
-    {
-      "id": "eventRowId_562977",
-      "title": "석유수출국기구(OPEC) 월간 보고서",
-      "when": "2026-12-14T19:00:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/opec-monthly-report-1673"
     },
     {
       "id": "4666e9ef-89c0-422f-b8cb-fef7bd2fe8f6",
@@ -1344,10 +1366,10 @@
       "id": "Nasdaq:2026-12-07:TOL",
       "title": "Toll Brothers, Inc.",
       "symbol": "TOL",
-      "date": "2026-12-08",
+      "date": "2026-12-07",
       "local_date": "2026-12-07",
       "timezone": "ET",
-      "session": "장 마감 후",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1355,27 +1377,27 @@
       "eps_forecast": "$4.88"
     },
     {
-      "id": "Nasdaq:2026-12-07:ODC",
-      "title": "Oil-Dri Corporation Of America",
-      "symbol": "ODC",
-      "date": "2026-12-08",
+      "id": "Nasdaq:2026-12-07:UROY",
+      "title": "Uranium Royalty Corp.",
+      "symbol": "UROY",
+      "date": "2026-12-07",
       "local_date": "2026-12-07",
       "timezone": "ET",
-      "session": "장 마감 후",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": null
+      "eps_forecast": "($0.01)"
     },
     {
-      "id": "Nasdaq:2026-12-07:SGU",
-      "title": "Star Group, L.P.",
-      "symbol": "SGU",
-      "date": "2026-12-08",
+      "id": "Nasdaq:2026-12-07:ODC",
+      "title": "Oil-Dri Corporation Of America",
+      "symbol": "ODC",
+      "date": "2026-12-07",
       "local_date": "2026-12-07",
       "timezone": "ET",
-      "session": "장 마감 후",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1478,7 +1500,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$1.77"
+      "eps_forecast": "$1.76"
     },
     {
       "id": "Nasdaq:2026-12-10:BIRK",
@@ -1523,20 +1545,6 @@
       "eps_forecast": "($0.74)"
     },
     {
-      "id": "Nasdaq:2026-12-11:AREC",
-      "title": "American Resources Corporation",
-      "symbol": "AREC",
-      "date": "2026-12-11",
-      "local_date": "2026-12-11",
-      "timezone": "ET",
-      "session": "미정",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "($0.08)"
-    },
-    {
       "id": "Nasdaq:2026-12-11:MSB",
       "title": "Mesabi Trust",
       "symbol": "MSB",
@@ -1549,6 +1557,20 @@
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": null
+    },
+    {
+      "id": "Nasdaq:2026-12-11:AREC",
+      "title": "American Resources Corporation",
+      "symbol": "AREC",
+      "date": "2026-12-11",
+      "local_date": "2026-12-11",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "($0.08)"
     },
     {
       "id": "Nasdaq:2026-12-14:ORCL",
@@ -1593,18 +1615,18 @@
       "eps_forecast": "($0.61)"
     },
     {
-      "id": "Nasdaq:2026-12-15:OGI",
-      "title": "Organigram Global Inc.",
-      "symbol": "OGI",
+      "id": "Nasdaq:2026-12-15:VNCE",
+      "title": "Vince Holding Corp.",
+      "symbol": "VNCE",
       "date": "2026-12-15",
       "local_date": "2026-12-15",
       "timezone": "ET",
-      "session": "미정",
+      "session": "장 시작 전",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$0.05"
+      "eps_forecast": "$0.36"
     },
     {
       "id": "Nasdaq:2026-12-15:NDSN",
@@ -1646,7 +1668,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$3.64"
+      "eps_forecast": "$3.54"
     },
     {
       "id": "Nasdaq:2026-12-16:LEN",

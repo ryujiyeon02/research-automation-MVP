@@ -14,7 +14,7 @@
 
 **미국** · 2026-12-09 07:00 KST
 
-확인 가능한 지표 없음 · 당일 종가 자료 없음
+S&P 500 **+0.48%**, 나스닥 종합 **+0.84%**, 필라델피아 반도체 **-0.65%**, 미국 10년물 **5.01%** (2026-12-08)
 
 [미국 브리핑 자세히 보기](reports/2026-12-08_us_auto_brief.md)
 
@@ -129,7 +129,7 @@ Latest published issues by market. Dates in parentheses are observation dates.
 
 **US** · 2026-12-09 07:00 KST
 
-No available metrics · No same-session closing data
+S&P 500 **+0.48%**, Nasdaq Composite **+0.84%**, Philadelphia Semiconductor **-0.65%**, US 10-year yield **5.01%** (2026-12-08)
 
 [Read the US briefing (Korean)](reports/2026-12-08_us_auto_brief.md)
 

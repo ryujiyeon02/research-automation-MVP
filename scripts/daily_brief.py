@@ -37,11 +37,13 @@ KR_DISCOVERY_REQUEST_SLOTS = 4
 KR_DISCOVERY_EDITORIAL_SLOTS = 2
 
 
-def require_publishable_inputs(news: dict, market: dict) -> None:
-    if not news["articles"] and not any(
-        row["symbol"] in EQUITY_INDICES and row["status"] == "ok" for row in market["series"]
-    ):
-        raise ValueError("No news or equity-index observations. Skipping scheduled publication.")
+def require_publishable_inputs(candidates: list[dict], market: dict, session_date: str) -> None:
+    has_session_close = any(
+        row["symbol"] in EQUITY_INDICES and row["status"] == "ok" and row.get("date") == session_date
+        for row in market["series"]
+    )
+    if not any(article.get("article_body") for article in candidates) and not has_session_close:
+        raise ValueError("No verified article bodies or session equity closes. Skipping scheduled publication.")
 
 
 def main() -> None:
@@ -91,8 +93,6 @@ def main() -> None:
         if args.from_run and args.refresh_rates:
             market["series"] = [x for x in market["series"] if x["symbol"] not in RATE_SYMBOLS]
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
-        if args.scheduled and not args.collect_only:
-            require_publishable_inputs(news, market)
         if region == "us":
             mark_hearing_coverage(news, hearings, cutoff)
         if not args.headlines_only:
@@ -146,6 +146,8 @@ def main() -> None:
         write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)
         write_json(directory / "editorial_candidates.json", selected)
+        if args.scheduled and not args.collect_only:
+            require_publishable_inputs(selected, market, args.session_date.isoformat())
         if args.collect_only:
             write_json(directory / "selected.json", selected[:args.max_news])
         collected.append((region, cutoff, directory, news, market, selected, context))

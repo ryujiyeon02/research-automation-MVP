@@ -176,6 +176,7 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 "바뀌었다고 단정하지 마세요. 가격지수 수준이 높아도 이전보다 낮으면 둔화로 설명하세요. "
                 "금리 상승을 기술주나 소비재의 직접 호재로 해석하지 마세요. 실적 개선이나 소비 수요처럼 다른 경로를 "
                 "함께 언급할 때는 금리 자체의 부담과 구분하세요. 방향 근거가 부족하면 확인할 지표만 적으세요. "
+                "reading과 watch는 각각 문장부호로 끝나는 완전한 문장으로 작성하세요. "
                 "evidence_ids에는 입력에서 실제 사용한 숫자 문자열 키만 그대로 넣으세요. "
                 "금리차를 설명하면 금리차 변화를 직접 적은 항목의 키를 포함하세요. 숫자를 쓰면 해당 근거의 수치와 비교 기준을 "
                 "그대로 보존하세요. 자료가 부족하면 항목을 쓰지 마세요.",
@@ -192,7 +193,9 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 facts = " ".join(evidence[key]["fact"] for key in ids if key in evidence)
                 numbers = r"\d+(?:[.,]\d+)*"
                 reason = None
-                if not all(key in evidence for key in ids):
+                if not item.reading.rstrip().endswith((".", "!", "?", "。")):
+                    reason = "incomplete_reading"
+                elif not all(key in evidence for key in ids):
                     reason = "unknown_evidence_id"
                 elif not set(re.findall(numbers, text)) <= set(re.findall(numbers, facts)):
                     reason = "number_not_in_evidence"
@@ -215,6 +218,9 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 watch = item.watch
                 if unsupported_rate_tailwind(watch):
                     result["rejected"].append({**item.model_dump(), "reason": "unsupported_rate_tailwind_in_watch"})
+                    watch = ""
+                elif not watch.rstrip().endswith((".", "!", "?", "。")):
+                    result["rejected"].append({**item.model_dump(), "reason": "incomplete_watch"})
                     watch = ""
                 candidates.append({**item.model_dump(), "evidence_ids": ids, "sources": refs, "watch": watch})
             if candidates:

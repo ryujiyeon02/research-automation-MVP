@@ -13,18 +13,16 @@ from scripts.scheduled_brief import sync_workspace_reports
 from scripts.weekly_calendar import PUBLIC_CALENDAR, earnings_entries
 
 
-def test_scheduled_brief_rejects_missing_news_and_equity_indices():
-    news = {"articles": []}
-    market = {"series": [{"symbol": "^KS11", "status": "missing"},
-                         {"symbol": "DGS10", "status": "ok"}]}
-    with pytest.raises(ValueError, match="No news or equity-index observations"):
-        require_publishable_inputs(news, market)
+def test_scheduled_brief_requires_an_article_body_or_a_close_for_the_session():
+    day = "2026-12-08"
+    market = {"series": [{"symbol": "^GSPC", "status": "ok", "date": "2026-12-07"},
+                         {"symbol": "DGS10", "status": "ok", "date": day}]}
+    with pytest.raises(ValueError, match="No verified article bodies or session equity closes"):
+        require_publishable_inputs([{"title": "Headline only"}], market, day)
 
-    market["series"][0]["status"] = "ok"
-    require_publishable_inputs(news, market)
-
-    market["series"][0]["status"] = "missing"
-    require_publishable_inputs({"articles": [{"title": "Market news"}]}, market)
+    require_publishable_inputs([{"article_body": "Verified market news."}], market, day)
+    market["series"][0]["date"] = day
+    require_publishable_inputs([], market, day)
 
 
 def test_scheduled_reports_arrive_locally_without_overwriting_work(tmp_path):
@@ -172,7 +170,11 @@ def test_macro_commentary_uses_same_session_and_prior_date_for_both_rates():
     assert "+30bp로 2bp 확대" not in text
 
 
-def test_macro_analysis_only_renders_comments_with_grounded_evidence(tmp_path):
+@pytest.mark.parametrize(("bad_reading", "reason"), [
+    ("미국 10년물이 5.99%에 도달했습니다.", "number_not_in_evidence"),
+    ("서비스 지표가 예상보다 높았습니다. 이는 물가 상승이", "incomplete_reading"),
+])
+def test_macro_analysis_only_renders_comments_with_grounded_evidence(tmp_path, bad_reading, reason):
     from types import SimpleNamespace
 
     day = "2026-12-02"
@@ -197,15 +199,16 @@ def test_macro_analysis_only_renders_comments_with_grounded_evidence(tmp_path):
             return SimpleNamespace(parsed=schema.model_validate({"items": [
                 {"evidence_ids": ["1", "2"], "reading": "서비스 지표가 예상보다 높고 미국 10년물은 5.07%입니다.",
                  "watch": "금리 수준이 이어지면 성장주와 장기금리를 함께 확인할 필요가 있습니다."},
-                {"evidence_ids": ["1"], "reading": "미국 10년물이 5.99%에 도달했습니다.",
+                {"evidence_ids": ["1"], "reading": bad_reading,
                  "watch": "장기금리 흐름을 계속 확인할 필요가 있습니다."},
             ]}))
 
     snapshot = macro_snapshot(market, day)
     result = analyze_macro(Client(), snapshot, tmp_path, [release])
     assert len(result["analysis"]) == len(result["rejected"]) == 1
+    assert result["rejected"][0]["reason"] == reason
     report = "\n".join(render_macro(snapshot, result))
-    assert "시장 해석과 확인할 점" in report and "성장주" in report and "5.99%" not in report
+    assert "시장 해석과 확인할 점" in report and "성장주" in report and bad_reading not in report
 
 
 def test_macro_context_includes_recent_releases_without_using_future_snapshots(tmp_path):

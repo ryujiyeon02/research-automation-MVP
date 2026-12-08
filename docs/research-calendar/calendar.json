@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T07:13:22.848871+09:00",
+  "updated_at": "2026-12-08T16:03:30.056818+09:00",
   "start": "2026-11-29",
   "end": "2026-12-19",
   "partial": false,
@@ -611,7 +611,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/3-year-note-auction-681"
+      "url": "https://kr.investing.com/economic-calendar/3-year-note-auction-681",
+      "actual": "4.819%",
+      "previous": "4.627%"
     },
     {
       "id": "eventRowId_562679",
@@ -1019,6 +1021,15 @@
       "url": "https://kr.investing.com/economic-calendar/cftc-s-p-500-speculative-positions-1619"
     },
     {
+      "id": "eventRowId_562977",
+      "title": "석유수출국기구(OPEC) 월간 보고서",
+      "when": "2026-12-14T19:00:00+09:00",
+      "country": "미국",
+      "importance": 2,
+      "source": "Investing.com",
+      "url": "https://kr.investing.com/economic-calendar/opec-monthly-report-1673"
+    },
+    {
       "id": "4666e9ef-89c0-422f-b8cb-fef7bd2fe8f6",
       "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
       "when": "2026-12-18T22:30:00+09:00",
@@ -1202,9 +1213,9 @@
       "eps_forecast": "$2.66"
     },
     {
-      "id": "Nasdaq:2026-12-02:BNS",
-      "title": "Bank of Nova Scotia (The)",
-      "symbol": "BNS",
+      "id": "Nasdaq:2026-12-02:SNOW",
+      "title": "Snowflake Inc.",
+      "symbol": "SNOW",
       "date": "2026-12-02",
       "local_date": "2026-12-02",
       "timezone": "ET",
@@ -1213,7 +1224,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$1.54"
+      "eps_forecast": "($0.32)"
     },
     {
       "id": "DART:2026-12-02:034230",
@@ -1299,12 +1310,12 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "($0.08)"
+      "eps_forecast": null
     },
     {
-      "id": "Nasdaq:2026-12-04:SIDU",
-      "title": "Sidus Space, Inc.",
-      "symbol": "SIDU",
+      "id": "Nasdaq:2026-12-04:JFIN",
+      "title": "Jiayin Group Inc.",
+      "symbol": "JFIN",
       "date": "2026-12-04",
       "local_date": "2026-12-04",
       "timezone": "ET",
@@ -1316,27 +1327,13 @@
       "eps_forecast": null
     },
     {
-      "id": "Nasdaq:2026-12-04:TORO",
-      "title": "Toro Corp.",
-      "symbol": "TORO",
+      "id": "Nasdaq:2026-12-04:CMCM",
+      "title": "Cheetah Mobile Inc.",
+      "symbol": "CMCM",
       "date": "2026-12-04",
       "local_date": "2026-12-04",
       "timezone": "ET",
       "session": "미정",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": null
-    },
-    {
-      "id": "Nasdaq:2026-12-07:MOMO",
-      "title": "Hello Group Inc.",
-      "symbol": "MOMO",
-      "date": "2026-12-07",
-      "local_date": "2026-12-07",
-      "timezone": "ET",
-      "session": "장 시작 전",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1361,6 +1358,20 @@
       "id": "Nasdaq:2026-12-07:ODC",
       "title": "Oil-Dri Corporation Of America",
       "symbol": "ODC",
+      "date": "2026-12-08",
+      "local_date": "2026-12-07",
+      "timezone": "ET",
+      "session": "장 마감 후",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": null
+    },
+    {
+      "id": "Nasdaq:2026-12-07:SGU",
+      "title": "Star Group, L.P.",
+      "symbol": "SGU",
       "date": "2026-12-08",
       "local_date": "2026-12-07",
       "timezone": "ET",
@@ -1495,7 +1506,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$4.88"
+      "eps_forecast": "$4.90"
     },
     {
       "id": "Nasdaq:2026-12-11:JOUT",
@@ -1512,9 +1523,9 @@
       "eps_forecast": "($0.74)"
     },
     {
-      "id": "Nasdaq:2026-12-11:MSB",
-      "title": "Mesabi Trust",
-      "symbol": "MSB",
+      "id": "Nasdaq:2026-12-11:AREC",
+      "title": "American Resources Corporation",
+      "symbol": "AREC",
       "date": "2026-12-11",
       "local_date": "2026-12-11",
       "timezone": "ET",
@@ -1523,12 +1534,12 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": null
+      "eps_forecast": "($0.08)"
     },
     {
-      "id": "Nasdaq:2026-12-11:AXR",
-      "title": "AMREP Corporation",
-      "symbol": "AXR",
+      "id": "Nasdaq:2026-12-11:MSB",
+      "title": "Mesabi Trust",
+      "symbol": "MSB",
       "date": "2026-12-11",
       "local_date": "2026-12-11",
       "timezone": "ET",
@@ -1593,7 +1604,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$0.02"
+      "eps_forecast": "$0.05"
     },
     {
       "id": "Nasdaq:2026-12-15:NDSN",
@@ -1686,7 +1697,7 @@
       "date": "2026-12-17",
       "local_date": "2026-12-17",
       "timezone": "ET",
-      "session": "미정",
+      "session": "장 시작 전",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",

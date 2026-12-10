@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T16:04:19.373967+09:00",
+  "updated_at": "2026-12-11T07:01:26.140512+09:00",
   "start": "2026-11-29",
   "end": "2026-12-19",
   "partial": false,
@@ -925,7 +925,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/continuing-jobless-claims-522"
+      "url": "https://kr.investing.com/economic-calendar/continuing-jobless-claims-522",
+      "actual": "1,661K",
+      "forecast": "1,720K",
+      "previous": "1,712K"
     },
     {
       "id": "eventRowId_561892",
@@ -934,7 +937,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/core-cpi-56"
+      "url": "https://kr.investing.com/economic-calendar/core-cpi-56",
+      "actual": "0.2%",
+      "forecast": "0.2%",
+      "previous": "0.3%"
     },
     {
       "id": "eventRowId_561891",
@@ -943,7 +949,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/core-cpi-736"
+      "url": "https://kr.investing.com/economic-calendar/core-cpi-736",
+      "actual": "2.9%",
+      "forecast": "2.9%",
+      "previous": "2.6%"
     },
     {
       "id": "eventRowId_561895",
@@ -952,7 +961,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cpi-69"
+      "url": "https://kr.investing.com/economic-calendar/cpi-69",
+      "actual": "-0.1%",
+      "forecast": "-0.1%",
+      "previous": "0.4%"
     },
     {
       "id": "eventRowId_561893",
@@ -961,7 +973,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cpi-733"
+      "url": "https://kr.investing.com/economic-calendar/cpi-733",
+      "actual": "3.7%",
+      "forecast": "3.7%",
+      "previous": "3.7%"
     },
     {
       "id": "eventRowId_562708",
@@ -970,16 +985,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/initial-jobless-claims-294"
-    },
-    {
-      "id": "1fedfe18-0b6c-4a41-8079-5d07b8e6e6de",
-      "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
-      "when": "2026-12-10T22:30:00+09:00",
-      "country": "미국",
-      "importance": 3,
-      "source": "BEA 공식 일정",
-      "url": "https://www.bea.gov/news/schedule"
+      "url": "https://kr.investing.com/economic-calendar/initial-jobless-claims-294",
+      "actual": "193K",
+      "forecast": "192K",
+      "previous": "181K"
     },
     {
       "id": "eventRowId_562714",
@@ -997,7 +1006,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/30-year-bond-auction-572"
+      "url": "https://kr.investing.com/economic-calendar/30-year-bond-auction-572",
+      "actual": "5.300%",
+      "previous": "5.441%"
     },
     {
       "id": "eventRowId_561912",
@@ -1006,7 +1017,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/federal-budget-balance-369"
+      "url": "https://kr.investing.com/economic-calendar/federal-budget-balance-369",
+      "actual": "-183.0B",
+      "forecast": "-264.7B",
+      "previous": "-404.0B"
     },
     {
       "id": "eventRowId_563126",
@@ -1015,7 +1029,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/fed's-balance-sheet-2145"
+      "url": "https://kr.investing.com/economic-calendar/fed's-balance-sheet-2145",
+      "actual": "6,743B",
+      "previous": "6,738B"
     },
     {
       "id": "eventRowId_562750",
@@ -1045,54 +1061,18 @@
       "url": "https://kr.investing.com/economic-calendar/u.s.-baker-hughes-total-rig-count-1810"
     },
     {
-      "id": "eventRowId_562899",
-      "title": "연준 월러 이사의 연설",
-      "when": "2026-12-12T04:00:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/fed-waller-speaks-1997"
-    },
-    {
-      "id": "eventRowId_562925",
-      "title": "CFTC 원유 투기적 순포지션",
-      "when": "2026-12-12T05:30:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-crude-oil-speculative-positions-1653"
-    },
-    {
-      "id": "eventRowId_562923",
-      "title": "CFTC 금 투기적 순포지션",
-      "when": "2026-12-12T05:30:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-gold-speculative-positions-1618"
-    },
-    {
-      "id": "eventRowId_562915",
-      "title": "CFTC 나스닥 100 투기적 순포지션",
-      "when": "2026-12-12T05:30:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-nasdaq-100-speculative-positions-1959"
-    },
-    {
-      "id": "eventRowId_562913",
-      "title": "CFTC S&P 500 투기적 순포지션",
-      "when": "2026-12-12T05:30:00+09:00",
-      "country": "미국",
-      "importance": 2,
-      "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/cftc-s-p-500-speculative-positions-1619"
-    },
-    {
       "id": "4666e9ef-89c0-422f-b8cb-fef7bd2fe8f6",
       "title": "U.S. International Transactions and Investment Position, 3rd Quarter 2026",
       "when": "2026-12-18T22:30:00+09:00",
+      "country": "미국",
+      "importance": 3,
+      "source": "BEA 공식 일정",
+      "url": "https://www.bea.gov/news/schedule"
+    },
+    {
+      "id": "946ffd8f-a5d2-4328-bced-4faa95d02519",
+      "title": "Experimental Quarterly Consumer Spending by State",
+      "when": "2026-12-19T00:00:00+09:00",
       "country": "미국",
       "importance": 3,
       "source": "BEA 공식 일정",
@@ -1415,20 +1395,6 @@
       "eps_forecast": "$4.88"
     },
     {
-      "id": "Nasdaq:2026-12-07:UROY",
-      "title": "Uranium Royalty Corp.",
-      "symbol": "UROY",
-      "date": "2026-12-07",
-      "local_date": "2026-12-07",
-      "timezone": "ET",
-      "session": "미정",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "($0.01)"
-    },
-    {
       "id": "Nasdaq:2026-12-07:ODC",
       "title": "Oil-Dri Corporation Of America",
       "symbol": "ODC",
@@ -1441,6 +1407,20 @@
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": null
+    },
+    {
+      "id": "Nasdaq:2026-12-07:UROY",
+      "title": "Uranium Royalty Corp.",
+      "symbol": "UROY",
+      "date": "2026-12-07",
+      "local_date": "2026-12-07",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "($0.01)"
     },
     {
       "id": "Nasdaq:2026-12-08:SNPS",
@@ -1485,13 +1465,41 @@
       "eps_forecast": "$1.16"
     },
     {
+      "id": "Nasdaq:2026-12-09:AVGO",
+      "title": "Broadcom Inc.",
+      "symbol": "AVGO",
+      "date": "2026-12-09",
+      "local_date": "2026-12-09",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "$3.45"
+    },
+    {
+      "id": "Nasdaq:2026-12-09:ADBE",
+      "title": "Adobe Inc.",
+      "symbol": "ADBE",
+      "date": "2026-12-09",
+      "local_date": "2026-12-09",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "$5.11"
+    },
+    {
       "id": "Nasdaq:2026-12-09:CHWY",
       "title": "Chewy, Inc.",
       "symbol": "CHWY",
       "date": "2026-12-09",
       "local_date": "2026-12-09",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1529,34 +1537,6 @@
       "report_title": "영업(잠정)실적(공정공시)"
     },
     {
-      "id": "Nasdaq:2026-12-09:AVGO",
-      "title": "Broadcom Inc.",
-      "symbol": "AVGO",
-      "date": "2026-12-10",
-      "local_date": "2026-12-09",
-      "timezone": "ET",
-      "session": "장 마감 후",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "$3.45"
-    },
-    {
-      "id": "Nasdaq:2026-12-09:ADBE",
-      "title": "Adobe Inc.",
-      "symbol": "ADBE",
-      "date": "2026-12-10",
-      "local_date": "2026-12-09",
-      "timezone": "ET",
-      "session": "장 마감 후",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "$5.11"
-    },
-    {
       "id": "Nasdaq:2026-12-10:CIEN",
       "title": "Ciena Corporation",
       "symbol": "CIEN",
@@ -1583,6 +1563,21 @@
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": "$0.51"
+    },
+    {
+      "id": "DART:2026-12-10:011210",
+      "title": "현대위아",
+      "symbol": "011210",
+      "date": "2026-12-10",
+      "local_date": "2026-12-10",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800670",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "[첨부정정]연결재무제표기준영업(잠정)실적(공정공시)"
     },
     {
       "id": "DART:2026-12-10:036460",
@@ -1626,7 +1621,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$4.90"
+      "eps_forecast": "$4.92"
     },
     {
       "id": "Nasdaq:2026-12-11:JOUT",
@@ -1668,7 +1663,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "($0.08)"
+      "eps_forecast": "($0.10)"
     },
     {
       "id": "Nasdaq:2026-12-14:ORCL",
@@ -1845,7 +1840,7 @@
       "date": "2026-12-18",
       "local_date": "2026-12-18",
       "timezone": "ET",
-      "session": "미정",
+      "session": "장 시작 전",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1883,6 +1878,6 @@
   ],
   "earnings_status": {
     "미국": "collected",
-    "한국": "partial"
+    "한국": "collected"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:03:03.519975+09:00",
+  "updated_at": "2026-12-10T16:04:19.373967+09:00",
   "start": "2026-11-29",
   "end": "2026-12-19",
   "partial": false,
@@ -770,7 +770,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/existing-home-sales-99"
+      "url": "https://kr.investing.com/economic-calendar/existing-home-sales-99",
+      "actual": "3.49M",
+      "forecast": "3.65M",
+      "previous": "3.72M"
     },
     {
       "id": "eventRowId_561790",
@@ -779,7 +782,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/existing-home-sales-891"
+      "url": "https://kr.investing.com/economic-calendar/existing-home-sales-891",
+      "actual": "-6.2%",
+      "forecast": "-2.7%",
+      "previous": "-6.3%"
     },
     {
       "id": "eventRowId_562864",
@@ -788,7 +794,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/eia-crude-oil-inventories-75"
+      "url": "https://kr.investing.com/economic-calendar/eia-crude-oil-inventories-75",
+      "actual": "2.360M",
+      "forecast": "1.500M",
+      "previous": "3.288M"
     },
     {
       "id": "eventRowId_562862",
@@ -797,16 +806,21 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/eia-weekly-cushing-oil-inventories-1657"
+      "url": "https://kr.investing.com/economic-calendar/eia-weekly-cushing-oil-inventories-1657",
+      "actual": "-0.530M",
+      "previous": "-0.590M"
     },
     {
       "id": "eventRowId_561158",
       "title": "애틀랜타 연방준비은행의 GDPnow (4분기)",
-      "when": "2026-12-10T01:30:00+09:00",
+      "when": "2026-12-10T01:00:00+09:00",
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/atlanta-fed-gdpnow-2260"
+      "url": "https://kr.investing.com/economic-calendar/atlanta-fed-gdpnow-2260",
+      "actual": "1.5%",
+      "forecast": "1.6%",
+      "previous": "1.6%"
     },
     {
       "id": "eventRowId_561799",
@@ -815,7 +829,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ffr-projection-1st-yr-1939"
+      "url": "https://kr.investing.com/economic-calendar/ffr-projection-1st-yr-1939",
+      "actual": "4.6%",
+      "previous": "4.1%"
     },
     {
       "id": "eventRowId_561801",
@@ -824,7 +840,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ffr-projection-2nd-yr-1940"
+      "url": "https://kr.investing.com/economic-calendar/ffr-projection-2nd-yr-1940",
+      "actual": "4.1%",
+      "previous": "3.9%"
     },
     {
       "id": "eventRowId_561800",
@@ -833,7 +851,9 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ffr-projection-3rd-yr-1941"
+      "url": "https://kr.investing.com/economic-calendar/ffr-projection-3rd-yr-1941",
+      "actual": "3.6%",
+      "previous": "3.6%"
     },
     {
       "id": "eventRowId_561803",
@@ -842,7 +862,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ffr-projection-current-1943"
+      "url": "https://kr.investing.com/economic-calendar/ffr-projection-current-1943",
+      "actual": "4.1%",
+      "forecast": "4.1%",
+      "previous": "4.1%"
     },
     {
       "id": "eventRowId_561802",
@@ -851,7 +874,10 @@
       "country": "미국",
       "importance": 2,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/ffr-projection-longer-1942"
+      "url": "https://kr.investing.com/economic-calendar/ffr-projection-longer-1942",
+      "actual": "3.4%",
+      "forecast": "3.4%",
+      "previous": "3.2%"
     },
     {
       "id": "eventRowId_562837",
@@ -878,7 +904,10 @@
       "country": "미국",
       "importance": 3,
       "source": "Investing.com",
-      "url": "https://kr.investing.com/economic-calendar/interest-rate-decision-168"
+      "url": "https://kr.investing.com/economic-calendar/interest-rate-decision-168",
+      "actual": "4.25%",
+      "forecast": "4.25%",
+      "previous": "4.00%"
     },
     {
       "id": "eventRowId_561431",
@@ -978,6 +1007,15 @@
       "importance": 2,
       "source": "Investing.com",
       "url": "https://kr.investing.com/economic-calendar/federal-budget-balance-369"
+    },
+    {
+      "id": "eventRowId_563126",
+      "title": "연준의 대차 대조표",
+      "when": "2026-12-11T06:30:00+09:00",
+      "country": "미국",
+      "importance": 2,
+      "source": "Investing.com",
+      "url": "https://kr.investing.com/economic-calendar/fed's-balance-sheet-2145"
     },
     {
       "id": "eventRowId_562750",
@@ -1405,9 +1443,9 @@
       "eps_forecast": null
     },
     {
-      "id": "Nasdaq:2026-12-08:BHP",
-      "title": "BHP Group Limited",
-      "symbol": "BHP",
+      "id": "Nasdaq:2026-12-08:SNPS",
+      "title": "Synopsys, Inc.",
+      "symbol": "SNPS",
       "date": "2026-12-08",
       "local_date": "2026-12-08",
       "timezone": "ET",
@@ -1416,7 +1454,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": null
+      "eps_forecast": "$3.09"
     },
     {
       "id": "Nasdaq:2026-12-08:AZO",
@@ -1425,7 +1463,7 @@
       "date": "2026-12-08",
       "local_date": "2026-12-08",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
@@ -1433,18 +1471,18 @@
       "eps_forecast": "$36.06"
     },
     {
-      "id": "Nasdaq:2026-12-08:SNPS",
-      "title": "Synopsys, Inc.",
-      "symbol": "SNPS",
-      "date": "2026-12-09",
+      "id": "Nasdaq:2026-12-08:SUNB",
+      "title": "Sunbelt Rentals Holdings, Inc.",
+      "symbol": "SUNB",
+      "date": "2026-12-08",
       "local_date": "2026-12-08",
       "timezone": "ET",
-      "session": "장 마감 후",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$3.09"
+      "eps_forecast": "$1.16"
     },
     {
       "id": "Nasdaq:2026-12-09:CHWY",
@@ -1459,6 +1497,36 @@
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": "$0.19"
+    },
+    {
+      "id": "DART:2026-12-09:004170",
+      "title": "신세계",
+      "symbol": "004170",
+      "date": "2026-12-09",
+      "local_date": "2026-12-09",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800511",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "영업(잠정)실적(공정공시)"
+    },
+    {
+      "id": "DART:2026-12-09:037710",
+      "title": "광주신세계",
+      "symbol": "037710",
+      "date": "2026-12-09",
+      "local_date": "2026-12-09",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261209800624",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "영업(잠정)실적(공정공시)"
     },
     {
       "id": "Nasdaq:2026-12-09:AVGO",
@@ -1517,6 +1585,36 @@
       "eps_forecast": "$0.51"
     },
     {
+      "id": "DART:2026-12-10:036460",
+      "title": "한국가스공사",
+      "symbol": "036460",
+      "date": "2026-12-10",
+      "local_date": "2026-12-10",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800127",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "영업(잠정)실적(공정공시)"
+    },
+    {
+      "id": "DART:2026-12-10:271560",
+      "title": "오리온",
+      "symbol": "271560",
+      "date": "2026-12-10",
+      "local_date": "2026-12-10",
+      "timezone": "KST",
+      "session": "미정",
+      "country": "한국",
+      "source": "DART",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261210800165",
+      "confirmation": "issuer_released",
+      "eps_forecast": null,
+      "report_title": "연결재무제표기준영업(잠정)실적(공정공시)"
+    },
+    {
       "id": "Nasdaq:2026-12-10:COST",
       "title": "Costco Wholesale Corporation",
       "symbol": "COST",
@@ -1542,7 +1640,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "($0.74)"
+      "eps_forecast": "($0.79)"
     },
     {
       "id": "Nasdaq:2026-12-11:MSB",
@@ -1615,23 +1713,23 @@
       "eps_forecast": "($0.61)"
     },
     {
-      "id": "Nasdaq:2026-12-15:VNCE",
-      "title": "Vince Holding Corp.",
-      "symbol": "VNCE",
+      "id": "Nasdaq:2026-12-15:BHP",
+      "title": "BHP Group Limited",
+      "symbol": "BHP",
       "date": "2026-12-15",
       "local_date": "2026-12-15",
       "timezone": "ET",
-      "session": "장 시작 전",
+      "session": "미정",
       "country": "미국",
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$0.36"
+      "eps_forecast": null
     },
     {
-      "id": "Nasdaq:2026-12-15:NDSN",
-      "title": "Nordson Corporation",
-      "symbol": "NDSN",
+      "id": "Nasdaq:2026-12-15:HEI",
+      "title": "Heico Corporation",
+      "symbol": "HEI",
       "date": "2026-12-16",
       "local_date": "2026-12-15",
       "timezone": "ET",
@@ -1640,12 +1738,12 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$3.46"
+      "eps_forecast": "$1.62"
     },
     {
-      "id": "Nasdaq:2026-12-15:WOR",
-      "title": "Worthington Enterprises, Inc.",
-      "symbol": "WOR",
+      "id": "Nasdaq:2026-12-15:HEI.A",
+      "title": "Heico Corporation",
+      "symbol": "HEI.A",
       "date": "2026-12-16",
       "local_date": "2026-12-15",
       "timezone": "ET",
@@ -1654,7 +1752,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$0.70"
+      "eps_forecast": null
     },
     {
       "id": "Nasdaq:2026-12-16:JBL",
@@ -1741,20 +1839,6 @@
       "eps_forecast": "$37.95"
     },
     {
-      "id": "Nasdaq:2026-12-18:PAYX",
-      "title": "Paychex, Inc.",
-      "symbol": "PAYX",
-      "date": "2026-12-18",
-      "local_date": "2026-12-18",
-      "timezone": "ET",
-      "session": "미정",
-      "country": "미국",
-      "source": "Nasdaq",
-      "url": "https://www.nasdaq.com/market-activity/earnings",
-      "confirmation": "provider_estimate",
-      "eps_forecast": "$1.29"
-    },
-    {
       "id": "Nasdaq:2026-12-18:CCL",
       "title": "Carnival Corporation Ltd.",
       "symbol": "CCL",
@@ -1766,7 +1850,7 @@
       "source": "Nasdaq",
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
-      "eps_forecast": "$0.22"
+      "eps_forecast": "$0.23"
     },
     {
       "id": "Nasdaq:2026-12-18:DRI",
@@ -1781,10 +1865,24 @@
       "url": "https://www.nasdaq.com/market-activity/earnings",
       "confirmation": "provider_estimate",
       "eps_forecast": "$2.28"
+    },
+    {
+      "id": "Nasdaq:2026-12-18:LW",
+      "title": "Lamb Weston Holdings, Inc.",
+      "symbol": "LW",
+      "date": "2026-12-18",
+      "local_date": "2026-12-18",
+      "timezone": "ET",
+      "session": "미정",
+      "country": "미국",
+      "source": "Nasdaq",
+      "url": "https://www.nasdaq.com/market-activity/earnings",
+      "confirmation": "provider_estimate",
+      "eps_forecast": "$0.87"
     }
   ],
   "earnings_status": {
     "미국": "collected",
-    "한국": "collected"
+    "한국": "partial"
   }
 }

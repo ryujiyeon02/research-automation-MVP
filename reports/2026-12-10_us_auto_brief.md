@@ -3,7 +3,7 @@
 - 정보 마감: **2026-12-11 07:00 KST**
 - 실제 수집·생성: 2026-12-11 07:01 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 편집 갱신: 2026-12-11 08:51 KST. 예약 실행 자료에 마감 전에 공개된 원문을 대조해 주요 이슈를 보완했습니다.
 
 ## 한눈에 보기
 
@@ -12,32 +12,34 @@
 
 ## 주요 이슈
 
-### 1. Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025
+### 증시 이슈
 
-미국 경제분석국은 2025년 각 주와 수도구의 실질 개인소비지출과 실질 개인소득에 대한 새로운 연간 통계를 발표했다. 2025년 47개 주와 수도구에서 실질 개인소비지출이 증가했으며, 디트로이트와 같은 일부 지역은 감소했다. 지역 실질 소비지출은 현금 기준 소비지출에 지역 가격 인플레이션 지수(IRPD)를 적용한 값이다. 지역 가격 인플레이션 지수(IRPD)는 지역 가격 평형(RPP)과 국가 소비지출 가격 지수의 곱으로 계산된다. [BEA](https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025)
+#### 1. 미국 3대 지수 약 3% 동반 하락, 반도체지수 4.69% 하락
 
-### 짧게 볼 소식
+S&P 500은 **-2.91%**, 나스닥은 **-3.03%**, 다우는 **-3.13%**로 마감했습니다. AP에 따르면 S&P 500 구성 종목 약 **95%**가 하락했습니다. 필라델피아 반도체지수는 **-4.69%**로 주요 지수보다 낙폭이 컸습니다. [AP 장 마감](https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8) · [필라델피아 반도체지수](https://finance.yahoo.com/quote/%5ESOX/history/)
 
-- ['내년 1월 만료' 미중 무역휴전에 트럼프 "연장할 것"](https://news.sbs.co.kr/news/endPage.do?news_id=N1008887879&plink=RSSLINK&cooper=RSSREADER)
+#### 2. AI 관련주 약세 속 브로드컴과 시에나의 실적 반응 엇갈려
 
-## 미국 시장 한눈에 보기
+AP에 따르면 **브로드컴**은 전날 장 마감 뒤 발표한 실적에 힘입어 상승했습니다. 광통신 장비 업체 **시에나**는 회계연도 4분기 매출이 전년 동기 대비 33% 늘어난 **18억 달러**였지만, 조정 주당순이익은 **1.89달러**로 시장 예상을 밑돌았고 주가는 **11.6%** 하락했습니다. AI 인프라로 묶이는 종목도 실적과 기대치 차이에 따라 주가 반응이 갈렸습니다. [AP 장 마감](https://apnews.com/article/2a6a615c765132b891b83eb692974919) · [시에나 공식 실적](https://investor.ciena.com/news/news-details/2026/Ciena-Reports-Fiscal-Fourth-Quarter-2026-and-Year-End-Financial-Results/default.aspx)
 
-- **세션 등락률 (2026-12-10)** S&P 500 -2.91%, 나스닥 종합 -3.03%, 다우존스 -3.13%, 필라델피아 반도체 -4.69%
-- **미국 10년물 시장 시세** 4.929% (2026-12-10, 직전 관측 대비 -0.8bp). [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/)
-- **WTI 근월 연속선물** 81.38 USD/bbl (2026-12-10, 직전 관측 대비 -0.77%). [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/)
-- **연방기금 목표금리 상단** 4.00% (2026-12-09, 2026-12-08 대비 +0bp). [FRED](https://fred.stlouisfed.org/series/DFEDTARU)
-- **미국 2년물** 4.78% (2026-12-10, 2026-12-09 대비 +0bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
-- **미국 3년물** 4.75% (2026-12-10, 2026-12-09 대비 +1bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
-- **미국 10년물** 4.93% (2026-12-10, 2026-12-09 대비 +1bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
-- **미국 30년물** 5.30% (2026-12-10, 2026-12-09 대비 -1bp). [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
-- **10년물 − 3년물** +18bp (2026-12-10 동일 관측일).
+#### 짧게 볼 소식
+
+- [미중 무역휴전 관련 트럼프 발언](https://news.sbs.co.kr/news/endPage.do?news_id=N1008887879&plink=RSSLINK&cooper=RSSREADER)
+
+### 매크로 이슈
+
+#### 1. 미국 11월 CPI 전월 대비 0.1% 하락, 근원 CPI는 0.2% 상승
+
+11월 소비자물가는 **전월 대비 -0.1%**, **전년 동월 대비 +3.7%**였습니다. 식품·에너지를 제외한 근원 CPI는 **전월 대비 +0.2%, 전년 동월 대비 +2.9%**였습니다. 미 노동통계국은 휘발유 가격이 전월보다 **8.6%** 내려 전체 지수의 월간 하락에 가장 크게 기여했다고 밝혔습니다. 같은 기간 주거비는 **0.4%** 올랐습니다. [미 노동통계국 CPI 발표](https://www.bls.gov/news.release/cpi.htm?lv=true)
+
+#### 짧게 볼 소식
+
+- [미 경제분석국, 2025년 주별 실질 소비지출 및 실질 개인소득 발표](https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025)
 
 ### 시장 해석과 확인할 점
 
-- **해석** 미국의 CPI와 ISM 제조업 가격지수가 모두 예상치와 동일하게 나타났지만, 연속 실업수당청구건수는 예상보다 낮아지면서 소비자 물가 상승 압력이 약화되고 있다는 신호로 해석할 수 있습니다. 이는 소비자 지출의 감소를 암시할 수 있습니다. [미국 CPI (전년 동월 대비) (11월)](https://kr.investing.com/economic-calendar/cpi-733) [미국 ISM 제조업 가격지수 (11월)](https://kr.investing.com/economic-calendar/ism-manufacturing-prices-174) [연속 실업수당청구건수](https://kr.investing.com/economic-calendar/continuing-jobless-claims-522)
-  **확인할 점** 이 흐름이 지속된다면, 소비재 및 기술주에 부정적인 영향을 미칠 수 있으며, 이를 확인하기 위해 소비자 신뢰지수와 소비자 물가 지표를 지속적으로 모니터링해야 합니다.
-- **해석** 주식 시장은 전일 대비 광범위하게 하락하였으며, 특히 대형주와 반도체주가 큰 폭으로 하락했습니다. 이는 시장의 불확실성과 투자자들의 위축을 반영할 수 있습니다. [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/) [나스닥 종합](https://finance.yahoo.com/quote/%5EIXIC/history/) [다우존스](https://finance.yahoo.com/quote/%5EDJI/history/)
-  **확인할 점** 주식 시장의 하락이 지속된다면, 기술주와 반도체 관련 업종에 부정적인 영향을 미칠 수 있으며, 이를 확인하기 위해 기술주와 반도체 관련 지수의 변동성을 지속적으로 관찰해야 합니다.
+- **물가의 구성** 휘발유 가격 하락으로 전체 지수는 내려갔지만 주거비와 근원물가는 올랐습니다. 실질 소비 흐름을 볼 때는 다음 소매판매 발표에서 판매가 여러 품목에 걸쳐 둔화하는지 확인할 만합니다. [미 노동통계국](https://www.bls.gov/news.release/cpi.htm?lv=true) · [소매판매 일정](https://kr.investing.com/economic-calendar/retail-sales-256)
+- **주식·채권 비교** 주식은 광범위하게 하락했지만 미 재무부 기준 2년물은 **4.78%로 보합**, 10년물은 **4.93%로 1bp 상승**했습니다. 다음 정규장에서 반도체 약세가 이어지는지와 장기금리 방향을 함께 확인할 만합니다. [AP 장 마감](https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8) · [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
 
 ## 시장 데이터
 

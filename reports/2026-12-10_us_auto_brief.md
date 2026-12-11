@@ -3,22 +3,27 @@
 - 정보 마감: **2026-12-11 07:00 KST**
 - 실제 수집·생성: 2026-12-11 07:01 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 편집 갱신: 2026-12-11 08:51 KST. 예약 실행 자료에 마감 전에 공개된 원문을 대조해 주요 이슈를 보완했습니다.
+- 편집 갱신: 2026-12-11 13:09 KST. 예약 실행 자료에 마감 전 원문을 대조해 주요 이슈를 보완했습니다.
 
 ## 한눈에 보기
 
 - **증시** S&P 500 **7,046.57** (-2.91%) · 나스닥 종합 **23,334.34** (-3.03%) · 다우존스 **49,148.59** (-3.13%) · 필라델피아 반도체 **8,794.95** (-4.69%)
+- **AI 인프라** 영국 네오클라우드 기업 엔스케일의 미국 웨스트버지니아 데이터센터 공사 일시 중단 소식에 AI 인프라 자금조달 우려가 부각됐습니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225) · [블룸버그 장전 보도](https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-fall-nscale-080657122.html)
 - **경제지표** 근원 소비자물가지수 (MoM)  (11월) **0.2%** (예상 0.2%) · 소비자물가지수 (MoM)  (11월) **-0.1%** (예상 -0.1%) · 소비자물가지수 (YoY)  (11월) **3.7%** (예상 3.7%)
 
 ## 주요 이슈
 
 ### 증시 이슈
 
-#### 1. 미국 3대 지수 약 3% 동반 하락, 반도체지수 4.69% 하락
+#### 1. 엔스케일, 앤트로픽용 미국 데이터센터 공사 일시 중단
+
+영국 네오클라우드 기업 **엔스케일**은 프로젝트 자금을 확보하는 동안 미국 **웨스트버지니아주 모나크 컴퓨트 캠퍼스** 공사를 단계적으로 줄이고 일시 중단할 예정이라고 밝혔습니다. 이곳은 **앤트로픽**에 컴퓨팅 용량을 공급할 시설입니다. 블룸버그는 이 소식에 미국 지수 선물이 하락했다고 보도하면서 엔비디아 분기보고서와 연준의 금리 전망도 시장이 함께 소화한 변수로 짚었습니다. 차입에 의존하는 다른 AI 인프라 사업에서 자금조달 일정이나 공사 계획이 바뀌는지도 확인할 대목입니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225) · [연합뉴스](https://www.yna.co.kr/view/AKR20261210131600009) · [블룸버그 장전 보도](https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-fall-nscale-080657122.html)
+
+#### 2. 미국 3대 지수 약 3% 동반 하락, 반도체지수 4.69% 하락
 
 S&P 500은 **-2.91%**, 나스닥은 **-3.03%**, 다우는 **-3.13%**로 마감했습니다. AP에 따르면 S&P 500 구성 종목 약 **95%**가 하락했습니다. 필라델피아 반도체지수는 **-4.69%**로 주요 지수보다 낙폭이 컸습니다. [AP 장 마감](https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8) · [필라델피아 반도체지수](https://finance.yahoo.com/quote/%5ESOX/history/)
 
-#### 2. AI 관련주 약세 속 브로드컴과 시에나의 실적 반응 엇갈려
+#### 3. AI 관련주 약세 속 브로드컴과 시에나의 실적 반응 엇갈려
 
 AP에 따르면 **브로드컴**은 전날 장 마감 뒤 발표한 실적에 힘입어 상승했습니다. 광통신 장비 업체 **시에나**는 회계연도 4분기 매출이 전년 동기 대비 33% 늘어난 **18억 달러**였지만, 조정 주당순이익은 **1.89달러**로 시장 예상을 밑돌았고 주가는 **11.6%** 하락했습니다. AI 인프라로 묶이는 종목도 실적과 기대치 차이에 따라 주가 반응이 갈렸습니다. [AP 장 마감](https://apnews.com/article/2a6a615c765132b891b83eb692974919) · [시에나 공식 실적](https://investor.ciena.com/news/news-details/2026/Ciena-Reports-Fiscal-Fourth-Quarter-2026-and-Year-End-Financial-Results/default.aspx)
 
@@ -38,6 +43,7 @@ AP에 따르면 **브로드컴**은 전날 장 마감 뒤 발표한 실적에 �
 
 ### 시장 해석과 확인할 점
 
+- **AI 인프라 자금조달** 이번 보도에서 확인된 문제는 엔스케일 프로젝트의 자금 확보와 공사 일정입니다. 엔스케일의 자금 약정 및 공사 재개 일정과, 다른 네오클라우드 사업자의 신규 투자·조달 공시를 함께 보면 개별 프로젝트 문제인지 업종으로 퍼지는지 판단할 근거가 생깁니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225)
 - **물가의 구성** 휘발유 가격 하락으로 전체 지수는 내려갔지만 주거비와 근원물가는 올랐습니다. 실질 소비 흐름을 볼 때는 다음 소매판매 발표에서 판매가 여러 품목에 걸쳐 둔화하는지 확인할 만합니다. [미 노동통계국](https://www.bls.gov/news.release/cpi.htm?lv=true) · [소매판매 일정](https://kr.investing.com/economic-calendar/retail-sales-256)
 - **주식·채권 비교** 주식은 광범위하게 하락했지만 미 재무부 기준 2년물은 **4.78%로 보합**, 10년물은 **4.93%로 1bp 상승**했습니다. 다음 정규장에서 반도체 약세가 이어지는지와 장기금리 방향을 함께 확인할 만합니다. [AP 장 마감](https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8) · [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
 

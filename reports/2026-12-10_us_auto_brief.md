@@ -3,12 +3,13 @@
 - 정보 마감: **2026-12-11 07:00 KST**
 - 실제 수집·생성: 2026-12-11 07:01 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 편집 갱신: 2026-12-11 13:09 KST. 예약 실행 자료에 마감 전 원문을 대조해 주요 이슈를 보완했습니다.
+- 편집 갱신: 2026-12-11 13:21 KST. 마감 전에 공개된 기사와 공식 자료를 대조해 급락 배경을 보완했습니다.
 
 ## 한눈에 보기
 
 - **증시** S&P 500 **7,046.57** (-2.91%) · 나스닥 종합 **23,334.34** (-3.03%) · 다우존스 **49,148.59** (-3.13%) · 필라델피아 반도체 **8,794.95** (-4.69%)
 - **AI 인프라** 영국 네오클라우드 기업 엔스케일의 미국 웨스트버지니아 데이터센터 공사 일시 중단 소식에 AI 인프라 자금조달 우려가 부각됐습니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225) · [블룸버그 장전 보도](https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-fall-nscale-080657122.html)
+- **급락 배경** 로이터는 AI 투자 자금조달 우려와 추가 금리 인상 경계가 겹쳤다고 보도했습니다. 미국 은행 자본규제 최종안은 장중 발표됐고 시행일은 **2028년 1월 1일**입니다. [로이터 장중 보도](https://www.marketscreener.com/news/wall-st-tumbles-almost-3-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8db80ff25) · [연준 공동 발표](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm)
 - **경제지표** 근원 소비자물가지수 (MoM)  (11월) **0.2%** (예상 0.2%) · 소비자물가지수 (MoM)  (11월) **-0.1%** (예상 -0.1%) · 소비자물가지수 (YoY)  (11월) **3.7%** (예상 3.7%)
 
 ## 주요 이슈
@@ -17,11 +18,13 @@
 
 #### 1. 엔스케일, 앤트로픽용 미국 데이터센터 공사 일시 중단
 
-영국 네오클라우드 기업 **엔스케일**은 프로젝트 자금을 확보하는 동안 미국 **웨스트버지니아주 모나크 컴퓨트 캠퍼스** 공사를 단계적으로 줄이고 일시 중단할 예정이라고 밝혔습니다. 이곳은 **앤트로픽**에 컴퓨팅 용량을 공급할 시설입니다. 블룸버그는 이 소식에 미국 지수 선물이 하락했다고 보도하면서 엔비디아 분기보고서와 연준의 금리 전망도 시장이 함께 소화한 변수로 짚었습니다. 차입에 의존하는 다른 AI 인프라 사업에서 자금조달 일정이나 공사 계획이 바뀌는지도 확인할 대목입니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225) · [연합뉴스](https://www.yna.co.kr/view/AKR20261210131600009) · [블룸버그 장전 보도](https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-fall-nscale-080657122.html)
+영국 네오클라우드 기업 **엔스케일**은 프로젝트 자금을 확보하는 동안 미국 **웨스트버지니아주 모나크 컴퓨트 캠퍼스** 공사를 단계적으로 줄이고 일시 중단할 예정이라고 밝혔습니다. 이곳은 **앤트로픽**에 컴퓨팅 용량을 공급할 시설입니다. 연합뉴스는 **10일 14:47 KST**에 보도했고, 블룸버그는 **17:06 KST** 장전 기사에서 엔스케일 소식, 엔비디아 분기보고서, 연준 금리 전망이 함께 반영되는 가운데 미국 지수 선물이 약세라고 전했습니다. 로이터는 엔비디아가 10-Q에서 네오클라우드의 자금·부지·전력 확보 어려움을 경고한 점과 블루아울의 아시아 데이터센터 매각 보류 보도도 함께 짚었습니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225) · [연합뉴스](https://www.yna.co.kr/view/AKR20261210131600009) · [블룸버그 장전 보도](https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-fall-nscale-080657122.html)
 
 #### 2. 미국 3대 지수 약 3% 동반 하락, 반도체지수 4.69% 하락
 
 S&P 500은 **-2.91%**, 나스닥은 **-3.03%**, 다우는 **-3.13%**로 마감했습니다. AP에 따르면 S&P 500 구성 종목 약 **95%**가 하락했습니다. 필라델피아 반도체지수는 **-4.69%**로 주요 지수보다 낙폭이 컸습니다. [AP 장 마감](https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8) · [필라델피아 반도체지수](https://finance.yahoo.com/quote/%5ESOX/history/)
+
+로이터는 엔스케일발 자금조달 우려 속에 **코어위브·네비우스**가 동반 하락한 점과, 물가 발표가 추가 금리 인상 우려를 낮추지 못한 점을 함께 들었습니다. 로이터가 인용한 시장 전략가는 연말 절세를 위한 손실 종목 매도도 겹쳤을 가능성을 제기했습니다. [로이터 장중 보도](https://www.marketscreener.com/news/wall-st-tumbles-almost-3-as-ai-fears-jolt-tech-more-rate-hikes-seen-ce7850d8db80ff25)
 
 #### 3. AI 관련주 약세 속 브로드컴과 시에나의 실적 반응 엇갈려
 
@@ -37,13 +40,17 @@ AP에 따르면 **브로드컴**은 전날 장 마감 뒤 발표한 실적에 �
 
 11월 소비자물가는 **전월 대비 -0.1%**, **전년 동월 대비 +3.7%**였습니다. 식품·에너지를 제외한 근원 CPI는 **전월 대비 +0.2%, 전년 동월 대비 +2.9%**였습니다. 미 노동통계국은 휘발유 가격이 전월보다 **8.6%** 내려 전체 지수의 월간 하락에 가장 크게 기여했다고 밝혔습니다. 같은 기간 주거비는 **0.4%** 올랐습니다. [미 노동통계국 CPI 발표](https://www.bls.gov/news.release/cpi.htm?lv=true)
 
+#### 2. 미국 은행 자본규제 최종안 발표, 2028년 시행
+
+연준·FDIC·OCC가 **11일 01:45 KST**에 위험가중자본 개편 최종안을 공개했습니다. 연준은 대형은행 추가 자본요건 산정 방식도 개정했고, 최종 규정은 일부 경과조치를 두고 **2028년 1월 1일** 시행됩니다. 로이터는 개장 전에도 2028년 시행 예정이라고 보도했습니다. 블룸버그의 미국 선물 약세 보도는 이 두 기사보다 앞섰습니다. [연준 공동 발표](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm) · [로이터 사전 보도](https://www.fidelity.com/news/article/us-economy/202612100610RTRSNEWSCOMBINED_KBN3XF1DX-OUSBS_1) · [블룸버그 장전 보도](https://finance.yahoo.com/markets/stocks/articles/nasdaq-100-futures-fall-nscale-080657122.html)
+
 #### 짧게 볼 소식
 
 - [미 경제분석국, 2025년 주별 실질 소비지출 및 실질 개인소득 발표](https://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025)
 
 ### 시장 해석과 확인할 점
 
-- **AI 인프라 자금조달** 이번 보도에서 확인된 문제는 엔스케일 프로젝트의 자금 확보와 공사 일정입니다. 엔스케일의 자금 약정 및 공사 재개 일정과, 다른 네오클라우드 사업자의 신규 투자·조달 공시를 함께 보면 개별 프로젝트 문제인지 업종으로 퍼지는지 판단할 근거가 생깁니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225)
+- **AI 인프라 조달과 단기금융시장** 엔스케일 건은 프로젝트 자금조달에 차질이 생긴 사례입니다. 브리핑 마감 당시 확인 가능한 뉴욕연은 SOFR은 **12월 8일과 9일 관측치 모두 3.91%**였습니다. 10일 관측치는 다음 미국 영업일 아침 발표 대상이므로, 당일 광범위한 레포 유동성 경색 여부는 후속 SOFR과 정책금리 대비 스프레드, 레포 이용액으로 확인할 부분입니다. [로이터](https://uk.marketscreener.com/news/nvidia-backed-nscale-halts-work-on-anthropic-data-center-over-funding-crunch-ce7850dbd08df225) · [뉴욕연은 SOFR](https://markets.newyorkfed.org/api/rates/secured/sofr/search.json?startDate=12/08/2026&endDate=12/10/2026) · [SOFR 발표 기준](https://www.newyorkfed.org/markets/reference-rates/additional-information-about-reference-rates)
 - **물가의 구성** 휘발유 가격 하락으로 전체 지수는 내려갔지만 주거비와 근원물가는 올랐습니다. 실질 소비 흐름을 볼 때는 다음 소매판매 발표에서 판매가 여러 품목에 걸쳐 둔화하는지 확인할 만합니다. [미 노동통계국](https://www.bls.gov/news.release/cpi.htm?lv=true) · [소매판매 일정](https://kr.investing.com/economic-calendar/retail-sales-256)
 - **주식·채권 비교** 주식은 광범위하게 하락했지만 미 재무부 기준 2년물은 **4.78%로 보합**, 10년물은 **4.93%로 1bp 상승**했습니다. 다음 정규장에서 반도체 약세가 이어지는지와 장기금리 방향을 함께 확인할 만합니다. [AP 장 마감](https://apnews.com/article/e236400c210bfe20ab0fd642a35c89a8) · [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
 

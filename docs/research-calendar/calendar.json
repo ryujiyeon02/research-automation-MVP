@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T07:01:26.140512+09:00",
+  "updated_at": "2026-12-11T16:02:45.603689+09:00",
   "start": "2026-11-29",
   "end": "2026-12-19",
   "partial": false,
@@ -1878,6 +1878,6 @@
   ],
   "earnings_status": {
     "미국": "collected",
-    "한국": "collected"
+    "한국": "partial"
   }
 }

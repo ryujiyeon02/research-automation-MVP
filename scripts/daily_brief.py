@@ -100,6 +100,7 @@ def main() -> None:
             fetch_decisions = []
             candidates = select_news(news, region, limit=ARTICLE_REQUEST_LIMIT if region == "kr" else 24,
                                      diversify=False, body_candidates=True, lead_only=True, audit=fetch_decisions,
+                                     session_date=args.session_date,
                                      discovery_slots=KR_DISCOVERY_REQUEST_SLOTS if region == "kr" else 0)
             discovery_ids = {article["id"] for article in candidates if article.get("source_discovery")}
             write_json(directory / "news" / "body_selection.json", fetch_decisions)
@@ -141,7 +142,7 @@ def main() -> None:
         pool_news = news if args.headlines_only else {
             "articles": [article for article in news["articles"] if article.get("article_body")]}
         selected = select_news(pool_news, region, EDITORIAL_POOL_SIZE, require_evidence=not args.headlines_only,
-                               audit=decisions, lead_only=True,
+                               audit=decisions, lead_only=True, session_date=args.session_date,
                                discovery_slots=KR_DISCOVERY_EDITORIAL_SLOTS if region == "kr" else 0)
         write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)

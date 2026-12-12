@@ -68,6 +68,20 @@ RSS XML, article HTML, market/context JSON, selections and model audits are stor
 
 `--from-run <run-directory> --reuse-articles` reuses saved collection/body responses, but does not itself replay model outputs: inference may still run. `--refresh-context` collects new additional data; `--refresh-rates` re-fetches rates.
 
+## 발행 검토와 정정 / Publication review and corrections
+
+1. 최신호 링크와 공개 본문을 열고, 지수 관측일과 뉴스가 설명하는 거래일이 같은지 확인합니다. 미국판은 뉴욕 현지 거래일을 기준으로 장 마감 기사를 확인합니다.
+2. 이상이 있으면 RSS와 원문, `news/body_selection.json`, `news/selection.json`, `editorial_selection.json`, 발행본을 순서대로 대조합니다. 정보 마감 시각까지 확인된 내용으로 정정하고, 코드가 원인이면 관련 단계도 고칩니다.
+3. 저장된 자료를 다시 처리해 같은 문제가 발생하지 않는지 확인합니다. 정정본과 관련 코드 수정은 GitHub에 반영하고, README의 최신호 링크와 공개 본문을 다시 확인합니다.
+
+미국판의 본문 요청과 주요 이슈 후보 선정에서는 이전 뉴욕 거래일의 장 마감 기사를 `prior_session_market_wrap`으로 기록하고 제외합니다. 이 검사는 장 마감 기사에 적용하므로 수집 기간에 들어온 별도 기업 뉴스는 일반 기준으로 평가합니다.
+
+1. Open the latest issue and compare the observation date of its indexes with the trading session covered by its market news. Use the New York trading date for the US edition.
+2. When something is off, trace it through the RSS and source article, body and editorial selection logs, and published issue. Correct the report with material available by the cutoff and fix the responsible code when applicable.
+3. Reprocess the saved inputs to verify the correction, publish the corrected issue and related code changes to GitHub, and verify the README links and public report.
+
+Both US shortlists record prior New York session market wraps as `prior_session_market_wrap` and exclude them. Separate company news within the collection window remains eligible under the usual criteria.
+
 ## Mac 예약 / Mac scheduling
 
 ```bash

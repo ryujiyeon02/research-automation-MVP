@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import List, Literal
@@ -257,7 +257,7 @@ def translation_problem(source: str, translation: str):
 def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 *, body_candidates: bool = False, require_evidence: bool = False,
                 audit: list[dict] | None = None, lead_only: bool = False,
-                discovery_slots: int = 0) -> list[dict]:
+                discovery_slots: int = 0, session_date: date | None = None) -> list[dict]:
     priority_topic_for = kr_priority_topic if region == "kr" else us_priority_topic
 
     def score(article, topic, focus, action, action_in_title, contract):
@@ -356,7 +356,16 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
     candidates = []
     discovery = []
     for article in news["articles"]:
-        title_topic = news_topic(article["title"])
+        title = article["title"]
+        title_topic = news_topic(title)
+        current_cash_close = False
+        if (region == "us" and lead_only and session_date is not None and title_topic == "지수 마감"
+                and US_INDEX_HEADLINE.search(title) and not OPENING_HEADLINE.search(title)):
+            published_et = datetime.fromisoformat(article["published_at"]).astimezone(EASTERN)
+            if published_et.date() < session_date:
+                record(article, "excluded", "prior_session_market_wrap", 0)
+                continue
+            current_cash_close = published_et.date() == session_date and published_et >= us_close(session_date)
         focus = (article.get("article_body") or article["text"].partition("\n")[2])[:600] if lead_only else ""
         focus_topic = news_topic(focus)
         topic = title_topic or focus_topic
@@ -388,7 +397,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             reason = "korean_domestic_contract"
         if not reason and contract and CONTRACT_SPECULATION.search(article["title"]):
             reason = "contract_speculation"
-        if (not reason and lead_only and not market_event and not priority_topic
+        if (not reason and lead_only and not market_event and not priority_topic and not current_cash_close
                 and (title_topic in SNAPSHOT_TOPICS or (not body_candidates and topic in SNAPSHOT_TOPICS))):
             reason = "market_snapshot"
         if (not reason and region == "kr" and discovery_slots and source_kind == "publisher"

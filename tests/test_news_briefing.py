@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import httpx
 import pytest
@@ -73,6 +73,25 @@ def test_us_leads_prefer_closing_and_new_data_over_headline_only_bank_followup()
     selected = select_news(news, "us", limit=3)
     assert selected[0]["title"] == headlines[1][0]
     assert {x["title"] for x in selected} == {title for title, _ in headlines[1:]}
+
+
+@pytest.mark.parametrize("body_candidates", [True, False])
+def test_us_brief_keeps_current_close_and_prior_company_news(body_candidates):
+    entries = [
+        ("prior_close", "뉴욕증시, AI 자금 불안에 긴축 우려까지…3% 안팎 급락(종합)", "2026-12-10T22:24:20+00:00"),
+        ("current_close", "뉴욕증시, 유가급락 속 기술주 반발매수 유입…나스닥 1.1%↑(종합)", "2026-12-11T21:56:49+00:00"),
+        ("company", "엔비디아, 분기보고서 제출 지연…SEC에 신고", "2026-12-10T23:10:00+00:00"),
+    ]
+    news = {"articles": [
+        {"id": key, "title": title, "text": title, "published_at": published_at,
+         "url": f"https://example.com/{key}", "publisher": "Example", "content_level": "headline_only"}
+        for key, title, published_at in entries
+    ]}
+    audit = []
+    selected = select_news(news, "us", lead_only=True, session_date=date(2026, 12, 11),
+                           body_candidates=body_candidates, audit=audit)
+    assert {article["id"] for article in selected} == {"current_close", "company"}
+    assert next(entry["reason"] for entry in audit if entry["id"] == "prior_close") == "prior_session_market_wrap"
 
 
 def test_korean_close_bar_cannot_enter_before_1530_kst():

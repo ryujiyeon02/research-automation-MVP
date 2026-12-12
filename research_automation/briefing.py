@@ -366,10 +366,19 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 record(article, "excluded", "prior_session_market_wrap", 0)
                 continue
             current_cash_close = published_et.date() == session_date and published_et >= us_close(session_date)
+        weekend_us_close = False
+        if (region == "kr" and lead_only and session_date is not None and session_date.weekday() >= 5
+                and US_INDEX_HEADLINE.search(article["title"])
+                and (title_topic == "지수 마감" or "혼조" in article["title"])
+                and not OPENING_HEADLINE.search(article["title"])):
+            published_et = datetime.fromisoformat(article["published_at"]).astimezone(EASTERN)
+            weekend_us_close = published_et.weekday() < 5 and published_et >= us_close(published_et.date())
         focus = (article.get("article_body") or article["text"].partition("\n")[2])[:600] if lead_only else ""
         focus_topic = news_topic(focus)
         topic = title_topic or focus_topic
         priority_topic = priority_topic_for(article["title"]) if lead_only else None
+        if weekend_us_close:
+            priority_topic = priority_topic or "미국 증시 마감"
         if priority_topic:
             topic = priority_topic
         contract = region == "kr" and lead_only and korean_contract(article["title"])
@@ -384,6 +393,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         action_in_body = any(region != "kr" or match[0] != "연장" for match in ISSUE_ACTION.finditer(focus))
         action = ISSUE_ACTION.search(article["title"]) or ISSUE_ACTION.search(focus)
         points = score(article, topic, focus, action_in_title or action_in_body or contract, action_in_title, contract)
+        if weekend_us_close:
+            points += 18
         source_kind = article.get("source_kind")
         reason = lead_exclusion(article)
         if not reason and region == "kr" and lead_only:
@@ -683,6 +694,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 row["disclosure_stage"] = article["disclosure_stage"]
             if region == "kr" and korean_policy_background(article):
                 brief_only_reasons[index] = "policy_background_only"
+            elif region == "kr" and re.search(r"\bETF\s*\d+\s*종.{0,28}상장", article["title"], re.I):
+                brief_only_reasons[index] = "routine_etf_listing"
             elif (region == "kr" and WEEKLY_PRICE_RECAP.search(article["title"])
                   and not any(EARNINGS_CHANGE.search(text) or (ISSUE_ACTION.search(text) and EDITORIAL_DETAIL.search(text))
                               for text in sentences.values())):

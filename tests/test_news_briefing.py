@@ -94,6 +94,26 @@ def test_us_brief_keeps_current_close_and_prior_company_news(body_candidates):
     assert next(entry["reason"] for entry in audit if entry["id"] == "prior_close") == "prior_session_market_wrap"
 
 
+@pytest.mark.parametrize("body_candidates", [True, False])
+def test_korean_weekend_shortlist_retains_us_close_and_excludes_university_petition(body_candidates):
+    entries = [
+        ("close", "뉴욕증시, 기술주 반발 매수 속 혼조…나스닥 1.1%↑", "2026-12-11T21:45:00+00:00"),
+        ("open", "뉴욕증시, 국제유가 급락 속 기술주 강세 출발", "2026-12-11T15:00:00+00:00"),
+        ("petition", "전북대, 사업 추가 선정 촉구 서명운동 나선다", "2026-12-12T06:22:59+00:00"),
+    ]
+    news = {"articles": [
+        {"id": key, "title": title, "text": title, "published_at": published_at,
+         "url": f"https://example.com/{key}", "publisher": "Example",
+         "source_kind": "publisher", "content_level": "headline_only"}
+        for key, title, published_at in entries
+    ]}
+    audit = []
+    selected = select_news(news, "kr", lead_only=True, session_date=date(2026, 12, 12),
+                           body_candidates=body_candidates, audit=audit)
+    assert [article["id"] for article in selected] == ["close"]
+    assert next(entry["reason"] for entry in audit if entry["id"] == "petition") == "university_petition"
+
+
 def test_korean_close_bar_cannot_enter_before_1530_kst():
     stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
     raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}

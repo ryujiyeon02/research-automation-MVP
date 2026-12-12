@@ -1,40 +1,32 @@
-# 2026-12-11 한국 장 마감 — 자동 브리핑
+# 2026-12-11 한국 장 마감 — 브리핑 정정본
 
 - 정보 마감: **2026-12-11 16:00 KST**
 - 실제 수집·생성: 2026-12-11 16:02 KST
-- 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 편집 갱신: 2026-12-12 10:56 KST. 발행 당시 마감 시각까지 공개된 자료로 주요 이슈를 다시 확인했습니다.
 
 ## 한눈에 보기
 
 - **증시** 코스피 **5,064.32** (-5.36%) · 코스닥 **707.88** (-3.53%)
+- **수급** 코스피 외국인 **2조 6,909억 원 순매도** · 기관 **5,391억 원 순매도**. [연합뉴스 장 마감](https://www.yna.co.kr/view/AKR20261211125051008)
 
 ## 주요 이슈
 
 ### 증시 이슈
 
-#### 1. 국내 증시 장중 시장 안정 조치 발동
+#### 1. 미국발 AI 자금 조달 불안에 코스피 급락, 오전 매도 사이드카
 
-**엔키화이트햇**이 개장 한 시간도 지나지 않아 3800억원 이상의 거래대금을 기록하며 **SK하이닉스**와 **삼성전자**의 뒤를 이어 국내 증시 거래대금 3위를 차지했다. “국내 증시가 미국발 인공지능(AI) 투자 불안에 11일 급락한 가운데 코스닥시장에 입성한 **엔키화이트햇**이 상장 첫날 장중 공모가의 3배를 넘어섰다.” **엔키화이트햇**의 거래대금은 코스닥 2위 **한라캐스트**(약 985억원)의 4배에 육박한다. [www.mk.co.kr](https://www.mk.co.kr/news/stock/12231763)
-
-#### 2. 씽크풀, 주식 투자 AI 챗봇 ‘AI PB Pro’ 오픈…질문에 맞춰 차트와 표 만들어 답한다
-
-씽크풀은 자체 AI 엔진을 적용한 주식 투자 전문 AI 챗봇 ‘AI PB Pro’를 홈페이지에 오픈했다. AI PB Pro는 시세, 수급, 재무, 공시, 리포트, 뉴스 데이터를 바탕으로 투자자의 질문에 답변하며 근거를 차트와 표로 제시한다. AI PB Pro는 답변을 제시할 때 결론부터 제시하고, 질문에 맞는 차트와 표를 자동으로 생성해 시각화한다. ‘**삼성전자**와 **SK하이닉스**의 이익률 추이를 알려 줘’라고 물으면 이익률 비교를 차트와 표로 정리해 답변한다. ‘간밤 미국 증시 어땠어?’라고 물으면 다우존스, S&P 500, 나스닥, 필라델피아 반도체 지수의 마감 결과를 한 화면에 요약해 제공한다. [www.mk.co.kr](https://www.mk.co.kr/news/stock/12232043)
-
-#### 짧게 볼 소식
-
-- [조원태 한진그룹 회장, 한국로날드맥도날드하우스 이사 선임](https://www.hankyung.com/article/202612113657g)
+코스피는 **3.95% 하락** 출발한 뒤 낙폭을 키웠습니다. 오전 **9시 7분** 유가증권시장에서 매도 사이드카가 발동됐고, 종가는 **5.36% 하락**했습니다. 연합뉴스는 직전 미국장에서 번진 AI 데이터센터 자금 조달 우려를 배경으로 전했습니다. 로이터는 미국장에서 **엔스케일**의 웨스트버지니아 데이터센터 공사 중단과 물가 발표 이후 추가 금리 인상 경계감이 겹쳤다고 보도했습니다. 국내에서는 외국인과 기관이 함께 순매도했고 반도체 대형주도 약세였습니다. [연합뉴스 장 마감](https://www.yna.co.kr/view/AKR20261211125051008) · [로이터 미국 장 마감](https://www.investing.com/news/economy-news/wall-st-tumbles-around-3-as-ai-fears-jolt-tech-more-rate-hikes-seen-5078748)
 
 ### 매크로 이슈
 
-#### 미국 소비자물가
+#### 1. 미국 11월 물가, 전체 상승률 유지 속 근원 상승률 확대
 
-12-10 22:30 KST 발표에서 소비자물가지수 (YoY)  (11월)은 **3.7%**로 집계됐습니다. (예상 3.7%) [Investing.com](https://kr.investing.com/economic-calendar/cpi-733)
+한국시간 12월 10일 밤 발표된 미국 소비자물가는 전년 동월 대비 **3.7%**로 전월과 같았습니다. 근원 물가는 **2.6% → 2.9%**로 높아졌습니다. 전월 대비로는 전체 **-0.1%**, 근원 **+0.2%**였습니다. 같은 발표 안에서도 헤드라인과 식료품·에너지를 제외한 근원 물가의 흐름이 달랐습니다. [미 노동통계국 11월 CPI](https://www.bls.gov/news.release/archives/cpi_12102026.htm)
 
 ### 시장 해석과 확인할 점
 
-- **업종 흐름** 비교 ETF 중 [TIGER 화장품](https://finance.naver.com/item/main.naver?code=228790)의 등락률이 -1.53%로 가장 높았습니다. 다음 정규장에서 대표 종목과 ETF의 흐름을 함께 확인합니다.
-- **다음 주요 일정** 12-15 22:30 KST [미국 생산자물가지수 (MoM)  (11월)](https://kr.investing.com/economic-calendar/ppi-238)
+- **반도체와 외국인 수급** 다음 거래일에는 반도체 대형주의 낙폭이 줄고 외국인 순매도가 완화되는지 함께 봅니다.
+- **미국 물가 일정** 12월 15일 **22:30 KST** 미국 11월 생산자물가가 발표됩니다. CPI와 함께 비용 압력이 어느 품목에 남아 있는지 확인할 수 있습니다. [미 노동통계국 발표 일정](https://www.bls.gov/schedule/news_release/ppi.htm)
 
 ## 시장 데이터
 
@@ -80,11 +72,9 @@
 
 요청 거래일 종가와 대표 종목 수급을 비교했습니다. 기사와 공시는 함께 볼 출처이며 가격 변동 원인은 판단을 보류합니다.
 
-**반도체** — [KODEX 반도체 -6.86%](https://finance.naver.com/item/main.naver?code=091160). 대표주 4개 중 0개 상승, 4개 하락, 0개 보합. 주목 종목 [삼성전자 -5.35%](https://finance.naver.com/item/main.naver?code=005930). 외국인 9,261.52억원 순매도, 기관 2,084.69억원 순매도. 비교주 SK하이닉스 -7.57%. 보도는 ‘폴리텍IV 청주, 반도체 풀스택 인재양성...지역 대학 힘 모은다 - 뉴스핌’라고 설명했습니다. 기사와 공시를 같은 사건으로 연결할 근거가 부족해 가격 변동 원인은 판단을 보류합니다.
-- 업종 관련 보도 제목 (12-11 15:36 KST) [폴리텍IV 청주, 반도체 풀스택 인재양성...지역 대학 힘 모은다 - 뉴스핌](https://news.google.com/rss/articles/CBMiXEFVX3lxTE9XSWRtRy1BcEVZbXQ0UkRxSllDZjhOUzF6SlhaSG1zTHZiT2phZW1CQlNIRzhNTUpvVm91UFl0cjFTdHk1a05Idzk2cDhjdElOODNnb3hxM0tIYUR5?oc=5)
+**반도체** — [KODEX 반도체 -6.86%](https://finance.naver.com/item/main.naver?code=091160). 대표주 4개 중 0개 상승, 4개 하락, 0개 보합. 주목 종목 [삼성전자 -5.35%](https://finance.naver.com/item/main.naver?code=005930). 외국인 9,261.52억원 순매도, 기관 2,084.69억원 순매도. 비교주 SK하이닉스 -7.57%.
 
-**바이오** — [KODEX 바이오 -4.94%](https://finance.naver.com/item/main.naver?code=244580). 대표주 4개 중 0개 상승, 4개 하락, 0개 보합. 주목 종목 [삼성바이오로직스 -0.96%](https://finance.naver.com/item/main.naver?code=207940). 외국인 13.92억원 순매수, 기관 79.17억원 순매수. 비교주 셀트리온 -1.13%. 보도는 ‘2K, ‘바이오쇼크’ 리메이크-신작 ‘메멘토 모리’ 공개 - 지디넷코리아’라고 설명했습니다. 기사와 공시를 같은 사건으로 연결할 근거가 부족해 가격 변동 원인은 판단을 보류합니다.
-- 업종 관련 보도 제목 (12-11 15:40 KST) [2K, ‘바이오쇼크’ 리메이크-신작 ‘메멘토 모리’ 공개 - 지디넷코리아](https://news.google.com/rss/articles/CBMiVkFVX3lxTE03UjhLa2l0Y1BJZFhSSlJfd0YzamU5SUZGd1hoVzQxbVdNTzdjWFRISzRPdElpVVpMSkRQZEFNb1h4Zk05VkdGQ1otNVVvZnJTamJ6RXNn?oc=5)
+**바이오** — [KODEX 바이오 -4.94%](https://finance.naver.com/item/main.naver?code=244580). 대표주 4개 중 0개 상승, 4개 하락, 0개 보합. 주목 종목 [삼성바이오로직스 -0.96%](https://finance.naver.com/item/main.naver?code=207940). 외국인 13.92억원 순매수, 기관 79.17억원 순매수. 비교주 셀트리온 -1.13%.
 
 **로봇** — [KODEX 로봇액티브 -2.71%](https://finance.naver.com/item/main.naver?code=445290). 대표주 4개 중 3개 상승, 1개 하락, 0개 보합. 주목 종목 [레인보우로보틱스 +0.36%](https://finance.naver.com/item/main.naver?code=277810). 외국인 6.97억원 순매도, 기관 134.44억원 순매수. 비교주 로보티즈 +2.48%. 보도는 ‘국민성장펀드, 내년 40조 지원..피지컬 AI·로봇 프로젝트에 투자 - 머니투데이’라고 설명했습니다. 기사와 공시를 같은 사건으로 연결할 근거가 부족해 가격 변동 원인은 판단을 보류합니다.
 - 업종 관련 보도 제목 (12-11 15:35 KST) [국민성장펀드, 내년 40조 지원..피지컬 AI·로봇 프로젝트에 투자 - 머니투데이](https://news.google.com/rss/articles/CBMia0FVX3lxTE5IRlowRGJsTThjTVltRllUbXYzek5HYzNUal9VN2diMF9TZl9kYTNjTlF1UmlNQms2eDdLUEZ1X2dOZ3UtVURFR0hKZElsM1lhZlpaZGpoQndyejFsaThRS1BKeGItdE5Dd2JN0gFwQVVfeXFMUEQ5aUh0Q1R3alA0U2ZtZE13RWxoZG9qLVVGNU5LNVdVa0RoekhTTkIyRy1WaDFiSS15akdVTmw4NU1sMU9CR3FNaEN2NVdqVmV2Q0hWT04tanJLd3pqRktwZURVZFlnQUJrM1k2eWVUNQ?oc=5)

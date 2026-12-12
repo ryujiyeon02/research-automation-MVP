@@ -14,15 +14,15 @@
 
 **미국** · 2026-12-12 07:00 KST
 
-S&P 500 **+0.28%**, 나스닥 종합 **+1.09%**, 필라델피아 반도체 **+4.24%**, 미국 10년물 **4.88%** (2026-12-11) · 사후 재현
+S&P 500 **+0.28%**, 나스닥 종합 **+1.09%**, 필라델피아 반도체 **+4.24%**, 미국 10년물 **4.88%** (2026-12-11)
 
 [미국 브리핑 자세히 보기](reports/2026-12-11_us_auto_brief.md)
 
-**한국** · 2026-12-11 16:00 KST
+**한국** · 2026-12-12 16:00 KST
 
-코스피 **-5.36%**, 코스닥 **-3.53%**, 원/달러 **-0.01%** (2026-12-10)
+코스피 **-5.36%** (2026-12-11), 코스닥 **-3.53%** (2026-12-11), 원/달러 **+0.67%** (2026-12-11) · 주말 휴장
 
-[한국 브리핑 자세히 보기](reports/2026-12-11_kr_auto_brief.md)
+[한국 브리핑 자세히 보기](reports/2026-12-12_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
@@ -129,15 +129,15 @@ Latest published issues by market. Dates in parentheses are observation dates.
 
 **US** · 2026-12-12 07:00 KST
 
-S&P 500 **+0.28%**, Nasdaq Composite **+1.09%**, Philadelphia Semiconductor **+4.24%**, US 10-year yield **4.88%** (2026-12-11) · Historical reconstruction
+S&P 500 **+0.28%**, Nasdaq Composite **+1.09%**, Philadelphia Semiconductor **+4.24%**, US 10-year yield **4.88%** (2026-12-11)
 
 [Read the US briefing (Korean)](reports/2026-12-11_us_auto_brief.md)
 
-**Korea** · 2026-12-11 16:00 KST
+**Korea** · 2026-12-12 16:00 KST
 
-KOSPI **-5.36%**, KOSDAQ **-3.53%**, USD/KRW **-0.01%** (2026-12-10)
+KOSPI **-5.36%** (2026-12-11), KOSDAQ **-3.53%** (2026-12-11), USD/KRW **+0.67%** (2026-12-11) · Weekend closure
 
-[Read the Korea briefing (Korean)](reports/2026-12-11_kr_auto_brief.md)
+[Read the Korea briefing (Korean)](reports/2026-12-12_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 

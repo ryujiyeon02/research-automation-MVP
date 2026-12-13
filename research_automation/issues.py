@@ -134,7 +134,12 @@ def us_priority_topic(title: str) -> str | None:
     return None
 
 
+KR_FISCAL_POLICY = re.compile(r"예산.{0,32}조기\s*집행|조기\s*집행.{0,24}(?:정부|재정|예산)")
+
+
 def kr_priority_topic(title: str) -> str | None:
+    if KR_FISCAL_POLICY.search(title):
+        return "한국 재정 집행"
     if KR_FINANCIAL_EXEMPTION.search(title):
         return "금융 제재 면책"
     if KR_QUERY_REPLY.search(title):

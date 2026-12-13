@@ -131,6 +131,19 @@ def test_us_funding_vote_gets_body_slot_over_passport_breach():
     assert next(row["reason"] for row in audit if row["id"] == "passport") == "passport_breach_without_market_development"
 
 
+def test_korean_early_budget_execution_renders_as_macro():
+    from research_automation.briefing import render_issue_opening
+
+    title = "임광현 “내년 예산 상반기 중 조기 집행…내수 활성화 마중물”"
+    selected = [{"id": "budget", "title": title, "publisher": "Example", "url": "https://example.com/budget"}]
+    summary = {
+        "accepted": [{"source_id": "budget", "summary_ko": "가능한 한 상반기 중 집행할 계획이라고 밝혔습니다."}],
+        "editorial": {"main": [{"topic": None, "sources": [{"source_id": "budget", "stage": None}]}], "brief": []},
+    }
+    output = "\n".join(render_issue_opening("kr", "2026-12-13", {"series": []}, {}, selected, summary))
+    assert f"### 매크로 이슈\n\n#### 1. {title}" in output
+
+
 def test_korean_close_bar_cannot_enter_before_1530_kst():
     stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
     raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}

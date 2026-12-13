@@ -22,6 +22,7 @@ from research_automation.issues import (
     CONTRACT_SPECULATION,
     ISSUE_ACTION,
     KOREAN_POLICY_TOPICS,
+    KR_FISCAL_POLICY,
     SNAPSHOT_TOPICS,
     US_CONTRACT_HEADLINE,
     US_FUNDING_TOPIC,
@@ -1314,6 +1315,8 @@ def _summarize_issue_batch(client: LlamaCppClient, candidates: list[dict], *, le
                         or "\n" in statement
                         or dropped_estimate or rounded_comparison or supply_stage_changed or signed_without_evidence
                         or attribution_lost or reinstatement_reversed
+                        or (KR_FISCAL_POLICY.search(evidence) and "최대한" in evidence
+                            and not re.search(r"최대한|가능한\s*한|가능한\s*범위|최대\s*한도", statement))
                         or (BILL_WITHDRAWAL.search(statement) and not WITHDRAWAL_EVIDENCE.search(evidence))
                         or (PROPOSAL.search(evidence) and not re.search(r"개정안|예고|발의|제안", statement))
                         or ("으로 구성된다" in evidence and re.search(
@@ -1425,7 +1428,9 @@ def render_economic_releases(calendar: dict) -> list[str]:
 
 
 def render_editorial_issues(selected: list[dict], summary: dict,
-                            patterns: list[tuple[re.Pattern, str]], *, region: str) -> list[str]:
+                            patterns: list[tuple[re.Pattern, str]], *, region: str, nested: bool = False) -> list[str]:
+    level = "####" if nested else "###"
+
     def heading(article: dict) -> str:
         if region == "kr" and news_event(article, region) == "kr_market_interruption":
             return "국내 증시 장중 시장 안정 조치 발동"
@@ -1461,14 +1466,14 @@ def render_editorial_issues(selected: list[dict], summary: dict,
             title = item["topic"] or heading(primary)
             if label := stage_labels.get(item["sources"][0]["stage"]):
                 title = f"{title} ({label})"
-            lines += [f"### {count}. {' '.join(title.split())}", "", "\n\n".join(rendered), ""]
+            lines += [f"{level} {count}. {' '.join(title.split())}", "", "\n\n".join(rendered), ""]
     if not count:
         lines += ["주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.", ""]
     briefs.extend(ref for item in editorial["brief"] for ref in item["sources"])
     if region == "kr":
         briefs = korean_short_news(briefs, articles)
     if briefs:
-        lines += ["### 짧게 볼 소식", ""]
+        lines += [f"{level} 짧게 볼 소식", ""]
         for ref in briefs:
             article = articles[ref["source_id"]]
             title = " ".join(heading(article).split()).replace("[", "").replace("]", "")
@@ -1507,6 +1512,19 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
     board = context.get("sector_board", {})
     patterns = company_patterns(board.get("mentioned_securities", board.get("mentions", [])))
     if "editorial" in summary:
+        fiscal_ids = {a["id"] for a in selected if region == "kr" and KR_FISCAL_POLICY.search(a["title"])}
+        editor = summary["editorial"]
+        fiscal, stock = {"main": [], "brief": []}, {"main": [], "brief": []}
+        for kind in ("main", "brief"):
+            for item in editor[kind]:
+                group = fiscal if item["sources"][0]["source_id"] in fiscal_ids else stock
+                group[kind].append(item)
+        if fiscal["main"] or fiscal["brief"]:
+            for label, group in (("증시 이슈", stock), ("매크로 이슈", fiscal)):
+                lines += [f"### {label}", ""]
+                lines += render_editorial_issues(selected, {**summary, "editorial": group}, patterns,
+                                                 region=region, nested=True)
+            return lines
         return lines + render_editorial_issues(selected, summary, patterns, region=region)
     publisher_names = {"www.yna.co.kr": "연합뉴스", "www.mk.co.kr": "매일경제",
                        "news.sbs.co.kr": "SBS", "www.hankyung.com": "한국경제"}

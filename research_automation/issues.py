@@ -113,7 +113,18 @@ def news_detail(title: str) -> bool:
     return DETAIL_SIGNALS.search(title) is not None
 
 
+US_FUNDING_TOPIC = "미국 연방정부 예산"
+US_FUNDING_ACTION = re.compile(
+    r"(?=.*(?:셧다운|\bshutdown\b))"
+    r"(?=.*(?:예산안|\bfunding\b|\bspending bill\b|\bstopgap\b))"
+    r"(?=.*(?:통과|가결|서명했|서명해|\b(?:signs?|signed|passes|passed|averted)\b))",
+    re.I,
+)
+
+
 def us_priority_topic(title: str) -> str | None:
+    if US_FUNDING_ACTION.search(title):
+        return US_FUNDING_TOPIC
     if FILING_DELAY.search(title):
         return "미국 공시·내부통제"
     if US_PAYROLLS.search(title) and not US_PAYROLL_PREVIEW.search(title):
@@ -191,6 +202,10 @@ def material_dividend(article: dict) -> bool:
 
 def lead_exclusion(article: dict) -> str | None:
     title = article["title"]
+    if (re.search(r"\bpassport (?:data|details)\b", title, re.I)
+            and re.search(r"\bborder\b", title, re.I)
+            and re.search(r"\b(?:expos\w+|leak\w*|hack\w*|breach\w*)\b", title, re.I)):
+        return "passport_breach_without_market_development"
     if article.get("hearing_status") == "preview":
         return "scheduled_event_preview"
     if re.search(r"^\[(?:포토|마켓뷰)\]|장\s*전\s*(?:시황|전망)", title):
@@ -226,6 +241,8 @@ def news_event(article: dict, region: str) -> str | None:
         return event
     title = article["title"]
     if region == "us" and (priority := us_priority_topic(title)):
+        if priority == US_FUNDING_TOPIC:
+            return "us_federal_funding"
         if priority == "미국 월간 고용":
             return "us_monthly_payrolls"
         if priority == "AI 기업 매출·전망" and (name := re.search(r"open\s*ai|오픈\s*ai|anthropic|앤트로픽", title, re.I)):

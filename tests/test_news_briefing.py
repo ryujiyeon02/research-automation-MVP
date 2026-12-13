@@ -114,6 +114,23 @@ def test_korean_weekend_shortlist_retains_us_close_and_excludes_university_petit
     assert next(entry["reason"] for entry in audit if entry["id"] == "petition") == "university_petition"
 
 
+def test_us_funding_vote_gets_body_slot_over_passport_breach():
+    rows = [
+        ("budget", "美 정부 셧다운 위기 모면…임시 예산안 막판 통과(종합)"),
+        ("passport", "Border cybersecurity flaws exposed passport data of Sam Altman"),
+        ("preview", "US government shutdown looms as Congress debates funding bill"),
+    ]
+    articles = [
+        {"id": key, "title": title, "text": title, "url": f"https://example.com/{key}",
+         "content_level": "headline_only", "published_at": "2026-12-12T12:00:00+00:00",
+         "publisher": "Example"} for key, title in rows
+    ]
+    audit = []
+    picked = select_news({"articles": articles}, "us", 1, body_candidates=True, lead_only=True, audit=audit)
+    assert [article["id"] for article in picked] == ["budget"]
+    assert next(row["reason"] for row in audit if row["id"] == "passport") == "passport_breach_without_market_development"
+
+
 def test_korean_close_bar_cannot_enter_before_1530_kst():
     stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
     raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}

@@ -24,6 +24,7 @@ from research_automation.issues import (
     KOREAN_POLICY_TOPICS,
     SNAPSHOT_TOPICS,
     US_CONTRACT_HEADLINE,
+    US_FUNDING_TOPIC,
     korean_contract,
     korean_editorial_exclusion,
     korean_market_interruption,
@@ -284,7 +285,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         if dividend:
             points += 14
         if region == "us":
-            if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망"}:
+            if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망", US_FUNDING_TOPIC}:
                 points += 20
             if topic in KOREAN_POLICY_TOPICS:
                 return 0
@@ -1488,8 +1489,9 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
                    + (f" ({row['change_pct']:+.2f}%)" if row.get("change_pct") is not None else "")
                    for row in index_rows]
         lines.append("- **증시** " + " · ".join(indices))
-    elif region == "kr" and datetime.fromisoformat(session_date).weekday() >= 5:
-        lines.append("- **한국 증시** 주말 휴장. 시장 데이터 표에 직전 거래일의 관측일을 표시합니다.")
+    elif datetime.fromisoformat(session_date).weekday() >= 5:
+        market_name = "한국" if region == "kr" else "미국"
+        lines.append(f"- **{market_name} 증시** 주말 휴장. 시장 데이터 표에 직전 거래일의 관측일을 표시합니다.")
     country = {"한국", "대한민국"} if region == "kr" else {"미국"}
     releases = [r for r in context.get("calendar", {}).get("releases", [])
                 if r["country"] in country and r["importance"] >= 2 and r.get("actual")]
@@ -1539,8 +1541,8 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
     main_rows = [x for x in market["series"] if x.get("symbol") in main_symbols and x.get("status") == "ok"]
     if not any(x.get("date") == session_date for x in main_rows):
         title = ("한국" if region == "kr" else "미국") + " 시장 점검(당일 종가 자료 없음)"
-        if region == "kr" and datetime.fromisoformat(session_date).weekday() >= 5:
-            title = "한국 시장 점검(주말 휴장)"
+        if datetime.fromisoformat(session_date).weekday() >= 5:
+            title = ("한국" if region == "kr" else "미국") + " 시장 점검(주말 휴장)"
     edition = "사후 재현 시험본" if historical else "자동 브리핑"
     detailed_issues = summary.get("method") == "reviewed_issue_paragraph"
     lines = [f"# {session_date} {title} — {edition}", "",

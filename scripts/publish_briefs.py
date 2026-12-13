@@ -117,11 +117,11 @@ def refresh_preview(root: Path, miffy_paths: list[str] | None = None) -> None:
             indicator = _market_metrics(body, session, region, language)
             detail = f"{ko} 브리핑 자세히 보기" if korean else f"Read the {en} briefing (Korean)"
             heading = body.splitlines()[0]
-            if region == "kr" and "휴장" in heading:
+            if "휴장" in heading:
                 indicator += " · 주말 휴장" if korean else " · Weekend closure"
             elif "당일 종가 자료 없음" in heading:
                 indicator += " · 당일 종가 자료 없음" if korean else " · No same-session closing data"
-            elif "사후 재현" in heading:
+            if "사후 재현" in heading:
                 indicator += " · 사후 재현" if korean else " · Historical reconstruction"
             lines.extend([f"**{ko if korean else en}** · {cutoff} KST", "",
                           indicator, "", f"[{detail}](reports/{name})", ""])

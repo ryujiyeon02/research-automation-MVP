@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-13T10:49+09:00",
+  "refreshed": "2026-12-13T16:02+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -78,6 +78,263 @@
           "note": "Forget 1% Tech Yields: 4 Stocks Quietly Collecting \"AI Rent\" From Data Centers in 2027. - Yahoo Finance",
           "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOFBKdk4yQjBtcU1PRFZzbDAxd09oR1J5ZUp1UFN3a2kyUnNzcFJMQTg5RGlMOXBOOU9xMkIxSHJEbVNQR0dZUVNnV1MxLUxTR0lNZU5fRjgxRkNZc1pUOEc3ZUV6M2hGakU3ZmdLRy00RXNNZ1dsMUppdG5mWHlJbncxRHRwbDVnMU52OA?oc=5",
           "id": "source_acf0541b44de2caa"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_76211ab52776d0da",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "임광현 \"내년 예산 상반기 중 조기 집행…내수 활성화 마중물\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "임광현 \"내년 예산 상반기 중 조기 집행…내수 활성화 마중물\"",
+          "url": "https://www.yna.co.kr/view/AKR20261213026200001",
+          "id": "source_76211ab52776d0da"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_73fb20a5f88f7bf8",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "의무공개매수제 손질 속도 내는데…금융입법은 제동",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "의무공개매수제 손질 속도 내는데…금융입법은 제동",
+          "url": "https://www.yna.co.kr/view/AKR20261212044400002",
+          "id": "source_73fb20a5f88f7bf8"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_3eed310a85229bd1",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "“패시브 투자가 오히려 기업의 환경 개선 이끈다”",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "“패시브 투자가 오히려 기업의 환경 개선 이끈다”",
+          "url": "https://www.mk.co.kr/news/stock/12232877",
+          "id": "source_3eed310a85229bd1"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_95123680fc4a7f45",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "[뉴욕증시-주간전망] 산타 랠리 불씨 살리기…소매판매·마이크론 주목",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "[뉴욕증시-주간전망] 산타 랠리 불씨 살리기…소매판매·마이크론 주목",
+          "url": "https://www.yna.co.kr/view/AKR20261213006200009",
+          "id": "source_95123680fc4a7f45"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_960ae52cb29911e8",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "반도체",
+      "title": "키친핏인데 용량 최대로 크게…삼성전자, 비스포크 신제품 공개",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "키친핏인데 용량 최대로 크게…삼성전자, 비스포크 신제품 공개",
+          "url": "https://www.yna.co.kr/view/AKR20261213013000003",
+          "id": "source_960ae52cb29911e8"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_960ae52cb29911e8",
+          "target": "news_a0a479371066f594",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xVWVwQXQ2VnZpUjVWdXBiWE5BYTJJZjcwclhob2pnNDRDa01rbE9aV2RuUFh1UGk3LVN6LWdiUml0YlE5Y2xvenBjSDQxX251VlRRWUNWaDBuWWVmNTM0SnR4RFpPTXYx?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_6a7e6f3095ef14a2",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "[단독] 부산 데이터센터 증설하려다 제동 걸린 MS…일본행 검토 - 한국경제",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "[단독] 부산 데이터센터 증설하려다 제동 걸린 MS…일본행 검토 - 한국경제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE10eEdOMHRJY3FaSktFNUpRenE2OURFaXcwMGxFNUg0Zmw3VnFiMmFhRGVXS2R2UTdibHZfUU5TM1VwVkw3ajA1ZEU4TXdlVmFFU1B0M3NOX1F0dw?oc=5",
+          "id": "source_6a7e6f3095ef14a2"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_a0a479371066f594",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "반도체",
+      "title": "삼성전자, AI 칩 기업 리벨리온에 3000억 투자 추진 - https://www.2news.co.kr/",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "https://www.2news.co.kr/",
+          "kind": "기사",
+          "note": "삼성전자, AI 칩 기업 리벨리온에 3000억 투자 추진 - https://www.2news.co.kr/",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xVWVwQXQ2VnZpUjVWdXBiWE5BYTJJZjcwclhob2pnNDRDa01rbE9aV2RuUFh1UGk3LVN6LWdiUml0YlE5Y2xvenBjSDQxX251VlRRWUNWaDBuWWVmNTM0SnR4RFpPTXYx?oc=5",
+          "id": "source_a0a479371066f594"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_960ae52cb29911e8",
+          "target": "news_a0a479371066f594",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5xVWVwQXQ2VnZpUjVWdXBiWE5BYTJJZjcwclhob2pnNDRDa01rbE9aV2RuUFh1UGk3LVN6LWdiUml0YlE5Y2xvenBjSDQxX251VlRRWUNWaDBuWWVmNTM0SnR4RFpPTXYx?oc=5"
+        },
+        {
+          "source": "news_a0a479371066f594",
+          "target": "news_153e94284c465fef",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hVGowX25ZaVZqVEZpM0o3azVSU2NGemdFeW53TUhlUkFvN1BBMm9yT044cmlyQXdtVTdBRjlORzF5SkRCbVNkMnA0RWNpU3JXVTJJMEhLR1J4STBLZ1E?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_24a16df9b510c918",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "반도체·AI데이터센터·냉각장비까지…전남광주, AI 산업 거점 도약 - 어반톡",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "어반톡",
+          "kind": "기사",
+          "note": "반도체·AI데이터센터·냉각장비까지…전남광주, AI 산업 거점 도약 - 어반톡",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAzdlZWc2dYY1duZC12b1dLLWJSSDJQeGNYOFJ2eVlRcTJKQUI2N3d2LVpJU3FUOXJmOVJKa1RCVS1pMXZNOXFEWFM3WEJZUzJEaUQtaHNR?oc=5",
+          "id": "source_24a16df9b510c918"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_0a191038f931f9db",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스, GSA '우수 아태 반도체 기업상' 2년 연속 수상 - 뉴스핌",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "뉴스핌",
+          "kind": "기사",
+          "note": "SK하이닉스, GSA '우수 아태 반도체 기업상' 2년 연속 수상 - 뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA5c3pVQ1pSREdhZnJFLWMwRjFUTkNVSy1CTU8wSExadklxeXNvaUZaQzF3VnY5end0OEhHMWFvaWZhNFFFZG1Qek4yc1lPcmMzd0hUYk9yaF9ZSVVz?oc=5",
+          "id": "source_0a191038f931f9db"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_0a191038f931f9db",
+          "target": "news_e99a09e98b3e819b",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JNWV1d18zMDI0RW11aU5lcVdwR1U4X1Vsb04zMDF2UTduWDdTdkhYc1pFQ1J2XzVTNlNuSVowd0RCTk5HY3dPeHkzS0ZjNHgyaU1MM1NlVWJGbGZ4cTZaQVJpTFIyUk9ObFU5Qzhtem1TZw?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_8203981b4a91a30b",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "전남광주, 반도체·AI데이터센터·냉각산업 한곳에 - 재경일보",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "재경일보",
+          "kind": "기사",
+          "note": "전남광주, 반도체·AI데이터센터·냉각산업 한곳에 - 재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBFTVdiN1p4S3pQXzVFazUtbVRaNFQySmlMazlUeXhNRHlteHByczlzcV9TYTlfWFlZc0lnRkRCVzV4VWtoYmhCM3RnVQ?oc=5",
+          "id": "source_8203981b4a91a30b"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_711dee18b3b39007",
+      "day": "2026-12-13",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "[AI 인프라 전쟁] 델, 네오클라우드 자금난 리스크 노출 - 넘버스",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "넘버스",
+          "kind": "기사",
+          "note": "[AI 인프라 전쟁] 델, 네오클라우드 자금난 리스크 노출 - 넘버스",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1QNVBsZXhXTFI0c3pWa1p3S0ZVcGJxdWV0MkZWNUFVcWMwVzBsV0xMQUt0YXJ5NWZlU0x1cG15MmQzRTB3SThYSXE3V0FpdkNQN0cxZkhKdE8tR3NKTmxZcVhPTGYzYl9FYTU4?oc=5",
+          "id": "source_711dee18b3b39007"
         }
       ],
       "stocks": [],
@@ -302,6 +559,13 @@
       ],
       "links": [
         {
+          "source": "news_a0a479371066f594",
+          "target": "news_153e94284c465fef",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5hVGowX25ZaVZqVEZpM0o3azVSU2NGemdFeW53TUhlUkFvN1BBMm9yT044cmlyQXdtVTdBRjlORzF5SkRCbVNkMnA0RWNpU3JXVTJJMEhLR1J4STBLZ1E?oc=5"
+        },
+        {
           "source": "news_153e94284c465fef",
           "target": "news_ce85b5d4315912b6",
           "relation": "같은 종목 언급",
@@ -331,6 +595,13 @@
         "000660.KS"
       ],
       "links": [
+        {
+          "source": "news_0a191038f931f9db",
+          "target": "news_e99a09e98b3e819b",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JNWV1d18zMDI0RW11aU5lcVdwR1U4X1Vsb04zMDF2UTduWDdTdkhYc1pFQ1J2XzVTNlNuSVowd0RCTk5HY3dPeHkzS0ZjNHgyaU1MM1NlVWJGbGZ4cTZaQVJpTFIyUk9ObFU5Qzhtem1TZw?oc=5"
+        },
         {
           "source": "news_e99a09e98b3e819b",
           "target": "news_ce85b5d4315912b6",
@@ -6342,9 +6613,10 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-13"
   ],
-  "source_count": 198,
-  "edge_count": 588,
-  "comparison_links": 91
+  "source_count": 209,
+  "edge_count": 612,
+  "comparison_links": 94
 }

@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-12T16:03+09:00",
+  "refreshed": "2026-12-13T10:49+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -23,6 +23,66 @@
     }
   },
   "events": [
+    {
+      "id": "news_1d867f1de2c1302f",
+      "day": "2026-12-13",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "트럼프 호화 리조트 모이는 G20 정상…미중 무역휴전 연장 주목",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "트럼프 호화 리조트 모이는 G20 정상…미중 무역휴전 연장 주목",
+          "url": "https://www.yna.co.kr/view/AKR20261212010200071",
+          "id": "source_1d867f1de2c1302f"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_9c655c4490fa9ecd",
+      "day": "2026-12-13",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Projected Neocloud Spending Was Just Slashed by 40%. These 3 AI Stocks Are the Biggest Winners. - Yahoo Finance",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "Yahoo Finance",
+          "kind": "기사",
+          "note": "Projected Neocloud Spending Was Just Slashed by 40%. These 3 AI Stocks Are the Biggest Winners. - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVFctVlg2NWxsSVFUQmp0S2taT0JOdk5RNUt0Vms4UnR4Y05zLW54UHhHY3FLajdHRlpUSF9Fd3dtTGZhZExUOVpROHpOSkNiWElxamNHVkR5aXc1MlhqUElYVnpKMk9BNzhfNGlTM2x6djhRQlE4eEg0ZkRpN3RxMUd0ZWZvaEU1ZUZYaXRmVGpiaXZOZVRUSUprdDJ6MWVVM2l5S1FOZkU?oc=5",
+          "id": "source_9c655c4490fa9ecd"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_acf0541b44de2caa",
+      "day": "2026-12-13",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "Forget 1% Tech Yields: 4 Stocks Quietly Collecting \"AI Rent\" From Data Centers in 2027. - Yahoo Finance",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-13",
+          "publisher": "Yahoo Finance",
+          "kind": "기사",
+          "note": "Forget 1% Tech Yields: 4 Stocks Quietly Collecting \"AI Rent\" From Data Centers in 2027. - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOFBKdk4yQjBtcU1PRFZzbDAxd09oR1J5ZUp1UFN3a2kyUnNzcFJMQTg5RGlMOXBOOU9xMkIxSHJEbVNQR0dZUVNnV1MxLUxTR0lNZU5fRjgxRkNZc1pUOEc3ZUV6M2hGakU3ZmdLRy00RXNNZ1dsMUppdG5mWHlJbncxRHRwbDVnMU52OA?oc=5",
+          "id": "source_acf0541b44de2caa"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
     {
       "id": "news_ff721d6cba91b599",
       "day": "2026-12-12",
@@ -401,6 +461,66 @@
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9lN01yNk1yUHhfNlI4TVRiTG5CeHJ1TGhlVjQtdHVPVDJwczVPZ2tkb3N6ckNwNTVkWGZnSERaSHVldGQtT0JrY1N1SDNSTDFUYTQzb1VLOEpxMDhy?oc=5"
         }
       ]
+    },
+    {
+      "id": "news_7537fdd6ab01ce61",
+      "day": "2026-12-12",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "Lego owner set to take over UK theme park giant",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-12",
+          "publisher": "www.bbc.co.uk",
+          "kind": "기사",
+          "note": "Lego owner set to take over UK theme park giant",
+          "url": "https://www.bbc.co.uk/news/articles/cmn50nrwykewo?at_medium=RSS&at_campaign=rss",
+          "id": "source_7537fdd6ab01ce61"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_3cd2ba9684f2a001",
+      "day": "2026-12-12",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-12",
+          "publisher": "www.cnbc.com",
+          "kind": "기사",
+          "note": "Amazon’s Fauna wants to build ‘robots for everyone.’ Its humanoids still have a way to go",
+          "url": "https://www.cnbc.com/2026/12/12/amazons-fauna-is-building-robots-for-everyone-its-still-early.html",
+          "id": "source_3cd2ba9684f2a001"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_0a31b84bc4661a0c",
+      "day": "2026-12-12",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "스페이스X, 데이터센터에 19ｍ 방음벽…만리장성보다 높아",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-12",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "스페이스X, 데이터센터에 19ｍ 방음벽…만리장성보다 높아",
+          "url": "https://www.yna.co.kr/view/AKR20261212029400075",
+          "id": "source_0a31b84bc4661a0c"
+        }
+      ],
+      "stocks": [],
+      "links": []
     },
     {
       "id": "news_286f2d1eeaa936c1",
@@ -6224,7 +6344,7 @@
     "2026-12-11",
     "2026-12-12"
   ],
-  "source_count": 192,
-  "edge_count": 579,
+  "source_count": 198,
+  "edge_count": 588,
   "comparison_links": 91
 }

@@ -259,8 +259,14 @@ def translation_problem(source: str, translation: str):
 def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 *, body_candidates: bool = False, require_evidence: bool = False,
                 audit: list[dict] | None = None, lead_only: bool = False,
-                discovery_slots: int = 0, session_date: date | None = None) -> list[dict]:
+                discovery_slots: int = 0, session_date: date | None = None,
+                market: dict | None = None) -> list[dict]:
     priority_topic_for = kr_priority_topic if region == "kr" else us_priority_topic
+    kr_large_move = region == "kr" and lead_only and session_date is not None and any(
+        row.get("symbol") in {"^KS11", "^KQ11"} and row.get("status") == "ok"
+        and row.get("date") == session_date.isoformat() and row.get("change_pct") is not None
+        and abs(row["change_pct"]) >= 2.5 for row in (market or {}).get("series", [])
+    )
 
     def score(article, topic, focus, action, action_in_title, contract):
         text = (article["text"] + "\n" + focus).casefold()
@@ -379,6 +385,13 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         focus_topic = news_topic(focus)
         topic = title_topic or focus_topic
         priority_topic = priority_topic_for(article["title"]) if lead_only else None
+        if (kr_large_move and "코스피" in article["title"] and "코스닥" in article["title"]
+                and re.search(r"마감|장\s*종료", article["title"])
+                and not OPENING_HEADLINE.search(article["title"])):
+            published_kst = datetime.fromisoformat(article["published_at"]).astimezone(KST)
+            if published_kst.date() == session_date and published_kst.hour * 60 + published_kst.minute >= 930:
+                priority_topic = "국내 증시 급변 마감"
+                article.setdefault("event_key", f"kr_session_drivers:{session_date}")
         if weekend_us_close:
             priority_topic = priority_topic or "미국 증시 마감"
         if priority_topic:
@@ -395,7 +408,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         action_in_body = any(region != "kr" or match[0] != "연장" for match in ISSUE_ACTION.finditer(focus))
         action = ISSUE_ACTION.search(article["title"]) or ISSUE_ACTION.search(focus)
         points = score(article, topic, focus, action_in_title or action_in_body or contract, action_in_title, contract)
-        if weekend_us_close:
+        if weekend_us_close or priority_topic == "국내 증시 급변 마감":
             points += 18
         source_kind = article.get("source_kind")
         reason = lead_exclusion(article)
@@ -698,6 +711,9 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 brief_only_reasons[index] = "policy_background_only"
             elif region == "kr" and re.search(r"\bETF\s*\d+\s*종.{0,28}상장", article["title"], re.I):
                 brief_only_reasons[index] = "routine_etf_listing"
+            elif (region == "kr" and re.search(r"업무\s*협약\s*체결", article["title"])
+                  and not re.search(r"\d[\d.,]*\s*(?:조|억)\s*원|증설|신규\s*(?:투자|생산)|투자\s*확정", article["title"])):
+                brief_only_reasons[index] = "memorandum_without_material_commitment"
             elif (region == "kr" and WEEKLY_PRICE_RECAP.search(article["title"])
                   and not any(EARNINGS_CHANGE.search(text) or (ISSUE_ACTION.search(text) and EDITORIAL_DETAIL.search(text))
                               for text in sentences.values())):

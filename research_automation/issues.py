@@ -228,6 +228,10 @@ def lead_exclusion(article: dict) -> str | None:
 
 
 def korean_editorial_exclusion(title: str) -> str | None:
+    if re.search(r"^\s*\[MK\s*시그널\]", title, re.I):
+        return "stock_signal_promotion"
+    if re.search(r"변호사\s*영입|영입.{0,12}변호사", title):
+        return "law_firm_personnel_notice"
     if (re.search(r"대학(?:교)?|[가-힣]{2,7}대(?:[,\s]|$)", title)
             and re.search(r"서명\s*운동|서명\s*캠페인", title)):
         return "university_petition"

@@ -144,6 +144,28 @@ def test_korean_early_budget_execution_renders_as_macro():
     assert f"### 매크로 이슈\n\n#### 1. {title}" in output
 
 
+def test_korean_large_move_keeps_post_close_context_and_filters_promotions():
+    titles = {
+        "close": "코스피, 1.3% 반등하며 5130선 마감…코스닥은 3%대↑",
+        "early": "[오후시황] 코스피 1%대 상승…코스닥 3%대 급등",
+        "ad": "[MK시그널] 한라캐스트, 로봇 부품 수주 확대에 주가 상승세",
+        "hire": "화우, '국제 원전 전문가' 남기돈 선임외국변호사 영입",
+    }
+    articles = [{"id": key, "title": title, "text": title, "url": f"https://example.com/{key}",
+                 "publisher": "Example", "content_level": "headline_only",
+                 "published_at": f"2026-12-14T{('06:10' if key == 'early' else '06:45')}:00+00:00"}
+                for key, title in titles.items()]
+    market = {"series": [{"symbol": "^KQ11", "status": "ok", "date": "2026-12-14", "change_pct": 3.71}]}
+    audit = []
+    selected = select_news({"articles": articles}, "kr", lead_only=True, body_candidates=True,
+                           audit=audit, session_date=date(2026, 12, 14), market=market)
+    assert [row["id"] for row in selected] == ["close"]
+    assert {row["id"]: row["reason"] for row in audit} == {
+        "close": "lead_candidate", "early": "market_snapshot", "ad": "stock_signal_promotion",
+        "hire": "law_firm_personnel_notice",
+    }
+
+
 def test_korean_close_bar_cannot_enter_before_1530_kst():
     stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
     raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}

@@ -63,7 +63,8 @@ EARNINGS_CHANGE = re.compile(
     r"(?:시장\s*예상|예상치|컨센서스|시장\s*기대).{0,24}(?:상회|하회|밑돌|웃돌|넘어|못\s*미치)|"
     r"(?:가이던스|실적\s*전망|매출\s*전망|투자\s*계획).{0,24}(?:상향|하향|확대|축소|철회)|"
     r"(?:수요|발주|출하량|설비투자).{0,24}(?:감소|증가|둔화|급증|급감|확대|축소)|"
-    r"\b(?:beat|beats|missed|misses|exceeded|fell short of|below|above)\b.{0,40}(?:expectations|estimates|consensus)|"
+    r"\b(?:beat|beats|missed|misses|exceeded|fell short of|below|above|tops?|topped|topping)\b"
+    r".{0,55}(?:expectations|estimates?|consensus)|"
     r"\b(?:raised|cut|lowered|withdrew)\b.{0,34}(?:guidance|forecast|outlook)|"
     r"(?:demand|orders|shipments|capital spending).{0,28}(?:rose|fell|increased|decreased|slowed|accelerated)",
     re.IGNORECASE,
@@ -574,7 +575,7 @@ def editorial_sentences(article: dict, *, earnings: bool = False) -> dict[str, s
     ranked = sorted(sentences, key=lambda index: (
         -bool(PROPOSAL.search(sentences[index])),
         -korean_market_interruption(sentences[index]),
-        -bool(earnings and EARNINGS_CHANGE.search(sentences[index])),
+        -bool(earnings and has_earnings_comparison(sentences[index])),
         -bool(EDITORIAL_DETAIL.search(sentences[index]) and ISSUE_ACTION.search(sentences[index])),
         -bool(EDITORIAL_DETAIL.search(sentences[index])), -(index == 1),
         index,

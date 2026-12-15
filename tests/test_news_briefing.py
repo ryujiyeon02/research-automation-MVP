@@ -166,6 +166,18 @@ def test_korean_large_move_keeps_post_close_context_and_filters_promotions():
     }
 
 
+def test_earnings_evidence_accepts_named_midpoint_topping_singular_estimate():
+    from research_automation.briefing import editorial_sentences, has_earnings_comparison
+
+    headline = "Cloud company posts quarterly results"
+    comparison = "The company sees next-quarter sales of $12 billion, topping the $11 billion analyst estimate."
+    other = "Revenue increased 38% from a year earlier."
+    article = {"title": headline, "article_body": other + " " + comparison}
+    assert has_earnings_comparison(comparison)
+    assert not has_earnings_comparison(other)
+    assert comparison in editorial_sentences(article, earnings=True).values()
+
+
 def test_korean_close_bar_cannot_enter_before_1530_kst():
     stamp = int(datetime(2026, 11, 27, tzinfo=timezone.utc).timestamp())
     raw = {"timestamp": [stamp], "indicators": {"quote": [{"close": [4915.68]}]}}

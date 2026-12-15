@@ -33,6 +33,7 @@ OFFICIAL_FEEDS = {
     "https://mediacenter.adp.com/press-releases?pagetemplate=rss": "ADP",
 }
 ISSUER_FEEDS = {
+    "https://investors.terawulf.com/news-events/press-releases/rss": "TeraWulf IR",
     "https://investor.marvell.com/news-events/press-releases/rss": "Marvell IR",
     "https://nvidianews.nvidia.com/cats/corporate.xml": "NVIDIA Newsroom",
     "https://investor.salesforce.com/rss/PressRelease.aspx": "Salesforce IR",

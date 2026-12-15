@@ -2,7 +2,7 @@
 
 - 정보 마감: **2026-12-15 07:00 KST**
 - 실제 수집·생성: 2026-12-15 07:01 KST
-- 편집 갱신: 2026-12-15 17:06 KST. 발표 시각과 원문을 확인해 정규장 흐름, 장 마감 후 실적, 매크로 발표를 보완했습니다.
+- 편집 갱신: 2026-12-15 18:39 KST. 발표 시각과 원문을 확인해 정규장 흐름, AI 데이터센터 금융, 장 마감 후 실적, G20 통상 발표를 보완했습니다.
 
 ## 한눈에 보기
 
@@ -21,14 +21,23 @@
 
 **오라클**은 정규장 이후 공개한 2027회계연도 2분기 실적에서 매출 **221억 달러**(+38%), 클라우드 매출 **143억 달러**(+80%)를 발표했습니다. 클라우드 인프라 매출은 **100억 달러**로 146% 늘었습니다. 회사는 데이터센터 인도 일정이 앞당겨지며 설비투자 시점도 빨라졌고, 분기 잉여현금흐름은 **-244억 달러**였다고 밝혔습니다. 다음 분기 매출 성장률 가이던스는 달러 기준 **36~40%**입니다. AI 서비스 매출과 그에 필요한 선투자 부담을 함께 볼 수 있는 실적입니다. [오라클 공식 실적](https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion/default.aspx)
 
+#### 3. 테라울프, 앤트로픽 데이터센터에 52억 5,000만 달러 채권 발행 추진
+
+**테라울프**는 자회사를 통해 2031년 만기의 선순위 담보채 **52억 5,000만 달러**를 발행할 계획을 공개했습니다. 자금은 **앤트로픽**이 장기 임차하는 켄터키 데이터센터의 건설 비용 일부에 쓰일 예정입니다. **블룸버그**는 앤트로픽이 채권 수익률 약 **8.6%**를 넘는 구간의 이자 부담을 일부 맡기로 했다고 보도했습니다. 오라클 실적에서는 AI 인프라 매출과 선투자 규모가 드러났고, 이 사례에서는 임차 기업이 데이터센터 자금 조달 비용을 어떻게 나누는지가 드러났습니다. 최종 조달 조건은 실제 발행에서 확인할 필요가 있습니다. [테라울프 07:20 ET 발표](https://investors.terawulf.com/news-events/press-releases/detail/150/terawulf-inc-announces-proposed-offering-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus) · [8-K](https://investors.terawulf.com/sec-filings/all-sec-filings/content/0001628280-26-078720/wulf-20261214.htm) · [블룸버그](https://www.bloomberg.com/news/articles/2026-12-14/terawulf-offers-5-25-billion-junk-bond-for-anthropic-ai-project)
+
 ### 매크로 이슈
 
 #### 1. 미국 CEO 경기전망 94 → 93, 설비투자 계획 유지·채용 계획 둔화
 
 미국 기업단체 **비즈니스 라운드테이블**의 4분기 CEO 경기전망지수는 **94에서 93**으로 소폭 내렸고, 장기 평균 **83**을 웃돌았습니다. 향후 6개월 설비투자 계획 지수는 **96**으로 유지됐고, 채용 계획 지수는 **58에서 56**으로 하락했습니다. 173명이 응답한 전망 조사로, 기업이 예상한 투자와 채용의 흐름이 엇갈렸습니다. 실제 소비와 비용 압력은 이번 주 소매판매와 생산자물가 발표에서 각각 확인할 수 있습니다. [비즈니스 라운드테이블 조사](https://www.businessroundtable.org/media/ceo-economic-outlook-index/ceo-economic-outlook-index-q4-2026) · [Axios 보도](https://www.axios.com/2026/12/14/ceo-confidence-hiring-business-roundtable)
 
-### 시장 해석과 확인할 점
+##### 2. G20에서 미국·베트남 통상 협상 진전 발표
 
+미국과 베트남은 G20에서 양국 통상 협상이 실질적으로 마무리됐다는 공동성명에 서명했습니다. 백악관은 베트남이 대부분의 미국산 상품에 대한 관세를 없애는 방향이라고 설명했습니다. 공동성명에는 협정 서명과 발효에 필요한 각국 내부 절차를 시작한다고 명시돼 있습니다. AP는 한국시간 **15일 05:45**에 이 소식을 보도했습니다. [백악관 공동성명](https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/) · [AP](https://apnews.com/article/45fb3bb735487b06f693bdfa62f3f193)
+
+## 시장 해석과 확인할 점
+
+- **AI 투자와 금융** 오라클의 클라우드 성장과 테라울프의 채권 발행 계획은 같은 AI 수요를 매출과 자금 조달이라는 두 측면에서 보여줍니다. 채권의 최종 조달 비용과 데이터센터 투자 계획을 함께 확인합니다.
 - **국채금리** 미 재무부 기준 2년물 **4.72%**, 10년물 **4.86%**로 둘 다 **2bp 하락**했습니다. 10년물과 2년물의 차이는 **14bp**로 유지됐습니다. 이날 금리가 내리는 중에도 반도체와 대형 은행주가 약세였습니다. 다음 거래일에는 물가 발표 이후 금리 방향과 기술주 흐름을 함께 확인합니다. [미 재무부 금리](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
 - **다음 주요 일정** 12월 15일 **22:30 KST** 미국 11월 생산자물가, 16일 **22:30 KST** 미국 11월 소매판매, 18일 **06:30 KST** 마이크론 실적 설명회가 예정돼 있습니다. [미 노동통계국](https://www.bls.gov/schedule/news_release/ppi.htm) · [미 인구조사국](https://www.census.gov/retail/release_schedule.html) · [마이크론 IR](https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx)
 

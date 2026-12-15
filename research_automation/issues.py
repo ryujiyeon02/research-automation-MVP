@@ -113,6 +113,19 @@ def news_detail(title: str) -> bool:
     return DETAIL_SIGNALS.search(title) is not None
 
 
+US_DATA_CENTER_DEBT_TOPIC = "미국 AI 데이터센터 금융"
+US_DATA_CENTER_DEBT = re.compile(
+    r"(?=.*(?:data[ -]?cent(?:er|re)|data[ -]campus|데이터\s*센터))"
+    r"(?=.*(?:\b(?:bonds?|debt|loans?|financ(?:e|es|ing)|senior secured notes|interest.cost|credit support)\b|채권|차입|금융|조달))"
+    r"(?=.*(?:\b(?:offers?|offerings?|announces?|agrees?|subsid(?:y|iz\w+)|backstop|guarantee)\b|발행|조달|지원|보증))",
+    re.I,
+)
+KR_IMPORT_EXPORT_PRICES_TOPIC = "한국 수출입물가"
+KR_IMPORT_EXPORT_PRICES = re.compile(
+    r"수출입\s*물가\s*지수|"
+    r"\d{1,2}월\s*(?:수출입|수입|수출)\s*물가.{0,43}(?:\d[\d.]*\s*%|상승|하락|[↑↓])"
+)
+
 US_FUNDING_TOPIC = "미국 연방정부 예산"
 US_FUNDING_ACTION = re.compile(
     r"(?=.*(?:셧다운|\bshutdown\b))"
@@ -123,6 +136,8 @@ US_FUNDING_ACTION = re.compile(
 
 
 def us_priority_topic(title: str) -> str | None:
+    if US_DATA_CENTER_DEBT.search(title):
+        return US_DATA_CENTER_DEBT_TOPIC
     if US_FUNDING_ACTION.search(title):
         return US_FUNDING_TOPIC
     if FILING_DELAY.search(title):
@@ -138,6 +153,8 @@ KR_FISCAL_POLICY = re.compile(r"예산.{0,32}조기\s*집행|조기\s*집행.{0,
 
 
 def kr_priority_topic(title: str) -> str | None:
+    if KR_IMPORT_EXPORT_PRICES.search(title) and not re.search(r"전망|예상|예정", title):
+        return KR_IMPORT_EXPORT_PRICES_TOPIC
     if KR_FISCAL_POLICY.search(title):
         return "한국 재정 집행"
     if KR_FINANCIAL_EXEMPTION.search(title):
@@ -228,6 +245,9 @@ def lead_exclusion(article: dict) -> str | None:
 
 
 def korean_editorial_exclusion(title: str) -> str | None:
+    if (re.search(r"(?:중기|중소기업)중앙회(?:장)?", title)
+            and re.search(r"선거|후보", title) and not re.search(r"정책|제도|지원\s*규모", title)):
+        return "industry_association_election"
     if re.search(r"^\s*\[MK\s*시그널\]", title, re.I):
         return "stock_signal_promotion"
     if re.search(r"변호사\s*영입|영입.{0,12}변호사", title):
@@ -262,6 +282,8 @@ def news_event(article: dict, region: str) -> str | None:
     if region == "kr":
         focus = article.get("article_body") or article.get("text", "")
         priority = kr_priority_topic(title)
+        if priority == KR_IMPORT_EXPORT_PRICES_TOPIC:
+            return "kr_import_export_prices"
         if priority == "한국 성장률 전망" and (publisher := re.search(r"OECD|IMF|한국은행|KDI", title, re.I)):
             return f"kr_growth_outlook:{publisher[0].casefold()}"
         if priority == "한국 통상 정책" and "메르코수르" in title:

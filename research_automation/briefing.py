@@ -23,8 +23,10 @@ from research_automation.issues import (
     ISSUE_ACTION,
     KOREAN_POLICY_TOPICS,
     KR_FISCAL_POLICY,
+    KR_IMPORT_EXPORT_PRICES_TOPIC,
     SNAPSHOT_TOPICS,
     US_CONTRACT_HEADLINE,
+    US_DATA_CENTER_DEBT_TOPIC,
     US_FUNDING_TOPIC,
     korean_contract,
     korean_editorial_exclusion,
@@ -263,11 +265,15 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 discovery_slots: int = 0, session_date: date | None = None,
                 market: dict | None = None) -> list[dict]:
     priority_topic_for = kr_priority_topic if region == "kr" else us_priority_topic
-    kr_large_move = region == "kr" and lead_only and session_date is not None and any(
-        row.get("symbol") in {"^KS11", "^KQ11"} and row.get("status") == "ok"
+    kr_moving_indices = {
+        name
+        for row in (market or {}).get("series", [])
+        for symbol, name in (("^KS11", "코스피"), ("^KQ11", "코스닥"))
+        if row.get("symbol") == symbol and row.get("status") == "ok"
         and row.get("date") == session_date.isoformat() and row.get("change_pct") is not None
-        and abs(row["change_pct"]) >= 2.5 for row in (market or {}).get("series", [])
-    )
+        and abs(row["change_pct"]) >= 2.0
+    } if region == "kr" and lead_only and session_date is not None else set()
+
 
     def score(article, topic, focus, action, action_in_title, contract):
         text = (article["text"] + "\n" + focus).casefold()
@@ -287,12 +293,14 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             points += 32
         if article.get("source_kind") == "filing":
             points += 9
-        if article.get("source_kind") == "issuer" and topic == "기업 실적":
+        if article.get("source_kind") == "issuer" and topic in {"기업 실적", US_DATA_CENTER_DEBT_TOPIC}:
             points += 24
         dividend = material_dividend(article)
         if dividend:
             points += 14
         if region == "us":
+            if topic == US_DATA_CENTER_DEBT_TOPIC:
+                points += 20
             if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망", US_FUNDING_TOPIC}:
                 points += 20
             if topic in KOREAN_POLICY_TOPICS:
@@ -335,6 +343,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             points += 25
             if "내부통제" in article["title"] or "재무통제" in article["title"]:
                 points += 4
+        if region == "kr" and topic == KR_IMPORT_EXPORT_PRICES_TOPIC:
+            points += 25
         if topic == "거래 일시정지":
             points += 30
             if "코스피" in article["title"] and "코스닥" in article["title"]:
@@ -386,9 +396,10 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         focus_topic = news_topic(focus)
         topic = title_topic or focus_topic
         priority_topic = priority_topic_for(article["title"]) if lead_only else None
-        if (kr_large_move and "코스피" in article["title"] and "코스닥" in article["title"]
+        if (any(name in article["title"] for name in kr_moving_indices)
                 and re.search(r"마감|장\s*종료", article["title"])
-                and not OPENING_HEADLINE.search(article["title"])):
+                and not OPENING_HEADLINE.search(article["title"])
+                and not re.search(r"^\s*\[(?:속보|코스피|코스닥)\]", article["title"])):
             published_kst = datetime.fromisoformat(article["published_at"]).astimezone(KST)
             if published_kst.date() == session_date and published_kst.hour * 60 + published_kst.minute >= 930:
                 priority_topic = "국내 증시 급변 마감"
@@ -1529,7 +1540,8 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
     board = context.get("sector_board", {})
     patterns = company_patterns(board.get("mentioned_securities", board.get("mentions", [])))
     if "editorial" in summary:
-        fiscal_ids = {a["id"] for a in selected if region == "kr" and KR_FISCAL_POLICY.search(a["title"])}
+        fiscal_ids = {a["id"] for a in selected if region == "kr" and (KR_FISCAL_POLICY.search(a["title"])
+                               or kr_priority_topic(a["title"]) == KR_IMPORT_EXPORT_PRICES_TOPIC)}
         editor = summary["editorial"]
         fiscal, stock = {"main": [], "brief": []}, {"main": [], "brief": []}
         for kind in ("main", "brief"):

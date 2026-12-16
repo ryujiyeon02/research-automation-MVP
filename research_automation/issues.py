@@ -116,6 +116,13 @@ def news_detail(title: str) -> bool:
 KR_EMPLOYMENT_TOPIC = "한국 월간 고용"
 KR_EMPLOYMENT = re.compile(r"고용\s*동향|취업자.{0,28}(?:증가\s*폭|청년\s*고용률)|"
                            r"\d{1,2}월\s*취업자.{0,22}(?:\d|늘어|줄어|증가|감소)")
+US_RETAIL_TOPIC = "미국 소매판매"
+US_RETAIL = re.compile(
+    r"(?=.*(?:\b(?:U\.?S\.?|United States|Americans?)\b|미국|美))"
+    r"(?=.*(?:\bretail sales\b|소매\s*판매))"
+    r"(?=.*(?:\d[\d.]*\s*%|\b(?:flat(?:ten\w*)?|rose|rises?|fell|falls?|stall\w*|steady|unchanged)\b|보합|제자리|증가|감소|상승|하락))",
+    re.I,
+)
 US_PPI_TOPIC = "미국 생산자물가"
 US_PPI = re.compile(
     r"(?=.*(?:(?:producer prices?|producer price index|PPI)|생산자\s*물가))"
@@ -146,6 +153,8 @@ US_FUNDING_ACTION = re.compile(
 
 
 def us_priority_topic(title: str) -> str | None:
+    if US_RETAIL.search(title) and not US_PAYROLL_PREVIEW.search(title):
+        return US_RETAIL_TOPIC
     if US_PPI.search(title) and not US_PAYROLL_PREVIEW.search(title):
         return US_PPI_TOPIC
     if US_DATA_CENTER_DEBT.search(title):
@@ -284,6 +293,8 @@ def news_event(article: dict, region: str) -> str | None:
         return event
     title = article["title"]
     if region == "us" and (priority := us_priority_topic(title)):
+        if priority == US_RETAIL_TOPIC:
+            return "us_monthly_retail_sales"
         if priority == US_PPI_TOPIC:
             return "us_producer_prices"
         if priority == US_FUNDING_TOPIC:

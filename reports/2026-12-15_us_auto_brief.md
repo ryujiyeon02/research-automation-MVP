@@ -25,6 +25,7 @@
 
 ## 시장 해석과 확인할 점
 
+- **장단기 금리차** 미 재무부 기준 15일 **5년물−2년물은 -1bp**로 역전됐고, **10년물−2년물은 +17bp**였습니다. [미 재무부 금리](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
 - **물가와 수요** 생산자물가 전체 지표는 하락했지만 서비스 가격은 올랐습니다. 다음 소매판매가 소비 강도를 확인할 단서입니다. 10년물 미 국채금리는 **4.84%**로 **2bp 하락**했고, 주가지수도 하락했습니다. [미 노동통계국](https://www.bls.gov/news.release/archives/ppi_12152026.htm) · [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
 - **다음 일정** 12월 16일 **22:30 KST** 미국 11월 소매판매, 18일 **06:30 KST** 마이크론 실적 설명회. [미 인구조사국](https://www.census.gov/retail/release_schedule.html) · [마이크론 IR](https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx)
 
@@ -43,6 +44,7 @@
 | 미국 10년물 시장 시세 | 2026-12-15 | 4.839 % | -2bp (2026-12-14) | [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/) |
 | WTI 근월 연속선물 | 2026-12-15 | 76.07 USD/bbl | -1.87% | [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/) |
 | 미국 10년물 | 2026-12-15 | 4.84 % | -2bp (2026-12-14) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
+| 미국 5년물 | 2026-12-15 | 4.66 % | -4bp (2026-12-14) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
 | 미국 3년물 | 2026-12-15 | 4.66 % | -4bp (2026-12-14) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
 | 미국 2년물 | 2026-12-15 | 4.67 % | -5bp (2026-12-14) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
 | 미국 30년물 | 2026-12-15 | 5.24 % | +0bp (2026-12-14) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |

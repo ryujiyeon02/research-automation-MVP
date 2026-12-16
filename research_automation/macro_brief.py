@@ -14,7 +14,7 @@ from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 
 MARKETS = ("^GSPC", "^IXIC", "^DJI", "^SOX")
-RATES = ("DFEDTARU", "DGS2", "DGS3", "DGS10", "DGS30")
+RATES = ("DFEDTARU", "DGS2", "DGS3", "DGS5", "DGS10", "DGS30")
 RATE_RISE = re.compile(r"(?:금리|수익률|할인율).{0,12}?(?:상승|인상|오르|오른|올라|높아지|높은 수준)")
 RATE_SENSITIVE_ASSET = re.compile(r"기술주|성장주|소비재|내구재|나스닥|테크주")
 POSITIVE_EFFECT = re.compile(r"긍정적|수혜|호재|유리|(?:주가|수요|수익성).{0,10}(?:개선|상승|증가)")

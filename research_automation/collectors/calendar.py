@@ -99,6 +99,8 @@ MACRO_RELEASES = {
     "미국 실질 GDP 성장률 (전분기 대비 연율)": re.compile(r"^GDP\s*\(QoQ\)", re.I),
     "미국 근원 PCE 물가 (전년 동월 대비)": re.compile(r"^근원.*(?:소비지출|소비지출물가).*\(YoY\)", re.I),
     "미국 ISM 제조업 가격지수": re.compile(r"^ISM\s*제조업\s*물가", re.I),
+    "미국 PPI (전월 대비)": re.compile(r"^(?:생산자물가지수|PPI)\s*\(MoM\)", re.I),
+    "미국 근원 PPI (전월 대비)": re.compile(r"^근원\s*(?:생산자물가지수|PPI)\s*\(MoM\)", re.I),
     "미국 CPI (전년 동월 대비)": re.compile(r"^소비자물가지수\s*\(YoY\)", re.I),
 }
 

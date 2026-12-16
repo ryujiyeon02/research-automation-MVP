@@ -14,10 +14,10 @@ from bs4 import BeautifulSoup
 from research_automation.llm.audit import write_json
 
 TREASURY_FIELDS = {"DGS2": "BC_2YEAR", "DGS3": "BC_3YEAR",
-                   "DGS10": "BC_10YEAR", "DGS30": "BC_30YEAR"}
-TREASURY_JSON_FIELDS = {"DGS2": "2 Yr", "DGS3": "3 Yr", "DGS10": "10 Yr", "DGS30": "30 Yr"}
+                   "DGS5": "BC_5YEAR", "DGS10": "BC_10YEAR", "DGS30": "BC_30YEAR"}
+TREASURY_JSON_FIELDS = {"DGS2": "2 Yr", "DGS3": "3 Yr", "DGS5": "5 Yr", "DGS10": "10 Yr", "DGS30": "30 Yr"}
 SERIES = (("미국 10년물", "DGS10"), ("미국 3년물", "DGS3"),
-          ("미국 2년물", "DGS2"), ("미국 30년물", "DGS30"),
+          ("미국 2년물", "DGS2"), ("미국 5년물", "DGS5"), ("미국 30년물", "DGS30"),
           ("연방기금 목표금리 상단", "DFEDTARU"))
 RATE_SYMBOLS = frozenset(symbol for _, symbol in SERIES)
 TREASURY_BASE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"

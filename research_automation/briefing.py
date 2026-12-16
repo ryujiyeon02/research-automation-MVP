@@ -30,6 +30,7 @@ from research_automation.issues import (
     US_DATA_CENTER_DEBT_TOPIC,
     US_FUNDING_TOPIC,
     US_PPI_TOPIC,
+    US_RETAIL_TOPIC,
     korean_contract,
     korean_editorial_exclusion,
     korean_market_interruption,
@@ -301,7 +302,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         if dividend:
             points += 14
         if region == "us":
-            if topic in {US_DATA_CENTER_DEBT_TOPIC, US_PPI_TOPIC}:
+            if topic in {US_DATA_CENTER_DEBT_TOPIC, US_PPI_TOPIC, US_RETAIL_TOPIC}:
                 points += 20
             if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망", US_FUNDING_TOPIC}:
                 points += 20
@@ -1555,7 +1556,7 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
         macro_ids = {a["id"] for a in selected if (
             region == "kr" and (KR_FISCAL_POLICY.search(a["title"])
                                 or kr_priority_topic(a["title"]) in {KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC})
-            or region == "us" and us_priority_topic(a["title"]) == US_PPI_TOPIC
+            or region == "us" and us_priority_topic(a["title"]) in {US_PPI_TOPIC, US_RETAIL_TOPIC}
         )}
         editor = summary["editorial"]
         fiscal, stock = {"main": [], "brief": []}, {"main": [], "brief": []}
@@ -1592,6 +1593,27 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
     if held:
         lines += ["**원문으로 확인할 이슈** " + " · ".join(held), ""]
     return lines
+
+
+def render_treasury_spreads(market: dict) -> list[str]:
+    rates = {row["symbol"]: row for row in market["series"]
+             if row.get("status") == "ok" and row.get("close") is not None
+             and row.get("availability") == "page_updated_before_cutoff"
+             and row.get("symbol") in {"DGS2", "DGS5", "DGS10"}}
+    short = rates.get("DGS2")
+    if short is None:
+        return []
+    gaps = []
+    for symbol, label in (("DGS5", "5년물−2년물"), ("DGS10", "10년물−2년물")):
+        long = rates.get(symbol)
+        if long is None or long["date"] != short["date"] or long["provider"] != short["provider"]:
+            continue
+        spread = round((long["close"] - short["close"]) * 100, 1)
+        inverted = " (역전)" if spread < 0 else ""
+        sources = (f"[{long['provider']}]({long['url']})" if long["url"] == short["url"]
+                   else f"[장기물]({long['url']}) · [2년물]({short['url']})")
+        gaps.append(f"- **{label}** {spread:+g}bp{inverted} ({long['date']}). {sources}")
+    return ["", *gaps, ""] if gaps else []
 
 
 def render_report(region: str, session_date: str, cutoff: datetime, news: dict, market: dict,
@@ -1640,6 +1662,7 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         precision = 3 if series.get("symbol") == MARKET_YIELD else 2
         lines.append(f"| {label} | {series['date']} | {series['close']:,.{precision}f} {series['unit']} | "
                      f"{change_text} | [{series['provider']}]({series['url']}) |")
+    lines += render_treasury_spreads(market)
     lines += ["", "원/달러·달러인덱스는 마감시각 이후 값의 유입을 피하려고 완료된 UTC 일봉만 사용합니다. 관측일이 오래될 수 있습니다.",
               "미 재무부·FRED 금리는 관측일과 원본 갱신 시각을 별도로 확인합니다. [참고만]은 페이지 갱신이 마감 이후라 당시 이용 가능성을 확인할 수 없는 값입니다.", ""]
     if region == "us" and any(row.get("symbol") == MARKET_YIELD for row in market["series"]):

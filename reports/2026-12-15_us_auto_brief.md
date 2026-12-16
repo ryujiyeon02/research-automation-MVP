@@ -15,7 +15,7 @@
 
 #### 1. 다우 786포인트 하락, 대형 기술주 약세
 
-다우지수는 **786.04포인트** 내렸고 S&P 500과 나스닥도 하락했습니다. AP는 AI 투자 수익성, 인플레이션, 금리에 대한 우려가 이어졌으며 **엔비디아·애플·마이크로소프트** 약세가 지수에 부담을 줬다고 전했습니다. 전날 장 마감 후 클라우드 매출 호조를 발표한 **오라클**은 정규장에서 약 **9.9% 상승**했습니다. 주요 기술주 안에서도 실적에 따라 반응이 갈렸습니다. [AP 장 마감](https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc) · [Yahoo Finance](https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html)
+다우지수는 **786.04포인트** 내렸고 S&P 500과 나스닥도 하락했습니다. AP는 AI 투자 수익성, 인플레이션, 금리에 대한 우려가 이어졌으며 **엔비디아·애플·마이크로소프트** 약세가 지수에 부담을 줬다고 전했습니다. 존 윌리엄스 뉴욕 연은 총재는 내년에 추가 긴축이 적절할 가능성이 크다고 밝혔습니다. 전날 장 마감 후 클라우드 매출 호조를 발표한 **오라클**은 정규장에서 약 **9.9% 상승**했습니다. 주요 기술주 안에서도 실적에 따라 반응이 갈렸습니다. [AP 장 마감](https://apnews.com/article/37b550b57015b933455a6c8c7a94d4cc) · [뉴욕 연은 발언 원문](https://www.newyorkfed.org/newsevents/speeches/2026/wil261215) · [Yahoo Finance](https://finance.yahoo.com/markets/live/stock-market-today-dow-erases-2026-gains-sp-500-and-nasdaq-sink-as-nvidia-stock-falls-fed-angst-grips-markets-213218523.html)
 
 ### 매크로 이슈
 

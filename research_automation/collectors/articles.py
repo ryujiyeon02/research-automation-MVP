@@ -133,6 +133,7 @@ def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
     directory.mkdir(parents=True, exist_ok=True)
     result = {}
     count = 0
+    obtained_release_bodies = set()
     with httpx.Client(timeout=12, follow_redirects=True, transport=transport,
                       headers={"User-Agent": "ResearchNewsReader/1.0"}) as client:
         for article in candidates:
@@ -141,6 +142,11 @@ def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
                 continue
             if count >= max_requests:
                 break
+            release = article.get("body_alternate_event")
+            if release in obtained_release_bodies:
+                result[article["id"]] = {"id": article["id"], "url": url, "status": "alternate_not_needed"}
+                write_json(directory / "articles.json", result)
+                continue
             count += 1
             record = {"id": article["id"], "url": url,
                       "collected_at": datetime.now(timezone.utc).isoformat()}
@@ -159,6 +165,8 @@ def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
                 record.update(status="body_unavailable", error_type=type(exc).__name__)
                 if isinstance(exc, ValueError):
                     record["reason"] = str(exc)
+            if release and record["status"] == "body_available":
+                obtained_release_bodies.add(release)
             result[article["id"]] = record
             write_json(directory / "articles.json", result)
             time.sleep(0.15)

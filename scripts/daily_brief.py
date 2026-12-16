@@ -33,7 +33,7 @@ from research_automation.macro_brief import analyze_macro, macro_snapshot, rende
 from research_automation.sector_commentary import draft_commentary
 
 ARTICLE_REQUEST_LIMIT = 12
-KR_DISCOVERY_REQUEST_SLOTS = 4
+KR_DISCOVERY_REQUEST_SLOTS = 2
 KR_DISCOVERY_EDITORIAL_SLOTS = 2
 
 
@@ -98,7 +98,7 @@ def main() -> None:
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
             fetch_decisions = []
-            candidates = select_news(news, region, limit=ARTICLE_REQUEST_LIMIT if region == "kr" else 24,
+            candidates = select_news(news, region, limit=ARTICLE_REQUEST_LIMIT * 2,
                                      diversify=False, body_candidates=True, lead_only=True, audit=fetch_decisions,
                                      session_date=args.session_date, market=market,
                                      discovery_slots=KR_DISCOVERY_REQUEST_SLOTS if region == "kr" else 0)

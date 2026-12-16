@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from research_automation.collectors.articles import source_excerpt
 from research_automation.collectors.market_snapshot import MARKET_YIELD, us_close
-from research_automation.collectors.news import KR_ECONOMY_FEEDS, YONHAP_ARCHIVE
+from research_automation.collectors.news import KR_ECONOMY_FEEDS, US_MAJOR_NEWS_FEEDS, YONHAP_ARCHIVE
 from research_automation.collectors.stock_discovery import company_patterns, company_spans
 from research_automation.issues import (
     BROKER_INDUSTRY_RESULTS,
@@ -52,6 +52,14 @@ EASTERN = ZoneInfo("America/New_York")
 ARTICLE_EXCERPT_BUDGET = 750
 QUOTE_WORD_LIMIT = 25
 EDITORIAL_POOL_SIZE = 8
+RELEASE_BODY_EVENTS = {"us_producer_prices", "us_monthly_retail_sales", "us_monthly_payrolls",
+                       "kr_monthly_employment", "kr_import_export_prices", "kr_monthly_trade"}
+MACRO_RELEASE_TOPICS = {US_PPI_TOPIC, US_RETAIL_TOPIC, KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC,
+                        "미국 월간 고용", "미 민간고용", "물가 지표", "수출입 지표", "고용·경기 지표"}
+SESSION_NEWS_TOPICS = {"지수 마감", "국내 증시 마감", "국내 증시 급변 마감", "국내 증시 장중 반전",
+                       "증시 급변 배경", "거래 일시정지"}
+COMPANY_CHANGE_TOPICS = {US_DATA_CENTER_DEBT_TOPIC, "AI 기업 매출·전망", "미국 공시·내부통제",
+                         "기업 주요 조회공시 답변", "기업 합병 절차"}
 ENGLISH_EDITORIAL_SENTENCE_LIMIT = 270
 KOREAN_PUBLIC_BUYER = re.compile(r"국방과학연구소|방위사업청|한국학중앙연구원|(?:국내|한국)\s*(?:공공기관|정부기관)")
 US_LINK = re.compile(r"미국|미\s*국방부|\bU\.?S\.?(?!\w)|\bAmerican\b", re.IGNORECASE)
@@ -288,10 +296,13 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             points += 3 if contract else (18 if action_in_title else 7)
         if contract and EDITORIAL_DETAIL.search(article["title"]):
             points += 5
-        if (lead_only and topic not in {US_PPI_TOPIC, US_RETAIL_TOPIC, KR_IMPORT_EXPORT_PRICES_TOPIC,
-                                       KR_EMPLOYMENT_TOPIC, "물가 지표", "수출입 지표", "고용·경기 지표"}
-                and re.search(r"급등|급락|상한가|하한가|\bshares? (?:jump|slide|surge)\b", article["title"], re.I)):
-            points -= 8
+        if (lead_only and region == "kr" and not topic and not action
+                and re.search(r"^\s*\[특징주\]", article["title"]) and PRICE_REACTION.search(article["title"])):
+            points -= 3
+        if (region == "us" and lead_only and topic and article.get("source_kind") == "publisher"
+                and article.get("feed_url") in US_MAJOR_NEWS_FEEDS
+                and not urlsplit(article["url"]).path.startswith("/news/videos/")):
+            points += 2
         if topic in {"수출입 지표", "물가 지표", "고용·경기 지표"}:
             points += 14 if region == "kr" else 5
         if article.get("source_kind") == "official":
@@ -403,14 +414,16 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         priority_topic = priority_topic_for(article["title"]) if lead_only else None
         kr_reversal = ("코스피" in title and "코스닥" in title
                        and re.search(r"반등|상승\s*전환|낙폭\s*축소", title))
+        closing_title = re.search(r"마감|장\s*종료", title)
+        kr_close = closing_title and "코스피" in title and "코스닥" in title
+        moving_close = closing_title and any(name in title for name in kr_moving_indices)
         if (region == "kr" and lead_only and session_date is not None
-                and (kr_reversal or (any(name in title for name in kr_moving_indices)
-                                    and re.search(r"마감|장\s*종료", title)))
+                and (kr_close or kr_reversal or moving_close)
                 and not OPENING_HEADLINE.search(article["title"])
                 and not re.search(r"^\s*\[(?:속보|코스피|코스닥)\]", article["title"])):
             published_kst = datetime.fromisoformat(article["published_at"]).astimezone(KST)
             if published_kst.date() == session_date and published_kst.hour * 60 + published_kst.minute >= 930:
-                priority_topic = "국내 증시 급변 마감"
+                priority_topic = "국내 증시 급변 마감" if kr_reversal or moving_close else "국내 증시 마감"
                 article.setdefault("event_key", f"kr_session_drivers:{session_date}")
         if weekend_us_close:
             priority_topic = priority_topic or "미국 증시 마감"
@@ -493,6 +506,18 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
                 if topic:
                     topics[topic] = topics.get(topic, 0) + 1
         candidates = first_pass + overflow
+    if body_candidates and lead_only and session_date is not None and limit >= 3:
+        anchors = {}
+        for row in candidates:
+            article, _, topic, _ = row
+            if topic in MACRO_RELEASE_TOPICS:
+                anchors.setdefault("macro", row)
+            elif topic in SESSION_NEWS_TOPICS:
+                anchors.setdefault("session", row)
+            elif topic in COMPANY_CHANGE_TOPICS or (topic == "기업 실적" and EARNINGS_CHANGE.search(article["text"])):
+                anchors.setdefault("company", row)
+        anchor_ids = {row[0]["id"] for row in anchors.values()}
+        candidates = [*anchors.values(), *(row for row in candidates if row[0]["id"] not in anchor_ids)]
     discovery.sort(key=lambda row: (row[0]["content_level"] == "headline_only",
                                     -datetime.fromisoformat(row[0]["published_at"]).timestamp()))
     reserved = {}
@@ -555,6 +580,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             record(article, "excluded", "rank_or_category_limit", points)
             continue
         selected_article = dict(article)
+        if body_candidates and event in RELEASE_BODY_EVENTS:
+            selected_article["body_alternate_event"] = event
         from_discovery = article.get("id") in reserved
         if from_discovery:
             selected_article["source_discovery"] = True

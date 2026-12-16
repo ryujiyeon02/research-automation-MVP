@@ -27,6 +27,14 @@ KR_ECONOMY_FEEDS = (
     "https://www.thelec.kr/rss/allArticle.xml",
     "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=02&plink=RSSREADER",
 )
+BLOOMBERG_FEEDS = (
+    "https://www.bloomberg.com/feeds/markets/news.rss",
+    "https://www.bloomberg.com/feeds/economics/news.rss",
+    "https://www.bloomberg.com/feeds/technology/news.rss",
+)
+CNBC_TOP_NEWS = "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+US_MAJOR_NEWS_FEEDS = {*BLOOMBERG_FEEDS, CNBC_TOP_NEWS}
+
 OFFICIAL_FEEDS = {
     "https://apps.bea.gov/rss/rss.xml": "BEA",
     "https://www.federalreserve.gov/feeds/press_monetary.xml": "Federal Reserve",
@@ -199,7 +207,8 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
     archive_pages = range(1, 9) if datetime.now(timezone.utc) - cutoff > timedelta(hours=4) else range(1, 3)
     return [*OFFICIAL_FEEDS, *ISSUER_FEEDS, "https://feeds.bbci.co.uk/news/business/rss.xml",
             "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
-            "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+            CNBC_TOP_NEWS,
+            *BLOOMBERG_FEEDS,
             "https://www.yna.co.kr/rss/international.xml", "https://www.yna.co.kr/rss/market.xml",
             *(YONHAP_WORLD_ARCHIVE + str(page) for page in archive_pages),
             "https://www.hankyung.com/feed/finance",

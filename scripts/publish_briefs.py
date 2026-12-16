@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 import tempfile
+import time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -16,7 +17,7 @@ from scripts.weekly_calendar import PUBLIC_CALENDAR
 
 REPORT = re.compile(r"(\d{4}-\d\d-\d\d)_(kr|us)_(auto_)?brief(?:_(\d{6}))?\.md")
 CUTOFF = re.compile(r"^- 정보 마감: \*\*(\d{4}-\d\d-\d\d \d\d:\d\d) KST\*\*$", re.MULTILINE)
-GENERATED = re.compile(r"^- 실제 수집·생성: (\d{4}-\d\d-\d\d \d\d:\d\d) KST$", re.MULTILINE)
+GENERATED = re.compile(r"^- (?:실제 수집·생성|최초 자동 생성): (\d{4}-\d\d-\d\d \d\d:\d\d) KST$", re.MULTILINE)
 MARKET_TABLE = re.compile(r"^## 시장 데이터\s*\n(.*?)(?=^## |\Z)", re.MULTILINE | re.DOTALL)
 NUMBER = re.compile(r"[+-]?[\d,.]+(?:%|bp)?")
 CALENDAR_PUBLICATIONS = PUBLIC_CALENDAR.with_name("publications.json")
@@ -290,7 +291,14 @@ def publish(root: Path, config: dict) -> None:
     for attempt in range(2):
         with tempfile.TemporaryDirectory(prefix="brief-publish-") as temporary:
             checkout = Path(temporary) / "repository"
-            git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
+            try:
+                git(temporary, "clone", "--quiet", "--depth", "1", "--branch", "main", remote, str(checkout))
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                if attempt:
+                    raise
+                print("GitHub clone failed; retrying publication", flush=True)
+                time.sleep(3)
+                continue
             files = ["README.md", *stage_map(checkout, snapshot), *stage_calendar(checkout, calendar_body)]
             for filename, body in sources:
                 destination = checkout / "reports" / filename

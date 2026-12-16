@@ -18,11 +18,11 @@ S&P 500 **-1.30%**, 나스닥 종합 **-0.87%**, 필라델피아 반도체 **-0.
 
 [미국 브리핑 자세히 보기](reports/2026-12-15_us_auto_brief.md)
 
-**한국** · 2026-12-14 16:00 KST
+**한국** · 2026-12-16 16:00 KST
 
-코스피 **+1.32%**, 코스닥 **+3.71%**, 원/달러 **+0.67%** (2026-12-11)
+코스피 **+0.59%**, 코스닥 **-1.08%**, 원/달러 **-0.01%** (2026-12-15)
 
-[한국 브리핑 자세히 보기](reports/2026-12-14_kr_auto_brief.md)
+[한국 브리핑 자세히 보기](reports/2026-12-16_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
@@ -133,11 +133,11 @@ S&P 500 **-1.30%**, Nasdaq Composite **-0.87%**, Philadelphia Semiconductor **-0
 
 [Read the US briefing (Korean)](reports/2026-12-15_us_auto_brief.md)
 
-**Korea** · 2026-12-14 16:00 KST
+**Korea** · 2026-12-16 16:00 KST
 
-KOSPI **+1.32%**, KOSDAQ **+3.71%**, USD/KRW **+0.67%** (2026-12-11)
+KOSPI **+0.59%**, KOSDAQ **-1.08%**, USD/KRW **-0.01%** (2026-12-15)
 
-[Read the Korea briefing (Korean)](reports/2026-12-14_kr_auto_brief.md)
+[Read the Korea briefing (Korean)](reports/2026-12-16_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 

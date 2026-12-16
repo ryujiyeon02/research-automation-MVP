@@ -32,12 +32,14 @@ def us_close(day: date) -> datetime:
     return datetime.combine(day, time(13 if early else 16), ZoneInfo("America/New_York"))
 
 
-def completed_rows(data: dict, symbol: str, cutoff: datetime) -> list[dict]:
+def completed_rows(data: dict, symbol: str, cutoff: datetime, *, include_missing: bool = False) -> list[dict]:
     quote_data = data["indicators"]["quote"][0]
     rows = []
     for stamp, value in zip(data.get("timestamp", []), quote_data.get("close", [])):
         if value is None or not math.isfinite(value):
-            continue
+            if not include_missing:
+                continue
+            value = None
         observed = datetime.fromtimestamp(stamp, timezone.utc)
         if observed > cutoff:
             continue
@@ -56,7 +58,7 @@ def completed_rows(data: dict, symbol: str, cutoff: datetime) -> list[dict]:
             day = observed.date()
             available = datetime.combine(day + timedelta(days=1), time(), timezone.utc)
         if available <= cutoff:
-            rows.append({"date": day.isoformat(), "close": float(value),
+            rows.append({"date": day.isoformat(), "close": float(value) if value is not None else None,
                          "estimated_available_at": available.isoformat()})
     return sorted(rows, key=lambda x: x["date"])
 
@@ -82,17 +84,22 @@ def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
                 response.raise_for_status()
                 raw = response.json()
                 write_json(directory / (symbol.replace("^", "") + ".json"), raw)
-                rows = completed_rows(raw["chart"]["result"][0], symbol, cutoff)
-                if not rows:
+                rows = completed_rows(raw["chart"]["result"][0], symbol, cutoff, include_missing=True)
+                last_index = next((index for index in range(len(rows) - 1, -1, -1)
+                                   if rows[index]["close"] is not None), None)
+                if last_index is None:
                     raise ValueError("No completed daily bars available before cutoff")
-                last = rows[-1]
-                previous = rows[-2]["close"] if len(rows) > 1 else None
+                last = rows[last_index]
+                previous_row = rows[last_index - 1] if last_index > 0 else {}
+                previous = previous_row.get("close")
                 record.update(status="ok", **last,
                               change_pct=(last["close"] / previous - 1) * 100 if previous else None,
                               status_note="보조 데이터, 과거 시점의 원본 스냅샷 아님")
+                if previous_row and previous is None:
+                    record["status_note"] += f" · {previous_row['date']} 종가 누락으로 직전 거래일 대비 미표시"
                 if symbol == MARKET_YIELD and previous is not None:
                     record.update(change_pct=None, change_bp=round((last["close"] - previous) * 100, 1),
-                                  previous_date=rows[-2]["date"])
+                                  previous_date=previous_row["date"])
             except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record.update(status="missing", error_type=type(exc).__name__)
             result["series"].append(record)

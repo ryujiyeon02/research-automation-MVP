@@ -113,6 +113,16 @@ def news_detail(title: str) -> bool:
     return DETAIL_SIGNALS.search(title) is not None
 
 
+KR_EMPLOYMENT_TOPIC = "한국 월간 고용"
+KR_EMPLOYMENT = re.compile(r"고용\s*동향|취업자.{0,28}(?:증가\s*폭|청년\s*고용률)|"
+                           r"\d{1,2}월\s*취업자.{0,22}(?:\d|늘어|줄어|증가|감소)")
+US_PPI_TOPIC = "미국 생산자물가"
+US_PPI = re.compile(
+    r"(?=.*(?:(?:producer prices?|producer price index|PPI)|생산자\s*물가))"
+    r"(?=.*(?:\d[\d.]*\s*%|(?:rose|rises?|fell|falls?|declined?|increased?)|상승|하락|내려|올라))",
+    re.I,
+)
+
 US_DATA_CENTER_DEBT_TOPIC = "미국 AI 데이터센터 금융"
 US_DATA_CENTER_DEBT = re.compile(
     r"(?=.*(?:data[ -]?cent(?:er|re)|data[ -]campus|데이터\s*센터))"
@@ -136,6 +146,8 @@ US_FUNDING_ACTION = re.compile(
 
 
 def us_priority_topic(title: str) -> str | None:
+    if US_PPI.search(title) and not US_PAYROLL_PREVIEW.search(title):
+        return US_PPI_TOPIC
     if US_DATA_CENTER_DEBT.search(title):
         return US_DATA_CENTER_DEBT_TOPIC
     if US_FUNDING_ACTION.search(title):
@@ -153,6 +165,8 @@ KR_FISCAL_POLICY = re.compile(r"예산.{0,32}조기\s*집행|조기\s*집행.{0,
 
 
 def kr_priority_topic(title: str) -> str | None:
+    if KR_EMPLOYMENT.search(title) and not re.search(r"전망|예상|예정", title):
+        return KR_EMPLOYMENT_TOPIC
     if KR_IMPORT_EXPORT_PRICES.search(title) and not re.search(r"전망|예상|예정", title):
         return KR_IMPORT_EXPORT_PRICES_TOPIC
     if KR_FISCAL_POLICY.search(title):
@@ -270,6 +284,8 @@ def news_event(article: dict, region: str) -> str | None:
         return event
     title = article["title"]
     if region == "us" and (priority := us_priority_topic(title)):
+        if priority == US_PPI_TOPIC:
+            return "us_producer_prices"
         if priority == US_FUNDING_TOPIC:
             return "us_federal_funding"
         if priority == "미국 월간 고용":
@@ -282,6 +298,8 @@ def news_event(article: dict, region: str) -> str | None:
     if region == "kr":
         focus = article.get("article_body") or article.get("text", "")
         priority = kr_priority_topic(title)
+        if priority == KR_EMPLOYMENT_TOPIC:
+            return "kr_monthly_employment"
         if priority == KR_IMPORT_EXPORT_PRICES_TOPIC:
             return "kr_import_export_prices"
         if priority == "한국 성장률 전망" and (publisher := re.search(r"OECD|IMF|한국은행|KDI", title, re.I)):

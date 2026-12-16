@@ -288,7 +288,9 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             points += 3 if contract else (18 if action_in_title else 7)
         if contract and EDITORIAL_DETAIL.search(article["title"]):
             points += 5
-        if lead_only and re.search(r"급등|급락|상한가|하한가|\bshares? (?:jump|slide|surge)\b", article["title"], re.I):
+        if (lead_only and topic not in {US_PPI_TOPIC, US_RETAIL_TOPIC, KR_IMPORT_EXPORT_PRICES_TOPIC,
+                                       KR_EMPLOYMENT_TOPIC, "물가 지표", "수출입 지표", "고용·경기 지표"}
+                and re.search(r"급등|급락|상한가|하한가|\bshares? (?:jump|slide|surge)\b", article["title"], re.I)):
             points -= 8
         if topic in {"수출입 지표", "물가 지표", "고용·경기 지표"}:
             points += 14 if region == "kr" else 5

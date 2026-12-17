@@ -1,39 +1,49 @@
-# 2026-12-17 미국 장 마감 — 자동 브리핑
+# 2026-12-17 미국 장 마감 — 브리핑 정정본
 
 - 정보 마감: **2026-12-18 07:00 KST**
 - 실제 수집·생성: 2026-12-18 07:02 KST
-- 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 편집 갱신: 2026-12-18 08:24 KST. 마감 전 원문과 실적 발표에서 확인된 이슈를 보완했습니다.
 
 ## 한눈에 보기
 
-- **증시** S&P 500 **7,196.60** (+3.19%) · 나스닥 종합 **24,420.18** (+4.14%) · 다우존스 **48,973.79** (+2.21%) · 필라델피아 반도체 **10,180.03** (+8.65%)
-- **경제지표** 신규 실업수당청구건수 **181K** (예상 195K) · 필라델피아 연은 제조업활동지수  (12월) **2.3** (예상 12.3) · 연준의 대차 대조표 **6,750B**
+- **증시** S&P 500 **7,196.60** (+3.19%) · 나스닥 **24,420.18** (+4.14%) · 다우 **48,973.79** (+2.21%) · 필라델피아 반도체 **10,180.03** (+8.65%). [AP 장 마감](https://apnews.com/article/b2472dc7c7411c261a8b7c7834f58d33)
+- **경제지표** 미국 신규 실업수당 청구 **18만 1,000건**, 필라델피아 연은 제조업 지수 **2.3** (이전 6.3). ECB는 **25bp 인상**, 영국 중앙은행은 **4.00% 동결**했습니다. [미 노동부](https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261879.pdf) · [필라델피아 연은](https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos1226.pdf?sc_lang=en) · [ECB](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html) · [영국 중앙은행](https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates)
 
 ## 주요 이슈
 
 ### 증시 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+#### 1. AI 반도체 이틀 연속 반등, 나스닥 4.14% 상승
+
+17일 뉴욕 증시는 AI 반도체주 오름세에 큰 폭으로 상승했습니다. 연합뉴스는 전날 마이크론·애플의 **85억 달러 규모** 계약과 앤트로픽의 엔비디아 칩 구매 목적 **170억 달러 조달 협의** 보도가 투자심리 개선에 영향을 미쳤다고 전했습니다. **엔비디아·AMD**는 각각 11% 넘게 올랐고 마이크론도 정규장에서 약 7.2% 상승했습니다. AI 관련 자금 조달 계획은 향후 계약 확정과 조달 여건을 추가로 확인할 필요가 있습니다. [연합뉴스 장 마감](https://www.yna.co.kr/view/AKR20261218011951072) · [AP](https://apnews.com/article/6594b5c3c6efd1493441d36fc1199bab)
+
+#### 2. 마이크론 실적 예상 상회, 시간외 거래는 약세
+
+**마이크론**의 2027회계연도 1분기 매출은 **636억 1,000만 달러**로 전년 동기 136억 4,000만 달러의 약 4.7배였습니다. 조정 EPS는 **39.93달러**, 다음 분기 매출 전망은 **680억 달러 ±15억 달러**입니다. 회사는 자사주 매입 한도를 360억 달러 확대하기로 했습니다. 실적 발표 직후 CNBC 등은 주가가 시간외에서 약 5% 하락했다고 전했습니다. 정규장 반등과 실적 발표 후 반응을 구분해 볼 필요가 있습니다. [마이크론 공식 실적](https://investors.micron.com/news/press-release/2026/Micron-Technology-Inc--Reports-Record-Results-for-the-First-Quarter-of-Fiscal-2027/default.aspx) · [CNBC 시간외 보도](https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html)
+
+#### 3. 미국 의회, 중국 자동차 시장 진입을 최소 15년간 제한하는 법안 가결
+
+미국 의회는 중국 자동차의 수입·판매·제조를 제한하는 커넥티드 차량 안보 법안(CVSA)을 통과시켰습니다. 하원은 현지 17일 찬성 **405표**, 반대 **7표**로 가결했고, 법안은 대통령 서명 단계로 넘어갔습니다. 규정이 법률로 성립하면 중국 업체의 미국 시장 진입을 장기간 제약합니다. 이미 존재하는 수입 장벽의 법제화와 중국산 기술 사용 규정이 미국 자동차 업체와 한국·글로벌 부품·배터리 공급망에 어떤 영향을 미칠지 확인할 필요가 있습니다. [연합뉴스 05:43 KST](https://www.yna.co.kr/view/AKR20261218009500075?section=international%2Fall) · [Bloomberg Government](https://news.bgov.com/international-trade/senate-passes-chinese-car-ban-setting-up-final-house-vote-1) · [AP](https://apnews.com/article/bb606b464ce9a42ec769bfee03b49dda)
 
 #### 짧게 볼 소식
 
-- [Micron beats on earnings as revenue more than quadruples. Stock still drops](https://www.cnbc.com/2026/12/17/micron-mu-q1-earnings-report-2027.html)
-- [뉴욕증시, AI 반도체주 급등에 이틀째 랠리…나스닥 4.1%↑(종합)](https://www.yna.co.kr/view/AKR20261218011951072)
-- [Nike misses earnings and revenue estimates as sales drop in all key markets](https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html)
-- ["채혈 한 번으로 암 100종 선별"…FDA 첫 승인](https://news.sbs.co.kr/news/endPage.do?news_id=N1008898462&plink=RSSLINK&cooper=RSSREADER)
-- [트럼프, 미중 무역휴전 연장에 "올바른 합의하면 그럴 것"](https://www.yna.co.kr/view/AKR20261218011600071)
+- [나이키 실적 예상 하회](https://www.cnbc.com/2026/12/17/nike-nke-q2-2027-earnings.html)
+- [미중 무역휴전 연장 관련 대통령 발언](https://www.yna.co.kr/view/AKR20261218011600071)
 
 ### 매크로 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+#### 1. 미국 주간 실업수당 청구 감소, 제조업 지표와 주택 지표 둔화
 
-### 시장 해석과 확인할 점
+미 노동부는 12월 12일로 끝난 주의 계절조정 신규 실업수당 청구를 **18만 1,000건**으로 발표했습니다. 이전 주 수정값보다 1만 4,000건 줄었습니다. 필라델피아 연은의 12월 제조업 사업활동 지수는 **6.3 → 2.3**으로 낮아져 넉 달 연속 하락했습니다. 같은 날 발표된 경제 일정 자료의 11월 주택착공은 전월 대비 **-7.1%**였습니다. 고용 관련 주간 지표와 제조업·주택 지표가 서로 다른 흐름을 보였습니다. [미 노동부](https://www.dol.gov/sites/dolgov/files/OPA/newsreleases/ui-claims/20261879.pdf) · [필라델피아 연은](https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/MBOS/2026/bos1226.pdf?sc_lang=en) · [주택착공 일정 자료](https://kr.investing.com/economic-calendar/housing-starts-898)
 
-- **해석** 미국의 CPI와 PPI 지표가 예상과 일치함으로써 인플레이션 우려가 완화되었고, 이는 금리에 대한 시장의 기대를 낮추는 요인이 될 수 있습니다. 특히, PPI의 상승세가 예상보다 낮은 수준으로 나타났으며, 이는 생산비용의 상승 압력이 줄어들고 있다는 신호로 해석될 수 있습니다. [미국 CPI (전년 동월 대비) (11월)](https://kr.investing.com/economic-calendar/cpi-733) [미국 근원 PPI (전월 대비) (11월)](https://kr.investing.com/economic-calendar/core-ppi-62) [미국 PPI (전월 대비) (11월)](https://kr.investing.com/economic-calendar/ppi-238)
-  **확인할 점** 금리가 하락할 경우, 기업의 자금 조달 비용이 줄어들어 기업의 투자 및 소비가 증가할 가능성이 높아지므로, 기술주 및 소비재 업종이 긍정적인 영향을 받을 수 있습니다. 특히, 기술주와 반도체 관련 지표를 지속적으로 모니터링해야 합니다.
-- **해석** 건축승인건수가 예상보다 낮은 수준으로 나타났으며, 이는 건설 시장의 둔화를 나타내며, 이는 소비자 신뢰도와 관련된 부정적인 신호로 작용할 수 있습니다. S&P 500과 나스닥 종합 지수가 상승한 것은 시장의 전반적인 긍정적인 기대를 반영하고 있습니다. [건축승인건수  (11월)](https://kr.investing.com/economic-calendar/building-permits-25) [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/) [나스닥 종합](https://finance.yahoo.com/quote/%5EIXIC/history/)
-  **확인할 점** 건설 및 부동산 관련 업종의 실적 개선 여부를 지속적으로 확인해야 하며, 특히 건설업체의 실적과 주택 시장의 수요 변화를 주목해야 합니다.
+#### 2. ECB 25bp 인상, 영국 중앙은행은 4% 동결
+
+ECB는 정책금리를 **25bp 인상**하기로 결정했습니다. 예금금리는 23일부터 **2.75%**가 됩니다. 에너지 가격 상승이 다른 물가로 확산되는 위험을 억제하려는 결정입니다. 영국 중앙은행은 **5대 4**로 기준금리 **4.00% 동결**을 결정했습니다. 각국의 물가와 경기 상황에 따라 통화정책 경로가 달라지고 있는 점을 주목할 필요가 있습니다. [ECB 결정문](https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html) · [영국 중앙은행 회의록](https://www.bankofengland.co.uk/-/media/boe/files/monetary-policy-summary-and-minutes/2026/monetary-policy-summary-and-minutes-december-2026.pdf)
+
+## 시장 해석과 확인할 점
+
+- **금리와 반도체** 미 재무부 10년물은 **4.99%**로 전일보다 9bp 상승했고, 2년물은 **4.81%**로 10bp 올랐습니다. 반도체주 상승과 금리 상승이 함께 나타났습니다. 15일 생산자물가 발표에서 식품·에너지를 제외한 지표가 전월 대비 **0.4%** 올라 예상 0.2%를 웃돈 점까지 고려하면 추가 긴축 우려와 AI 수요·실적 재평가를 함께 살펴봐야 합니다. [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) · [미 노동통계국](https://www.bls.gov/news.release/archives/ppi_12152026.htm)
+- **다음 일정** 18일 미국 경상수지 발표와 미시간대 소비심리·물가 기대 지표가 예정돼 있습니다. 마이크론의 실적 발표 후 반도체주 수급과 시간외 반응의 다음 정규장 반영 여부도 함께 확인합니다. [미 경제분석국](https://www.bea.gov/news/schedule) · [미시간대 소비심리지수 일정](https://kr.investing.com/economic-calendar/michigan-consumer-sentiment-320)
 
 ## 시장 데이터
 

@@ -116,6 +116,14 @@ def news_detail(title: str) -> bool:
 KR_EMPLOYMENT_TOPIC = "한국 월간 고용"
 KR_EMPLOYMENT = re.compile(r"고용\s*동향|취업자.{0,28}(?:증가\s*폭|청년\s*고용률)|"
                            r"\d{1,2}월\s*취업자.{0,22}(?:\d|늘어|줄어|증가|감소)")
+US_TRADE_RESTRICTION_TOPIC = "미국 통상 규제"
+US_TRADE_RESTRICTION = re.compile(
+    r"(?=.*(?:미국|美|미\s|\b(?:U\.?S\.?|Congress|Senate|House|Trump)\b))"
+    r"(?=.*(?:중국|中|\b(?:China|Chinese)\b))"
+    r"(?=.*(?:금지|수출\s*통제|수입\s*제한|관세|\b(?:ban\w*|restrictions?|export controls?|tariffs?)\b))"
+    r"(?=.*(?:가결|통과|서명|\b(?:pass\w*|vot\w*|sends?|signed)\b))", re.I,
+)
+
 US_CHIP_PARTNERSHIP_TOPIC = "미국 반도체 공급망 협력"
 US_CHIP_PARTNERSHIP = re.compile(
     r"(?=.*(?:반도체|메모리|\b(?:semiconductor|chips?|memory)\b))"
@@ -165,6 +173,8 @@ US_FUNDING_ACTION = re.compile(
 
 
 def us_priority_topic(title: str) -> str | None:
+    if US_TRADE_RESTRICTION.search(title):
+        return US_TRADE_RESTRICTION_TOPIC
     if US_CHIP_PARTNERSHIP.search(title):
         return US_CHIP_PARTNERSHIP_TOPIC
     if US_RETAIL.search(title) and not US_PAYROLL_PREVIEW.search(title):
@@ -309,6 +319,9 @@ def news_event(article: dict, region: str) -> str | None:
         return event
     title = article["title"]
     if region == "us" and (priority := us_priority_topic(title)):
+        if priority == US_TRADE_RESTRICTION_TOPIC and re.search(
+                r"자동차|중국차|중국車|커넥티드\s*차량|\b(?:cars?|vehicles?|autos?)\b", title, re.I):
+            return "us_trade_restriction:connected_vehicles"
         if priority == US_RETAIL_TOPIC:
             return "us_monthly_retail_sales"
         if priority == US_PPI_TOPIC:

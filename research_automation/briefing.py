@@ -33,6 +33,7 @@ from research_automation.issues import (
     US_FUNDING_TOPIC,
     US_PPI_TOPIC,
     US_RETAIL_TOPIC,
+    US_TRADE_RESTRICTION_TOPIC,
     korean_contract,
     korean_editorial_exclusion,
     korean_market_interruption,
@@ -318,7 +319,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         if dividend:
             points += 14
         if region == "us":
-            if topic in {US_CHIP_PARTNERSHIP_TOPIC, US_DATA_CENTER_DEBT_TOPIC, US_PPI_TOPIC, US_RETAIL_TOPIC}:
+            if topic in {US_CHIP_PARTNERSHIP_TOPIC, US_DATA_CENTER_DEBT_TOPIC, US_PPI_TOPIC, US_RETAIL_TOPIC, US_TRADE_RESTRICTION_TOPIC}:
                 points += 20
             if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망", US_FUNDING_TOPIC}:
                 points += 20
@@ -444,6 +445,9 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         action_in_body = any(region != "kr" or match[0] != "연장" for match in ISSUE_ACTION.finditer(focus))
         action = ISSUE_ACTION.search(article["title"]) or ISSUE_ACTION.search(focus)
         points = score(article, topic, focus, action_in_title or action_in_body or contract, action_in_title, contract)
+        if priority_topic == US_TRADE_RESTRICTION_TOPIC and re.search(
+                r"상원.{0,22}하원|의회.{0,15}(?:통과|가결)|\bCongress\b|lawmakers vote|서명 여부", title, re.I):
+            points += 6
         if weekend_us_close or priority_topic == "국내 증시 급변 마감":
             points += 18
         if current_cash_close:
@@ -515,6 +519,8 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             article, _, topic, _ = row
             if topic in MACRO_RELEASE_TOPICS:
                 anchors.setdefault("macro", row)
+            elif topic == US_TRADE_RESTRICTION_TOPIC and len(anchors) < limit:
+                anchors.setdefault("policy", row)
             elif topic in SESSION_NEWS_TOPICS:
                 anchors.setdefault("session", row)
             elif topic in COMPANY_CHANGE_TOPICS or (topic == "기업 실적" and EARNINGS_CHANGE.search(article["text"])):
@@ -1260,6 +1266,14 @@ def summarize_issues(client: LlamaCppClient, selected: list[dict], directory: Pa
                               if key.endswith("audit_path") or key in {
                                   "status", "error_type", "limit_operation", "missing_draft_source_ids"}}
                              for batch in batches]
+    complete_ids = {item["source_id"] for item in result["accepted"]}
+    partial = {}
+    for batch in batches:
+        for item in batch.get("partial", []):
+            source_id = item["source_id"]
+            if source_id not in complete_ids and len(item["facts"]) > len(partial.get(source_id, {}).get("facts", [])):
+                partial[source_id] = item
+    result["partial"] = list(partial.values())
     if length_retries:
         result["length_retries"] = length_retries
     if missing_draft_retries:
@@ -1363,6 +1377,18 @@ def _summarize_issue_batch(client: LlamaCppClient, candidates: list[dict], *, le
                 if (not evidence or key in to_review or fact.evidence_id in seen_ids or statement in seen_text
                         or adobe_attribution_lost or not issue_numbers(statement) <= issue_numbers(evidence)):
                     result["rejected"].append({"id": key, "reason": "unmatched_or_duplicate_evidence"})
+                    continue
+                financial_metric_changed = (
+                    re.search(r"gross margin|매출총이익률|매출총이익 margin", evidence, re.I)
+                    and re.search(r"순이익률|영업이익률", statement)
+                ) or (
+                    re.search(r"earnings per share|\bEPS\b|주당순이익", evidence, re.I)
+                    and re.search(r"순이익|영업이익", statement) and not re.search(r"주당|EPS", statement, re.I)
+                )
+                threshold_changed = (re.search(r"바짝 다가|근접|육박", evidence)
+                                     and re.search(r"넘었다|돌파했다|초과했다", statement))
+                if financial_metric_changed or threshold_changed:
+                    result["rejected"].append({"id": key, "reason": "financial_measure_or_threshold_changed"})
                     continue
                 approximate_amounts = set(re.findall(r"약\s*(\d[\d,.]*)", evidence))
                 dropped_estimate = any(re.search(rf"(?<![\d,.]){re.escape(amount)}(?![\d,.])", statement)
@@ -1469,6 +1495,13 @@ def _summarize_issue_batch(client: LlamaCppClient, candidates: list[dict], *, le
             result["accepted"].append({"source_id": source_id, "facts": facts,
                                        "summary_ko": " ".join(fact["text_ko"] for fact in facts),
                                        "rendering_mode": "reviewed_issue_paragraph"})
+        else:
+            reviewed = [fact for fact in facts if fact.get("mode") != "quote"]
+            if reviewed:
+                reviewed.sort(key=lambda fact: fact["sentence_id"])
+                result.setdefault("partial", []).append({"source_id": source_id, "facts": reviewed,
+                    "summary_ko": " ".join(fact["text_ko"] for fact in reviewed),
+                    "rendering_mode": "reviewed_issue_partial"})
     return result
 
 
@@ -1500,6 +1533,22 @@ def render_economic_releases(calendar: dict) -> list[str]:
     return lines
 
 
+def issue_summary_fallback(article: dict, ref: dict, partial: dict | None) -> str | None:
+    """Keep a source-backed editorial selection visible when paraphrasing fails."""
+    evidence = ref.get("evidence")
+    body = article.get("article_body") or ""
+    if ref.get("context_source") or not evidence or not evidence_is_present(evidence, body):
+        return None
+    lines = ["**요약 일부 검토 보류**"]
+    if len(evidence.split()) <= QUOTE_WORD_LIMIT:
+        lines.append(f"**원문 근거** “{evidence}”")
+    if partial and partial.get("summary_ko"):
+        lines.append(partial["summary_ko"])
+    if len(lines) == 1:
+        lines.append("본문 근거를 확인했습니다. 원문 링크에서 확인할 수 있습니다.")
+    return " ".join(lines)
+
+
 def render_editorial_issues(selected: list[dict], summary: dict,
                             patterns: list[tuple[re.Pattern, str]], *, region: str, nested: bool = False) -> list[str]:
     level = "####" if nested else "###"
@@ -1512,6 +1561,7 @@ def render_editorial_issues(selected: list[dict], summary: dict,
     editorial = summary["editorial"]
     articles = {article["id"]: article for article in selected}
     verified = {item["source_id"]: item for item in summary["accepted"]}
+    partial = {item["source_id"]: item for item in summary.get("partial", [])}
     lines, briefs = [], []
     stage_labels = {"proposal": "개정·입법안 단계", "reported_forecast": "제출 지연 가능성 보도",
                     "unconfirmed": "미확정 답변"}
@@ -1521,11 +1571,13 @@ def render_editorial_issues(selected: list[dict], summary: dict,
         for ref in item["sources"]:
             source_id = ref["source_id"]
             article = articles[source_id]
-            if source_id not in verified:
-                if not ref.get("context_source"):
-                    briefs.append(ref)
-                continue
-            paragraph = verified[source_id]["summary_ko"]
+            paragraph = verified.get(source_id, {}).get("summary_ko")
+            if not paragraph:
+                paragraph = issue_summary_fallback(article, ref, partial.get(source_id))
+                if not paragraph:
+                    if not ref.get("context_source"):
+                        briefs.append(ref)
+                    continue
             for left, right, _ in reversed(company_spans(paragraph, patterns)):
                 paragraph = f"{paragraph[:left]}**{paragraph[left:right]}**{paragraph[right:]}"
             if label := stage_labels.get(ref["stage"]):
@@ -1559,6 +1611,8 @@ def render_editorial_issues(selected: list[dict], summary: dict,
 def render_macro_calendar_highlights(calendar: dict, macro_titles: str) -> list[str]:
     highlights = []
     for label, pattern, covered in (
+        ("신규 실업수당청구", r"^신규\s*실업수당\s*청구", r"실업수당|jobless claims"),
+        ("필라델피아 연은 제조업", r"^필라델피아\s*연은\s*제조업", r"필라델피아|Philadelphia Fed"),
         ("소매판매", r"^소매판매\s*\(MoM\)", r"소매판매|retail sales"),
         ("제조업 PMI", r"^제조업\s*구매관리자지수", r"제조업\s*(?:PMI|구매관리자)|manufacturing PMI"),
         ("서비스 PMI", r"^서비스\s*구매관리자지수", r"서비스\s*(?:PMI|구매관리자)|services PMI"),

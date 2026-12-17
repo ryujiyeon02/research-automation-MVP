@@ -1,45 +1,45 @@
-# 2026-12-16 미국 장 마감 — 자동 브리핑
+# 2026-12-16 미국 장 마감 — 브리핑 정정본
 
 - 정보 마감: **2026-12-17 07:00 KST**
 - 실제 수집·생성: 2026-12-17 07:02 KST
-- 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 편집 갱신: 2026-12-17 17:17 KST. 마감 전 기업 발표와 경제지표를 대조해 주요 이슈를 보완했습니다.
 
 ## 한눈에 보기
 
-- **증시** S&P 500 **6,974.08** (+1.17%) · 나스닥 종합 **23,448.50** (+1.48%) · 다우존스 **47,916.42** (+0.43%) · 필라델피아 반도체 **9,369.93** (+5.99%)
-- **경제지표** 원유재고 **-2.074M** (예상 2.100M) · 제조업 구매관리자지수  (12월) **52.2** (예상 54.0) · 서비스 구매관리자지수  (12월) **51.7** (예상 54.5)
+- **증시** S&P 500 **6,974.08** (+1.17%) · 나스닥 종합 **23,448.50** (+1.48%) · 다우존스 **47,916.42** (+0.43%) · 필라델피아 반도체 **9,369.93** (+5.99%).
+- **경제지표** 11월 소매판매 **전월 대비 0.0%**, 12월 종합 PMI 속보치 **51.3** (이전 53.7), 애틀랜타 연은 4분기 GDPNow **1.7%** (이전 1.5%). [AP 소매판매](https://apnews.com/article/0af8eb936993c334f83d380ce24efb1c) · [PMI 발표 보도](https://www.fxstreet.com/news/us-sp-global-pmi-expected-to-signal-continuing-growth-in-december-202612161045) · [애틀랜타 연은](https://www.atlantafed.org/research-and-data/data/gdpnow/current-and-past-gdpnow-commentaries)
 
 ## 주요 이슈
 
 ### 증시 이슈
 
-#### 1. 뉴욕증시, AI 반도체주 강세에 일제히 상승…나스닥 1.5%↑
+#### 1. 반도체주 반등, 마이크론·애플 85억 달러 협력
 
-인공지능 관련 반도체주가 큰 폭으로 반등하면서 뉴욕증시 3대 지수가 일제히 상승했다. 다우존스30 산업평균지수는 전 거래일보다 202.91포인트(0.43%) 상승한 47,916.42에 마감했다. 스탠더드앤드푸어스 500 지수는 80.62포인트(1.17%) 상승한 6,974.08에 마감했다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261217010100072)
+16일 미국 증시는 기술주를 중심으로 반등했고 필라델피아 반도체지수는 **5.99%** 상승했습니다. **마이크론**과 **애플**은 미국 버지니아에서 애플 자체 5G 모뎀용 메모리를 개발·생산하는 협력을 확대한다고 발표했습니다. 직접 금융 약정 규모는 약 **85억 달러**이며, 생산 개시는 2028년으로 예상됩니다. AP는 이 협력 소식과 미중 정상 간 반도체 수출 관련 발언이 AI 반도체주의 상승 배경으로 주목받았다고 전했습니다. [애플 공식 발표](https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/) · [AP 장 마감](https://apnews.com/article/d65efabbc76f71cb4bac8486137c0aaf)
 
-#### 2. 삼성 투자 美 기업, '암 진단 제품' FDA 승인…"채혈로 암 찾는다"
+#### 2. 자빌, AI 관련 매출 전망 강화 및 연간 가이던스 상향
 
-미국 식품의약국(FDA)이 그레일의 다중 암 조기 검사 제품 '갤러리'를 최초로 승인했다. 갤러리는 50세 이상 성인을 대상으로 채혈 한 번으로 수십 종의 암 관련 신호를 탐지한다. 삼성전자와 삼성물산은 지난해 10월 1억1000만 달러를 그레일에 투자했고, 삼성물산이 갤러리의 국내 독점 유통권을 확보했다. [www.hankyung.com](https://www.hankyung.com/article/2026121647927)
+전자제품 위탁생산 업체 **자빌**은 2027회계연도 1분기 잠정 실적이 회사의 기대를 웃돌았다고 발표했습니다. 회사는 연간 매출 전망을 **504억 달러**, 조정 주당순이익 전망을 **22.25달러**로 올렸습니다. AI 관련 연간 매출 전망은 **276억 달러**로, 전년 대비 **92% 증가**를 내다봤습니다. 인프라 투자 수요가 부품·제조 공급망의 매출 전망으로 연결되는지 살펴볼 수 있는 발표입니다. [자빌 공식 실적](https://investors.jabil.com/news/news-details/2026/Jabil-Posts-First-Quarter-Results/default.aspx)
 
 #### 짧게 볼 소식
 
-- [TeraWulf Inc. Announces Pricing of $5.25 Billion of Senior Secured Notes to Finance Justified Data Campus](https://investors.terawulf.com/news-events/press-releases/detail/152/terawulf-inc-announces-pricing-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus)
+- [테라울프 데이터센터 담보채 발행 조건 발표](https://investors.terawulf.com/news-events/press-releases/detail/152/terawulf-inc-announces-pricing-of-5-25-billion-of-senior-secured-notes-to-finance-justified-data-campus)
+- [그레일 암 조기 검사 제품 FDA 승인 보도](https://www.hankyung.com/article/2026121647927)
 
 ### 매크로 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+#### 1. 미국 소매판매 보합, 주유소 제외 소비는 증가
 
-#### 짧게 볼 소식
+미국 11월 소매판매 전체는 전월과 같은 수준이었습니다. 휘발유 가격 하락으로 주유소 판매액이 줄었지만 주유소를 제외한 판매액은 **0.5% 증가**했습니다. 저장된 경제 일정 자료에서 GDP 산정에 활용되는 소매판매 관리그룹도 **0.7% 증가**해 예상치 0.4%보다 높았습니다. 다음 소비지표가 에너지 가격 영향을 제외한 수요의 지속성을 판단할 단서입니다. [AP 소매판매](https://apnews.com/article/0af8eb936993c334f83d380ce24efb1c) · [소매판매 관리그룹](https://kr.investing.com/economic-calendar/retail-control-1506)
 
-- [美 11월 소매판매, 휘발윳값 하락에 보합…소비는 견조](https://www.yna.co.kr/view/AKR20261216189400072)
+#### 2. 12월 PMI 둔화, 4분기 성장률 추정치는 소폭 상승
 
-### 시장 해석과 확인할 점
+S&P Global의 12월 속보치에서 제조업 PMI는 **53.8 → 52.2**, 서비스업 PMI는 **53.8 → 51.7**, 종합 PMI는 **53.7 → 51.3**으로 낮아졌습니다. 종합지수는 경기 확장 기준인 50을 웃돌지만 확장 속도가 둔화됐습니다. 같은 날 애틀랜타 연은의 4분기 GDPNow 모델 추정치는 전기 대비 연율 **1.5% → 1.7%**로 상승했습니다. PMI는 기업 설문에 기반한 12월 속보치이고 GDPNow는 분기 성장률 추정치이므로 각각의 관측 범위를 고려해야 합니다. [PMI 발표 보도](https://www.fxstreet.com/news/us-sp-global-pmi-expected-to-signal-continuing-growth-in-december-202612161045) · [애틀랜타 연은 GDPNow](https://www.atlantafed.org/research-and-data/data/gdpnow/current-and-past-gdpnow-commentaries)
 
-- **해석** CPI가 예상과 동일하게 유지되었지만, 소매판매와 소매관리의 실적은 예상보다 낮거나 예상에 부합하여 소비자 지출의 안정성을 나타내고 있습니다. 이는 경제의 둔화 가능성을 시사합니다. [미국 CPI (전년 동월 대비) (11월)](https://kr.investing.com/economic-calendar/cpi-733) [근원 소매판매 (MoM)  (11월)](https://kr.investing.com/economic-calendar/core-retail-sales-63) [소매관리 (MoM)  (11월)](https://kr.investing.com/economic-calendar/retail-control-1506)
-  **확인할 점** 소매판매와 소매관리의 실적 변화가 지속된다면, 소비자 신뢰도와 소비자 지출의 안정성에 대한 추가적인 지표를 확인해야 합니다. 특히, 소비자 신뢰지수와 소비자 지출 지표를 주목해야 합니다.
-- **해석** 주식 시장은 전반적으로 상승세를 보였지만, 특히 반도체 주식이 큰 폭으로 상승하여 기술주에 대한 투자자들의 관심이 높아졌습니다. 이는 기술 산업의 성장 가능성을 반영합니다. [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/) [나스닥 종합](https://finance.yahoo.com/quote/%5EIXIC/history/) [다우존스](https://finance.yahoo.com/quote/%5EDJI/history/)
-  **확인할 점** 반도체 및 기술주에 대한 지속적인 긍정적인 반응이 나타난다면, 반도체 산업의 실적 발표와 관련된 지표를 주목해야 합니다. 특히, 반도체 수출 및 내수 시장의 성장률을 확인해야 합니다.
+## 시장 해석과 확인할 점
+
+- **금리와 업종** 미 재무부의 2년물은 **4.71%**, 5년물은 **4.73%**, 10년물은 **4.90%**였습니다. 5년물−2년물 금리차가 전일 -1bp에서 **+2bp**로 확대됐습니다. 금리가 오른 날에도 반도체가 강세를 보인 만큼 수요와 가이던스 변화가 향후 실적에 반영되는지 확인할 필요가 있습니다. [미 재무부 금리](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
+- **다음 일정** 17일 **22:30 KST** 미국 신규 실업수당청구, 18일 **06:30 KST** 마이크론 실적 설명회. [미국 노동부](https://www.dol.gov/ui/data.pdf) · [마이크론 IR](https://investors.micron.com/events-and-presentations/event-details/2026/Microns-First-Quarter-2027-Financial-Call/default.aspx)
 
 ## 시장 데이터
 

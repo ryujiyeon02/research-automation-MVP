@@ -23,9 +23,11 @@ from research_automation.issues import (
     ISSUE_ACTION,
     KOREAN_POLICY_TOPICS,
     KR_EMPLOYMENT_TOPIC,
+    KR_GREENBOOK_TOPIC,
     KR_FISCAL_POLICY,
     KR_IMPORT_EXPORT_PRICES_TOPIC,
     SNAPSHOT_TOPICS,
+    US_CHIP_PARTNERSHIP_TOPIC,
     US_CONTRACT_HEADLINE,
     US_DATA_CENTER_DEBT_TOPIC,
     US_FUNDING_TOPIC,
@@ -55,10 +57,11 @@ EDITORIAL_POOL_SIZE = 8
 RELEASE_BODY_EVENTS = {"us_producer_prices", "us_monthly_retail_sales", "us_monthly_payrolls",
                        "kr_monthly_employment", "kr_import_export_prices", "kr_monthly_trade"}
 MACRO_RELEASE_TOPICS = {US_PPI_TOPIC, US_RETAIL_TOPIC, KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC,
+                        KR_GREENBOOK_TOPIC,
                         "미국 월간 고용", "미 민간고용", "물가 지표", "수출입 지표", "고용·경기 지표"}
 SESSION_NEWS_TOPICS = {"지수 마감", "국내 증시 마감", "국내 증시 급변 마감", "국내 증시 장중 반전",
                        "증시 급변 배경", "거래 일시정지"}
-COMPANY_CHANGE_TOPICS = {US_DATA_CENTER_DEBT_TOPIC, "AI 기업 매출·전망", "미국 공시·내부통제",
+COMPANY_CHANGE_TOPICS = {US_CHIP_PARTNERSHIP_TOPIC, US_DATA_CENTER_DEBT_TOPIC, "AI 기업 매출·전망", "미국 공시·내부통제",
                          "기업 주요 조회공시 답변", "기업 합병 절차"}
 ENGLISH_EDITORIAL_SENTENCE_LIMIT = 270
 KOREAN_PUBLIC_BUYER = re.compile(r"국방과학연구소|방위사업청|한국학중앙연구원|(?:국내|한국)\s*(?:공공기관|정부기관)")
@@ -315,7 +318,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
         if dividend:
             points += 14
         if region == "us":
-            if topic in {US_DATA_CENTER_DEBT_TOPIC, US_PPI_TOPIC, US_RETAIL_TOPIC}:
+            if topic in {US_CHIP_PARTNERSHIP_TOPIC, US_DATA_CENTER_DEBT_TOPIC, US_PPI_TOPIC, US_RETAIL_TOPIC}:
                 points += 20
             if topic in {"미국 공시·내부통제", "미국 월간 고용", "AI 기업 매출·전망", US_FUNDING_TOPIC}:
                 points += 20
@@ -359,7 +362,7 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
             points += 25
             if "내부통제" in article["title"] or "재무통제" in article["title"]:
                 points += 4
-        if region == "kr" and topic in {KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC}:
+        if region == "kr" and topic in {KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC, KR_GREENBOOK_TOPIC}:
             points += 25
         if topic == "거래 일시정지":
             points += 30
@@ -1553,6 +1556,30 @@ def render_editorial_issues(selected: list[dict], summary: dict,
     return lines
 
 
+def render_macro_calendar_highlights(calendar: dict, macro_titles: str) -> list[str]:
+    highlights = []
+    for label, pattern, covered in (
+        ("소매판매", r"^소매판매\s*\(MoM\)", r"소매판매|retail sales"),
+        ("제조업 PMI", r"^제조업\s*구매관리자지수", r"제조업\s*(?:PMI|구매관리자)|manufacturing PMI"),
+        ("서비스 PMI", r"^서비스\s*구매관리자지수", r"서비스\s*(?:PMI|구매관리자)|services PMI"),
+    ):
+        if re.search(covered, macro_titles, re.I):
+            continue
+        row = next((row for row in calendar.get("releases", [])
+                    if row.get("country") == "미국" and row.get("actual") and row.get("url")
+                    and row.get("importance", 0) >= 2 and re.match(pattern, row["name"])), None)
+        if row is None:
+            continue
+        when = datetime.fromisoformat(row["scheduled_at"]).astimezone(KST)
+        comparisons = [f"{label} {row[key]}" for key, label in (("forecast", "예상"), ("previous", "이전"))
+                       if row.get(key)]
+        comparison = " (" + ", ".join(comparisons) + ")" if comparisons else ""
+        highlights += [f"#### 미국 {label}", "",
+                       f"{when:%m-%d %H:%M} KST 발표에서 {row['name'].strip()}은 **{row['actual']}**로 집계됐습니다."
+                       f"{comparison} [{row['provider']}]({row['url']})", ""]
+    return highlights
+
+
 def render_issue_opening(region: str, session_date: str, market: dict, context: dict,
                          selected: list[dict], summary: dict) -> list[str]:
     symbols = {"^KS11", "^KQ11"} if region == "kr" else {"^GSPC", "^IXIC", "^DJI", "^SOX"}
@@ -1584,7 +1611,7 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
     if "editorial" in summary:
         macro_ids = {a["id"] for a in selected if (
             region == "kr" and (KR_FISCAL_POLICY.search(a["title"])
-                                or kr_priority_topic(a["title"]) in {KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC})
+                                or kr_priority_topic(a["title"]) in {KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC, KR_GREENBOOK_TOPIC})
             or region == "us" and us_priority_topic(a["title"]) in {US_PPI_TOPIC, US_RETAIL_TOPIC}
         )}
         editor = summary["editorial"]
@@ -1593,11 +1620,18 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
             for item in editor[kind]:
                 group = fiscal if item["sources"][0]["source_id"] in macro_ids else stock
                 group[kind].append(item)
-        if fiscal["main"] or fiscal["brief"]:
+        titles = "\n".join(a["title"] for a in selected if a["id"] in
+                           {ref["source_id"] for item in fiscal["main"] for ref in item["sources"]}
+                           and a["id"] in verified)
+        highlights = render_macro_calendar_highlights(context.get("calendar", {}), titles) if region == "us" else []
+        if fiscal["main"] or fiscal["brief"] or highlights:
             for label, group in (("증시 이슈", stock), ("매크로 이슈", fiscal)):
                 lines += [f"### {label}", ""]
                 lines += render_editorial_issues(selected, {**summary, "editorial": group}, patterns,
                                                  region=region, nested=True)
+                if label == "매크로 이슈" and highlights:
+                    lines = [line for line in lines if line != "주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다."]
+                    lines.extend(highlights)
             return lines
         return lines + render_editorial_issues(selected, summary, patterns, region=region)
     publisher_names = {"www.yna.co.kr": "연합뉴스", "www.mk.co.kr": "매일경제",

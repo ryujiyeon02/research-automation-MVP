@@ -1,0 +1,106 @@
+import json
+from datetime import date
+from types import SimpleNamespace
+
+from research_automation.llm.news_priority import NewsEventGroups, NewsPriority, rank_priority_news
+
+
+class RankingClient:
+    def __init__(self):
+        self.calls = []
+        self.adapter_enabled = True
+
+    def use_base_model(self):
+        self.adapter_enabled = False
+        return True
+
+    def restore_adapters(self, previous):
+        self.adapter_enabled = previous
+
+    def generate_json(self, system, text, schema, operation, version, **kwargs):
+        assert not self.adapter_enabled
+        payload = json.loads(text)
+        if schema is NewsEventGroups:
+            return SimpleNamespace(parsed=NewsEventGroups(groups=[]))
+        self.calls.append(payload)
+        rows = sorted(payload['articles'], key=lambda row: 'vehicle import law' not in row[1])
+        return SimpleNamespace(parsed=NewsPriority(ratings=[[row[0], 4 if 'vehicle import law' in row[1] else 2, 2] for row in rows]))
+
+
+def article(index, title=None, **changes):
+    title = title or f'Headline {index}'
+    return {'id': str(index), 'title': title, 'text': title, 'url': f'https://example.org/{index}',
+            'publisher': 'Publisher', 'source_kind': 'publisher', 'content_level': 'headline_only',
+            'published_at': '2026-12-17T15:00:00+00:00', **changes}
+
+
+def run(client, articles, *, bodies=True):
+    audit, rounds = [], []
+    news = {'articles': articles, 'window_start': '2026-12-16T22:00:00+00:00',
+            'cutoff': '2026-12-17T22:00:00+00:00'}
+    picks = rank_priority_news(client, news, 'us', 8, session_date=date(2026, 12, 17),
+                               body_candidates=bodies, audit=audit, rounds=rounds)
+    return picks, audit, rounds
+
+
+def test_unclassified_headline_reaches_local_model_before_body_fetch():
+    client = RankingClient()
+    items = [article(i) for i in range(55)] + [article(55, 'Parliament passes vehicle import law')]
+    items += [article(56, url='https://news.google.com/item'),
+              article(57)]
+    # The date check must exclude a post-cutoff article before model judgment.
+    items[-1]['published_at'] = '2026-12-17T22:01:00+00:00'
+    picks, audit, rounds = run(client, items)
+    first_round = [row for batch in client.calls[:-1] for row in batch['articles']]
+    assert len(first_round) == 56
+    assert picks[0]['id'] == '55'
+    assert all(row['status'] == 'model_ranked' for row in rounds)
+    assert next(row['score'] for row in audit if row['id'] == '55') == 4
+    assert {row['reason'] for row in audit if row['id'] in {'56', '57'}} == {
+        'no_direct_article_url', 'outside_window'}
+    assert client.adapter_enabled
+
+
+def test_body_stage_keeps_unknown_topic_when_model_ranks_it():
+    client = RankingClient()
+    items = [article(i, article_body='The company announced that its revenue increased by 15 percent.') for i in range(9)]
+    for item in items:
+        item['content_level'] = 'article_excerpt'
+    items[-1]['title'] = 'Parliament passes vehicle import law'
+    picks, audit, rounds = run(client, items, bodies=False)
+    assert picks[0]['id'] == '8'
+    assert len(picks) == 8
+    assert all(pick['input_text'] for pick in picks)
+    assert rounds[0]['status'] == 'model_ranked'
+
+
+def test_missing_model_ratings_are_retried_without_replacing_valid_scores():
+    class PartialClient(RankingClient):
+        def generate_json(self, *args, **kwargs):
+            result = super().generate_json(*args, **kwargs)
+            if len(self.calls) == 1:
+                result.parsed.ratings.pop()
+            return result
+
+    client = PartialClient()
+    picks, audit, rounds = run(client, [article(i) for i in range(9)])
+    assert len(picks) == 8
+    assert len(client.calls) == 2
+    assert len(client.calls[1]['articles']) == 1
+    assert rounds[0]['status'] == 'model_ranked'
+    assert len(rounds[0]['ratings']) == 9
+    assert all(row['score'] == 2 for row in audit)
+
+
+def test_model_event_grouping_prioritizes_distinct_high_impact_stories():
+    class GroupClient(RankingClient):
+        def generate_json(self, system, text, schema, operation, version, **kwargs):
+            if schema is NewsEventGroups:
+                return SimpleNamespace(parsed=NewsEventGroups(groups=[[1, 2, 3, 4]]))
+            rows = json.loads(text)['articles']
+            return SimpleNamespace(parsed=NewsPriority(ratings=[
+                [row[0], 4 if row[0] <= 4 else 3, 2] for row in rows
+            ]))
+
+    picks, _, _ = run(GroupClient(), [article(i) for i in range(10)])
+    assert [pick['id'] for pick in picks[:7]] == ['0', '4', '5', '6', '7', '8', '9']

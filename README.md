@@ -66,19 +66,19 @@ S&P 500 **+3.19%**, 나스닥 종합 **+4.14%**, 필라델피아 반도체 **+8.
 
 ### 주요 뉴스 선별 기준
 
-1. **본문 수집과 후보 정리**는 Python이 맡습니다. 브리핑 한 편당 언론사 기사 본문을 최대 12건 요청합니다. 한국판은 이 중 최대 4건을 별도 확보합니다. 기존 주제어로 분류되지 않아도 언론사 경제·산업 피드의 기사라면 이 범위에서 본문을 확인합니다. 마감 시각과 중복을 확인한 후보를 최대 8건 Qwen에 전달하며, 별도로 확보한 기사에 최대 2자리를 배정합니다. 별도 수집한 공식 발표·공시도 후보에 포함합니다. 지수 마감과 발표 수치는 ‘한눈에 보기’에서 보여줍니다.
+1. **Qwen이 제목과 RSS 요약의 중요도를 먼저 판단합니다.** Python이 정보 마감 시각과 직접 원문 주소, 중복을 확인한 뒤 주제어 일치 여부와 관계없이 기본 Qwen3에 후보를 나눠 전달합니다. 모델은 각 기사의 경제·시장 중요도를 0~4점으로 평가하고 주요 경제 분야를 분류합니다. 최종 후보의 중복 사건도 모델로 묶어 본문 요청 순서를 정합니다. 최대 12건을 조회하고, 공식 발표·공시와 확보된 기사 본문을 다시 비교해 최대 8건을 최종 편집 후보로 전달합니다. [초기 선별 코드](research_automation/llm/news_priority.py)
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
-모델에 전달한 기사마다 **주요·단신·제외 사유**, 근거 문장, Python 검사 후 결과를 로컬 SQLite의 `news_editorial_decisions`에 저장합니다. Qwen이 판정을 빠뜨린 기사만 한 번 다시 묻습니다. 주요 후보가 검사를 통과하지 못하면 같은 선정 기준을 충족한 다음 우선순위 기사를 확인합니다.
+본문 요청과 편집 후보의 모델 비교 단계마다 기사별 모델 점수·분야, 최종 후보의 사건 묶음, 입력·선택 기사 ID를 각각 `body_priority_rounds.json`, `editorial_priority_rounds.json`에 남깁니다. 모델이 빠뜨린 기사만 한 번 다시 평가하며, 재시도도 실패한 기사에는 기존 Python 순위를 사용하고 실패 이유를 보존합니다. 최종 편집 후보별 **주요·단신·제외 사유**, 근거 문장, Python 검사 후 결과는 로컬 SQLite의 `news_editorial_decisions`에 저장합니다. Qwen이 최종 판정을 빠뜨린 기사만 한 번 다시 묻습니다.
 
-한국판은 시장에 새 정보가 없는 방문·행사 기사와 종합 헤드라인을 본문 후보에서 제외합니다. 금융당국의 제재 면책 범위 변경 보도를 우선 확인하고, 관심 기업의 주요 거래에 관한 DART 조회공시 답변은 원문과 확정 여부를 함께 확인합니다. 주제어만으로 모은 제목은 로컬 수집 기록에 남깁니다.
+한국판과 미국판은 시장·경제에 실제로 새 정보가 있는지를 같은 기준으로 비교합니다. 방문·행사, 단순 주가 움직임과 통상적인 계약은 영향 범위가 제한적이면 낮은 순위로 평가합니다. 원문이 확인된 정책 변화와 주요 기업 공시는 다시 비교합니다.
 
 실적 기사는 시장 예상과의 차이, 가이던스 변경 또는 관심 업종의 수요·투자 변화를 보여주는 원문 근거가 있을 때 주요 이슈에 올립니다. 처음 고른 근거가 부족하고 같은 기사에 비교 근거가 있으면 모델이 한 번 더 고릅니다. 주요 이슈는 근거가 충분할 때 3~6문장으로 설명하고, 같은 사건의 다른 기사에서 마감 전 본문을 확보했다면 관련 보도로 보강할 수 있습니다.
 
-한국판은 실제 발동한 사이드카·서킷브레이커를 주요 이슈 후보로 다룹니다. 수주·계약 기사에는 낮은 가점을 주고, 수주 기대 보도는 주요 뉴스 선별에서 제외합니다. 개별 수주·인수·매각은 매출 대비 규모나 업종 수요 등 본문 근거를 보고 판단하며, 주요 이슈와 짧게 볼 소식에 각각 최대 한 건을 싣습니다. 같은 임상 승인이나 시장 조치를 다룬 보도는 한 사건으로 묶습니다.
+한국판은 실제 발동한 사이드카·서킷브레이커를 주요 이슈 후보로 다룹니다. 개별 수주·인수·매각은 매출 대비 규모나 업종 수요 등 본문 근거를 보고 판단하며, 주요 이슈와 짧게 볼 소식에 각각 최대 한 건을 싣습니다. 같은 임상 승인이나 시장 조치를 다룬 보도는 한 사건으로 묶습니다.
 
-미국판은 공급 계약 키워드에 가점을 주지 않습니다. BLS 고용보고서와 SEC 제출 지연 공시도 조회하고, 미국 경제지표와 기업 주요 뉴스를 보도한 언론사 기사에서 본문을 보완합니다. 공시 전 제출 지연 가능성을 다룬 기사는 보도 단계로 표시합니다.
+미국판은 BLS 고용보고서와 SEC 제출 지연 공시도 조회하고, 미국 경제지표와 기업 주요 뉴스를 보도한 언론사 기사에서 본문을 보완합니다. 공시 전 제출 지연 가능성을 다룬 기사는 보도 단계로 표시합니다.
 
 12월 2일 한국판 재현에서는 국민성장펀드 정책성 펀드 결성, AI 데이터센터 냉각·배전 수주, 코스닥 상장 기준 개정안이 주요 이슈에 올랐고, 한일 통화스왑 연장은 짧은 소식에 실렸습니다. [수집 및 재현 방법](docs/news_briefing.md)
 
@@ -179,19 +179,19 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 ### How the brief selects lead news
 
-1. **Python builds the shortlist.** Each briefing attempts to fetch up to 12 publisher articles. The Korean edition reserves up to four requests for articles from publisher economy or industry feeds that fall outside the existing topic rules. Python checks timestamps and duplicates, then sends up to eight candidates with source text to Qwen, with up to two places for articles found this way. Official releases and filings also enter the pool. Index closes and release figures appear in the market snapshot.
+1. **Base Qwen ranks headlines and RSS excerpts before retrieval.** Python checks cutoff times, direct article URLs and duplicates, then submits eligible candidates in batches regardless of keyword coverage. Qwen assigns each article an importance score from 0 to 4 and a broad economic category, then groups duplicate finalist coverage before ranking requests. The workflow attempts up to 12 article requests, then compares body-backed articles and official disclosures to nominate up to eight editorial candidates. [Initial ranking code](research_automation/llm/news_priority.py)
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
 
-For each editorial candidate, the local SQLite table `news_editorial_decisions` stores Qwen's verdict and reason, the cited sentence, and the outcome after Python checks. A targeted retry covers any candidates the model omitted. When a lead fails a check, the workflow considers the next qualifying story in the ranked list.
+Each ranking round records model scores and categories, finalist event groups, input and selected article IDs in `body_priority_rounds.json` or `editorial_priority_rounds.json`. Omitted ratings receive one targeted retry. Items still missing a rating use the previous Python ranking, with the error recorded. For each final editorial candidate, the local SQLite table `news_editorial_decisions` stores Qwen’s verdict and reason, the cited sentence, and the outcome after Python checks. A targeted retry covers candidates omitted by the final editor.
 
-The Korean edition filters routine visits, events, and general headline digests before fetching article bodies. It prioritizes reporting on regulatory changes to sanctions exemptions and checks the source text and confirmation status of watched companies’ material DART inquiry responses. Titles matched only by topic keywords stay in the local collection record.
+Both editions compare the incremental economic and market information in each story. Routine visits, events, isolated price moves and ordinary contracts receive lower priority if their implications are limited. The model compares confirmed policy developments and material disclosures with other candidates.
 
 Earnings can lead when the cited passage supports a surprise versus expectations, a guidance change, or a demand or investment shift in a tracked sector. If the first citation is insufficient and another passage contains relevant comparison evidence, the model gets one targeted retry. Lead stories get three to six sentences when the evidence supports them. A second article about the same event can add context when its text was available by the cutoff.
 
-The Korean edition considers activated sidecars and circuit breakers for lead coverage. Contract headlines receive a smaller score bonus, and speculative order stories are excluded from editorial selection. Company-specific contracts, acquisitions, and sales are assessed using evidence such as scale relative to revenue or sector demand. Each of the lead and short-news sections can carry up to one transaction story. Reports of the same clinical approval or trading intervention are grouped together.
+The Korean edition considers activated sidecars and circuit breakers for lead coverage. Company-specific contracts, acquisitions and sales are assessed using evidence such as scale relative to revenue or sector demand. Each of the lead and short-news sections can carry up to one transaction story. Reports of the same clinical approval or trading intervention are grouped together.
 
-The U.S. edition gives no score bonus for supply contract keywords. It checks BLS employment releases and SEC late-filing notices, alongside publisher coverage of U.S. economic releases and major corporate developments. It labels reports of a possible filing delay before official confirmation.
+The U.S. edition checks BLS employment releases and SEC late-filing notices, alongside publisher coverage of U.S. economic releases and major corporate developments. It labels reports of a possible filing delay before official confirmation.
 
 The December 2 Korean-session replay led with the formation of the National Growth Fund's policy funds, data center cooling and electrical distribution orders, and a proposed change to KOSDAQ listing rules. The Korea–Japan currency swap renewal ran as a short item. [Collection and replay guide](docs/news_briefing.md)
 
@@ -236,8 +236,11 @@ The default saves candidates and decisions as files. Opt-in `--store-model-suppo
 
 ```mermaid
 flowchart TD
-    A["뉴스 RSS · 공개 기사 / News feeds and articles"] --> B["Python · 시각 검사, 중복 제거, 발췌 / Filter, deduplicate, excerpt"]
-    B --> C["LLM · 핵심 문장 ID 선택 / Select source sentence IDs"]
+    A["뉴스 RSS · 공개 기사 / News feeds and articles"] --> B["Python · 시각 검사, URL 및 중복 확인 / Check time, URLs and duplicates"]
+    B --> V["Qwen · 제목과 RSS 요약 중요도 순위 / Rank headline relevance"]
+    V --> W["Python · 최대 12건 본문 요청 / Fetch up to 12 articles"]
+    W --> X["Qwen · 본문 및 공식 자료 중요도 비교 / Rank source-backed candidates"]
+    X --> C["LLM · 주요 이슈 및 근거 문장 ID 선택 / Select lead stories and source IDs"]
     C -->|"영문 기사 / English articles"| D["LLM · 한국어 번역 및 검토 / Translate and review"]
     C -->|"한국어 기사 / Korean articles"| E["Python · 원문과 번역 규칙 검사 / Validate and render"]
     D --> E
@@ -262,7 +265,7 @@ flowchart TD
     O -->|"옵션 지정 / Explicit opt-in"| P["SQLite · reported_claim"]
     P --> Q["SQLite · 문서별 노드와 간선 / Document-scoped nodes and edges"]
     classDef llm fill:#fef3c7,stroke:#b45309,color:#222;
-    class C,D,H,L,N,R,S,T,U llm;
+    class C,D,H,L,N,R,S,T,U,V,X llm;
 ```
 
 ## 실행 / Run

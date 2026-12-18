@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from contextlib import ExitStack
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -29,6 +30,7 @@ from research_automation.issues import mark_hearing_coverage
 from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
+from research_automation.llm.news_priority import rank_priority_news
 from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
 from research_automation.sector_commentary import draft_commentary
 
@@ -63,6 +65,12 @@ def main() -> None:
     parser.add_argument("--reuse-articles", action="store_true", help="Re-use and hash-check saved article bodies")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
+    with ExitStack() as stack:
+        run_brief(args, root, stack)
+
+
+def run_brief(args, root: Path, stack: ExitStack) -> None:
+    client = None
     hearings = json.loads((root / "config" / "brief_watchlist.json").read_text()).get("tracked_hearings", [])
     now = datetime.now(timezone.utc)
     run = root / "data" / "daily_briefs" / args.session_date.isoformat() / now.strftime("%H%M%S")
@@ -98,10 +106,20 @@ def main() -> None:
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
             fetch_decisions = []
-            candidates = select_news(news, region, limit=ARTICLE_REQUEST_LIMIT * 2,
-                                     diversify=False, body_candidates=True, lead_only=True, audit=fetch_decisions,
-                                     session_date=args.session_date, market=market,
-                                     discovery_slots=KR_DISCOVERY_REQUEST_SLOTS if region == "kr" else 0)
+            if not args.collect_only:
+                if client is None:
+                    url = stack.enter_context(local_server(root, port=0))
+                    client = stack.enter_context(LlamaCppClient(base_url=url, audit_dir=run / "llm_runs"))
+                priority_rounds = []
+                candidates = rank_priority_news(client, news, region, ARTICLE_REQUEST_LIMIT * 2,
+                                                session_date=args.session_date, body_candidates=True,
+                                                audit=fetch_decisions, rounds=priority_rounds)
+                write_json(directory / "news" / "body_priority_rounds.json", priority_rounds)
+            else:
+                candidates = select_news(news, region, limit=ARTICLE_REQUEST_LIMIT * 2,
+                                         diversify=False, body_candidates=True, lead_only=True, audit=fetch_decisions,
+                                         session_date=args.session_date, market=market,
+                                         discovery_slots=KR_DISCOVERY_REQUEST_SLOTS if region == "kr" else 0)
             discovery_ids = {article["id"] for article in candidates if article.get("source_discovery")}
             write_json(directory / "news" / "body_selection.json", fetch_decisions)
             if args.reuse_articles and args.from_run:
@@ -141,9 +159,16 @@ def main() -> None:
         decisions = []
         pool_news = news if args.headlines_only else {
             "articles": [article for article in news["articles"] if article.get("article_body")]}
-        selected = select_news(pool_news, region, EDITORIAL_POOL_SIZE, require_evidence=not args.headlines_only,
-                               audit=decisions, lead_only=True, session_date=args.session_date, market=market,
-                               discovery_slots=KR_DISCOVERY_EDITORIAL_SLOTS if region == "kr" else 0)
+        if client is not None and not args.headlines_only:
+            priority_rounds = []
+            selected = rank_priority_news(client, news, region, EDITORIAL_POOL_SIZE,
+                                          session_date=args.session_date, body_candidates=False,
+                                          audit=decisions, rounds=priority_rounds)
+            write_json(directory / "news" / "editorial_priority_rounds.json", priority_rounds)
+        else:
+            selected = select_news(pool_news, region, EDITORIAL_POOL_SIZE, require_evidence=not args.headlines_only,
+                                   audit=decisions, lead_only=True, session_date=args.session_date, market=market,
+                                   discovery_slots=KR_DISCOVERY_EDITORIAL_SLOTS if region == "kr" else 0)
         write_json(directory / "news" / "selection.json", decisions)
         write_json(directory / "market" / "market.json", market)
         write_json(directory / "editorial_candidates.json", selected)
@@ -159,67 +184,67 @@ def main() -> None:
         return
     database_path = load_settings(root).database_path
     init_db(database_path)
-    with local_server(root, port=0) as url:  # noqa: SIM117 -- endpoint exists only inside this scope
-        with LlamaCppClient(base_url=url, audit_dir=run / "llm_runs") as client:
-            for region, cutoff, directory, news, market, candidates, context in collected:
-                editorial = rank_news(client, candidates, args.max_news, directory, region=region)
-                save_news_editorial_decisions(database_path, run.relative_to(root / "data" / "daily_briefs").as_posix(),
-                                              region, cutoff.isoformat(), editorial)
-                articles = {article["id"]: article for article in news["articles"]}
-                articles.update({article["id"]: article for article in candidates})
-                add_editorial_context(editorial, articles, cutoff)
-                placed = {ref["source_id"] for item in [*editorial["main"], *editorial["brief"]]
-                          for ref in item["sources"]}
-                for article in news["articles"]:
-                    if len(editorial["brief"]) >= 4:
-                        break
-                    if (article.get("source_kind") == "filing" and article["content_level"] == "headline_only"
-                            and article["id"] not in placed):
-                        articles[article["id"]] = article
-                        editorial["brief"].append({"sources": [{"source_id": article["id"]}]})
-                        placed.add(article["id"])
-                write_json(directory / "editorial_selection.json", editorial)
-                main = [{**articles[ref["source_id"]], "editorial_evidence": ref["evidence"],
-                         "editorial_grouped": ref.get("context_source", False)
-                         or all(not source.get("context_source") for source in item["sources"])
-                         and len(item["sources"]) > 1,
-                         "context_source": ref.get("context_source", False)}
-                        for item in editorial["main"] for ref in item["sources"]]
-                selected = [*main, *(articles[ref["source_id"]]
-                                     for item in editorial["brief"] for ref in item["sources"])]
-                write_json(directory / "selected.json", selected)
-                summaries = summarize_issues(client, main, directory)
-                summaries["editorial"] = editorial
-                if region == "kr" and context and "sector_board" in context:
-                    context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
-                macro, macro_lines = None, None
-                if region == "us":
-                    snapshot = macro_snapshot(market, args.session_date.isoformat())
-                    releases = (context or {}).get("calendar", {}).get("releases", [])
-                    macro = analyze_macro(client, snapshot, directory, macro_release_context(root, cutoff, releases))
-                    macro_lines = render_macro(snapshot, macro)
-                markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
-                                         market, selected, summaries, datetime.now(timezone.utc),
-                                         historical=args.historical, context=context, macro_lines=macro_lines)
-                suffix = "" if args.scheduled else "_test"
-                destination = root / "reports" / (args.session_date.isoformat() + f"_{region}_auto_brief{suffix}.md")
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                if destination.exists():
-                    destination = destination.with_name(destination.stem + "_" + now.strftime("%H%M%S") + ".md")
-                temporary = destination.with_suffix(".md.tmp")
-                temporary.write_text(markdown, encoding="utf-8")
-                temporary.replace(destination)
-                write_json(directory / "publication.json", {
-                    "output": str(destination), "cutoff": cutoff.isoformat(),
-                    "generated_at": datetime.now(timezone.utc).isoformat(),
-                    "mode": "historical_reconstruction" if args.historical else "same_day_late_draft",
-                    "summary_status": summaries["status"], "raw_run_directory": str(directory),
-                    "editorial_status": editorial["status"],
-                    "macro_topics_status": macro["status"] if macro else None,
-                    "sector_commentary_status": (context or {}).get("sector_commentary", {}).get("status"),
-                    "body_count": sum(x['content_level'] == 'article_excerpt' for x in selected)})
-                print(f"published={destination} summaries={len(summaries['accepted'])}", flush=True)
-
+    if client is None:
+        url = stack.enter_context(local_server(root, port=0))
+        client = stack.enter_context(LlamaCppClient(base_url=url, audit_dir=run / "llm_runs"))
+    for region, cutoff, directory, news, market, candidates, context in collected:
+        editorial = rank_news(client, candidates, args.max_news, directory, region=region)
+        save_news_editorial_decisions(database_path, run.relative_to(root / "data" / "daily_briefs").as_posix(),
+                                      region, cutoff.isoformat(), editorial)
+        articles = {article["id"]: article for article in news["articles"]}
+        articles.update({article["id"]: article for article in candidates})
+        add_editorial_context(editorial, articles, cutoff)
+        placed = {ref["source_id"] for item in [*editorial["main"], *editorial["brief"]]
+                  for ref in item["sources"]}
+        for article in news["articles"]:
+            if len(editorial["brief"]) >= 4:
+                break
+            if (article.get("source_kind") == "filing" and article["content_level"] == "headline_only"
+                    and article["id"] not in placed):
+                articles[article["id"]] = article
+                editorial["brief"].append({"sources": [{"source_id": article["id"]}]})
+                placed.add(article["id"])
+        write_json(directory / "editorial_selection.json", editorial)
+        main = [{**articles[ref["source_id"]], "editorial_evidence": ref["evidence"],
+                 "editorial_grouped": ref.get("context_source", False)
+                 or all(not source.get("context_source") for source in item["sources"])
+                 and len(item["sources"]) > 1,
+                 "context_source": ref.get("context_source", False)}
+                for item in editorial["main"] for ref in item["sources"]]
+        selected = [*main, *(articles[ref["source_id"]]
+                             for item in editorial["brief"] for ref in item["sources"])]
+        write_json(directory / "selected.json", selected)
+        summaries = summarize_issues(client, main, directory)
+        summaries["editorial"] = editorial
+        if region == "kr" and context and "sector_board" in context:
+            context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
+        macro, macro_lines = None, None
+        if region == "us":
+            snapshot = macro_snapshot(market, args.session_date.isoformat())
+            releases = (context or {}).get("calendar", {}).get("releases", [])
+            macro = analyze_macro(client, snapshot, directory, macro_release_context(root, cutoff, releases))
+            macro_lines = render_macro(snapshot, macro)
+        markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
+                                 market, selected, summaries, datetime.now(timezone.utc),
+                                 historical=args.historical, context=context, macro_lines=macro_lines)
+        suffix = "" if args.scheduled else "_test"
+        destination = root / "reports" / (args.session_date.isoformat() + f"_{region}_auto_brief{suffix}.md")
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        if destination.exists():
+            destination = destination.with_name(destination.stem + "_" + now.strftime("%H%M%S") + ".md")
+        temporary = destination.with_suffix(".md.tmp")
+        temporary.write_text(markdown, encoding="utf-8")
+        temporary.replace(destination)
+        write_json(directory / "publication.json", {
+            "output": str(destination), "cutoff": cutoff.isoformat(),
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "mode": "historical_reconstruction" if args.historical else "same_day_late_draft",
+            "summary_status": summaries["status"], "raw_run_directory": str(directory),
+            "editorial_status": editorial["status"],
+            "macro_topics_status": macro["status"] if macro else None,
+            "sector_commentary_status": (context or {}).get("sector_commentary", {}).get("status"),
+            "body_count": sum(x['content_level'] == 'article_excerpt' for x in selected)})
+        print(f"published={destination} summaries={len(summaries['accepted'])}", flush=True)
 
 if __name__ == "__main__":
     main()

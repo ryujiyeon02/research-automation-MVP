@@ -14,25 +14,25 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 직접 뉴스는 언론사 RSS, 연합뉴스 경제 기사 목록, 한국경제 뉴스 사이트맵에서 수집합니다. Google News 제목이 직접 자료와 일치하면 언론사 원문을 우선 사용합니다. 한국 수출입 동향은 산업통상부 첨부 자료의 보도시점을 검사합니다. 미국은 BEA, 연준, 일부 기업 IR을 별도로 확인합니다. SEC EDGAR는 지정 6개 기업의 공시 접수 시각을 조회합니다. 국내 DART는 이미 수집한 관련 공시의 원문 표 행을 사용합니다.
 
-브리핑은 공개 기사 본문을 최대 12건 조회합니다. 제목만 확보한 언론사 기사는 탐색 후보에 두고, 같은 사건의 확인된 출처는 한 항목에 묶습니다. 정기 배당은 전년·전기·예상 대비 20% 이상 차이, 첫 배당 또는 새 주주환원 정책이 자료에 있을 때 주요 뉴스 후보로 둡니다. Python의 후보 필터와 순위는 실행 폴더의 `news/selection.json`에 기록합니다.
+일반 실행과 예약 브리핑에서 기본 Qwen3는 본문을 요청하기 전에 직접 원문 URL이 있는 마감 전 기사 제목과 RSS 요약을 최대 28건씩 비교합니다. 주제어로 분류되지 않은 기사도 비교에 포함합니다. 각 기사에 0~4점의 중요도와 경제 분야를 부여합니다. 최종 후보의 같은 사건을 모델이 따로 묶습니다. 남은 후보를 단계별로 다시 비교하여 최대 24건의 요청 순서를 정하고, Python이 최대 12건의 본문을 조회합니다. 같은 사건의 다른 보고는 후순위로 배치하며, 원문 시각을 검증합니다. 공식 발표·공시와 확보된 본문을 다시 모델이 비교한 뒤 최대 8건을 최종 편집 단계에 전달합니다.
 
 상단 ‘한눈에 보기’에 지수 종가와 주요 지표 수치를 모읍니다. 금융 어댑터를 끈 Qwen 기본 모델이 본문 근거가 있는 후보 최대 8건에서 새로 바뀐 사실, 영향 범위와 다음 확인 항목을 기준으로 주요 이슈와 짧은 소식을 고릅니다. 선택 결과와 근거는 `editorial_selection.json`에 보존합니다. 요약 문장은 Python의 수치·한정 표현 검사와 별도 모델 호출의 원문 대조를 거칩니다. 근거가 부족하면 인용 한도 안의 원문을 활용하거나 원문 링크를 표시합니다.
 
 두 기사 요약이 출력 한도에 걸리면 기사별로 최대 세 문장씩 한 번 다시 요청합니다. `summaries.json`에 출력 중단과 재시도 결과를 남깁니다.
 
-한국판은 주제가 분류되지 않은 본문 후보를 두 건 뽑은 뒤에도 후보 자리가 남으면, 해당 묶음의 다른 기사를 추가로 검토합니다. 같은 사건은 한 건으로 묶습니다. 관심 종목 밖 기업도 마감 전 DART 원문에서 계약금액과 최근 매출 대비 10% 이상 규모를 확인한 신규 공급계약이면 모델 후보에 포함합니다. 지배권 변경 근거가 없는 개별 지분 취득 공시는 짧은 소식에 둡니다.
+본문 후보 및 최종 편집 후보의 순위는 `news/body_selection.json`, `news/selection.json`에 기록합니다. 각 모델 호출의 기사별 중요도·분야, 최종 후보의 사건 묶음과 후보·선택 ID는 `news/body_priority_rounds.json`, `news/editorial_priority_rounds.json`에 보존하고, 모델 판정이 빠진 기사만 한 번 재시도한 뒤, 여전히 평가가 없는 기사에는 기존 Python 방식으로 순위를 정합니다. `--collect-only`는 모델 없이 수집 진단을 할 수 있도록 기존 후보 필터를 사용합니다. 원문 URL을 확보하지 못한 Google News 제목은 수집 기록에 남깁니다.
 
-Direct sources include publisher RSS, Yonhap's economy archive, Hankyung's news sitemap, official agency releases and selected issuer feeds. Matching search headlines use the publisher URL. The brief attempts up to 12 public article fetches and records Python's shortlist filters and scores in `news/selection.json`. Routine dividends need evidence of a material change to qualify for lead consideration.
+Direct sources include publisher RSS, Yonhap’s economy archive, Hankyung’s news sitemap, official releases and selected issuer feeds. Normal and scheduled runs use base Qwen3 to compare pre-cutoff headlines and RSS excerpts with direct publisher URLs in batches of up to 28, regardless of keyword coverage. Qwen rates each article from 0 to 4 and assigns an economic category. It separately groups same-event coverage among finalists. Subsequent rounds compare survivors and rank up to 24 retrieval candidates. Python attempts up to 12 body requests and checks source timestamps. Base Qwen compares available bodies and official material before advancing up to eight editorial candidates.
 
 The report opens with a compact market and release snapshot. Base Qwen, with the finance adapter disabled, selects lead and short items from up to eight candidates with source text. It considers what changed, whom it affects, and what readers can track next. Decisions and evidence go to `editorial_selection.json`. Paraphrases pass numeric and qualifier checks and a second local model call for source review. Bounded Korean quotations can supplement the summary, and items with insufficient support appear as source links.
 
 If a two-article summary hits the output limit, the workflow retries each article once with a three-sentence cap. The truncation and retry outcomes remain in `summaries.json`.
 
-The Korean brief uses spare shortlist slots for additional articles that could not be assigned to a specific topic. Duplicated events are grouped. A pre-cutoff DART announcement can nominate a new supply contract outside the watchlist when the filing confirms its amount and shows that it is at least 10% of recent sales. The model still reviews its editorial significance and source evidence.
+The run records final shortlist ranks in `news/body_selection.json` and `news/selection.json`, with scores, categories, finalist event groups, input and selected article IDs for each model round in `news/body_priority_rounds.json` and `news/editorial_priority_rounds.json`. The previous Python ranking is used for ratings missing after one targeted retry and for the model-free `--collect-only` diagnostic. Google News titles without direct publisher URLs remain in the collection record.
 
-미국판은 ADP 공식 발표와 세일즈포스·스노우플레이크 IR 피드를 별도로 조회합니다. 원문 수집 후보 단계에서는 같은 사건의 서로 다른 매체를 최대 두 곳까지 시도합니다. `config/brief_watchlist.json`에 등록한 청문회는 현지 시작 시각을 KST로 변환해 표시합니다. 시작 전 기사나 결과 원문이 확보되지 않은 일정은 실제 결과로 요약하지 않습니다.
+미국판은 ADP 공식 발표와 세일즈포스·스노우플레이크 IR 피드를 별도로 조회합니다. `config/brief_watchlist.json`에 등록한 청문회는 현지 시작 시각을 KST로 변환해 표시합니다. 시작 전 기사나 결과 원문이 확보되지 않은 일정은 실제 결과로 요약하지 않습니다.
 
-The US edition also checks ADP and the Salesforce and Snowflake investor-relations feeds. For a known event, body retrieval can try up to two different publishers. Tracked hearings use the official start time, shown in KST. Preview coverage stays separate from results supported by an article published after the event begins.
+The US edition also checks ADP and the Salesforce and Snowflake investor-relations feeds. Tracked hearings use the official start time, shown in KST. Preview coverage stays separate from results supported by an article published after the event begins.
 
 ## 추가 항목 / Additional sections
 

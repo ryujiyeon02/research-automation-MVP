@@ -3,7 +3,7 @@ from datetime import date
 from types import SimpleNamespace
 
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
-from research_automation.llm.news_priority import NewsEventGroups, NewsPriority, rank_priority_news
+from research_automation.llm.news_priority import HeadlineRatings, NewsEventGroups, NewsPriority, rank_priority_news
 
 
 class RankingClient:
@@ -24,6 +24,10 @@ class RankingClient:
         if schema is NewsEventGroups:
             return SimpleNamespace(parsed=NewsEventGroups(groups=[]))
         self.calls.append(payload)
+        if schema is HeadlineRatings:
+            rows = payload['articles']
+            return SimpleNamespace(parsed=HeadlineRatings(ids=[row[0] for row in rows],
+                scores=[4 if 'vehicle import law' in row[1] else 2 for row in rows], categories=[2 for row in rows]))
         rows = sorted(payload['articles'], key=lambda row: 'vehicle import law' not in row[1])
         return SimpleNamespace(parsed=NewsPriority(ratings=[[row[0], 4 if 'vehicle import law' in row[1] else 2, 2] for row in rows]))
 
@@ -112,7 +116,7 @@ def test_large_collection_uses_one_rating_pass_and_one_final_comparison():
     items = [article(i) for i in range(279)] + [article(279, 'Parliament passes vehicle import law')]
     picks, audit, rounds = run(client, items)
     first_pass = [row[0] for batch in client.calls[:-1] for row in batch['articles']]
-    assert len(client.calls) == 11
+    assert len(client.calls) == 8
     assert sorted(first_pass) == list(range(1, 281))
     assert len(client.calls[-1]['articles']) <= 28
     assert picks[0]['id'] == '279'

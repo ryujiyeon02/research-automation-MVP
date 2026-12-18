@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-18T19:09+09:00",
+  "refreshed": "2026-12-18T19:23+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -234,80 +234,60 @@
       ]
     },
     {
-      "id": "news_5ea1c945113f19ce",
+      "id": "news_bccbc5dab24987cd",
       "day": "2026-12-18",
       "market": "kr",
-      "category": "한국 증시",
-      "title": "SK에코플랜트, 공정거래 자율준수 평가 4년 연속 'AAA'",
+      "category": "데이터센터",
+      "title": "현대차그룹, 새만금 AI 데이터센터에 10조 투입…내년 3월 첫 삽",
       "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
       "sources": [
         {
           "day": "2026-12-18",
-          "publisher": "www.thelec.kr",
+          "publisher": "한국경제",
           "kind": "기사",
-          "note": "SK에코플랜트, 공정거래 자율준수 평가 4년 연속 'AAA'",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=67059",
-          "id": "source_5ea1c945113f19ce"
+          "note": "현대차그룹, 새만금 AI 데이터센터에 10조 투입…내년 3월 첫 삽",
+          "url": "https://www.hankyung.com/article/202612188342g",
+          "id": "source_bccbc5dab24987cd"
         }
       ],
       "stocks": [],
       "links": []
     },
     {
-      "id": "news_e333db0196e9ef5e",
+      "id": "news_e730bc3bfd55d61c",
       "day": "2026-12-18",
       "market": "kr",
       "category": "한국 증시",
-      "title": "양주시, 고용노동부 산재 예방 지방정부 우수기관 선정",
+      "title": "\"中 빅테크, 삼성·SK 메모리 장기계약 물량 축소 추진\"",
       "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
       "sources": [
         {
           "day": "2026-12-18",
           "publisher": "www.yna.co.kr",
           "kind": "기사",
-          "note": "양주시, 고용노동부 산재 예방 지방정부 우수기관 선정",
-          "url": "https://www.yna.co.kr/view/AKR20261218130100060",
-          "id": "source_e333db0196e9ef5e"
+          "note": "\"中 빅테크, 삼성·SK 메모리 장기계약 물량 축소 추진\"",
+          "url": "https://www.yna.co.kr/view/AKR20261218040800009",
+          "id": "source_e730bc3bfd55d61c"
         }
       ],
       "stocks": [],
       "links": []
     },
     {
-      "id": "news_1996040916404cc0",
+      "id": "news_1f72264df41f249d",
       "day": "2026-12-18",
       "market": "kr",
       "category": "한국 증시",
-      "title": "화성시 예산 6조 돌파…울산시 넘고 증가분만 세종시 웃돌아",
+      "title": "내년 정책금융 261조원…성장 온기 확산에 8.6조원 증액",
       "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
       "sources": [
         {
           "day": "2026-12-18",
           "publisher": "www.yna.co.kr",
           "kind": "기사",
-          "note": "화성시 예산 6조 돌파…울산시 넘고 증가분만 세종시 웃돌아",
-          "url": "https://www.yna.co.kr/view/AKR20261218118300061",
-          "id": "source_1996040916404cc0"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_1fa661b320581a46",
-      "day": "2026-12-18",
-      "market": "kr",
-      "category": "한국 증시",
-      "title": "“심장 분리” 총재 이어 간부·사원도 반발 격화…한은, 사상 첫 총파업 가나",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-18",
-          "publisher": "www.mk.co.kr",
-          "kind": "기사",
-          "note": "“심장 분리” 총재 이어 간부·사원도 반발 격화…한은, 사상 첫 총파업 가나",
-          "url": "https://www.mk.co.kr/news/economy/12237806",
-          "id": "source_1fa661b320581a46"
+          "note": "내년 정책금융 261조원…성장 온기 확산에 8.6조원 증액",
+          "url": "https://www.yna.co.kr/view/AKR20261218055300002",
+          "id": "source_1f72264df41f249d"
         }
       ],
       "stocks": [],
@@ -336,10 +316,10 @@
       "links": [
         {
           "source": "news_affcaa493a9064bf",
-          "target": "news_124a4e2f70db7fec",
+          "target": "news_6094ddce463766c9",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261218083400002"
+          "url": "https://www.yna.co.kr/view/AKR20261217107100530"
         }
       ]
     },
@@ -394,43 +374,6 @@
       "links": []
     },
     {
-      "id": "news_124a4e2f70db7fec",
-      "day": "2026-12-18",
-      "market": "kr",
-      "category": "반도체",
-      "title": "기획처, SK하이닉스와 '탄소제거 산업 육성' 업무협약 체결",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-18",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "기획처, SK하이닉스와 '탄소제거 산업 육성' 업무협약 체결",
-          "url": "https://www.yna.co.kr/view/AKR20261218083400002",
-          "id": "source_124a4e2f70db7fec"
-        }
-      ],
-      "stocks": [
-        "000660.KS"
-      ],
-      "links": [
-        {
-          "source": "news_affcaa493a9064bf",
-          "target": "news_124a4e2f70db7fec",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261218083400002"
-        },
-        {
-          "source": "news_124a4e2f70db7fec",
-          "target": "news_6094ddce463766c9",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261217107100530"
-        }
-      ]
-    },
-    {
       "id": "news_8d7bef9c3ef8a7c4",
       "day": "2026-12-18",
       "market": "kr",
@@ -479,28 +422,6 @@
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ZZVdTU2M5SWhJMWVrMVZaSk1jbFhyQWJCVFhGMkE2djhQTHZuOHBnNU1ELTdHSnVsU182dUxrUjZNRktSdVYwZnhBckd6SkxjVFVxNTdMWXQ1aHZ2NE5WdlFoc0Y?oc=5"
         }
       ]
-    },
-    {
-      "id": "news_3f01c9a55bac2878",
-      "day": "2026-12-18",
-      "market": "kr",
-      "category": "데이터센터",
-      "title": "LS일렉트릭, 반도체 변압기 美 특허 확보",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-18",
-          "publisher": "www.thelec.kr",
-          "kind": "기사",
-          "note": "LS일렉트릭, 반도체 변압기 美 특허 확보",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=67031",
-          "id": "source_3f01c9a55bac2878"
-        }
-      ],
-      "stocks": [
-        "010120.KS"
-      ],
-      "links": []
     },
     {
       "id": "news_57a84a6854903268",
@@ -583,6 +504,106 @@
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1ZZVdTU2M5SWhJMWVrMVZaSk1jbFhyQWJCVFhGMkE2djhQTHZuOHBnNU1ELTdHSnVsU182dUxrUjZNRktSdVYwZnhBckd6SkxjVFVxNTdMWXQ1aHZ2NE5WdlFoc0Y?oc=5"
         }
       ]
+    },
+    {
+      "id": "dart_7e143768838c8bb2",
+      "day": "2026-12-18",
+      "market": "kr",
+      "category": "바이오",
+      "title": "에스티팜 [기재정정]단일판매ㆍ공급계약체결",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-18",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "에스티팜 [기재정정]단일판매ㆍ공급계약체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900189",
+          "id": "source_de5f92b6b510fd6e"
+        }
+      ],
+      "stocks": [
+        "237690.KQ"
+      ],
+      "links": [
+        {
+          "source": "dart_7e143768838c8bb2",
+          "target": "dart_6c36c51f594797d6",
+          "relation": "같은 종목 언급",
+          "note": "237690.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900178"
+        }
+      ]
+    },
+    {
+      "id": "dart_6c36c51f594797d6",
+      "day": "2026-12-18",
+      "market": "kr",
+      "category": "바이오",
+      "title": "에스티팜 [기재정정]단일판매ㆍ공급계약체결",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-18",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "에스티팜 [기재정정]단일판매ㆍ공급계약체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900178",
+          "id": "source_fb1c250a0efe86db"
+        }
+      ],
+      "stocks": [
+        "237690.KQ"
+      ],
+      "links": [
+        {
+          "source": "dart_7e143768838c8bb2",
+          "target": "dart_6c36c51f594797d6",
+          "relation": "같은 종목 언급",
+          "note": "237690.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218900178"
+        }
+      ]
+    },
+    {
+      "id": "dart_49d0d4dd007ba5e9",
+      "day": "2026-12-18",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "현대모비스 주요사항보고서(자기주식처분결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-18",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "현대모비스 주요사항보고서(자기주식처분결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000058",
+          "id": "source_0c2573198579c912"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_1fe0c55d6f022bb6",
+      "day": "2026-12-18",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "현대모비스 [기재정정]주요사항보고서(회사분할결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-18",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "현대모비스 [기재정정]주요사항보고서(회사분할결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261218000022",
+          "id": "source_2a581109c80342cd"
+        }
+      ],
+      "stocks": [],
+      "links": []
     },
     {
       "id": "news_6a6b1e40d10ddae8",
@@ -1032,7 +1053,7 @@
       ],
       "links": [
         {
-          "source": "news_124a4e2f70db7fec",
+          "source": "news_affcaa493a9064bf",
           "target": "news_6094ddce463766c9",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -1502,10 +1523,10 @@
         },
         {
           "source": "news_007c3f400856c61c",
-          "target": "news_ce61e99e8b92de69",
+          "target": "dart_864518d515d2626e",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66902"
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800724"
         },
         {
           "source": "news_82f954feabb1642f",
@@ -1516,6 +1537,43 @@
         },
         {
           "source": "news_007c3f400856c61c",
+          "target": "news_7a1d956db910dca9",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026121772721"
+        }
+      ]
+    },
+    {
+      "id": "news_7a1d956db910dca9",
+      "day": "2026-12-17",
+      "market": "kr",
+      "category": "반도체",
+      "title": "삼성전자, 美에 180조 베팅…최첨단 팹 3곳 더 짓는다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-17",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "삼성전자, 美에 180조 베팅…최첨단 팹 3곳 더 짓는다",
+          "url": "https://www.hankyung.com/article/2026121772721",
+          "id": "source_7a1d956db910dca9"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_007c3f400856c61c",
+          "target": "news_7a1d956db910dca9",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026121772721"
+        },
+        {
+          "source": "news_7a1d956db910dca9",
           "target": "news_5fb28ca11b0367e8",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
@@ -1587,6 +1645,43 @@
           "relation": "같은 종목 언급",
           "note": "068270.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261216126700017"
+        }
+      ]
+    },
+    {
+      "id": "dart_864518d515d2626e",
+      "day": "2026-12-17",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스 조회공시요구(풍문또는보도)에대한답변(미확정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-17",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "SK하이닉스 조회공시요구(풍문또는보도)에대한답변(미확정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800724",
+          "id": "source_d3d7e8740994a89e"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_007c3f400856c61c",
+          "target": "dart_864518d515d2626e",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800724"
+        },
+        {
+          "source": "dart_864518d515d2626e",
+          "target": "news_ce61e99e8b92de69",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=66902"
         }
       ]
     },
@@ -1922,7 +2017,7 @@
       ],
       "links": [
         {
-          "source": "news_007c3f400856c61c",
+          "source": "dart_864518d515d2626e",
           "target": "news_ce61e99e8b92de69",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -1959,7 +2054,7 @@
       ],
       "links": [
         {
-          "source": "news_007c3f400856c61c",
+          "source": "news_7a1d956db910dca9",
           "target": "news_5fb28ca11b0367e8",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
@@ -5602,7 +5697,7 @@
     "2026-12-17",
     "2026-12-18"
   ],
-  "source_count": 176,
-  "edge_count": 508,
-  "comparison_links": 73
+  "source_count": 179,
+  "edge_count": 518,
+  "comparison_links": 75
 }

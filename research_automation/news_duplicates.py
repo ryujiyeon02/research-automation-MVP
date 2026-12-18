@@ -36,6 +36,9 @@ def compatible(left: str, right: str) -> bool:
     if left_numbers and right_numbers and left_numbers != right_numbers:
         return False
     left, right = left.casefold(), right.casefold()
+    negation = r"부인|미확정|무산|철회|취소|(?:안|못)\s*(?:한다|했다|한|할)|\bnot\b|\bdenies\b"
+    if bool(re.search(negation, left)) != bool(re.search(negation, right)):
+        return False
     return not any((up in left and down in right and down not in left and up not in right)
                    or (down in left and up in right and up not in left and down not in right)
                    for up, down in OPPOSITES)

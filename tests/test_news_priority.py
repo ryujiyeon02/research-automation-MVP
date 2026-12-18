@@ -140,3 +140,15 @@ def test_truncated_rating_batch_is_split_instead_of_repeating_identical_request(
     assert len(picks) == 8
     assert rounds[0]['status'] == 'model_ranked'
     assert all(row['score'] is not None for row in audit)
+
+
+def test_near_duplicate_is_only_rated_once_and_alternate_remains_available():
+    client = RankingClient()
+    short = article(1, '[속보] 일본은행, 기준금리 1.5%로 인상…31년 만에 최고')
+    full = article(2, '일본은행, 기준금리 1.5%로 인상…31년 만에 최고 수준(종합)')
+    full['text'] += '\n금융정책결정회의에서 기준금리 인상을 결정했다.'
+    picks, audit, _ = run(client, [short, full])
+    assert len(client.calls[0]['articles']) == 1
+    assert [item['id'] for item in picks] == ['2', '1']
+    assert picks[0]['body_alternate_event'] == picks[1]['body_alternate_event']
+    assert next(row['reason'] for row in audit if row['id']=='1') == 'near_duplicate_alternate'

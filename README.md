@@ -66,7 +66,7 @@ S&P 500 **+3.19%**, 나스닥 종합 **+4.14%**, 필라델피아 반도체 **+8.
 
 ### 주요 뉴스 선별 기준
 
-1. **Qwen이 제목과 RSS 요약의 중요도를 먼저 판단합니다.** Python이 정보 마감 시각과 직접 원문 주소, 중복을 확인한 뒤 주제어 일치 여부와 관계없이 기본 Qwen3에 후보를 나눠 전달합니다. 모델은 각 기사의 경제·시장 중요도를 0~4점으로 평가하고 주요 경제 분야를 분류합니다. 최종 후보의 중복 사건도 모델로 묶어 본문 요청 순서를 정합니다. 최대 12건을 조회하고, 공식 발표·공시와 확보된 기사 본문을 다시 비교해 최대 8건을 최종 편집 후보로 전달합니다. [초기 선별 코드](research_automation/llm/news_priority.py)
+1. **유사 기사 통합 후 Qwen이 중요도를 평가합니다.** Python이 마감 시각과 원문 URL을 확인하고, 비슷한 제목을 묶어 원문 출처·RSS 요약 정보량·게시 시각으로 대표 기사를 고릅니다. 수치나 변화 방향이 다른 기사는 별도로 취급합니다. Qwen이 대표 기사 제목과 짧은 RSS 요약을 최대 40건씩 받아 중요도 0~4점과 경제 분야를 간결한 JSON으로 반환합니다. 점수를 합쳐 최대 28건만 다시 비교하고, 원문 요청에 실패한 대표 기사는 다른 매체를 한 번 대체 조회할 수 있습니다. 최대 12건을 조회하고, 공식 발표·공시와 확보된 기사 본문을 다시 비교해 최대 8건을 최종 편집 후보로 전달합니다. [중복 통합](research_automation/news_duplicates.py) · [초기 선별](research_automation/llm/news_priority.py)
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
@@ -179,7 +179,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 ### How the brief selects lead news
 
-1. **Base Qwen ranks headlines and RSS excerpts before retrieval.** Python checks cutoff times, direct article URLs and duplicates, then submits eligible candidates in batches regardless of keyword coverage. Qwen assigns each article an importance score from 0 to 4 and a broad economic category, then groups duplicate finalist coverage before ranking requests. The workflow attempts up to 12 article requests, then compares body-backed articles and official disclosures to nominate up to eight editorial candidates. [Initial ranking code](research_automation/llm/news_priority.py)
+1. **Python groups near-identical headlines before base Qwen ranks them.** Cutoff and direct URLs are checked first. A representative is chosen using source type, informative RSS text and publication time. Different numeric facts or opposite developments remain separate. Qwen rates representative headlines and short excerpts in batches of up to 40, returning compact JSON scores (0–4) and categories. The workflow merges ratings and compares at most 28 finalists once. A failed body request may try one alternate publisher. The workflow attempts up to 12 article requests, then compares body-backed articles and official disclosures to nominate up to eight editorial candidates. [Deduplication](research_automation/news_duplicates.py) · [Initial ranking](research_automation/llm/news_priority.py)
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
 
@@ -236,8 +236,8 @@ The default saves candidates and decisions as files. Opt-in `--store-model-suppo
 
 ```mermaid
 flowchart TD
-    A["뉴스 RSS · 공개 기사 / News feeds and articles"] --> B["Python · 시각 검사, URL 및 중복 확인 / Check time, URLs and duplicates"]
-    B --> V["Qwen · 제목과 RSS 요약 중요도 순위 / Rank headline relevance"]
+    A["뉴스 RSS · 공개 기사 / News feeds and articles"] --> B["Python · 시각 검사, 유사 제목 대표 선택 / Check time and group near duplicates"]
+    B --> V["Qwen · 대표 제목 경량 점수 평가 / Score representative headlines"]
     V --> W["Python · 최대 12건 본문 요청 / Fetch up to 12 articles"]
     W --> X["Qwen · 본문 및 공식 자료 중요도 비교 / Rank source-backed candidates"]
     X --> C["LLM · 주요 이슈 및 근거 문장 ID 선택 / Select lead stories and source IDs"]

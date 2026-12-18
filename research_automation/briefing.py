@@ -1408,12 +1408,15 @@ def _summarize_issue_batch(client: LlamaCppClient, candidates: list[dict], *, le
                                     and not ATTRIBUTED_STATEMENT.search(statement))
                 reinstatement_reversed = (re.search(r"복귀에 개입|복귀를 (?:설득|지원)", evidence)
                                           and re.search(r"복귀를 (?:막|저지)", statement))
-                estimated = r"예정|계획|전망|가능성|예상|추정"
+                reported_claim_lost = (re.search(r"소식통|협상 관계자|익명|관계자.{0,30}인용", evidence)
+                                       and re.search(r"보도|전했|전했다|인용", evidence)
+                                       and not re.search(r"보도|전했|전해|따르면|인용|주장|설명", statement))
+                estimated = r"예정|계획|전망|가능성|예상|추정|추진|목표|려\s*(?:한|하|는|고)"
                 if (re.search(r"\b이는\b|\b즉\b|보여주|의미한다|시사한다|때문에|이\s*소식으로|덕분에|"
                               r"(?:으?로)\s*인해|자극했|나타낸다", statement)
                         or "\n" in statement
                         or dropped_estimate or rounded_comparison or supply_stage_changed or signed_without_evidence
-                        or attribution_lost or reinstatement_reversed
+                        or attribution_lost or reported_claim_lost or reinstatement_reversed
                         or (KR_FISCAL_POLICY.search(evidence) and "최대한" in evidence
                             and not re.search(r"최대한|가능한\s*한|가능한\s*범위|최대\s*한도", statement))
                         or (BILL_WITHDRAWAL.search(statement) and not WITHDRAWAL_EVIDENCE.search(evidence))

@@ -161,6 +161,8 @@ def replay_news(directory: Path) -> dict:
                 receipt["articles"].append(item)
                 seen.add(item["id"])
                 feed["accepted"] += 1
+    receipt["articles"].sort(key=lambda x: (x["content_level"] != "rss_excerpt",
+                                           -datetime.fromisoformat(x["published_at"]).timestamp()))
     return receipt
 
 

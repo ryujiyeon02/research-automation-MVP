@@ -2,6 +2,7 @@ import json
 from datetime import date
 from types import SimpleNamespace
 
+from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 from research_automation.llm.news_priority import NewsEventGroups, NewsPriority, rank_priority_news
 
 
@@ -116,4 +117,22 @@ def test_large_collection_uses_one_rating_pass_and_one_final_comparison():
     assert len(client.calls[-1]['articles']) <= 28
     assert picks[0]['id'] == '279'
     assert len([row for row in rounds if row['stage'] == 'merge']) == 1
+    assert all(row['score'] is not None for row in audit)
+
+
+def test_truncated_rating_batch_is_split_instead_of_repeating_identical_request():
+    class LimitedClient(RankingClient):
+        def generate_json(self, system, text, schema, operation, version, **kwargs):
+            if schema is NewsPriority:
+                payload = json.loads(text)
+                if len(payload['articles']) > 14:
+                    self.calls.append(payload)
+                    raise LlamaCppOutputLimitError(operation)
+            return super().generate_json(system, text, schema, operation, version, **kwargs)
+
+    client = LimitedClient()
+    picks, audit, rounds = run(client, [article(i) for i in range(28)])
+    assert [len(call['articles']) for call in client.calls] == [28, 14, 14]
+    assert len(picks) == 8
+    assert rounds[0]['status'] == 'model_ranked'
     assert all(row['score'] is not None for row in audit)

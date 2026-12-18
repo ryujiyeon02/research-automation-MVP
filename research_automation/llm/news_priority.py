@@ -13,9 +13,10 @@ from research_automation.briefing import (
 )
 from research_automation.collectors.articles import source_excerpt
 from research_automation.issues import news_event, news_topic
+from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 
 BATCH_SIZE = 28
-VERSION = "news-priority-v5"
+VERSION = "news-priority-v6"
 
 
 class NewsPriority(BaseModel):
@@ -95,14 +96,14 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
         rounds.append(record)
         scored = {}
 
-        def request(missing: list[int]) -> None:
+        def request(missing: list[int]) -> bool:
             rows = []
             for index in missing:
                 article = articles[index]
                 excerpt = (" ".join(editorial_sentences(article).values()) if not body_candidates
                            else article.get("text", "").partition("\n")[2])
-                rows.append([index, article["title"][:180], article.get("publisher", "")[:45],
-                             article["published_at"][:16], excerpt[:120 if body_candidates else 220]])
+                rows.append([index, article["title"][:150], article.get("publisher", "")[:35],
+                             article["published_at"][:16], excerpt[:55 if body_candidates else 110]])
             try:
                 draft = client.generate_json(prompt, json.dumps({"count": len(missing), "articles": rows},
                                                                  ensure_ascii=False), NewsPriority,
@@ -115,12 +116,19 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                         scored[index] = (score, category)
             except Exception as exc:
                 record.setdefault("errors", []).append({"type": type(exc).__name__, "message": str(exc)[:200]})
+                return isinstance(exc, LlamaCppOutputLimitError)
+            return False
 
-        request(ids)
+        output_limited = request(ids)
         missing = [index for index in ids if index not in scored]
         if missing:
             record["retry_ids"] = [articles[index]["id"] for index in missing]
-            request(missing)
+            if output_limited and len(missing) > 1:
+                middle = len(missing) // 2
+                request(missing[:middle])
+                request(missing[middle:])
+            else:
+                request(missing)
             missing = [index for index in missing if index not in scored]
         ranked = sorted(scored, key=lambda index: -scored[index][0])
         record["ratings"] = [{"id": articles[index]["id"], "score": scored[index][0],

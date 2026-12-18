@@ -20,7 +20,7 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 두 기사 요약이 출력 한도에 걸리면 기사별로 최대 세 문장씩 한 번 다시 요청합니다. `summaries.json`에 출력 중단과 재시도 결과를 남깁니다.
 
-본문 후보 및 최종 편집 후보의 순위는 `news/body_selection.json`, `news/selection.json`에 기록합니다. 각 모델 호출의 기사별 중요도·분야, 최종 후보의 사건 묶음과 후보·선택 ID는 `news/body_priority_rounds.json`, `news/editorial_priority_rounds.json`에 보존하고, 모델 판정이 빠진 기사만 한 번 재시도한 뒤, 여전히 평가가 없는 기사에는 기존 Python 방식으로 순위를 정합니다. `--collect-only`는 모델 없이 수집 진단을 할 수 있도록 기존 후보 필터를 사용합니다. 원문 URL을 확보하지 못한 Google News 제목은 수집 기록에 남깁니다.
+본문 후보 및 최종 편집 후보의 순위는 `news/body_selection.json`, `news/selection.json`에 기록합니다. 각 모델 호출의 기사별 중요도·분야, 최종 후보의 사건 묶음과 후보·선택 ID는 `news/body_priority_rounds.json`, `news/editorial_priority_rounds.json`에 보존하고, 모델 판정이 빠진 기사만 한 번 재시도한 뒤, 여전히 평가가 없는 기사에는 기존 Python 방식으로 순위를 정합니다. 입력 문맥 여유를 확보하기 위해 RSS 요약을 줄이고 출력 한도에 걸린 묶음은 반으로 나눠 재요청합니다. `--collect-only`는 모델 없이 수집 진단을 할 수 있도록 기존 후보 필터를 사용합니다. 원문 URL을 확보하지 못한 Google News 제목은 수집 기록에 남깁니다.
 
 Direct sources include publisher RSS, Yonhap’s economy archive, Hankyung’s news sitemap, official releases and selected issuer feeds. Normal and scheduled runs use base Qwen3 to compare pre-cutoff headlines and RSS excerpts with direct publisher URLs in batches of up to 28, regardless of keyword coverage. Qwen rates each article from 0 to 4 and assigns an economic category. It separately groups same-event coverage among finalists. The workflow merges the model scores and within-batch ranks, then asks Qwen to compare at most 28 finalists once and rank up to 24 retrieval candidates. Python attempts up to 12 body requests and checks source timestamps. Base Qwen compares available bodies and official material before advancing up to eight editorial candidates.
 
@@ -28,7 +28,7 @@ The report opens with a compact market and release snapshot. Base Qwen, with the
 
 If a two-article summary hits the output limit, the workflow retries each article once with a three-sentence cap. The truncation and retry outcomes remain in `summaries.json`.
 
-The run records final shortlist ranks in `news/body_selection.json` and `news/selection.json`, with scores, categories, finalist event groups, input and selected article IDs for each model round in `news/body_priority_rounds.json` and `news/editorial_priority_rounds.json`. The previous Python ranking is used for ratings missing after one targeted retry and for the model-free `--collect-only` diagnostic. Google News titles without direct publisher URLs remain in the collection record.
+The run records final shortlist ranks in `news/body_selection.json` and `news/selection.json`, with scores, categories, finalist event groups, input and selected article IDs for each model round in `news/body_priority_rounds.json` and `news/editorial_priority_rounds.json`. For better context headroom, the ranking uses short RSS excerpts and splits a batch if generation reaches its output limit. The previous Python ranking is used for ratings missing after one targeted retry and for the model-free `--collect-only` diagnostic. Google News titles without direct publisher URLs remain in the collection record.
 
 미국판은 ADP 공식 발표와 세일즈포스·스노우플레이크 IR 피드를 별도로 조회합니다. `config/brief_watchlist.json`에 등록한 청문회는 현지 시작 시각을 KST로 변환해 표시합니다. 시작 전 기사나 결과 원문이 확보되지 않은 일정은 실제 결과로 요약하지 않습니다.
 

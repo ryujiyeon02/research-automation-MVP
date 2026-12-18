@@ -104,3 +104,16 @@ def test_model_event_grouping_prioritizes_distinct_high_impact_stories():
 
     picks, _, _ = run(GroupClient(), [article(i) for i in range(10)])
     assert [pick['id'] for pick in picks[:7]] == ['0', '4', '5', '6', '7', '8', '9']
+
+
+def test_large_collection_uses_one_rating_pass_and_one_final_comparison():
+    client = RankingClient()
+    items = [article(i) for i in range(279)] + [article(279, 'Parliament passes vehicle import law')]
+    picks, audit, rounds = run(client, items)
+    first_pass = [row[0] for batch in client.calls[:-1] for row in batch['articles']]
+    assert len(client.calls) == 11
+    assert sorted(first_pass) == list(range(1, 281))
+    assert len(client.calls[-1]['articles']) <= 28
+    assert picks[0]['id'] == '279'
+    assert len([row for row in rounds if row['stage'] == 'merge']) == 1
+    assert all(row['score'] is not None for row in audit)

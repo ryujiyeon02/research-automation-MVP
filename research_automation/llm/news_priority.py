@@ -15,7 +15,7 @@ from research_automation.collectors.articles import source_excerpt
 from research_automation.issues import news_event, news_topic
 
 BATCH_SIZE = 28
-VERSION = "news-priority-v4"
+VERSION = "news-priority-v5"
 
 
 class NewsPriority(BaseModel):
@@ -86,6 +86,7 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
     )
     fallback_used = False
     initial_scores = {}
+    initial_categories = {}
 
     def compare(ids: list[int], count: int, stage: str) -> list[int]:
         nonlocal fallback_used
@@ -126,6 +127,7 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                               "category": scored[index][1]} for index in ranked]
         for index in ranked:
             initial_scores.setdefault(articles[index]["id"], scored[index][0])
+            initial_categories.setdefault(index, scored[index][1])
         # Group known events as a deduplication aid; importance comes from model ratings.
         events = {index: news_event(articles[index], region) or index for index in ranked}
         if stage == "final" and len(ranked) > 1:
@@ -188,11 +190,39 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
         try:
             # All directly retrievable headlines enter the first round, including unclassified topics.
             pool = eligible
-            while len(pool) > BATCH_SIZE:
+            if len(pool) > BATCH_SIZE:
                 groups = [pool[i:i + BATCH_SIZE] for i in range(0, len(pool), BATCH_SIZE)]
-                # Retain about a quarter from large batches, then compare survivors across batches.
                 keep = max(7, (limit + len(groups) - 1) // len(groups))
-                pool = [i for group in groups for i in compare(group, keep, "shortlist")]
+                nominations = [compare(group, keep, "shortlist") for group in groups]
+                pool = [index for group in nominations for index in group]
+                if len(pool) > BATCH_SIZE:
+                    # Merge Qwen's independent ratings once, breaking equal-score ties by within-batch rank.
+                    positions = {index: position for group in nominations
+                                 for position, index in enumerate(group)}
+
+                    def priority(index: int) -> tuple[int, int]:
+                        return (-initial_scores.get(articles[index]["id"], -1), positions[index])
+
+                    ranked = sorted(pool, key=priority)
+                    distinct, alternates, seen = [], [], set()
+                    for index in ranked:
+                        event = news_event(articles[index], region) or index
+                        (alternates if event in seen else distinct).append(index)
+                        seen.add(event)
+                    category_leaders = []
+                    for category in range(1, 5):
+                        category_leaders.extend([index for index in distinct
+                                                 if initial_categories.get(index) == category
+                                                 and initial_scores.get(articles[index]["id"], -1) >= 3][:4])
+                    category_leaders.sort(key=priority)
+                    leaders = set(category_leaders)
+                    merged = (category_leaders + [index for index in distinct if index not in leaders]
+                              + alternates)[:BATCH_SIZE]
+                    rounds.append({"stage": "merge", "status": "model_scores_merged",
+                                   "candidate_ids": [articles[index]["id"] for index in pool],
+                                   "limit": BATCH_SIZE,
+                                   "selected_ids": [articles[index]["id"] for index in merged]})
+                    pool = merged
             chosen = compare(pool, limit, "final")
         finally:
             client.restore_adapters(previous)

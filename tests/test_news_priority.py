@@ -151,3 +151,25 @@ def test_near_duplicate_is_only_rated_once_and_alternate_remains_available():
     assert [item['id'] for item in picks] == ['2', '1']
     assert picks[0]['body_alternate_event'] == picks[1]['body_alternate_event']
     assert next(row['reason'] for row in audit if row['id']=='1') == 'near_duplicate_alternate'
+
+
+def test_low_rated_numeric_macro_release_is_still_requested_and_promo_is_excluded():
+    class LowMacroClient(RankingClient):
+        def generate_json(self, system, text, schema, operation, version, **kwargs):
+            payload = json.loads(text)
+            if schema is NewsEventGroups:
+                return SimpleNamespace(parsed=NewsEventGroups(groups=[]))
+            self.calls.append(payload)
+            return SimpleNamespace(parsed=schema(ratings=[[row[0], 0 if '소비자물가' in row[1] else 4, 4]
+                                                           for row in payload['articles']]))
+    items = [article(i) for i in range(40)]
+    items.append(article(40, '日 11월 근원 소비자물가 2.6% 상승'))
+    items.append(article(41, '[MK시그널] 관심주 추천 후 상승률 14.9% 기록'))
+    client = LowMacroClient()
+    picks, audit, rounds = run(client, items)
+    assert '40' in [item['id'] for item in picks]
+    assert '41' not in [item['id'] for item in picks]
+    assert next(row for row in audit if row['id']=='40')['score'] == 0
+    assert next(row for row in audit if row['id']=='40')['reason'] == 'formal_source_review_reserve'
+    assert next(row for row in audit if row['id']=='41')['reason'] == 'publisher_stock_promotion_or_mover_digest'
+    assert any('일본' in row[1] for call in client.calls for row in call['articles'] if '소비자물가' in row[1])

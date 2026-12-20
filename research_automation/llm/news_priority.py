@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, datetime
 from urllib.parse import urlsplit
 
@@ -12,13 +13,40 @@ from research_automation.briefing import (
     US_INDEX_HEADLINE, editorial_sentences, select_news,
 )
 from research_automation.collectors.articles import source_excerpt
-from research_automation.issues import news_event, news_topic
+from research_automation.issues import korean_editorial_exclusion, news_event, news_topic
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
-from research_automation.news_duplicates import group_near_duplicates
+from research_automation.news_duplicates import clean_rss_excerpt, group_near_duplicates
 
 BATCH_SIZE = 28
 HEADLINE_BATCH_SIZE = 40
-VERSION = "news-priority-v8"
+VERSION = "news-priority-v9"
+
+
+COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
+                         "獨": "독일", "歐": "유럽", "法": "프랑스"}
+MACRO_DATA_TOPICS = {"물가 지표", "고용·경기 지표", "수출입 지표"}
+
+
+def model_headline(title: str) -> str:
+    """Expand common Korean headline abbreviations for the model; preserve the original title in output."""
+    return re.sub(r"(?<![가-힣A-Za-z0-9])([美中日韓英獨歐法])(?=[\s가-힣0-9·…])",
+                  lambda match: COUNTRY_ABBREVIATIONS[match[1]] + " ", title)
+
+
+def reserve_source_review(articles: dict[int, dict]) -> list[int]:
+    """Protect a small number of primary releases and contemporaneous measured macro reports."""
+    official, measured = [], []
+    for index, article in articles.items():
+        title = article["title"]
+        if article.get("source_kind") == "official":
+            official.append(index)
+        elif (news_topic(title) in MACRO_DATA_TOPICS
+              and re.search(r"\d+(?:[.,]\d+)?\s*(?:%|％|bp|포인트|조|억|만|천|명)", title)
+              and not re.search(r"발표\s*(?:예정|앞두|전망)|\b(?:preview|ahead of)\b", title, re.I)):
+            measured.append(index)
+    for group in (official, measured):
+        group.sort(key=lambda index: articles[index]["published_at"], reverse=True)
+    return (official[:1] + measured + official[1:])[:2]
 
 
 class NewsPriority(BaseModel):
@@ -57,6 +85,9 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
             reason = "prior_session_market_wrap"
         elif article["id"] in candidates or article["url"] in seen_urls:
             reason = "duplicate_article"
+        elif body_candidates and (korean_editorial_exclusion(article["title"]) == "stock_signal_promotion"
+                                  or re.search(r"\[MK\s*골든크로스|\[주식 초고수는 지금\]", article["title"], re.I)):
+            reason = "publisher_stock_promotion_or_mover_digest"
         elif body_candidates and (url.scheme not in {"https", "http"} or not url.hostname
                                   or url.hostname == "news.google.com" or url.path.startswith("/news/videos/")):
             reason = "no_direct_article_url"
@@ -76,6 +107,7 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                     for article in alternates}
     articles = dict(enumerate(eligible_articles, 1))
     eligible = list(articles)
+    protected = reserve_source_review(articles) if body_candidates else []
     prompt = (
         "You are the editor of a daily financial market briefing for "
         + ("South Korea" if region == "kr" else "the United States")
@@ -128,11 +160,11 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
             for index in missing:
                 article = articles[index]
                 excerpt = (" ".join(editorial_sentences(article).values()) if not body_candidates
-                           else article.get("text", "").partition("\n")[2])
+                           else clean_rss_excerpt(article))
                 if fast_pass:
-                    rows.append([index, article["title"][:140], article.get("publisher", "")[:25], excerpt[:30]])
+                    rows.append([index, model_headline(article["title"])[:140], article.get("publisher", "")[:25], excerpt[:35]])
                 else:
-                    rows.append([index, article["title"][:150], article.get("publisher", "")[:35],
+                    rows.append([index, model_headline(article["title"])[:150], article.get("publisher", "")[:35],
                                  article["published_at"][:16], excerpt[:55 if body_candidates else 110]])
             try:
                 draft = client.generate_json(headline_prompt if fast_pass else prompt,
@@ -264,7 +296,18 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                                    "limit": BATCH_SIZE,
                                    "selected_ids": [articles[index]["id"] for index in merged]})
                     pool = merged
+            missing_protected = [index for index in protected if index not in pool]
+            if missing_protected:
+                pool = pool[:BATCH_SIZE - len(missing_protected)] + missing_protected
             chosen = compare(pool, limit, "final")
+            if protected:
+                original = list(chosen)
+                head = chosen[:min(4, max(0, limit - len(protected)))]
+                chosen = list(dict.fromkeys(head + protected + chosen))[:limit]
+                rounds.append({"stage": "source_review_reserve", "status": "protected_source_review",
+                               "candidate_ids": [articles[index]["id"] for index in original],
+                               "protected_ids": [articles[index]["id"] for index in protected],
+                               "selected_ids": [articles[index]["id"] for index in chosen]})
         finally:
             client.restore_adapters(previous)
     if body_candidates:
@@ -280,12 +323,15 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                     events.add(event)
         chosen = distinct + alternates
     ranks = {articles[index]["id"]: rank for rank, index in enumerate(chosen, 1)}
+    protected_ids = {articles[index]["id"] for index in protected}
     alternate_ids = {alternates[0]["id"] for representative, alternates in groups.items()
                      if representative in ranks}
     for article in news["articles"]:
         ident = article["id"]
         selected = ident in ranks
         reason = ("priority_rank" if selected else reasons.get(ident, "not_shortlisted_by_model"))
+        if selected and ident in protected_ids:
+            reason = "formal_source_review_reserve"
         if ident in duplicate_of:
             reason = "near_duplicate_alternate" if ident in alternate_ids else "near_duplicate"
         elif fallback_used and ident in candidates and not selected:

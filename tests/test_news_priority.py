@@ -26,8 +26,7 @@ class RankingClient:
         self.calls.append(payload)
         if schema is HeadlineRatings:
             rows = payload['articles']
-            return SimpleNamespace(parsed=HeadlineRatings(ids=[row[0] for row in rows],
-                scores=[4 if 'vehicle import law' in row[1] else 2 for row in rows], categories=[2 for row in rows]))
+            return SimpleNamespace(parsed=HeadlineRatings(ratings=[[row[0], 4 if 'vehicle import law' in row[1] else 2, 2] for row in rows]))
         rows = sorted(payload['articles'], key=lambda row: 'vehicle import law' not in row[1])
         return SimpleNamespace(parsed=NewsPriority(ratings=[[row[0], 4 if 'vehicle import law' in row[1] else 2, 2] for row in rows]))
 

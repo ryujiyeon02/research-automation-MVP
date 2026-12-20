@@ -98,6 +98,10 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
             news = collect_news(region, cutoff, directory / "news")
             market = ({"series": []} if args.skip_market else
                       collect_market(region, cutoff, directory / "market"))
+        if (args.scheduled and not args.collect_only and not news["articles"] and news.get("feeds")
+                and all(feed.get("error_type") == "ConnectError" for feed in news["feeds"])
+                and market.get("series") and all(row.get("status") != "ok" for row in market["series"])):
+            raise ConnectionError("All news feeds and market sources failed to connect; retry when network is available.")
         if args.from_run and args.refresh_rates:
             market["series"] = [x for x in market["series"] if x["symbol"] not in RATE_SYMBOLS]
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))

@@ -18,11 +18,11 @@ S&P 500 **+1.46%** (2026-12-18), 나스닥 종합 **+1.92%** (2026-12-18), 필�
 
 [미국 브리핑 자세히 보기](reports/2026-12-19_us_auto_brief.md)
 
-**한국** · 2026-12-18 16:00 KST
+**한국** · 2026-12-19 16:00 KST
 
-코스피 **-0.06%**, 코스닥 **+0.47%**, 원/달러 **+0.92%** (2026-12-17) · 사후 재현
+코스피 **-0.06%** (2026-12-18), 코스닥 **+0.47%** (2026-12-18), 원/달러 **-1.06%** (2026-12-18) · 주말 휴장 · 사후 재현
 
-[한국 브리핑 자세히 보기](reports/2026-12-18_kr_auto_brief.md)
+[한국 브리핑 자세히 보기](reports/2026-12-19_kr_auto_brief.md)
 
 <!-- brief-preview:ko:end -->
 
@@ -66,7 +66,7 @@ S&P 500 **+1.46%** (2026-12-18), 나스닥 종합 **+1.92%** (2026-12-18), 필�
 
 ### 주요 뉴스 선별 기준
 
-1. **유사 기사 통합 후 Qwen이 중요도를 평가합니다.** Python이 마감 시각과 원문 URL을 확인하고, 비슷한 제목을 묶어 원문 출처·RSS 요약 정보량·게시 시각으로 대표 기사를 고릅니다. 수치나 변화 방향이 다른 기사는 별도로 취급합니다. Qwen이 대표 기사 제목과 짧은 RSS 요약을 최대 40건씩 받아 중요도 0~4점과 경제 분야를 간결한 JSON으로 반환합니다. 점수를 합쳐 최대 28건만 다시 비교하고, 원문 요청에 실패한 대표 기사는 다른 매체를 한 번 대체 조회할 수 있습니다. 최대 12건을 조회하고, 공식 발표·공시와 확보된 기사 본문을 다시 비교해 최대 8건을 최종 편집 후보로 전달합니다. [중복 통합](research_automation/news_duplicates.py) · [초기 선별](research_automation/llm/news_priority.py)
+1. **유사 기사 통합 후 Qwen이 중요도를 평가합니다.** Python이 마감 시각과 원문 URL을 확인하고, 비슷한 제목을 묶어 원문 출처·RSS 요약 정보량·게시 시각으로 대표 기사를 고릅니다. 수치나 변화 방향이 다른 기사는 별도로 취급합니다. Qwen이 대표 기사 제목과 짧은 RSS 요약을 최대 40건씩 받아 중요도 0~4점과 경제 분야를 기사 ID와 하나의 JSON 행으로 반환합니다. 출력이 빠진 기사만 재요청합니다. 점수를 합쳐 최대 28건만 다시 비교하고, 원문 요청에 실패한 대표 기사는 다른 매체를 한 번 대체 조회할 수 있습니다. 최대 12건을 조회하고, 공식 발표·공시와 확보된 기사 본문을 다시 비교해 최대 8건을 최종 편집 후보로 전달합니다. [중복 통합](research_automation/news_duplicates.py) · [초기 선별](research_automation/llm/news_priority.py)
 2. **메인 기사 판정**은 Qwen 기본 모델이 맡습니다. 이전과 비교해 새로 바뀐 사실, 영향을 받는 기업·업종·시장, 다음에 확인할 수치를 보고 원문 근거와 함께 고릅니다. 업종 파급 근거가 약한 개별 지분 인수와 이미 합의한 통화스왑의 단순 연장은 짧은 소식 후보로 둡니다.
 3. **요약과 검토**에서는 규모, 주체, 비교 기준, 계약·집행·개정안 같은 진행 상태를 원문과 대조합니다. 같은 데이터센터 공급망의 냉각·배전 수주는 한 이슈로 묶을 수 있습니다. 요약 근거가 부족하면 원문 링크로 표시합니다.
 
@@ -133,11 +133,11 @@ S&P 500 **+1.46%** (2026-12-18), Nasdaq Composite **+1.92%** (2026-12-18), Phila
 
 [Read the US briefing (Korean)](reports/2026-12-19_us_auto_brief.md)
 
-**Korea** · 2026-12-18 16:00 KST
+**Korea** · 2026-12-19 16:00 KST
 
-KOSPI **-0.06%**, KOSDAQ **+0.47%**, USD/KRW **+0.92%** (2026-12-17) · Historical reconstruction
+KOSPI **-0.06%** (2026-12-18), KOSDAQ **+0.47%** (2026-12-18), USD/KRW **-1.06%** (2026-12-18) · Weekend closure · Historical reconstruction
 
-[Read the Korea briefing (Korean)](reports/2026-12-18_kr_auto_brief.md)
+[Read the Korea briefing (Korean)](reports/2026-12-19_kr_auto_brief.md)
 
 <!-- brief-preview:en:end -->
 
@@ -179,7 +179,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 
 ### How the brief selects lead news
 
-1. **Python groups near-identical headlines before base Qwen ranks them.** Cutoff and direct URLs are checked first. A representative is chosen using source type, informative RSS text and publication time. Different numeric facts or opposite developments remain separate. Qwen rates representative headlines and short excerpts in batches of up to 40, returning compact JSON scores (0–4) and categories. The workflow merges ratings and compares at most 28 finalists once. A failed body request may try one alternate publisher. The workflow attempts up to 12 article requests, then compares body-backed articles and official disclosures to nominate up to eight editorial candidates. [Deduplication](research_automation/news_duplicates.py) · [Initial ranking](research_automation/llm/news_priority.py)
+1. **Python groups near-identical headlines before base Qwen ranks them.** Cutoff and direct URLs are checked first. A representative is chosen using source type, informative RSS text and publication time. Different numeric facts or opposite developments remain separate. Qwen rates representative headlines and short excerpts in batches of up to 40, returning compact JSON rows with each article ID, score (0–4), and category together. Missing ratings are retried. The workflow merges ratings and compares at most 28 finalists once. A failed body request may try one alternate publisher. The workflow attempts up to 12 article requests, then compares body-backed articles and official disclosures to nominate up to eight editorial candidates. [Deduplication](research_automation/news_duplicates.py) · [Initial ranking](research_automation/llm/news_priority.py)
 2. **Base Qwen3 selects lead stories.** It looks for a concrete change, affected companies or markets, and a figure or development worth tracking. It returns supporting source references. Company-specific stake purchases with limited evidence of wider effects and routine renewals of already agreed swap terms can run as short items.
 3. **Source review checks the summary.** The workflow checks amounts, actors, comparisons, and whether a development is proposed, signed, or implemented. Related developments, such as separate cooling and electrical distribution orders for data centers, can share one lead item. When evidence is insufficient for a summary, the brief shows a source link.
 

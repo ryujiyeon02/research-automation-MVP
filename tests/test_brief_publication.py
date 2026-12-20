@@ -337,3 +337,11 @@ def test_treasury_archive_keeps_previous_month_and_checks_official_publish_time(
     two_year = next(row for row in fallback if row["symbol"] == "DGS2")
     assert two_year["transport"] == "official_treasury_current_json" and two_year["close"] == 4.84
     assert two_year["change_bp"] is None
+
+
+def test_macro_aggregate_ppi_cannot_establish_raw_material_price_direction():
+    from research_automation.macro_brief import unsupported_ppi_component_claim
+    facts = "미국 근원 PPI 실제 0.4%, 예상 0.2%, 이전 0.0%"
+    assert unsupported_ppi_component_claim("원자재 가격 상승이 지속되고 있음을 나타냅니다.", facts)
+    assert not unsupported_ppi_component_claim("근원 생산자물가가 예상보다 높았습니다.", facts)
+    assert not unsupported_ppi_component_claim("원자재 가격 상승이 지속되고 있습니다.", facts + " 원자재 가격 +0.5%")

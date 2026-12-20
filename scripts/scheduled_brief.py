@@ -6,6 +6,7 @@ import fcntl
 import json
 import os
 import subprocess
+import socket
 import sys
 import tempfile
 from datetime import datetime, timedelta, timezone
@@ -120,15 +121,33 @@ def main() -> None:
             "root": str(root), "network_requests": 0, "model_calls": 0})
         print("scheduler self-test ok", flush=True)
         return
+    expected = now.replace(hour=7 if args.region == "us" else 16, minute=0, second=0, microsecond=0)
+    if now < expected:
+        print("scheduled cutoff has not arrived", flush=True)
+        return
     day = now.date() - timedelta(days=1 if args.region == "us" else 0)
     key = f"{args.region}-{day.isoformat()}"
     finished = state / (key + ".done.json")
+    delivered = state / (key + ".delivered.json")
+    if finished.exists() and delivered.exists():
+        print(f"already delivered: {key}", flush=True)
+        return
+    # DNS failures during maintenance wake are common. A short check avoids starting model/data work.
+    for host in ("github.com", "www.yna.co.kr", "query1.finance.yahoo.com"):
+        try:
+            socket.getaddrinfo(host, 443)
+            break
+        except OSError:
+            continue
+    else:
+        print("network unavailable; retry after launchd throttle", flush=True)
+        raise SystemExit(1)
     with (state / "model.lock").open("w") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            print("another local briefing is running; no concurrent model started", flush=True)
-            return
+            print("another local briefing is running; retry after launchd throttle", flush=True)
+            raise SystemExit(1)
         returncode = 0
         if finished.exists():
             print(f"already completed: {key}", flush=True)
@@ -148,6 +167,8 @@ def main() -> None:
             if returncode == 0:
                 write_json(finished, result)
             (state / (key + ".running.json")).unlink(missing_ok=True)
+        if returncode != 0:
+            raise SystemExit(returncode)
         published = False
         try:
             refresh_map(root)
@@ -165,8 +186,8 @@ def main() -> None:
                 sync_workspace_reports(root, published=published)
             except (OSError, KeyError, ValueError) as exc:
                 print(f"Workspace report copy failed ({type(exc).__name__}): {exc}", flush=True)
-        if returncode != 0:
-            raise SystemExit(returncode)
+        write_json(delivered, {"finished_at": datetime.now(timezone.utc).isoformat(),
+                               "github_published": published})
 
 
 if __name__ == "__main__":

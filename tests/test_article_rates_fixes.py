@@ -222,4 +222,5 @@ def test_schedules_run_local_python_twice_daily_without_codex(tmp_path):
         spec = make_plist(region, tmp_path / "python", tmp_path, tmp_path)
         assert spec["StartCalendarInterval"] == {"Hour": hour, "Minute": 0}
         assert spec["ProgramArguments"][1:3] == ["-m", "scripts.scheduled_brief"]
-        assert "KeepAlive" not in spec
+        assert spec["KeepAlive"] == {"SuccessfulExit": False}
+        assert spec["ThrottleInterval"] == 900

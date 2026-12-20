@@ -1378,6 +1378,10 @@ def _summarize_issue_batch(client: LlamaCppClient, candidates: list[dict], *, le
                         or adobe_attribution_lost or not issue_numbers(statement) <= issue_numbers(evidence)):
                     result["rejected"].append({"id": key, "reason": "unmatched_or_duplicate_evidence"})
                     continue
+                # Reject newly introduced non-Korean/non-Latin script corruption in a Korean paraphrase.
+                if re.search(r"[\u0400-\u04ff]", statement) and not re.search(r"[\u0400-\u04ff]", evidence):
+                    result["rejected"].append({"id": key, "reason": "unexpected_script_in_translation"})
+                    continue
                 financial_metric_changed = (
                     re.search(r"gross margin|매출총이익률|매출총이익 margin", evidence, re.I)
                     and re.search(r"순이익률|영업이익률", statement)

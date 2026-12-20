@@ -33,6 +33,8 @@ def make_plist(region: str, python: Path, app: Path, logs: Path, probe: bool = F
         result["RunAtLoad"] = True
     else:
         result["StartCalendarInterval"] = {"Hour": 7 if region == "us" else 16, "Minute": 0}
+        result["KeepAlive"] = {"SuccessfulExit": False}
+        result["ThrottleInterval"] = 900
     return result
 
 
@@ -70,6 +72,7 @@ def main() -> None:
                "collectors/earnings_calendar.py", "collectors/release_news.py", "collectors/sec_edgar.py",
                "collectors/stock_discovery.py", "collectors/sector_board.py",
                "llm/ollama.py", "llm/llama_cpp.py", "llm/local_runtime.py",
+               "llm/news_priority.py", "news_duplicates.py",
                "rolling_map.py", "economic_map.html"]
     for filename in modules:
         shutil.copy2(root / "research_automation" / filename, app / "research_automation" / filename)

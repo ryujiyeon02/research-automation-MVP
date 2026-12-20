@@ -21,6 +21,13 @@ POSITIVE_EFFECT = re.compile(r"긍정적|수혜|호재|유리|(?:주가|수요|�
 CLAUSE_BOUNDARY = re.compile(r"(?<=[.!?。])\s+|[;\n]|(?:지만|으나|반면|다만|그러나)[,\s]+")
 
 
+def unsupported_ppi_component_claim(reading: str, facts: str) -> bool:
+    """Aggregate producer-price readings do not establish which input component moved."""
+    return bool(re.search(r"PPI|생산자물가", facts, re.I)
+                and not re.search(r"원자재|원재료|에너지 가격|상품 가격", facts)
+                and re.search(r"(?:원자재|원재료|에너지)\s*가격.{0,12}(?:상승|하락).{0,18}(?:지속|나타내|보여|확인|반영|이어)", reading))
+
+
 def unsupported_rate_tailwind(text: str) -> bool:
     """Flag a rise in rates presented as the direct source of a sector benefit."""
     for clause in CLAUSE_BOUNDARY.split(text):
@@ -204,6 +211,8 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                     reason = "unsupported_framing"
                 elif focus and not focus.intersection(ids):
                     reason = "recent_macro_data_not_cited"
+                elif unsupported_ppi_component_claim(item.reading, facts):
+                    reason = "aggregate_ppi_does_not_identify_component"
                 elif unsupported_rate_tailwind(item.reading):
                     reason = "unsupported_rate_tailwind"
                 elif group_move := re.search(r"(?:모두|동반)\s*(상승|하락)", item.reading):

@@ -19,7 +19,7 @@ from research_automation.news_duplicates import clean_rss_excerpt, group_near_du
 
 BATCH_SIZE = 28
 HEADLINE_BATCH_SIZE = 40
-VERSION = "news-priority-v9"
+VERSION = "news-priority-v10"
 
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
@@ -194,7 +194,8 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
             else:
                 request(missing)
             missing = [index for index in missing if index not in scored]
-        ranked = sorted(scored, key=lambda index: -scored[index][0])
+        ranked = sorted(scored, key=lambda index: (-scored[index][0],
+                        -datetime.fromisoformat(articles[index]["published_at"]).timestamp() if body_candidates else 0))
         record["ratings"] = [{"id": articles[index]["id"], "score": scored[index][0],
                               "category": scored[index][1]} for index in ranked]
         for index in ranked:
@@ -269,12 +270,13 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                 nominations = [compare(batch, keep, "shortlist") for batch in batches]
                 pool = [index for group in nominations for index in group]
                 if len(pool) > BATCH_SIZE:
-                    # Merge Qwen's independent ratings once, breaking equal-score ties by within-batch rank.
+                    # Merge Qwen's independent ratings once, breaking equal-score ties by publication time, then within-batch rank.
                     positions = {index: position for group in nominations
                                  for position, index in enumerate(group)}
 
-                    def priority(index: int) -> tuple[int, int]:
-                        return (-initial_scores.get(articles[index]["id"], -1), positions[index])
+                    def priority(index: int) -> tuple[int, float, int]:
+                        return (-initial_scores.get(articles[index]["id"], -1),
+                                -datetime.fromisoformat(articles[index]["published_at"]).timestamp(), positions[index])
 
                     ranked = sorted(pool, key=priority)
                     distinct, alternates, seen = [], [], set()

@@ -99,6 +99,14 @@ def refresh_map(root: Path) -> None:
         print(f"Map refresh failed ({type(exc).__name__}); retaining the previous maps", flush=True)
 
 
+def most_recent_due_session(now: datetime, region: str):
+    expected = now.replace(hour=7 if region == "us" else 16, minute=0, second=0, microsecond=0)
+    if now < expected:
+        expected -= timedelta(days=1)
+    session = expected.date() - timedelta(days=1 if region == "us" else 0)
+    return session, expected
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--region", choices=["us", "kr"], required=True)
@@ -121,15 +129,11 @@ def main() -> None:
             "root": str(root), "network_requests": 0, "model_calls": 0})
         print("scheduler self-test ok", flush=True)
         return
-    expected = now.replace(hour=7 if args.region == "us" else 16, minute=0, second=0, microsecond=0)
-    if now < expected:
-        print("scheduled cutoff has not arrived", flush=True)
-        return
-    day = now.date() - timedelta(days=1 if args.region == "us" else 0)
+    day, expected = most_recent_due_session(now, args.region)
     key = f"{args.region}-{day.isoformat()}"
     finished = state / (key + ".done.json")
     delivered = state / (key + ".delivered.json")
-    if finished.exists() and delivered.exists():
+    if (finished.exists() and delivered.exists()) or (state / (key + ".recovered.json")).exists():
         print(f"already delivered: {key}", flush=True)
         return
     # DNS failures during maintenance wake are common. A short check avoids starting model/data work.
@@ -155,7 +159,6 @@ def main() -> None:
             command = [sys.executable, "-m", "scripts.daily_brief", "--session-date", day.isoformat(),
                        "--region", args.region, "--scheduled"]
             # launchd can coalesce a missed event when the Mac wakes. Label late capture explicitly.
-            expected = now.replace(hour=7 if args.region == "us" else 16, minute=0, second=0, microsecond=0)
             if now - expected > timedelta(minutes=5):
                 command.append("--historical")
             write_json(state / (key + ".running.json"), {"started_at": now.isoformat(), "command": command})

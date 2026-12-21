@@ -39,6 +39,21 @@ KR_DISCOVERY_REQUEST_SLOTS = 2
 KR_DISCOVERY_EDITORIAL_SLOTS = 2
 
 
+def previous_covered_cutoff(root: Path, region: str, session_date: date, cutoff: datetime) -> datetime | None:
+    """Avoid repeating a covered weekend; retain the long window when an edition is missing."""
+    if region != "us" or cutoff.astimezone(ZoneInfo("Asia/Seoul")).weekday() != 0:
+        return None
+    previous_date = session_date - timedelta(days=1)
+    previous = root / "reports" / f"{previous_date.isoformat()}_us_auto_brief.md"
+    state = root / "data" / "schedule"
+    if not previous.is_file() or not any((state / f"us-{previous_date.isoformat()}.{suffix}.json").is_file()
+                                        for suffix in ("delivered", "recovered", "done")):
+        return None
+    expected = cutoff - timedelta(days=1)
+    marker = f"- 정보 마감: **{expected.astimezone(ZoneInfo('Asia/Seoul')):%Y-%m-%d %H:%M} KST**"
+    return expected if marker in previous.read_text(encoding="utf-8") else None
+
+
 def require_publishable_inputs(candidates: list[dict], market: dict, session_date: str) -> None:
     has_session_close = any(
         row["symbol"] in EQUITY_INDICES and row["status"] == "ok" and row.get("date") == session_date
@@ -95,7 +110,8 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
             write_json(directory / "news" / "news.json", news)
             write_json(directory / "market" / "market.json", market)
         else:
-            news = collect_news(region, cutoff, directory / "news")
+            news = collect_news(region, cutoff, directory / "news",
+                                covered_through=previous_covered_cutoff(root, region, args.session_date, cutoff))
             market = ({"series": []} if args.skip_market else
                       collect_market(region, cutoff, directory / "market"))
         if (args.scheduled and not args.collect_only and not news["articles"] and news.get("feeds")

@@ -3,7 +3,7 @@
 ## 정보 마감 / Information cutoff
 
 - 한국 거래일 D: D 16:00 KST 기준 직전 24시간. / Korea session D: the 24 hours ending D 16:00 KST.
-- 미국 거래일 D: D+1 07:00 KST 기준 직전 24시간. 월요일 발행분은 주말을 포함해 72시간. / US session D: the 24 hours ending D+1 07:00 KST, extended to 72 hours for Monday issues.
+- 미국 거래일 D: D+1 07:00 KST 기준 직전 24시간. 월요일 발행분은 이전 주말판의 발행 기록이 없을 때 주말을 포함해 72시간. / US session D: the 24 hours ending D+1 07:00 KST, extended to 72 hours for Monday issues when the previous weekend edition was missing.
 - 시각 없는 기사·마감 이후 게시는 제외합니다. 게시·수정·수집 시각을 구분합니다. / Undated and post-cutoff news is excluded; publication, modification and collection timestamps are distinct.
 - 과거 거래일은 `--historical`로 사후 수집임을 표시합니다. / Use `--historical` to label present-day collection for a past session.
 
@@ -14,7 +14,7 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 직접 뉴스는 언론사 RSS, 연합뉴스 경제 기사 목록, 한국경제 뉴스 사이트맵에서 수집합니다. Google News 제목이 직접 자료와 일치하면 언론사 원문을 우선 사용합니다. 한국 수출입 동향은 산업통상부 첨부 자료의 보도시점을 검사합니다. 미국은 BEA, 연준, 일부 기업 IR을 별도로 확인합니다. SEC EDGAR는 지정 6개 기업의 공시 접수 시각을 조회합니다. 국내 DART는 이미 수집한 관련 공시의 원문 표 행을 사용합니다.
 
-일반 실행과 예약 브리핑에서 기본 Qwen3는 본문을 요청하기 전에 직접 원문 URL이 있는 마감 전 기사를 Python이 유사 제목으로 먼저 묶습니다. 수치나 변화 방향이 다른 기사는 별도로 취급하고, 출처 유형·RSS 요약의 정보량·게시 시각을 기준으로 대표 기사를 선택합니다. Qwen은 대표 제목과 짧은 요약을 최대 40건씩 기사 ID·점수·분야를 하나의 JSON 행으로 반환합니다. 주제어로 분류되지 않은 기사도 비교에 포함합니다. 각 기사에 0~4점의 중요도와 경제 분야를 부여합니다. 최종 후보의 같은 사건을 모델이 따로 묶습니다. 각 묶음의 모델 점수와 순위를 합쳐 최대 28건만 한 번 더 모델로 비교해 최대 24건의 요청 순서를 정하고, Python이 최대 12건의 본문을 조회합니다. 같은 사건의 다른 보고는 후순위로 배치하며, 원문 시각을 검증합니다. 공식 발표·공시와 확보된 본문을 다시 모델이 비교한 뒤 최대 8건을 최종 편집 단계에 전달합니다.
+일반 실행과 예약 브리핑에서 기본 Qwen3는 본문을 요청하기 전에 직접 원문 URL이 있는 마감 전 기사를 Python이 유사 제목으로 먼저 묶습니다. 수치나 변화 방향이 다른 기사는 별도로 취급하고, 출처 유형·RSS 요약의 정보량·게시 시각을 기준으로 대표 기사를 선택합니다. Qwen은 대표 제목과 짧은 요약을 최대 40건씩 기사 ID·점수·분야를 하나의 JSON 행으로 반환합니다. 주제어로 분류되지 않은 기사도 비교에 포함합니다. 각 기사에 0~4점의 중요도와 경제 분야를 부여합니다. 최종 후보의 같은 사건을 모델이 따로 묶습니다. 각 묶음의 모델 점수를 합쳐(동점은 최근 게시 기사 우선) 최대 28건만 한 번 더 모델로 비교해 최대 24건의 요청 순서를 정하고, Python이 최대 12건의 본문을 조회합니다. 같은 사건의 다른 보고는 후순위로 배치하며, 원문 시각을 검증합니다. 공식 발표·공시와 확보된 본문을 다시 모델이 비교한 뒤 최대 8건을 최종 편집 단계에 전달합니다.
 
 상단 ‘한눈에 보기’에 지수 종가와 주요 지표 수치를 모읍니다. 금융 어댑터를 끈 Qwen 기본 모델이 본문 근거가 있는 후보 최대 8건에서 새로 바뀐 사실, 영향 범위와 다음 확인 항목을 기준으로 주요 이슈와 짧은 소식을 고릅니다. 선택 결과와 근거는 `editorial_selection.json`에 보존합니다. 요약 문장은 Python의 수치·한정 표현 검사와 별도 모델 호출의 원문 대조를 거칩니다. 근거가 부족하면 인용 한도 안의 원문을 활용하거나 원문 링크를 표시합니다.
 
@@ -22,7 +22,7 @@ uv run python -m scripts.daily_brief --session-date 2026-11-27 --region kr --his
 
 본문 후보 및 최종 편집 후보의 순위는 `news/body_selection.json`, `news/selection.json`에 기록합니다. 각 모델 호출의 기사별 중요도·분야, 최종 후보의 사건 묶음과 후보·선택 ID는 `news/body_priority_rounds.json`, `news/editorial_priority_rounds.json`에 보존하고, 모델 판정이 빠진 기사만 한 번 재시도한 뒤, 여전히 평가가 없는 기사에는 기존 Python 방식으로 순위를 정합니다. 입력 문맥 여유를 확보하기 위해 RSS 요약을 줄이고 출력 한도에 걸린 묶음은 반으로 나눠 재요청합니다. `--collect-only`는 모델 없이 수집 진단을 할 수 있도록 기존 후보 필터를 사용합니다. 원문 URL을 확보하지 못한 Google News 제목과 명시적인 종목 추천 홍보·순위 단신은 수집 기록에 남깁니다. 모델 입력에서 국가 약어 및 기자명은 정리하되 원문은 보존합니다. 공식 발표와 수치가 명시된 경제지표 기사를 최대 2건 본문 확인 대상으로 보완합니다. 모델 점수는 원래대로 보존하고 검토 대상을 추가한 이유를 기록합니다.
 
-Direct sources include publisher RSS, Yonhap’s economy archive, Hankyung’s news sitemap, official releases and selected issuer feeds. Normal and scheduled runs group high-confidence near-duplicate headlines with direct publisher URLs and choose representatives using source type, informative RSS text and publication time. Different numeric facts and opposite developments remain separate. Base Qwen3 rates the representatives in batches of up to 40 using one JSON row for each ID, score and category, regardless of keyword coverage. Qwen rates each article from 0 to 4 and assigns an economic category. It separately groups same-event coverage among finalists. The workflow merges the model scores and within-batch ranks, then asks Qwen to compare at most 28 finalists once and rank up to 24 retrieval candidates. Python attempts up to 12 body requests and checks source timestamps. Base Qwen compares available bodies and official material before advancing up to eight editorial candidates.
+Direct sources include publisher RSS, Yonhap’s economy archive, Hankyung’s news sitemap, official releases and selected issuer feeds. Normal and scheduled runs group high-confidence near-duplicate headlines with direct publisher URLs and choose representatives using source type, informative RSS text and publication time. Different numeric facts and opposite developments remain separate. Base Qwen3 rates the representatives in batches of up to 40 using one JSON row for each ID, score and category, regardless of keyword coverage. Qwen rates each article from 0 to 4 and assigns an economic category. It separately groups same-event coverage among finalists. The workflow merges the model scores, breaking ties by publication time, then asks Qwen to compare at most 28 finalists once and rank up to 24 retrieval candidates. Python attempts up to 12 body requests and checks source timestamps. Base Qwen compares available bodies and official material before advancing up to eight editorial candidates.
 
 The report opens with a compact market and release snapshot. Base Qwen, with the finance adapter disabled, selects lead and short items from up to eight candidates with source text. It considers what changed, whom it affects, and what readers can track next. Decisions and evidence go to `editorial_selection.json`. Paraphrases pass numeric and qualifier checks and a second local model call for source review. Bounded Korean quotations can supplement the summary, and items with insufficient support appear as source links.
 
@@ -92,7 +92,7 @@ uv run python -m scripts.install_brief_schedule --publish-github
 
 - 사용자 launchd: 미국 07:00·한국 16:00 KST. 시스템 시간대 KST를 확인합니다. / User launchd jobs at US 07:00 and Korea 16:00 KST; installation checks the system timezone.
 - 실행 코드·모델·보고서: `~/Library/Application Support/research-automation/`. / Runtime code, model links and reports live outside iCloud under that support directory.
-- 기존 07시·16시 작업은 실패한 경우에만 launchd가 최소 15분 간격으로 재시도합니다. 정상 게시 완료 기록이 있으면 다시 수집하거나 모델을 호출하지 않습니다. 완전한 네트워크 연결 실패는 모델 실행 전에 중단합니다. / Failed jobs retry with a 15-minute launchd throttle; delivered runs exit without collecting or loading the model.
+- 기존 07시·16시 작업은 실패한 경우에만 launchd가 최소 15분 간격으로 재시도합니다. 다음 날 같은 예약 시각 전 재시도는 직전 미발행 마감을 대상으로 합니다. 정상 게시 완료 기록이 있으면 다시 수집하거나 모델을 호출하지 않습니다. 완전한 네트워크 연결 실패는 모델 실행 전에 중단합니다. / Failed jobs retry with a 15-minute launchd throttle, including the previous due cutoff until the next scheduled time; delivered runs exit without collecting or loading the model.
 - 설정: `~/Library/LaunchAgents/com.ryujiyeon.research-brief.{us,kr}.plist`. / Per-user LaunchAgent specifications.
 - DART·메리츠·한투 키와 SEC 요청용 연락처 설정만 저장소 밖 `briefing-secrets.env`에 권한 0600으로 복사합니다. / The allowlisted DART, Meritz and KIS keys and SEC contact setting are copied into a private 0600 file.
 - 단일 실행 잠금과 일자·지역별 완료 기록으로 동시·중복 실행을 막습니다. / Locks and date/region completion markers prevent concurrent/duplicate work.

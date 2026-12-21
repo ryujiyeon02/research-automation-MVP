@@ -345,3 +345,26 @@ def test_macro_aggregate_ppi_cannot_establish_raw_material_price_direction():
     assert unsupported_ppi_component_claim("원자재 가격 상승이 지속되고 있음을 나타냅니다.", facts)
     assert not unsupported_ppi_component_claim("근원 생산자물가가 예상보다 높았습니다.", facts)
     assert not unsupported_ppi_component_claim("원자재 가격 상승이 지속되고 있습니다.", facts + " 원자재 가격 +0.5%")
+
+
+def test_weekend_cutoff_reuses_only_a_delivered_previous_edition(tmp_path):
+    from zoneinfo import ZoneInfo
+    from scripts.daily_brief import previous_covered_cutoff
+    cutoff = datetime(2026, 12, 21, 7, tzinfo=ZoneInfo("Asia/Seoul"))
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "2026-12-19_us_auto_brief.md").write_text("- 정보 마감: **2026-12-20 07:00 KST**")
+    assert previous_covered_cutoff(tmp_path, "us", date(2026, 12, 20), cutoff) is None
+    state = tmp_path / "data" / "schedule"
+    state.mkdir(parents=True)
+    (state / "us-2026-12-19.delivered.json").touch()
+    assert previous_covered_cutoff(tmp_path, "us", date(2026, 12, 20), cutoff) == cutoff.replace(day=20)
+    assert previous_covered_cutoff(tmp_path, "kr", date(2026, 12, 20), cutoff) is None
+
+
+def test_delayed_retry_before_next_cutoff_uses_previous_due_session():
+    from zoneinfo import ZoneInfo
+    from scripts.scheduled_brief import most_recent_due_session
+    now = datetime(2026, 12, 21, 9, tzinfo=ZoneInfo("Asia/Seoul"))
+    assert most_recent_due_session(now, "kr") == (date(2026, 12, 20), now.replace(day=20, hour=16))
+    assert most_recent_due_session(now, "us") == (date(2026, 12, 20), now.replace(hour=7))

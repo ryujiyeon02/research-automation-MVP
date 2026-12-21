@@ -242,9 +242,12 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
             ]
 
 
-def collect_news(region: str, cutoff: datetime, directory: Path, *, transport=None) -> dict:
+def collect_news(region: str, cutoff: datetime, directory: Path, *, transport=None,
+                 covered_through: datetime | None = None) -> dict:
     now = datetime.now(timezone.utc)
-    start = news_window_start(region, cutoff)
+    start = max(news_window_start(region, cutoff), covered_through) if covered_through else news_window_start(region, cutoff)
+    if start >= cutoff:
+        raise ValueError("Prior coverage must precede the information cutoff")
     receipt = {"region": region, "window_start": start.isoformat(), "cutoff": cutoff.isoformat(),
                "collected_at": now.isoformat(), "availability_basis": "publisher_reported_time",
                "point_in_time_archive": False, "feeds": [], "articles": []}

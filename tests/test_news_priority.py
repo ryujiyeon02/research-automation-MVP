@@ -173,3 +173,10 @@ def test_low_rated_numeric_macro_release_is_still_requested_and_promo_is_exclude
     assert next(row for row in audit if row['id']=='40')['reason'] == 'formal_source_review_reserve'
     assert next(row for row in audit if row['id']=='41')['reason'] == 'publisher_stock_promotion_or_mover_digest'
     assert any('일본' in row[1] for call in client.calls for row in call['articles'] if '소비자물가' in row[1])
+
+
+def test_equally_rated_headlines_keep_newest_across_batches():
+    items = [article(i) for i in range(100)]
+    items[-1]["published_at"] = "2026-12-17T21:30:00+00:00"
+    picks, _, _ = run(RankingClient(), items)
+    assert picks[0]["id"] == "99"

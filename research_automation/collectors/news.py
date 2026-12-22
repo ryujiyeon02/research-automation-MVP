@@ -20,6 +20,8 @@ KST = ZoneInfo("Asia/Seoul")
 YONHAP_ARCHIVE = "https://www.yna.co.kr/economy/all/"
 YONHAP_WORLD_ARCHIVE = "https://www.yna.co.kr/international/all/"
 HANKYUNG_SITEMAP = "https://www.hankyung.com/sitemap/latest-article.xml"
+CUSTOMS_FEED = "https://www.customs.go.kr/kcs/selectBoardRss.do?mi=15265&bbsId=1362"
+KR_OFFICIAL_FEEDS = {CUSTOMS_FEED: "관세청"}
 KR_ECONOMY_FEEDS = (
     "https://www.mk.co.kr/rss/50200011/", "https://www.mk.co.kr/rss/30100041/",
     "https://www.hankyung.com/feed/finance", "https://www.hankyung.com/feed/economy",
@@ -41,6 +43,7 @@ OFFICIAL_FEEDS = {
     "https://mediacenter.adp.com/press-releases?pagetemplate=rss": "ADP",
 }
 ISSUER_FEEDS = {
+    "https://investor.vistracorp.com/news-events/news-releases/rss": "Vistra IR",
     "https://investors.terawulf.com/news-events/press-releases/rss": "TeraWulf IR",
     "https://investor.marvell.com/news-events/press-releases/rss": "Marvell IR",
     "https://nvidianews.nvidia.com/cats/corporate.xml": "NVIDIA Newsroom",
@@ -55,14 +58,14 @@ def clean_html(value: str) -> str:
 
 def news_record(title, url, publisher, published, collected_at, feed_url, description="") -> dict:
     is_google = urlparse(url).hostname == "news.google.com"
-    feed_source = OFFICIAL_FEEDS.get(feed_url) or ISSUER_FEEDS.get(feed_url)
+    feed_source = OFFICIAL_FEEDS.get(feed_url) or KR_OFFICIAL_FEEDS.get(feed_url) or ISSUER_FEEDS.get(feed_url)
     has_excerpt = bool(description and description.casefold() != title.casefold() and not is_google)
     text = title + "\n" + description if has_excerpt else title
     key_title = title.removesuffix(" - " + publisher) if is_google else title
     key = re.sub(r"\W+", "", key_title.casefold())
     return {"id": hashlib.sha256(key.encode()).hexdigest()[:16], "title": title, "url": url,
             "publisher": feed_source or publisher, "feed_url": feed_url,
-            "source_kind": ("official" if feed_url in OFFICIAL_FEEDS else "issuer" if feed_url in ISSUER_FEEDS
+            "source_kind": ("official" if feed_url in OFFICIAL_FEEDS or feed_url in KR_OFFICIAL_FEEDS else "issuer" if feed_url in ISSUER_FEEDS
                             else "discovery" if is_google else "publisher"),
             "published_at": published.astimezone(timezone.utc).isoformat(),
             "collected_at": collected_at.astimezone(timezone.utc).isoformat(),
@@ -82,9 +85,16 @@ def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]
         url = (item.findtext("link") or "").strip()
         if not title or urlparse(url).scheme not in {"http", "https"}:
             continue
+        if feed_url == CUSTOMS_FEED and not re.search(r"^\d{4}년\s*\d{1,2}월.{0,40}수출입\s*현황", title):
+            continue
         try:
             stamp = item.findtext("pubDate") or ""
-            if urlparse(feed_url).hostname == "www.thelec.kr":
+            if feed_url == CUSTOMS_FEED:
+                published = datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S.%f").replace(tzinfo=KST)
+                if urlparse(url).hostname != "www.customs.go.kr":
+                    continue
+                url = urlunsplit(urlsplit(url)._replace(scheme="https"))
+            elif urlparse(feed_url).hostname == "www.thelec.kr":
                 published = datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S").replace(tzinfo=KST)
             else:
                 stamp = re.sub(r"([+-]\d{2}):(\d{2})$", r"\1\2", stamp)
@@ -96,7 +106,13 @@ def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]
         publisher = item.find("source")
         publisher_name = (publisher.text if publisher is not None else None) or urlparse(url).hostname
         description = clean_html(item.findtext("description") or "")
-        result.append(news_record(title, url, str(publisher_name or ""), published, collected_at, feed_url, description))
+        record = news_record(title, url, str(publisher_name or ""), published, collected_at, feed_url, description)
+        if feed_url == CUSTOMS_FEED and description:
+            # The agency publishes the actual release summary in its timestamped RSS item.
+            summary = re.split(r"\s+1\s*\.\s*총\s*괄", description, maxsplit=1)[0]
+            record.update(macro_release=True, article_body=summary, content_level="article_excerpt",
+                          article_published_at=record["published_at"], article_time_basis="rss_release_timestamp")
+        result.append(record)
     return result
 
 
@@ -184,7 +200,7 @@ def feed_urls(region: str, cutoff: datetime) -> list[str]:
         query = f"(코스피 OR 코스닥 OR 한국은행 OR 원달러 OR 증시 OR 관세 OR 반도체 OR 바이오 OR 로봇 OR 화장품 OR 이차전지 OR 물가 OR 고용) after:{after} before:{before}"
         late = datetime.now(timezone.utc) - cutoff > timedelta(hours=12)
         archive_pages = range(1, 21 if late else 10)
-        return [*KR_ECONOMY_FEEDS, HANKYUNG_SITEMAP,
+        return [*KR_OFFICIAL_FEEDS, *KR_ECONOMY_FEEDS, HANKYUNG_SITEMAP,
                 *(YONHAP_ARCHIVE + str(page) for page in archive_pages),
                 "https://news.google.com/rss/search?" + urlencode({
                     "q": query, "hl": "ko", "gl": "KR", "ceid": "KR:ko"}),

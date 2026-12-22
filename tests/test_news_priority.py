@@ -180,3 +180,24 @@ def test_equally_rated_headlines_keep_newest_across_batches():
     items[-1]["published_at"] = "2026-12-17T21:30:00+00:00"
     picks, _, _ = run(RankingClient(), items)
     assert picks[0]["id"] == "99"
+
+
+def test_low_rated_routine_official_press_releases_do_not_take_reserved_slots():
+    class ReleaseClient(RankingClient):
+        def generate_json(self, system, text, schema, operation, version, **kwargs):
+            if schema is NewsEventGroups:
+                return SimpleNamespace(parsed=NewsEventGroups(groups=[]))
+            payload = json.loads(text)
+            self.calls.append(payload)
+            return SimpleNamespace(parsed=schema(ratings=[
+                [row[0], 0 if "ADP" in row[1] or "소비자물가" in row[1] else 4, 4]
+                for row in payload["articles"]]))
+    items = [article(i) for i in range(45)] + [
+        article(45, "ADP to Announce Quarterly Results Next Month", source_kind="official"),
+        article(46, "ADP expands corporate hiring partnership", source_kind="official"),
+        article(47, "11월 소비자물가 2.6% 상승", source_kind="official", macro_release=True),
+    ]
+    picks, _, rounds = run(ReleaseClient(), items)
+    assert {"45", "46"}.isdisjoint(item["id"] for item in picks)
+    assert "47" in {item["id"] for item in picks}
+    assert next(row for row in rounds if row["stage"] == "source_review_reserve")["protected_ids"] == ["47"]

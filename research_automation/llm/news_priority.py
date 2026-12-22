@@ -19,7 +19,7 @@ from research_automation.news_duplicates import clean_rss_excerpt, group_near_du
 
 BATCH_SIZE = 28
 HEADLINE_BATCH_SIZE = 40
-VERSION = "news-priority-v10"
+VERSION = "news-priority-v11"
 
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
@@ -33,12 +33,15 @@ def model_headline(title: str) -> str:
                   lambda match: COUNTRY_ABBREVIATIONS[match[1]] + " ", title)
 
 
-def reserve_source_review(articles: dict[int, dict]) -> list[int]:
+def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> list[int]:
     """Protect a small number of primary releases and contemporaneous measured macro reports."""
     official, measured = [], []
     for index, article in articles.items():
         title = article["title"]
-        if article.get("source_kind") == "official":
+        if article.get("source_kind") == "official" and (
+            article.get("macro_release") or news_topic(title) in MACRO_DATA_TOPICS
+            or scores.get(article["id"], -1) >= 2
+        ):
             official.append(index)
         elif (news_topic(title) in MACRO_DATA_TOPICS
               and re.search(r"\d+(?:[.,]\d+)?\s*(?:%|％|bp|포인트|조|억|만|천|명)", title)
@@ -107,7 +110,7 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                     for article in alternates}
     articles = dict(enumerate(eligible_articles, 1))
     eligible = list(articles)
-    protected = reserve_source_review(articles) if body_candidates else []
+    protected = []
     prompt = (
         "You are the editor of a daily financial market briefing for "
         + ("South Korea" if region == "kr" else "the United States")
@@ -298,10 +301,14 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                                    "limit": BATCH_SIZE,
                                    "selected_ids": [articles[index]["id"] for index in merged]})
                     pool = merged
+            if body_candidates and initial_scores:
+                protected = reserve_source_review(articles, initial_scores)
             missing_protected = [index for index in protected if index not in pool]
             if missing_protected:
                 pool = pool[:BATCH_SIZE - len(missing_protected)] + missing_protected
             chosen = compare(pool, limit, "final")
+            if body_candidates and not protected:
+                protected = reserve_source_review(articles, initial_scores)
             if protected:
                 original = list(chosen)
                 head = chosen[:min(4, max(0, limit - len(protected)))]

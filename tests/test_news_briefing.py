@@ -1185,3 +1185,20 @@ def test_earnings_retries_with_only_relevant_original_sentences(tmp_path):
     assert client.calls == ["news_editorial_selection", "news_earnings_evidence_retry"]
     assert result["main"][0]["sources"][0]["evidence_id"] == "B"
     assert result["evidence_retry"]["accepted_ids"] == [1]
+
+
+def test_customs_rss_preserves_timestamp_and_official_trade_release():
+    from research_automation.collectors.news import CUSTOMS_FEED, feed_urls
+    payload = """<rss><channel><item><title>2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]</title>
+        <link>http://www.customs.go.kr/kcs/report</link><pubDate>2026-12-21 09:25:30.0</pubDate>
+        <description>수출은 789억 달러로 83.5% 증가했다. 1.총 괄 세부 표</description></item>
+        <item><title>관세청 역사 세미나</title><link>https://www.customs.go.kr/kcs/event</link>
+        <pubDate>2026-12-21 15:51:07.0</pubDate></item></channel></rss>""".encode()
+    now = datetime(2026, 12, 21, 8, tzinfo=timezone.utc)
+    release, = parse_feed(payload, CUSTOMS_FEED, now)
+    assert release["source_kind"] == "official"
+    assert release["published_at"] == "2026-12-21T00:25:30+00:00"
+    assert release["url"] == "https://www.customs.go.kr/kcs/report"
+    assert release["article_body"] == "수출은 789억 달러로 83.5% 증가했다."
+    assert CUSTOMS_FEED in feed_urls("kr", now)
+    assert CUSTOMS_FEED not in feed_urls("us", now)

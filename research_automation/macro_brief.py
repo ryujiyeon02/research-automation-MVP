@@ -28,6 +28,39 @@ def unsupported_ppi_component_claim(reading: str, facts: str) -> bool:
                 and re.search(r"(?:원자재|원재료|에너지)\s*가격.{0,12}(?:상승|하락).{0,18}(?:지속|나타내|보여|확인|반영|이어)", reading))
 
 
+INFLATION_SERIES = re.compile(r"(?P<core>근원\s*)?(?P<series>CPI|PPI|소비자물가|생산자물가)", re.I)
+FORECAST_COMPARISON = re.compile(r"예상(?:치)?(?:과|와|에)\s*(?:동일|일치|부합)|예상(?:치)?보다\s*(?:높|낮)|예상(?:치)?를?\s*(?:상회|하회)")
+
+
+def unsupported_inflation_comparison(text: str, observations: list[dict]) -> bool:
+    """Compare asserted inflation surprises with the specific cited headline or core series."""
+    values = {}
+    for row in observations:
+        match = INFLATION_SERIES.search(row.get("label", ""))
+        actual = re.search(r"실제\s*([+-]?\d+(?:\.\d+)?)%", row["fact"])
+        forecast = re.search(r"예상\s*([+-]?\d+(?:\.\d+)?)%", row["fact"])
+        if match and actual and forecast:
+            series = "CPI" if match["series"].upper() in {"CPI", "소비자물가"} else "PPI"
+            difference = float(actual[1]) - float(forecast[1])
+            values.setdefault((bool(match["core"]), series), set()).add((difference > 0) - (difference < 0))
+    for clause in CLAUSE_BOUNDARY.split(text):
+        for comparison in FORECAST_COMPARISON.finditer(clause):
+            if re.search(r"(?:라면|다면|경우|가능성)", clause[comparison.end():]):
+                continue
+            mentions = list(INFLATION_SERIES.finditer(clause[:comparison.start()]))
+            if not mentions:
+                continue
+            # A conjunction makes the comparison apply to both named series.
+            if len(mentions) > 1 and not re.search(r"과|와|및", clause[mentions[-2].end():mentions[-1].start()]):
+                mentions = mentions[-1:]
+            direction = 1 if re.search(r"높|상회", comparison[0]) else -1 if re.search(r"낮|하회", comparison[0]) else 0
+            for mention in mentions:
+                series = "CPI" if mention["series"].upper() in {"CPI", "소비자물가"} else "PPI"
+                if direction not in values.get((bool(mention["core"]), series), set()):
+                    return True
+    return False
+
+
 def unsupported_rate_tailwind(text: str) -> bool:
     """Flag a rise in rates presented as the direct source of a sector benefit."""
     for clause in CLAUSE_BOUNDARY.split(text):
@@ -180,7 +213,9 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 "영향을 받을 자산·업종과 그 판단을 확인하려면 어떤 구체적인 지표를 봐야 하는지 조건부로 쓰세요. "
                 f"{focus_prompt}"
                 "최근 발표 지표를 인용해 조건부 해석을 쓸 수 있습니다. 당일 금리 변동의 원인이나 실제 시장 기대가 "
-                "바뀌었다고 단정하지 마세요. 가격지수 수준이 높아도 이전보다 낮으면 둔화로 설명하세요. "
+                "바뀌었다고 단정하지 마세요. 물가의 헤드라인과 근원, 전월비와 전년비, 예상치와 이전치를 각각 구분하세요. "
+                "예상보다 높다거나 예상과 같다는 표현은 해당 지표의 실제와 예상 숫자를 비교한 뒤 정확한 지표명을 명시하세요. "
+                "watch의 관측 사실도 evidence_ids에 포함하세요. 가격지수 수준이 높아도 이전보다 낮으면 둔화로 설명하세요. "
                 "금리 상승을 기술주나 소비재의 직접 호재로 해석하지 마세요. 실적 개선이나 소비 수요처럼 다른 경로를 "
                 "함께 언급할 때는 금리 자체의 부담과 구분하세요. 방향 근거가 부족하면 확인할 지표만 적으세요. "
                 "reading과 watch는 각각 문장부호로 끝나는 완전한 문장으로 작성하세요. "
@@ -189,7 +224,7 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 "그대로 보존하세요. 자료가 부족하면 항목을 쓰지 마세요.",
                 json.dumps({key: row["fact"] for key, row in sorted(evidence.items(), key=lambda item: not item[1].get("release"))},
                            ensure_ascii=False),
-                MacroReadings, "macro_analysis", "macro-analysis-v5", max_output_tokens=650,
+                MacroReadings, "macro_analysis", "macro-analysis-v6", max_output_tokens=650,
             )
             result["audit_path"] = str(client.last_audit_path)
             candidates = []
@@ -211,6 +246,8 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                     reason = "unsupported_framing"
                 elif focus and not focus.intersection(ids):
                     reason = "recent_macro_data_not_cited"
+                elif unsupported_inflation_comparison(item.reading, [evidence[key] for key in ids]):
+                    reason = "inflation_forecast_comparison_mismatch"
                 elif unsupported_ppi_component_claim(item.reading, facts):
                     reason = "aggregate_ppi_does_not_identify_component"
                 elif unsupported_rate_tailwind(item.reading):
@@ -225,7 +262,10 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 refs = list({evidence[key]["url"]: evidence[key]["label"] for key in ids
                              if evidence[key]["url"] and evidence[key]["url"].startswith("https://")}.items())
                 watch = item.watch
-                if unsupported_rate_tailwind(watch):
+                if unsupported_inflation_comparison(watch, [evidence[key] for key in ids]):
+                    result["rejected"].append({**item.model_dump(), "reason": "inflation_forecast_comparison_mismatch_in_watch"})
+                    watch = ""
+                elif unsupported_rate_tailwind(watch):
                     result["rejected"].append({**item.model_dump(), "reason": "unsupported_rate_tailwind_in_watch"})
                     watch = ""
                 elif not watch.rstrip().endswith((".", "!", "?", "。")):
@@ -238,7 +278,9 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                     review = client.generate_json(
                         "Judge the reading and watch point separately. Allow a plausible conditional policy "
                         "or yield interpretation supported by cited growth and inflation data. Reject incorrect directions, "
-                        "a proven cause or actual investor expectations claimed without evidence, and unsupported explanations "
+                        "a proven cause or actual investor expectations claimed without evidence. Compare each CPI/PPI series separately: "
+                        "headline and core, monthly and annual, actual versus forecast and previous. Do not accept a joint "
+                        "inflation comparison if one indicator was not cited or disagrees. Reject unsupported explanations "
                         "presented even tentatively when the corresponding indicator is absent. Mark watch_verdict unsupported "
                         "if it claims an asset effect without a plausible channel or reverses the effect of higher discount rates "
                         "on long-duration assets without explaining an offset. A metric to check may pass without a forecast. "
@@ -247,7 +289,7 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                         json.dumps([{"id": index, "reading": item["reading"], "watch": item["watch"],
                                      "observations": [evidence[key]["fact"] for key in item["evidence_ids"]]}
                                     for index, item in enumerate(candidates, 1)], ensure_ascii=False),
-                        MacroReview, "macro_review", "macro-review-v4", max_output_tokens=260,
+                        MacroReview, "macro_review", "macro-review-v5", max_output_tokens=260,
                     )
                     result["review_audit_path"] = str(client.last_audit_path)
                     for index, item in enumerate(candidates, 1):

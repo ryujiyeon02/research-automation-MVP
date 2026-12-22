@@ -368,3 +368,14 @@ def test_delayed_retry_before_next_cutoff_uses_previous_due_session():
     now = datetime(2026, 12, 21, 9, tzinfo=ZoneInfo("Asia/Seoul"))
     assert most_recent_due_session(now, "kr") == (date(2026, 12, 20), now.replace(day=20, hour=16))
     assert most_recent_due_session(now, "us") == (date(2026, 12, 20), now.replace(hour=7))
+
+
+def test_inflation_forecast_comparison_respects_headline_core_and_cited_data():
+    from research_automation.macro_brief import unsupported_inflation_comparison
+    headline = {"label": "미국 PPI (전월 대비)", "fact": "실제 -0.1%, 예상 -0.1%, 이전 0.1%"}
+    core = {"label": "미국 근원 PPI (전월 대비)", "fact": "실제 0.4%, 예상 0.2%, 이전 0.0%"}
+    cpi = {"label": "미국 CPI (전년 동월 대비)", "fact": "실제 3.7%, 예상 3.7%, 이전 3.7%"}
+    assert unsupported_inflation_comparison("미국의 PPI가 예상보다 높은 수준으로 상승하였음에도 불구하고, 물가 압력이 남았습니다.", [headline, core])
+    assert unsupported_inflation_comparison("CPI와 PPI 지표가 예상과 일치함에 따라 금리를 봐야 합니다.", [cpi])
+    assert not unsupported_inflation_comparison("근원 PPI가 예상보다 높았고 PPI는 예상과 일치했습니다.", [headline, core])
+    assert not unsupported_inflation_comparison("PPI가 예상보다 높다면 금리를 확인할 필요가 있습니다.", [headline, core])

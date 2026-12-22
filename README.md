@@ -58,6 +58,7 @@ S&P 500 **+0.66%**, 나스닥 종합 **+0.52%**, 필라델피아 반도체 **-0.
 |---|---|
 | 미국 07:00 · 한국 16:00 KST | 마감 시각까지의 뉴스와 시장 지표 정리. 직전 24시간, 이전 주말판 미발행 시 월요일 미국판 최대 72시간 |
 | 미국 시장 해설 | 관측일이 맞는 10년물·3년물 금리차를 계산합니다. 금융 어댑터는 당일 자산 흐름과 마감 전 최근 14일의 주요 GDP·물가 발표를 함께 읽고 조건부 영향과 확인할 지표를 씁니다. |
+| 주요국 금리·신용시장 | 미국, 유로존, 영국, 호주, 일본, 한국의 실제 적용금리와 최근 결정·정책 방향, 연준 점도표 중간값·분포, 미국 IG/HY OAS 및 직전 관측 대비 변화. 공식 자료를 공유 캐시해 별도 LLM 호출 없이 갱신 |
 | 한국 관심 업종 | 반도체·바이오·로봇·화장품·이차전지 ETF 5개와 지정 대표주 20종목의 전일·5거래일 등락률 |
 | 급등·언급 종목과 수급 | 한투 순위·기사 제목에서 최대 8종목 추가. 수집 후보에서 전일 종가 대비 +10% 이상 확인. 개인·외국인·기관 순매수 정리 |
 | 업종 흐름 해설 | 모델이 대표주와 비교주를 고르고, 기사에서 시장 움직임을 설명한 표현과 공시에서 대조할 자료를 찾음. Python이 거래일·종목코드·근거 문구를 확인해 한 단락으로 조립 |
@@ -171,6 +172,7 @@ The US and Korean windows use the five most recent completed regular sessions in
 |---|---|
 | US 07:00 · Korea 16:00 KST | Summarizes market indicators and news from the last 24 hours, extended to 72 hours for Monday US editions when the previous weekend issue was missing |
 | US market context | Shows index returns and dated rate observations, computes same-date 10-year minus 3-year yields in basis points, and selects source-linked Korean explanations. |
+| Global monetary policy and credit | Tracks effective policy rates and recent decisions for six central banks, policy guidance, Fed dot medians and distribution, and US investment-grade/high-yield OAS changes. Shared source cache; no additional LLM calls |
 | Korean sectors | Compares daily and five-session returns for five ETFs and 20 curated stocks across semiconductors, biotech, robotics, cosmetics, and batteries |
 | Movers, mentions, and flows | Adds up to eight candidates from KIS rankings and headline mentions. Flags examined stocks up at least 10% versus the previous close and reports net buying by individuals, foreigners, and institutions |
 | Sector commentary | The model selects a stock and peer and identifies an explanation in the news and a filing to compare. Python checks dates, stock codes, and evidence and assembles one paragraph |

@@ -67,7 +67,7 @@ def main() -> None:
         (app / package).mkdir(parents=True, exist_ok=True)
         (app / package / "__init__.py").write_text("", encoding="utf-8")
     modules = ["briefing.py", "brief_context.py", "config.py", "credentials.py", "db.py", "issues.py", "sector_render.py", "sector_commentary.py", "macro_brief.py", "disclosure_facts.py", "models.py", "collectors/news.py", "collectors/articles.py",
-               "collectors/market_snapshot.py", "collectors/rates.py", "llm/audit.py",
+               "collectors/market_snapshot.py", "collectors/rates.py", "collectors/monetary_policy.py", "llm/audit.py",
                "collectors/meritz.py", "collectors/flows.py", "collectors/dart.py", "collectors/calendar.py",
                "collectors/earnings_calendar.py", "collectors/release_news.py", "collectors/sec_edgar.py",
                "collectors/stock_discovery.py", "collectors/sector_board.py",

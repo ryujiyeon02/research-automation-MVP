@@ -1833,6 +1833,9 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
     if region == "us" and session_date == "2026-11-27":
         lines += [("11월 26일은 추수감사절 휴장, 27일은 미국 동부시간 13시 조기 종료입니다. "
                    "[NYSE 거래 일정](https://www.nyse.com/trade/hours-calendars)"), ""]
+    if market.get("monetary_policy"):
+        from research_automation.collectors.monetary_policy import render_monetary_context
+        lines += ["", *render_monetary_context(market["monetary_policy"])]
     if context is not None:
         lines += ["", *render_economic_releases(context.get("calendar", {}))]
     if not detailed_issues:

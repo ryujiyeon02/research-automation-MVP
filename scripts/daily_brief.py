@@ -23,6 +23,7 @@ from research_automation.collectors.calendar import macro_release_context
 from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
 from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
+from research_automation.collectors.monetary_policy import collect_monetary_context
 from research_automation.collectors.release_news import official_news
 from research_automation.config import load_settings
 from research_automation.credentials import brief_credentials
@@ -122,6 +123,10 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
         if args.from_run and args.refresh_rates:
             market["series"] = [x for x in market["series"] if x["symbol"] not in RATE_SYMBOLS]
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
+        if not args.skip_market and (not args.from_run or args.refresh_rates):
+            market["monetary_policy"] = collect_monetary_context(
+                cutoff, directory / "market" / "monetary", root / "data" / "monetary_cache")
+            write_json(directory / "market" / "market.json", market)
         if region == "us":
             mark_hearing_coverage(news, hearings, cutoff)
         mark_market_driver_news(news, market, region, args.session_date.isoformat())

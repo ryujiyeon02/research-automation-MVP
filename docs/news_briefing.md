@@ -58,6 +58,12 @@ Korean calendar entries distinguish issuer-announced dates from filing dates of 
 
 Korean sector commentary uses one local call to select stocks, a news quotation, and a filing. Python checks dates, stock codes, timestamps, and quotations and assembles the paragraph with original values and filing rows. A shared event phrase requires matching wording in the article body and filing row. Rules provide a price comparison if inference or stock selection fails. Decisions and rejections are retained in `sector_commentary.json`.
 
+## 주요국 통화정책과 신용시장 / Global monetary policy and credit
+
+미국·유로존·영국·호주·일본·한국 공식 중앙은행 자료에서 최근 결정, 실제 적용일과 금리, 공개된 정책 방향을 수집합니다. 연준 SEP의 점 분포로 정확한 중간값을 계산하고 직전 SEP의 공표 중간값과 비교합니다. BOE 시장참가자 설문과 RBA 의사록의 시장 기대는 해당 시점이 마감 이전일 때 명시합니다. FRED의 ICE BofA 투자등급·하이일드 OAS는 관측일과 직전 관측 대비 bp를 표시합니다. 현재 공식 결정 조회 실패 시 마지막 확인본 또는 날짜가 명시된 BIS 자료를 사용하고 상태를 기록합니다. 별도 LLM 호출은 없습니다. `data/monetary_cache/`에서 짧은 조회 캐시와 동일 내용의 압축 원문을 공유하고 각 실행의 `market/monetary/monetary_policy.json`에 출처·점 분포·갱신 기록을 보존합니다.
+
+The two daily editions include effective rates and recent decisions for six central banks, dated official policy guidance and available market expectations, the Fed's SEP dot distribution and median, and US investment-grade/high-yield option-adjusted credit spreads from FRED. Future effective dates and unavailable updates are marked explicitly. Source snapshots are compressed and shared across runs. No extra inference calls are required.
+
 ## 저장과 재생 / Storage and replay
 
 `data/daily_briefs/<session>/<run>/<region>/`에 RSS XML, 기사 HTML, 시장·추가 항목 JSON, 선택 결과와 모델 감사 기록을 보존합니다. `reports/`에는 발행 Markdown을 씁니다. 같은 이름이 있으면 시각을 붙여 덮어쓰지 않습니다.

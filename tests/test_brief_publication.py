@@ -66,6 +66,23 @@ def test_scheduled_reports_arrive_locally_without_overwriting_work(tmp_path):
     assert (project / "reports" / name).read_text() == "editorial correction\n"
 
 
+def test_published_report_is_copied_into_reports_when_workspace_git_cannot_merge(tmp_path):
+    project = tmp_path / "workspace"
+    runtime = tmp_path / "runtime" / "app"
+    (project / "reports").mkdir(parents=True)
+    (runtime / "reports").mkdir(parents=True)
+    (runtime.parent / "installation.json").write_text(json.dumps({"source_project": str(project)}))
+    name = "2026-12-21_kr_auto_brief.md"
+    body = "# 2026-12-21 한국 장 마감\n- 정보 마감: **2026-12-21 16:00 KST**\n- 실제 수집·생성: 2026-12-21 16:01 KST\n"
+    (runtime / "reports" / name).write_text(body)
+    sync_workspace_reports(runtime, published=True)
+    destination = project / "reports" / name
+    assert destination.read_text() == body
+    destination.write_text("local editorial correction\n")
+    sync_workspace_reports(runtime, published=True)
+    assert destination.read_text() == "local editorial correction\n"
+
+
 def test_calendar_publication_keeps_the_newer_snapshot(tmp_path):
     older = b'{"updated_at": "2026-12-01T16:00:00+09:00", "events": []}'
     newer = b'{"updated_at": "2026-12-02T07:00:00+09:00", "events": []}'

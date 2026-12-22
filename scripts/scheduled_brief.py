@@ -66,19 +66,19 @@ def sync_workspace_reports(root: Path, *, published: bool) -> None:
         info = report_info(source)
         if not info or not info[2]:
             continue
-        # Use an ignored subfolder until Git can add the published filename.
-        fallback = reports / "local" / source.name
-        fallback.parent.mkdir(exist_ok=True)
-        if fallback.exists() or fallback.is_symlink():
+        # Published reports belong directly in reports, even when Git sync fails.
+        copy_to = destination if published else reports / "local" / source.name
+        copy_to.parent.mkdir(exist_ok=True)
+        if copy_to.exists() or copy_to.is_symlink():
             continue
-        with tempfile.NamedTemporaryFile(dir=fallback.parent) as pending:
+        with tempfile.NamedTemporaryFile(dir=copy_to.parent) as pending:
             pending.write(info[-1].encode("utf-8"))
             pending.flush()
             try:
-                os.link(pending.name, fallback)
+                os.link(pending.name, copy_to)
             except FileExistsError:
                 continue
-        print(f"Saved workspace report: {fallback}", flush=True)
+        print(f"Saved workspace report: {copy_to}", flush=True)
 
 
 def refresh_map(root: Path) -> None:

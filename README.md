@@ -20,7 +20,7 @@ S&P 500 **+0.66%**, 나스닥 종합 **+0.52%**, 필라델피아 반도체 **-0.
 
 **한국** · 2026-12-21 16:00 KST
 
-코스피 **-0.06%** (2026-12-18), 코스닥 **+0.47%** (2026-12-18), 원/달러 **-1.06%** (2026-12-18) · 당일 종가 자료 없음 · 사후 재현
+코스피 **+2.72%**, 코스닥 **+1.64%**, 원/달러 **-1.06%** (2026-12-18) · 사후 재현
 
 [한국 브리핑 자세히 보기](reports/2026-12-21_kr_auto_brief.md)
 
@@ -135,7 +135,7 @@ S&P 500 **+0.66%**, Nasdaq Composite **+0.52%**, Philadelphia Semiconductor **-0
 
 **Korea** · 2026-12-21 16:00 KST
 
-KOSPI **-0.06%** (2026-12-18), KOSDAQ **+0.47%** (2026-12-18), USD/KRW **-1.06%** (2026-12-18) · No same-session closing data · Historical reconstruction
+KOSPI **+2.72%**, KOSDAQ **+1.64%**, USD/KRW **-1.06%** (2026-12-18) · Historical reconstruction
 
 [Read the Korea briefing (Korean)](reports/2026-12-21_kr_auto_brief.md)
 

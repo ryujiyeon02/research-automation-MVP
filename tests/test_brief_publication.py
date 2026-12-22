@@ -379,3 +379,14 @@ def test_inflation_forecast_comparison_respects_headline_core_and_cited_data():
     assert unsupported_inflation_comparison("CPI와 PPI 지표가 예상과 일치함에 따라 금리를 봐야 합니다.", [cpi])
     assert not unsupported_inflation_comparison("근원 PPI가 예상보다 높았고 PPI는 예상과 일치했습니다.", [headline, core])
     assert not unsupported_inflation_comparison("PPI가 예상보다 높다면 금리를 확인할 필요가 있습니다.", [headline, core])
+
+
+def test_naver_index_fallback_excludes_later_and_intraday_price():
+    from zoneinfo import ZoneInfo
+    from research_automation.collectors.market_snapshot import naver_index_rows
+    raw = """<protocol><chartdata symbol="KOSPI"><item data="20261218|5100|5200|5000|5150.48|1"/>
+        <item data="20261221|5200|5300|5100|5290.34|1"/><item data="20261222|5200|5300|5100|5210.23|1"/>
+        </chartdata></protocol>"""
+    cutoff = datetime(2026, 12, 21, 16, tzinfo=ZoneInfo("Asia/Seoul"))
+    assert [row["close"] for row in naver_index_rows(raw, "^KS11", cutoff)] == [5150.48, 5290.34]
+    assert naver_index_rows(raw, "^KS11", cutoff.replace(hour=14))[-1]["date"] == "2026-12-18"

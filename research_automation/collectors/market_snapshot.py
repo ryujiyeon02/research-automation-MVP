@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import xml.etree.ElementTree as ET
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -63,6 +64,39 @@ def completed_rows(data: dict, symbol: str, cutoff: datetime, *, include_missing
     return sorted(rows, key=lambda x: x["date"])
 
 
+NAVER_INDEX_CODES = {"^KS11": "KOSPI", "^KQ11": "KOSDAQ"}
+NAVER_INDEX_CHART = "https://fchart.stock.naver.com/sise.nhn"
+
+
+def naver_index_rows(payload: str, symbol: str, cutoff: datetime) -> list[dict]:
+    chart = ET.fromstring(payload).find(".//chartdata")
+    if chart is None or chart.get("symbol") != NAVER_INDEX_CODES[symbol]:
+        raise ValueError("Unexpected Naver index chart")
+    rows = []
+    for item in chart.findall("item"):
+        parts = item.attrib["data"].split("|")
+        day = datetime.strptime(parts[0], "%Y%m%d").date()
+        available = datetime.combine(day, time(15, 30), ZoneInfo("Asia/Seoul"))
+        value = float(parts[4])
+        if available <= cutoff and math.isfinite(value) and value > 0:
+            rows.append({"date": day.isoformat(), "close": value, "estimated_available_at": available.isoformat()})
+    return sorted(rows, key=lambda row: row["date"])
+
+
+def naver_index_record(client, symbol: str, cutoff: datetime, directory: Path) -> dict:
+    response = client.get(NAVER_INDEX_CHART, params={"symbol": NAVER_INDEX_CODES[symbol],
+                          "timeframe": "day", "count": 60, "requestType": 0})
+    response.raise_for_status()
+    (directory / f"{symbol[1:]}-naver.xml").write_bytes(response.content)
+    rows = naver_index_rows(response.text, symbol, cutoff)
+    if not rows:
+        raise ValueError("No completed Naver index bars before cutoff")
+    previous = rows[-2]["close"] if len(rows) > 1 else None
+    return {"provider": "Naver Finance", "url": str(response.url), "status": "ok", **rows[-1],
+            "change_pct": (rows[-1]["close"] / previous - 1) * 100 if previous else None,
+            "status_note": "Yahoo 당일 종가 미제공 시 보조 출처 · 과거 시점의 원본 스냅샷 아님"}
+
+
 def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     result = {"collected_at": datetime.now(timezone.utc).isoformat(), "cutoff": cutoff.isoformat(),
@@ -102,6 +136,15 @@ def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
                                   previous_date=previous_row["date"])
             except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
                 record.update(status="missing", error_type=type(exc).__name__)
+            if (symbol in NAVER_INDEX_CODES and cutoff.astimezone(ZoneInfo("Asia/Seoul")).weekday() < 5
+                    and record.get("date", "") < cutoff.astimezone(ZoneInfo("Asia/Seoul")).date().isoformat()):
+                try:
+                    alternative = naver_index_record(client, symbol, cutoff, directory)
+                    if alternative["date"] > record.get("date", ""):
+                        record.update(alternative)
+                        record.pop("error_type", None)
+                except (httpx.HTTPError, ValueError, IndexError, KeyError, ET.ParseError) as exc:
+                    record["fallback_error_type"] = type(exc).__name__
             result["series"].append(record)
     result["series"].extend(collect_rates(cutoff, directory / "rates"))
     write_json(directory / "market.json", result)

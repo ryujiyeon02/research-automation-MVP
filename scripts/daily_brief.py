@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from research_automation.brief_context import collect_context
 from research_automation.briefing import (
+    mark_market_driver_news,
     EDITORIAL_POOL_SIZE,
     add_editorial_context,
     rank_news,
@@ -123,6 +124,7 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
             market["series"].extend(collect_rates(cutoff, directory / "market" / "rates"))
         if region == "us":
             mark_hearing_coverage(news, hearings, cutoff)
+        mark_market_driver_news(news, market, region, args.session_date.isoformat())
         if not args.headlines_only:
             window_start = datetime.fromisoformat(news["window_start"])
             fetch_decisions = []

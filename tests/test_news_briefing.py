@@ -1202,3 +1202,12 @@ def test_customs_rss_preserves_timestamp_and_official_trade_release():
     assert release["article_body"] == "수출은 789억 달러로 83.5% 증가했다."
     assert CUSTOMS_FEED in feed_urls("kr", now)
     assert CUSTOMS_FEED not in feed_urls("us", now)
+
+
+def test_market_wide_move_flags_net_buying_as_relevant_market_context():
+    from research_automation.briefing import mark_market_driver_news
+    article = {"title": "코스피, 기관 1.4조 순매수에 2.72% 상승…현대차 15%대 급등", "published_at": "2026-12-21T06:59:41+00:00"}
+    news = {"articles": [article]}
+    market = {"series": [{"symbol": "^KS11", "status": "ok", "date": "2026-12-21", "change_pct": 2.72}]}
+    mark_market_driver_news(news, market, "kr", "2026-12-21")
+    assert article["market_driver_report"] is True

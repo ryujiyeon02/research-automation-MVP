@@ -1211,3 +1211,18 @@ def test_market_wide_move_flags_net_buying_as_relevant_market_context():
     market = {"series": [{"symbol": "^KS11", "status": "ok", "date": "2026-12-21", "change_pct": 2.72}]}
     mark_market_driver_news(news, market, "kr", "2026-12-21")
     assert article["market_driver_report"] is True
+
+
+def test_current_macro_headlines_and_oil_driver():
+    from research_automation.briefing import mark_market_driver_news
+    from research_automation.issues import macro_issue_title
+    for title, region in [('美 12월 소비자신뢰지수 92.2로 급락', 'us'),
+                          ('ADP National Employment Report Preliminary Estimate for December 5, 2026', 'us'),
+                          ('국제유가, 중동 무력충돌 격화에 3%대 상승', 'us'),
+                          ('정부 내년 성장률 3.9% 전망', 'kr')]:
+        assert macro_issue_title(title, region)
+    article = {'title': '국제유가, 중동 무력충돌 격화에 3%대 상승', 'published_at': '2026-12-22T22:00:00+00:00'}
+    market = {'series': [{'symbol': 'CL=F', 'status': 'ok', 'date': '2026-12-22', 'change_pct': 3.11}]}
+    mark_market_driver_news({'articles': [article]}, market, 'us', '2026-12-22')
+    assert article['market_driver_report']
+    assert article['event_key'] == 'us_oil_drivers:2026-12-22'

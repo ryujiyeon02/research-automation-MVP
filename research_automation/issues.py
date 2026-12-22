@@ -15,6 +15,7 @@ HEARING_PREVIEW = re.compile(r"예정|앞두|전망|\b(?:will|set to|due to|face
 # Families used for coverage and for keeping multiple rewrites out of the lead news list.
 LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("수출입 지표", r"\d{1,2}월\s*수출입\s*동향|(?:^|\]\s*)\d{1,2}월\s*수출\s*(?:\d|[0-9천조억]|사상|역대)"),
+    ("생산자물가 지표", r"생산자\s*물가|producer price index|\bppi\b"),
     ("물가 지표", r"(?:소비자물가|근원물가).{0,32}(?:\d\s*%|상승률|둔화)|consumer price index|\bcpi\b"),
     ("은행 건전성", r"(?:bank|은행).{0,50}(?:failur|closed|seized|receivership|폐쇄|파산)|fdic.{0,35}receiver|bank failure"),
     ("기업 소송", r"countersu|counterclaim|맞소송|영업비밀.{0,18}소송|trade secrets.{0,30}lawsuit"),
@@ -30,6 +31,10 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("기업 지배구조 제도", r"의무\s*공개\s*매수"),
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
+    ("경제 성장률 전망", r"(?:경제성장률|경제\s*성장률|GDP\s*성장률|정부.{0,25}성장률).{0,40}(?:전망|상향|하향)|경제정책방향"),
+    ("소비자신뢰 지표", r"소비자\s*신뢰지수|consumer confidence (?:index|drops?|falls?|retreats?|slumps?|rises?)|consumer confidence$"),
+    ("국제유가", r"^(?:\[[^\]]+\]\s*)?(?:국제유가|유가[, ]|원유 가격|(?:global )?oil prices|brent crude|wti crude)"),
+    ("기업 신용등급", r"신용등급.{0,18}(?:강등|하향|상향|격상)|credit rating.{0,24}(?:downgrad|upgrad|cut|lower|rais)|(?:downgrad|upgrad|cut|lower|rais).{0,35}credit rating"),
     ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
     ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,50}(?:earnings|financial results)|earnings.{0,16}(?:beat|miss|forecast)|"
      r"(?:upbeat|record|weak|strong) earnings|\bQ[1-4]\b.{0,28}(?:revenue|earnings)|"
@@ -107,6 +112,16 @@ def news_topic(title: str) -> str | None:
         if pattern.search(title):
             return label
     return None
+
+
+def macro_issue_title(title: str, region: str) -> bool:
+    """Classify economic releases and standalone macro-market reports for presentation."""
+    if news_topic(title) in {"수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
+                             "소비자신뢰 지표", "경제 성장률 전망", "국제유가", "미국 국채금리", "채권·자금시장 안정"}:
+        return True
+    if region == "us":
+        return us_priority_topic(title) in {US_PPI_TOPIC, US_RETAIL_TOPIC, "미국 월간 고용"}
+    return bool(re.search(r"경제정책방향|경제성장전략|정부.{0,25}성장률|한국은행.{0,35}생산자물가|\d{1,2}월\s*생산자물가", title))
 
 
 def news_detail(title: str) -> bool:

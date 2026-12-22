@@ -36,6 +36,7 @@ from research_automation.issues import (
     US_TRADE_RESTRICTION_TOPIC,
     korean_contract,
     korean_editorial_exclusion,
+    macro_issue_title,
     korean_market_interruption,
     korean_policy_background,
     kr_priority_topic,
@@ -69,7 +70,7 @@ KOREAN_PUBLIC_BUYER = re.compile(r"국방과학연구소|방위사업청|한국�
 US_LINK = re.compile(r"미국|미\s*국방부|\bU\.?S\.?(?!\w)|\bAmerican\b", re.IGNORECASE)
 KOREAN_INDEX_HEADLINE = re.compile(r"코스피|코스닥|국내\s*증시")
 US_INDEX_HEADLINE = re.compile(r"뉴욕\s*증시|미국\s*증시|월가|나스닥|\b(?:wall street|s&p 500|nasdaq)\b", re.I)
-MARKET_DRIVER_TERMS = re.compile(r"긴축|금리|물가|유동성|자금\s*조달|투자\s*불안|실적|관세|공시|순매수|순매도|수급|"
+MARKET_DRIVER_TERMS = re.compile(r"긴축|금리|물가|유동성|자금\s*조달|투자\s*불안|실적|관세|공시|순매수|순매도|수급|수출규제|수출통제|"
                                  r"\b(?:Fed|rates?|inflation|liquidity|funding|financing|earnings|tariffs?)\b", re.I)
 MARKET_MOVE_WORDS = re.compile(r"급락|급등|반등|일제히\s*(?:하락|상승)|"
                                r"\b(?:tumbles?|slumps?|plunges?|surges?|rallies|selloff|sell-off)\b", re.I)
@@ -279,14 +280,19 @@ def translation_problem(source: str, translation: str):
 
 
 def mark_market_driver_news(news: dict, market: dict, region: str, session_date: str) -> None:
-    thresholds = ({"^KS11": 2.5, "^KQ11": 2.5} if region == "kr" else
+    thresholds = ({"^KS11": 2.0, "^KQ11": 2.0} if region == "kr" else
                   {"^GSPC": 2.5, "^DJI": 2.5, "^IXIC": 2.5, "^SOX": 4.0})
     unusual_move = any(row.get("status") == "ok" and row.get("date") == session_date
                        and row.get("symbol") in thresholds and row.get("change_pct") is not None
                        and abs(row["change_pct"]) >= thresholds[row["symbol"]] for row in market["series"])
+    oil_move = any(row.get("symbol") == "CL=F" and row.get("status") == "ok" and row.get("date") == session_date
+                   and row.get("change_pct") is not None and abs(row["change_pct"]) >= 2.0 for row in market["series"])
     index = KOREAN_INDEX_HEADLINE if region == "kr" else US_INDEX_HEADLINE
     for article in news["articles"]:
         title = article["title"]
+        if oil_move and news_topic(title) == "국제유가" and re.search(r"공급|공격|충돌|감산|수급|제재|supply|attack|sanction", title, re.I):
+            article.setdefault("market_driver_report", True)
+            article.setdefault("event_key", f"{region}_oil_drivers:{session_date}")
         if not index.search(title) or OPENING_HEADLINE.search(title):
             continue
         if region == "us" and news_topic(title) == "지수 마감":
@@ -812,7 +818,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             if index in brief_only_reasons:
                 row["brief_only"] = True
             inputs.append(row)
-    version = "news-editorial-v12-kr" if region == "kr" else "news-editorial-v10-us"
+    version = "news-editorial-v13-kr" if region == "kr" else "news-editorial-v11-us"
     result = {"status": "no_eligible_news", "main": [], "brief": [], "rejected": [],
               "candidate_ids": [article["id"] for article in articles.values()],
               "model": getattr(client, "model", None), "prompt_version": version}
@@ -865,6 +871,9 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             f"주요 이슈로 실을 만한 기사는 decision=main으로 평가한다. 최종 게재 한도는 {limit}건이지만 "
             "그 수를 넘는 적격 기사도 예비 후보로 main에 남긴다. 단신은 brief, 제외는 exclude다. "
             "모든 기사에 원문 근거 A/B/C 또는 NONE과, 새 사실과 시장 관련성에 근거한 이유 한 줄(한국어 55자 이내)을 남긴다. "
+            "새로 발표된 소비자신뢰·고용·물가·성장률 등 거시지표, 유가·국채금리의 큰 변동과 그 실제 배경, "
+            "주요 기업의 신용등급 조정은 주식시장의 직접 연결이 없어도 중요하게 평가한다. "
+            "청문회 출석 요청이나 정치적 공방은 실제 경제정책 결정·시장 영향 근거가 없으면 제외한다. "
             "개별 종목의 등락률만 제시하는 단신은 제한된 정보다. 시장 전체 또는 주요 지수가 크게 움직이고 "
             "당일 기관·외국인 수급이나 주요 업종의 움직임을 본문이 설명하면 이를 중요한 신규 시장 정보로 평가한다. "
             "그 경우 개별 기업의 전략 변경이나 공시가 없어도 main에 선정할 수 있으며, "
@@ -915,6 +924,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             main_picks.sort(key=lambda pick: not (
                 articles[pick.id].get("source_kind") == "filing"
                 and inputs[pick.id - 1].get("topic") == "기업 주요 조회공시 답변"))
+        main_picks.sort(key=lambda pick: not articles[pick.id].get("market_driver_report"))
         retries = retry_earnings_evidence(client, main_picks, inputs, result)
         supply_group = None
         main_contract_used = False
@@ -1706,7 +1716,8 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
     patterns = company_patterns(board.get("mentioned_securities", board.get("mentions", [])))
     if "editorial" in summary:
         macro_ids = {a["id"] for a in selected if (
-            region == "kr" and (KR_FISCAL_POLICY.search(a["title"])
+            a.get("macro_release") or macro_issue_title(a["title"], region)
+            or region == "kr" and (KR_FISCAL_POLICY.search(a["title"])
                                 or kr_priority_topic(a["title"]) in {KR_IMPORT_EXPORT_PRICES_TOPIC, KR_EMPLOYMENT_TOPIC, KR_GREENBOOK_TOPIC})
             or region == "us" and us_priority_topic(a["title"]) in {US_PPI_TOPIC, US_RETAIL_TOPIC}
         )}

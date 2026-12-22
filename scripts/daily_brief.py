@@ -34,6 +34,7 @@ from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
 from research_automation.llm.news_priority import rank_priority_news
 from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
+from research_automation.issues import macro_issue_title
 from research_automation.sector_commentary import draft_commentary
 
 ARTICLE_REQUEST_LIMIT = 12
@@ -249,7 +250,19 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
         if region == "us":
             snapshot = macro_snapshot(market, args.session_date.isoformat())
             releases = (context or {}).get("calendar", {}).get("releases", [])
-            macro = analyze_macro(client, snapshot, directory, macro_release_context(root, cutoff, releases))
+            accepted = {item["source_id"]: item for item in summaries.get("accepted", [])}
+            recent_sources = []
+            for article in selected:
+                if not macro_issue_title(article["title"], region) or article["id"] not in accepted:
+                    continue
+                facts = accepted[article["id"]].get("facts", [])
+                if facts:
+                    evidence = facts[0]["evidence_text"]
+                    if len(evidence) <= 320:
+                        recent_sources.append({"label": article["title"], "url": article["url"],
+                                               "fact": f"{article['title']} ({article['published_at'][:10]} UTC): {evidence}"})
+            macro = analyze_macro(client, snapshot, directory, macro_release_context(root, cutoff, releases),
+                                  recent_sources=recent_sources)
             macro_lines = render_macro(snapshot, macro)
         markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
                                  market, selected, summaries, datetime.now(timezone.utc),

@@ -201,3 +201,18 @@ def test_low_rated_routine_official_press_releases_do_not_take_reserved_slots():
     assert {"45", "46"}.isdisjoint(item["id"] for item in picks)
     assert "47" in {item["id"] for item in picks}
     assert next(row for row in rounds if row["stage"] == "source_review_reserve")["protected_ids"] == ["47"]
+
+
+def test_material_credit_change_and_abnormal_market_driver_reserved():
+    from research_automation.llm.news_priority import reserve_source_review
+    candidates = {0: article(0, '미국 소비자신뢰지수 92.2포인트 하락'),
+                  1: article(1, 'S&P, 엔비디아 신용등급 AA-로 강등'),
+                  2: article(2, '국제유가, 중동 무력충돌 격화에 3%대 상승', market_driver_report=True),
+                  3: article(3, '일반 기업 기사')}
+    assert set(reserve_source_review(candidates, {'0': 4, '1': 4, '2': 4, '3': 4})) == {0, 1, 2}
+
+
+def test_headline_roundup_is_not_a_body_candidate():
+    items = [article(1, '[연합뉴스 이 시각 헤드라인] - 14:30'), article(2, 'Parliament passes vehicle import law')]
+    picks, _, _ = run(RankingClient(), items)
+    assert [item['id'] for item in picks] == ['2']

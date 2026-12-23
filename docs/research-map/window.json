@@ -1,15 +1,15 @@
 {
-  "refreshed": "2026-12-23T07:07+09:00",
+  "refreshed": "2026-12-23T16:09+09:00",
   "windows": {
     "kr": {
       "days": [
-        "2026-12-16",
         "2026-12-17",
         "2026-12-18",
         "2026-12-21",
-        "2026-12-22"
+        "2026-12-22",
+        "2026-12-23"
       ],
-      "baseline": "2026-12-15"
+      "baseline": "2026-12-16"
     },
     "us": {
       "days": [
@@ -201,6 +201,323 @@
       ]
     },
     {
+      "id": "news_594438b0a1dfd263",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "한화시스템, 1천653억원 규모 레이저 대공무기 추가 양산 계약",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "한화시스템, 1천653억원 규모 레이저 대공무기 추가 양산 계약",
+          "url": "https://www.yna.co.kr/view/AKR20261223130400003",
+          "id": "source_594438b0a1dfd263"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_173da08f06956378",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "FIU \"디지털자산법 맞춰 특금법 개정…자금세탁방지 체계 개편\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "FIU \"디지털자산법 맞춰 특금법 개정…자금세탁방지 체계 개편\"",
+          "url": "https://www.yna.co.kr/view/AKR20261223106000002",
+          "id": "source_173da08f06956378"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_b80e211ad5f56ad2",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "바이오",
+      "title": "삼성바이오로직스 [기재정정]단일판매ㆍ공급계약체결",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "DART",
+          "kind": "기사",
+          "note": "삼성바이오로직스 [기재정정]단일판매ㆍ공급계약체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223800003",
+          "id": "source_b80e211ad5f56ad2"
+        }
+      ],
+      "stocks": [
+        "207940.KS"
+      ],
+      "links": [
+        {
+          "source": "news_b80e211ad5f56ad2",
+          "target": "news_9cbf60410e95e383",
+          "relation": "같은 종목 언급",
+          "note": "207940.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5MRm9kc2hsamt3SGowOVc2ek8wOEdWR0tuckVBWHFxSjhkdHU4R2JJZHBmLXlfRmZJRjJjc2VHd0wtbE5uU0Z1OE5VTHJOdjAzZ2QzNmFwZFZ4WkhN?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_4ed304233b005519",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "코스피, 기관 매수세에 1% 상승 마감…미래기금 투자 개시",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "코스피, 기관 매수세에 1% 상승 마감…미래기금 투자 개시",
+          "url": "https://www.yna.co.kr/view/AKR20261223132500008",
+          "id": "source_4ed304233b005519"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_bfceacbc78c83c06",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "반도체",
+      "title": "삼전, 美반도체 급락에도 1%대 상승마감…SK하이닉스는 0.4%↓(종합)",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "삼전, 美반도체 급락에도 1%대 상승마감…SK하이닉스는 0.4%↓(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20261223037651008",
+          "id": "source_bfceacbc78c83c06"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_bfceacbc78c83c06",
+          "target": "news_f3e00395cc64db74",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12240168"
+        }
+      ]
+    },
+    {
+      "id": "news_d996076beab8eacd",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "ST, AI 데이터센터용 광 엔진 플랫폼 공개",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.thelec.kr",
+          "kind": "기사",
+          "note": "ST, AI 데이터센터용 광 엔진 플랫폼 공개",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67295",
+          "id": "source_d996076beab8eacd"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_85bb2501ff5ed523",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "반도체",
+      "title": "삼성전자, TV를 'AI 동반자'로",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.thelec.kr",
+          "kind": "기사",
+          "note": "삼성전자, TV를 'AI 동반자'로",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67285",
+          "id": "source_85bb2501ff5ed523"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_85bb2501ff5ed523",
+          "target": "news_e0985d90f8d5b562",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67197"
+        }
+      ]
+    },
+    {
+      "id": "news_e0985d90f8d5b562",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "반도체",
+      "title": "삼성전자, 中CSOT OLED 발주 대폭 축소…삼성D 한숨 돌렸다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.thelec.kr",
+          "kind": "기사",
+          "note": "삼성전자, 中CSOT OLED 발주 대폭 축소…삼성D 한숨 돌렸다",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67197",
+          "id": "source_e0985d90f8d5b562"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_85bb2501ff5ed523",
+          "target": "news_e0985d90f8d5b562",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67197"
+        },
+        {
+          "source": "news_e0985d90f8d5b562",
+          "target": "news_f18a1f15ec7e3e23",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261221120000017"
+        }
+      ]
+    },
+    {
+      "id": "news_182b6acf832c7409",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "[MK시그널] LG전자, AI 데이터센터 냉각 솔루션 및 로보틱스 신사업 모멘텀 부각 등에 주가 상승률 12.19% 기록",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "[MK시그널] LG전자, AI 데이터센터 냉각 솔루션 및 로보틱스 신사업 모멘텀 부각 등에 주가 상승률 12.19% 기록",
+          "url": "https://www.mk.co.kr/news/stock/12240981",
+          "id": "source_182b6acf832c7409"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_13756c3c96897ed4",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "Bravida, 스웨덴 atNorth 데이터센터 공사 18억 SEK 이상 수주 - Investing.com 한국어",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "Investing.com 한국어",
+          "kind": "기사",
+          "note": "Bravida, 스웨덴 atNorth 데이터센터 공사 18억 SEK 이상 수주 - Investing.com 한국어",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBaQ2R3OVk3M09HX3JDMGVORFFfaWlocmtyamJYZ0xZc0h2WlRVTk9QOG42dmZiTnpaeThCUFJOMVVjMVgxTkZxa2lxWnZLcGJ0RmsybnVmVC14TWxhdV82S1RyTUt6eXVaYXlMUThoU3ZuQUJJTE1N?oc=5",
+          "id": "source_13756c3c96897ed4"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_ed52d5acec390e0a",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "아이렌, 화요일 주가 8.5% 하락한 이유는? - Benzinga",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "Benzinga",
+          "kind": "기사",
+          "note": "아이렌, 화요일 주가 8.5% 하락한 이유는? - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxPX2pCNVIzNmRRU2Y1YmFWellYOFN4bzE4RVd3UEp2eUUxc1hBaFE3aFN6ckh2TG5ENWozRV92aF8wOUFqbzlwV19LR3Y1Vlh6RTU5OXhzenRVRFNieENLc3JyQTdjZG12aXFmX3dudlhPRnJOQlV5T1BMZmxWZlFoby0yYlhYZFhVc1FSSGlLbWZNdXp6U0NDeUFyM3VVRkxFTFk5N2ExNnZ6MEEyVGswNXZScmdLMmVXYXV2aVZxa3JtZXd4NkhrMkpoOU14akRKUUItMjlpclV1VHRXUzZuTU5mSzMyNjFrcWMzZnI2Y1ViUThPSjNUaURVcFJoaEpuelJ2UjNsUQ?oc=5",
+          "id": "source_ed52d5acec390e0a"
+        }
+      ],
+      "stocks": [
+        "IREN"
+      ],
+      "links": [
+        {
+          "source": "news_ed52d5acec390e0a",
+          "target": "news_56182673ce563101",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM1Q5OUl2empZSnBiZks5LUFqZEVJNnp6Q2JCQV92b2drZklWYU9qaG1jdHJNX3R6RHpXWlZVUGFtdm91OHlucmUzbUJnVXplanlLdmgtZUJ2VldVRUNJbzFwczBQOUV3bnRLQmw0bksxTlFPQ3FtVDZvLUs5V0lTTWNINjhBRnVjZFdDTmFXWmRpZ3RDSXVkMk0zckQtMmN0dWFYbW0xY0UyUVlpVEVuODNRaGI?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "dart_7681b01463bb5b47",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "헥토파이낸셜 주요사항보고서(자기주식처분결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "헥토파이낸셜 주요사항보고서(자기주식처분결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223000486",
+          "id": "source_f0608e8320472d8e"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_f53b9115d7c101af",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "아이티아이즈 타법인주식및출자증권취득결정",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "아이티아이즈 타법인주식및출자증권취득결정",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261223900485",
+          "id": "source_d2bca5257d5d3800"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
       "id": "news_70e4a4348a46e529",
       "day": "2026-12-22",
       "market": "us",
@@ -241,6 +558,13 @@
         "005930.KS"
       ],
       "links": [
+        {
+          "source": "news_e0985d90f8d5b562",
+          "target": "news_f18a1f15ec7e3e23",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261221120000017"
+        },
         {
           "source": "news_f18a1f15ec7e3e23",
           "target": "news_fa987ec1462aac22",
@@ -348,6 +672,13 @@
         "IREN"
       ],
       "links": [
+        {
+          "source": "news_ed52d5acec390e0a",
+          "target": "news_56182673ce563101",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNM1Q5OUl2empZSnBiZks5LUFqZEVJNnp6Q2JCQV92b2drZklWYU9qaG1jdHJNX3R6RHpXWlZVUGFtdm91OHlucmUzbUJnVXplanlLdmgtZUJ2VldVRUNJbzFwczBQOUV3bnRLQmw0bksxTlFPQ3FtVDZvLUs5V0lTTWNINjhBRnVjZFdDTmFXWmRpZ3RDSXVkMk0zckQtMmN0dWFYbW0xY0UyUVlpVEVuODNRaGI?oc=5"
+        },
         {
           "source": "news_56182673ce563101",
           "target": "news_5b7b3e76bed53fa2",
@@ -518,6 +849,13 @@
       ],
       "links": [
         {
+          "source": "news_bfceacbc78c83c06",
+          "target": "news_f3e00395cc64db74",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12240168"
+        },
+        {
           "source": "news_f3e00395cc64db74",
           "target": "news_fa987ec1462aac22",
           "relation": "같은 종목 언급",
@@ -598,6 +936,13 @@
       ],
       "links": [
         {
+          "source": "news_b80e211ad5f56ad2",
+          "target": "news_9cbf60410e95e383",
+          "relation": "같은 종목 언급",
+          "note": "207940.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5MRm9kc2hsamt3SGowOVc2ek8wOEdWR0tuckVBWHFxSjhkdHU4R2JJZHBmLXlfRmZJRjJjc2VHd0wtbE5uU0Z1OE5VTHJOdjAzZ2QzNmFwZFZ4WkhN?oc=5"
+        },
+        {
           "source": "news_9cbf60410e95e383",
           "target": "news_b9af7c76ab673867",
           "relation": "같은 종목 언급",
@@ -673,10 +1018,10 @@
         },
         {
           "source": "news_d680d83fb942d4ea",
-          "target": "news_a472ecc87f260d04",
+          "target": "news_e15b33a071485e57",
           "relation": "같은 종목 언급",
           "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE16dGJKQ1FfQkJSd2w1c2pHX0gyajk0REx4Y1R1WnBzRUFGWXR0ZHpSc3FWc01sZHk5MEl6RHVPOHVTajdFMG1BUVh1elJ3Z1JWTktlQjRCanA5bFVkM3d2VHhlNA?oc=5"
+          "url": "https://www.hankyung.com/article/2026122261581"
         }
       ]
     },
@@ -927,20 +1272,6 @@
       ],
       "links": [
         {
-          "source": "news_f18a1f15ec7e3e23",
-          "target": "news_fa987ec1462aac22",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612225466i"
-        },
-        {
-          "source": "news_fa987ec1462aac22",
-          "target": "news_fb01302ceb0f46c2",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612224360i"
-        },
-        {
           "source": "news_f3e00395cc64db74",
           "target": "news_fa987ec1462aac22",
           "relation": "같은 종목 언급",
@@ -953,6 +1284,20 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261221031951008"
+        },
+        {
+          "source": "news_f18a1f15ec7e3e23",
+          "target": "news_fa987ec1462aac22",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612225466i"
+        },
+        {
+          "source": "news_fa987ec1462aac22",
+          "target": "news_fb01302ceb0f46c2",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612224360i"
         }
       ]
     },
@@ -990,6 +1335,43 @@
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261219030100003"
+        }
+      ]
+    },
+    {
+      "id": "news_e15b33a071485e57",
+      "day": "2026-12-22",
+      "market": "kr",
+      "category": "바이오",
+      "title": "셀트리온, 4중 작용 비만약 내달 美 FDA에 임상 신청",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-22",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "셀트리온, 4중 작용 비만약 내달 美 FDA에 임상 신청",
+          "url": "https://www.hankyung.com/article/2026122261581",
+          "id": "source_e15b33a071485e57"
+        }
+      ],
+      "stocks": [
+        "068270.KS"
+      ],
+      "links": [
+        {
+          "source": "news_d680d83fb942d4ea",
+          "target": "news_e15b33a071485e57",
+          "relation": "같은 종목 언급",
+          "note": "068270.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026122261581"
+        },
+        {
+          "source": "news_e15b33a071485e57",
+          "target": "news_a472ecc87f260d04",
+          "relation": "같은 종목 언급",
+          "note": "068270.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE16dGJKQ1FfQkJSd2w1c2pHX0gyajk0REx4Y1R1WnBzRUFGWXR0ZHpSc3FWc01sZHk5MEl6RHVPOHVTajdFMG1BUVh1elJ3Z1JWTktlQjRCanA5bFVkM3d2VHhlNA?oc=5"
         }
       ]
     },
@@ -1267,20 +1649,6 @@
       ],
       "links": [
         {
-          "source": "news_745492b99945f1f9",
-          "target": "news_1efcfee7a55f7014",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261221031951008"
-        },
-        {
-          "source": "news_1efcfee7a55f7014",
-          "target": "news_71e557e6259dfe5e",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=67111"
-        },
-        {
           "source": "news_fa987ec1462aac22",
           "target": "news_1efcfee7a55f7014",
           "relation": "같은 종목 언급",
@@ -1293,6 +1661,20 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.mk.co.kr/news/stock/12239271"
+        },
+        {
+          "source": "news_745492b99945f1f9",
+          "target": "news_1efcfee7a55f7014",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261221031951008"
+        },
+        {
+          "source": "news_1efcfee7a55f7014",
+          "target": "news_71e557e6259dfe5e",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67111"
         }
       ]
     },
@@ -1747,20 +2129,6 @@
       ],
       "links": [
         {
-          "source": "news_71e557e6259dfe5e",
-          "target": "news_88a6d407b353ad6f",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261221031900008"
-        },
-        {
-          "source": "news_88a6d407b353ad6f",
-          "target": "news_f71f8d2c18cae3cb",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=67157"
-        },
-        {
           "source": "news_708fe07a0c781319",
           "target": "news_88a6d407b353ad6f",
           "relation": "같은 종목 언급",
@@ -1773,6 +2141,20 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261221000336"
+        },
+        {
+          "source": "news_71e557e6259dfe5e",
+          "target": "news_88a6d407b353ad6f",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261221031900008"
+        },
+        {
+          "source": "news_88a6d407b353ad6f",
+          "target": "news_f71f8d2c18cae3cb",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67157"
         }
       ]
     },
@@ -4142,26 +4524,6 @@
       "links": []
     },
     {
-      "id": "news_7199b4b0a06b40a9",
-      "day": "2026-12-17",
-      "market": "us",
-      "category": "데이터센터",
-      "title": "Next data center workshop: Jan. 11 - News-Leader, Fernandina Beach",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-17",
-          "publisher": "News-Leader, Fernandina Beach",
-          "kind": "기사",
-          "note": "Next data center workshop: Jan. 11 - News-Leader, Fernandina Beach",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE91S2M0RG1BN3ZKR0pHczhIQzRQaUwzZEphMXU3WF80TjBGYkFKb1RTY0h2NW9IYkNqLWstei1fc0s2Mk1lZ0RULWRDVFY2S0l5UF9CWUVnbjU3V24xLUEwNHh5MV9jLVdWZFZ5Szl0X2x6SENfNXJRNUVB?oc=5",
-          "id": "source_7199b4b0a06b40a9"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
       "id": "news_d9af001a381dc654",
       "day": "2026-12-17",
       "market": "us",
@@ -4457,24 +4819,24 @@
       ],
       "links": [
         {
-          "source": "news_e3e1ed15d169b3fc",
+          "source": "news_ad06fd3411a0ede9",
           "target": "news_6094ddce463766c9",
           "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261217107100530"
         },
         {
           "source": "news_6094ddce463766c9",
           "target": "news_82f954feabb1642f",
           "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.mk.co.kr/news/stock/12236588"
         },
         {
-          "source": "news_ad06fd3411a0ede9",
+          "source": "news_e3e1ed15d169b3fc",
           "target": "news_6094ddce463766c9",
           "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261217107100530"
         }
       ]
@@ -4525,15 +4887,8 @@
           "source": "news_6094ddce463766c9",
           "target": "news_82f954feabb1642f",
           "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.mk.co.kr/news/stock/12236588"
-        },
-        {
-          "source": "news_82f954feabb1642f",
-          "target": "news_007c3f400856c61c",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612175889i"
         },
         {
           "source": "news_82f954feabb1642f",
@@ -4541,6 +4896,13 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261217158400003"
+        },
+        {
+          "source": "news_82f954feabb1642f",
+          "target": "news_007c3f400856c61c",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612175889i"
         }
       ]
     },
@@ -4623,7 +4985,7 @@
       ],
       "links": [
         {
-          "source": "news_d680d83fb942d4ea",
+          "source": "news_e15b33a071485e57",
           "target": "news_a472ecc87f260d04",
           "relation": "같은 종목 언급",
           "note": "068270.KS이 두 자료에 언급됐습니다.",
@@ -4665,13 +5027,6 @@
           "relation": "같은 종목 언급",
           "note": "207940.KS이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBEY1JLZmdxUWowd0oxZGc4VzI1ZmowVkNkaV8yWExtY1dIWm5PQzd6VFplQ3RISWxjLTlkdEN3dVdyU1B0T0dLaDZnT1dET080T0JjUTRabDIzbjF1N3JYX0p5OGNNWU13N29yRHpR?oc=5"
-        },
-        {
-          "source": "news_25d985a3e0cd41b9",
-          "target": "dart_dfae1fa9d9942e21",
-          "relation": "같은 종목 언급",
-          "note": "207940.KS이 두 자료에 언급됐습니다.",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801930"
         }
       ]
     },
@@ -4702,13 +5057,6 @@
           "relation": "같은 종목 언급",
           "note": "NBIS이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5yNHlvRnpLUHFpZ19ObEVMc2JlVGg4T2F4ZzM2cldyMFNkTG51cFFYVkhreGUyMVBLYTlYNER5a3gwV0w3X2xocEVqREFmeWg0UWRuWE11MmN4MjZE?oc=5"
-        },
-        {
-          "source": "news_7b8d43894cfbbde0",
-          "target": "news_e19d5bf280f02865",
-          "relation": "같은 종목 언급",
-          "note": "NBIS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYU1aaDFQQVdHRE40NjlWS1lQTUMxQ29maTdVYjlIS3piekx4VGxLUDQxWHBUVzNObHF4N2wwdE5oeWRubDlkZ0xkaDZhVWM4eHgyclVkeFBFVFBOSTl6enBiZk1qZTNfQ21NYUhFZHRheGRxeDhtVnloREVjU2J0VA?oc=5"
         }
       ]
     },
@@ -4919,20 +5267,6 @@
       ],
       "links": [
         {
-          "source": "news_82f954feabb1642f",
-          "target": "news_007c3f400856c61c",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612175889i"
-        },
-        {
-          "source": "news_007c3f400856c61c",
-          "target": "news_7a1d956db910dca9",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/2026121772721"
-        },
-        {
           "source": "news_13ae3d8133dcca54",
           "target": "news_007c3f400856c61c",
           "relation": "같은 종목 언급",
@@ -4945,6 +5279,20 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261217800724"
+        },
+        {
+          "source": "news_82f954feabb1642f",
+          "target": "news_007c3f400856c61c",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612175889i"
+        },
+        {
+          "source": "news_007c3f400856c61c",
+          "target": "news_7a1d956db910dca9",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026121772721"
         }
       ]
     },
@@ -4978,10 +5326,10 @@
         },
         {
           "source": "news_7a1d956db910dca9",
-          "target": "news_5fb28ca11b0367e8",
+          "target": "news_04856497b300d140",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66899"
+          "url": "https://www.yna.co.kr/view/AKR20261216028200008"
         }
       ]
     },
@@ -5005,15 +5353,7 @@
       "stocks": [
         "090430.KS"
       ],
-      "links": [
-        {
-          "source": "news_1ea2aefa8d5d1784",
-          "target": "news_774edeaeeb1f0e60",
-          "relation": "같은 종목 언급",
-          "note": "090430.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/2026121627671"
-        }
-      ]
+      "links": []
     },
     {
       "id": "news_8f26a8f2e7c36917",
@@ -5042,13 +5382,6 @@
           "relation": "같은 종목 언급",
           "note": "068270.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261217156700017"
-        },
-        {
-          "source": "news_8f26a8f2e7c36917",
-          "target": "news_2bd955b87097936e",
-          "relation": "같은 종목 언급",
-          "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261216126700017"
         }
       ]
     },
@@ -5082,367 +5415,10 @@
         },
         {
           "source": "dart_864518d515d2626e",
-          "target": "news_ce61e99e8b92de69",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66902"
-        }
-      ]
-    },
-    {
-      "id": "news_6822438e9fa86152",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "한국 증시",
-      "title": "다우지수, 올해 상승분 다 내놨다…엔비디아 연중 최저 [뉴욕증시 브리핑]",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.hankyung.com",
-          "kind": "기사",
-          "note": "다우지수, 올해 상승분 다 내놨다…엔비디아 연중 최저 [뉴욕증시 브리핑]",
-          "url": "https://www.hankyung.com/article/2026121623946",
-          "id": "source_6822438e9fa86152"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_ddea455f13b7e6e1",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "한국 증시",
-      "title": "초고수, 오후에도 삼전닉스 샀다…로봇·바이오는 매도[주식 초고수는 지금]",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.mk.co.kr",
-          "kind": "기사",
-          "note": "초고수, 오후에도 삼전닉스 샀다…로봇·바이오는 매도[주식 초고수는 지금]",
-          "url": "https://www.mk.co.kr/news/stock/12235659",
-          "id": "source_ddea455f13b7e6e1"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_b6763c003f4f1eb2",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "한국 증시",
-      "title": "군산시 스마트도시계획, 국토부 승인…2030년까지 추진",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "군산시 스마트도시계획, 국토부 승인…2030년까지 추진",
-          "url": "https://www.yna.co.kr/view/AKR20261216138900055",
-          "id": "source_b6763c003f4f1eb2"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_c991c624cc7869c1",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "데이터센터",
-      "title": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.mk.co.kr",
-          "kind": "기사",
-          "note": "브룩필드·네이버 데이터센터, 국내 첫 GPU 파이낸싱 약정 눈앞",
-          "url": "https://www.mk.co.kr/news/stock/12235607",
-          "id": "source_c991c624cc7869c1"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_2bd955b87097936e",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "바이오",
-      "title": "내 몸 공격 항체 잡는다…셀트리온, 자가면역질환 신약개발 박차",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "내 몸 공격 항체 잡는다…셀트리온, 자가면역질환 신약개발 박차",
-          "url": "https://www.yna.co.kr/view/AKR20261216126700017",
-          "id": "source_2bd955b87097936e"
-        }
-      ],
-      "stocks": [
-        "068270.KS"
-      ],
-      "links": [
-        {
-          "source": "news_8f26a8f2e7c36917",
-          "target": "news_2bd955b87097936e",
-          "relation": "같은 종목 언급",
-          "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261216126700017"
-        },
-        {
-          "source": "news_2bd955b87097936e",
-          "target": "news_e392c9507d09eba7",
-          "relation": "같은 종목 언급",
-          "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612163329i"
-        }
-      ]
-    },
-    {
-      "id": "news_ce61e99e8b92de69",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "반도체",
-      "title": "SK하이닉스, TSMC 주도 EUV 포토마스크 대형화 컨소시엄 합류",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.thelec.kr",
-          "kind": "기사",
-          "note": "SK하이닉스, TSMC 주도 EUV 포토마스크 대형화 컨소시엄 합류",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66902",
-          "id": "source_ce61e99e8b92de69"
-        }
-      ],
-      "stocks": [
-        "000660.KS"
-      ],
-      "links": [
-        {
-          "source": "dart_864518d515d2626e",
-          "target": "news_ce61e99e8b92de69",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66902"
-        },
-        {
-          "source": "news_ce61e99e8b92de69",
           "target": "news_6c097b131d727e4f",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261216044600008"
-        }
-      ]
-    },
-    {
-      "id": "news_5fb28ca11b0367e8",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "반도체",
-      "title": "삼성전자, 美 메리티지 홈즈에 가전 독점 공급",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.thelec.kr",
-          "kind": "기사",
-          "note": "삼성전자, 美 메리티지 홈즈에 가전 독점 공급",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66899",
-          "id": "source_5fb28ca11b0367e8"
-        }
-      ],
-      "stocks": [
-        "005930.KS"
-      ],
-      "links": [
-        {
-          "source": "news_7a1d956db910dca9",
-          "target": "news_5fb28ca11b0367e8",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66899"
-        },
-        {
-          "source": "news_5fb28ca11b0367e8",
-          "target": "news_04856497b300d140",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261216028200008"
-        }
-      ]
-    },
-    {
-      "id": "news_5333ee7d6e180273",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "데이터센터",
-      "title": "ST, 픽어드밴스드 인수…AI 데이터센터 광통신 강화",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.thelec.kr",
-          "kind": "기사",
-          "note": "ST, 픽어드밴스드 인수…AI 데이터센터 광통신 강화",
-          "url": "https://www.thelec.kr/news/articleView.html?idxno=66905",
-          "id": "source_5333ee7d6e180273"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_536c851855a7ab5e",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "로봇",
-      "title": "초고수, 삼전닉스 풀매수…레인보우로보틱스는 ‘차익 실현’[주식 초고수는 지금]",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.mk.co.kr",
-          "kind": "기사",
-          "note": "초고수, 삼전닉스 풀매수…레인보우로보틱스는 ‘차익 실현’[주식 초고수는 지금]",
-          "url": "https://www.mk.co.kr/news/stock/12235409",
-          "id": "source_536c851855a7ab5e"
-        }
-      ],
-      "stocks": [
-        "277810.KQ"
-      ],
-      "links": []
-    },
-    {
-      "id": "news_6c097b131d727e4f",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "반도체",
-      "title": "삼전 2%대 하락, 장중 시총 1천조 밑으로…하이닉스 4%↓",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "삼전 2%대 하락, 장중 시총 1천조 밑으로…하이닉스 4%↓",
-          "url": "https://www.yna.co.kr/view/AKR20261216044600008",
-          "id": "source_6c097b131d727e4f"
-        }
-      ],
-      "stocks": [
-        "000660.KS"
-      ],
-      "links": [
-        {
-          "source": "news_ce61e99e8b92de69",
-          "target": "news_6c097b131d727e4f",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261216044600008"
-        },
-        {
-          "source": "news_6c097b131d727e4f",
-          "target": "news_5a0128f5b2963a88",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/2026121643106"
-        }
-      ]
-    },
-    {
-      "id": "news_6731148176bcf765",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "데이터센터",
-      "title": "월가, AI 빚잔치에 웃는다…데이터센터 채권 수수료 급증",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "월가, AI 빚잔치에 웃는다…데이터센터 채권 수수료 급증",
-          "url": "https://www.yna.co.kr/view/AKR20261216040400009",
-          "id": "source_6731148176bcf765"
-        }
-      ],
-      "stocks": [],
-      "links": []
-    },
-    {
-      "id": "news_e392c9507d09eba7",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "바이오",
-      "title": "포도테라퓨틱스, 셀트리온 항암 신약 효능평가 맡는다",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "한국경제",
-          "kind": "기사",
-          "note": "포도테라퓨틱스, 셀트리온 항암 신약 효능평가 맡는다",
-          "url": "https://www.hankyung.com/article/202612163329i",
-          "id": "source_e392c9507d09eba7"
-        }
-      ],
-      "stocks": [
-        "068270.KS"
-      ],
-      "links": [
-        {
-          "source": "news_2bd955b87097936e",
-          "target": "news_e392c9507d09eba7",
-          "relation": "같은 종목 언급",
-          "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612163329i"
-        },
-        {
-          "source": "news_e392c9507d09eba7",
-          "target": "news_23a296c536452772",
-          "relation": "같은 종목 언급",
-          "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612162565i"
-        }
-      ]
-    },
-    {
-      "id": "news_23a296c536452772",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "바이오",
-      "title": "셀트리온, 자가면역질환 신약 비임상 결과 첫 공개…피하주사 개발 가능성 확인",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "한국경제",
-          "kind": "기사",
-          "note": "셀트리온, 자가면역질환 신약 비임상 결과 첫 공개…피하주사 개발 가능성 확인",
-          "url": "https://www.hankyung.com/article/202612162565i",
-          "id": "source_23a296c536452772"
-        }
-      ],
-      "stocks": [
-        "068270.KS"
-      ],
-      "links": [
-        {
-          "source": "news_e392c9507d09eba7",
-          "target": "news_23a296c536452772",
-          "relation": "같은 종목 언급",
-          "note": "068270.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/202612162565i"
         }
       ]
     },
@@ -5487,6 +5463,56 @@
       "links": []
     },
     {
+      "id": "news_6c097b131d727e4f",
+      "day": "2026-12-16",
+      "market": "us",
+      "category": "반도체",
+      "title": "삼전 2%대 하락, 장중 시총 1천조 밑으로…하이닉스 4%↓",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-16",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "삼전 2%대 하락, 장중 시총 1천조 밑으로…하이닉스 4%↓",
+          "url": "https://www.yna.co.kr/view/AKR20261216044600008",
+          "id": "source_6c097b131d727e4f"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "dart_864518d515d2626e",
+          "target": "news_6c097b131d727e4f",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261216044600008"
+        }
+      ]
+    },
+    {
+      "id": "news_6731148176bcf765",
+      "day": "2026-12-16",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "월가, AI 빚잔치에 웃는다…데이터센터 채권 수수료 급증",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-16",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "월가, AI 빚잔치에 웃는다…데이터센터 채권 수수료 급증",
+          "url": "https://www.yna.co.kr/view/AKR20261216040400009",
+          "id": "source_6731148176bcf765"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
       "id": "news_04856497b300d140",
       "day": "2026-12-16",
       "market": "us",
@@ -5508,153 +5534,11 @@
       ],
       "links": [
         {
-          "source": "news_5fb28ca11b0367e8",
+          "source": "news_7a1d956db910dca9",
           "target": "news_04856497b300d140",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261216028200008"
-        }
-      ]
-    },
-    {
-      "id": "news_5a0128f5b2963a88",
-      "day": "2026-12-16",
-      "market": "us",
-      "category": "반도체",
-      "title": "SK하이닉스가 잘나가니 '돈방석'…다시 '황제주' 노리는 종목 [분석+]",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "www.hankyung.com",
-          "kind": "기사",
-          "note": "SK하이닉스가 잘나가니 '돈방석'…다시 '황제주' 노리는 종목 [분석+]",
-          "url": "https://www.hankyung.com/article/2026121643106",
-          "id": "source_5a0128f5b2963a88"
-        }
-      ],
-      "stocks": [
-        "000660.KS"
-      ],
-      "links": [
-        {
-          "source": "news_6c097b131d727e4f",
-          "target": "news_5a0128f5b2963a88",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/2026121643106"
-        }
-      ]
-    },
-    {
-      "id": "news_67a1098b59757a14",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "로봇",
-      "title": "삼성운용 'KODEX 로봇액티브' 순자산 1조 재돌파 - 코리아리포트",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "코리아리포트",
-          "kind": "기사",
-          "note": "삼성운용 'KODEX 로봇액티브' 순자산 1조 재돌파 - 코리아리포트",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB4Q2RueFBDMnNfNmxZSFJ6anR2cERXcE9jc2J3aVlaVUpRRDV4eTJycEhseDBlRHRZc1lpX19fVk1IeVpxMks5d2F2VW56RXlkSHpCSUwwT0pDazlxbzFWc2JaZG5PQ2ZWTVBQdmVpT2k?oc=5",
-          "id": "source_67a1098b59757a14"
-        }
-      ],
-      "stocks": [
-        "445290.KS"
-      ],
-      "links": []
-    },
-    {
-      "id": "news_e19d5bf280f02865",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "네오클라우드",
-      "title": "네비우스, 투자의견·목표주가 동시에 '하향'…\"데이터센터 지연에 자금 조달 부담까지&... - 이데일리",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "이데일리",
-          "kind": "기사",
-          "note": "네비우스, 투자의견·목표주가 동시에 '하향'…\"데이터센터 지연에 자금 조달 부담까지&... - 이데일리",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYU1aaDFQQVdHRE40NjlWS1lQTUMxQ29maTdVYjlIS3piekx4VGxLUDQxWHBUVzNObHF4N2wwdE5oeWRubDlkZ0xkaDZhVWM4eHgyclVkeFBFVFBOSTl6enBiZk1qZTNfQ21NYUhFZHRheGRxeDhtVnloREVjU2J0VA?oc=5",
-          "id": "source_e19d5bf280f02865"
-        }
-      ],
-      "stocks": [
-        "NBIS"
-      ],
-      "links": [
-        {
-          "source": "news_7b8d43894cfbbde0",
-          "target": "news_e19d5bf280f02865",
-          "relation": "같은 종목 언급",
-          "note": "NBIS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYU1aaDFQQVdHRE40NjlWS1lQTUMxQ29maTdVYjlIS3piekx4VGxLUDQxWHBUVzNObHF4N2wwdE5oeWRubDlkZ0xkaDZhVWM4eHgyclVkeFBFVFBOSTl6enBiZk1qZTNfQ21NYUhFZHRheGRxeDhtVnloREVjU2J0VA?oc=5"
-        }
-      ]
-    },
-    {
-      "id": "news_774edeaeeb1f0e60",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "화장품",
-      "title": "아모레퍼시픽, 남자의 입술이 타고난 혈색 그대로…맑은 톤 살려주는 립밤 나왔다",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "한국경제",
-          "kind": "기사",
-          "note": "아모레퍼시픽, 남자의 입술이 타고난 혈색 그대로…맑은 톤 살려주는 립밤 나왔다",
-          "url": "https://www.hankyung.com/article/2026121627671",
-          "id": "source_774edeaeeb1f0e60"
-        }
-      ],
-      "stocks": [
-        "090430.KS"
-      ],
-      "links": [
-        {
-          "source": "news_1ea2aefa8d5d1784",
-          "target": "news_774edeaeeb1f0e60",
-          "relation": "같은 종목 언급",
-          "note": "090430.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/2026121627671"
-        }
-      ]
-    },
-    {
-      "id": "dart_dfae1fa9d9942e21",
-      "day": "2026-12-16",
-      "market": "kr",
-      "category": "바이오",
-      "title": "삼성바이오로직스 [기재정정]단일판매ㆍ공급계약체결",
-      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
-      "sources": [
-        {
-          "day": "2026-12-16",
-          "publisher": "DART",
-          "kind": "한국 공시",
-          "note": "삼성바이오로직스 [기재정정]단일판매ㆍ공급계약체결",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801930",
-          "id": "source_46f39c581f5817d7"
-        }
-      ],
-      "stocks": [
-        "207940.KS"
-      ],
-      "links": [
-        {
-          "source": "news_25d985a3e0cd41b9",
-          "target": "dart_dfae1fa9d9942e21",
-          "relation": "같은 종목 언급",
-          "note": "207940.KS이 두 자료에 언급됐습니다.",
-          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261216801930"
         }
       ]
     }
@@ -5669,14 +5553,14 @@
       "source": "https://www.samsungfund.com/upload/kodex/newsroom/20260427141121713.pdf",
       "category": "반도체",
       "daily": {
-        "2026-12-16": 3.2,
         "2026-12-17": 4.08,
         "2026-12-18": -1.08,
         "2026-12-21": 3.27,
-        "2026-12-22": -5.79
+        "2026-12-22": -5.79,
+        "2026-12-23": -0.68
       },
-      "return_pct": 3.37,
-      "close": 89310.0,
+      "return_pct": -0.52,
+      "close": 88700.0,
       "quote_url": "https://finance.yahoo.com/quote/091160.KS/history/"
     },
     {
@@ -5688,14 +5572,14 @@
       "source": "https://finance.yahoo.com/quote/005930.KS/history/",
       "category": "반도체",
       "daily": {
-        "2026-12-16": 1.34,
         "2026-12-17": 2.87,
         "2026-12-18": -0.5,
         "2026-12-21": 4.21,
-        "2026-12-22": -3.61
+        "2026-12-22": -3.61,
+        "2026-12-23": 1.06
       },
-      "return_pct": 4.19,
-      "close": 178900.0,
+      "return_pct": 3.91,
+      "close": 180800.0,
       "quote_url": "https://finance.yahoo.com/quote/005930.KS/history/"
     },
     {
@@ -5709,14 +5593,14 @@
       "source": "https://finance.yahoo.com/quote/000660.KS/history/",
       "category": "반도체",
       "daily": {
-        "2026-12-16": 1.82,
         "2026-12-17": 4.08,
         "2026-12-18": 0.08,
         "2026-12-21": 1.8,
-        "2026-12-22": -5.21
+        "2026-12-22": -5.21,
+        "2026-12-23": -0.42
       },
-      "return_pct": 2.34,
-      "close": 1182000.0,
+      "return_pct": 0.09,
+      "close": 1177000.0,
       "quote_url": "https://finance.yahoo.com/quote/000660.KS/history/"
     },
     {
@@ -5728,14 +5612,14 @@
       "source": "https://finance.yahoo.com/quote/042700.KS/history/",
       "category": "반도체",
       "daily": {
-        "2026-12-16": 5.16,
         "2026-12-17": 4.85,
         "2026-12-18": -1.0,
         "2026-12-21": 1.12,
-        "2026-12-22": -6.51
+        "2026-12-22": -6.51,
+        "2026-12-23": 0.06
       },
-      "return_pct": 3.19,
-      "close": 168100.0,
+      "return_pct": -1.81,
+      "close": 168200.0,
       "quote_url": "https://finance.yahoo.com/quote/042700.KS/history/"
     },
     {
@@ -5747,14 +5631,14 @@
       "source": "https://finance.yahoo.com/quote/403870.KQ/history/",
       "category": "반도체",
       "daily": {
-        "2026-12-16": 1.09,
         "2026-12-17": 4.18,
         "2026-12-18": -1.15,
         "2026-12-21": 3.25,
-        "2026-12-22": -4.72
+        "2026-12-22": -4.72,
+        "2026-12-23": -0.59
       },
-      "return_pct": 2.42,
-      "close": 42400.0,
+      "return_pct": 0.72,
+      "close": 42150.0,
       "quote_url": "https://finance.yahoo.com/quote/403870.KQ/history/"
     },
     {
@@ -5766,14 +5650,14 @@
       "source": "https://m.samsungfund.com/sheet/20261002/2ETF63_20260930.pdf",
       "category": "바이오",
       "daily": {
-        "2026-12-16": -2.86,
         "2026-12-17": -0.19,
         "2026-12-18": 2.89,
         "2026-12-21": 1.71,
-        "2026-12-22": -0.24
+        "2026-12-22": -0.24,
+        "2026-12-23": -1.8
       },
-      "return_pct": 1.22,
-      "close": 8320.0,
+      "return_pct": 2.32,
+      "close": 8170.0,
       "quote_url": "https://finance.yahoo.com/quote/244580.KS/history/"
     },
     {
@@ -5787,14 +5671,14 @@
       "source": "https://finance.yahoo.com/quote/207940.KS/history/",
       "category": "바이오",
       "daily": {
-        "2026-12-16": -1.75,
         "2026-12-17": 0.36,
         "2026-12-18": -1.99,
         "2026-12-21": -0.87,
-        "2026-12-22": 2.93
+        "2026-12-22": 2.93,
+        "2026-12-23": 2.49
       },
-      "return_pct": -1.4,
-      "close": 1405000.0,
+      "return_pct": 2.86,
+      "close": 1440000.0,
       "quote_url": "https://finance.yahoo.com/quote/207940.KS/history/"
     },
     {
@@ -5806,14 +5690,14 @@
       "source": "https://finance.yahoo.com/quote/068270.KS/history/",
       "category": "바이오",
       "daily": {
-        "2026-12-16": -1.16,
         "2026-12-17": 0.47,
         "2026-12-18": -0.94,
         "2026-12-21": -1.89,
-        "2026-12-22": 2.89
+        "2026-12-22": 2.89,
+        "2026-12-23": 1.17
       },
-      "return_pct": -0.7,
-      "close": 213500.0,
+      "return_pct": 1.65,
+      "close": 216000.0,
       "quote_url": "https://finance.yahoo.com/quote/068270.KS/history/"
     },
     {
@@ -5825,14 +5709,14 @@
       "source": "https://finance.yahoo.com/quote/196170.KQ/history/",
       "category": "바이오",
       "daily": {
-        "2026-12-16": -1.28,
         "2026-12-17": 0.45,
         "2026-12-18": 2.59,
         "2026-12-21": -0.05,
-        "2026-12-22": -0.99
+        "2026-12-22": -0.99,
+        "2026-12-23": -0.11
       },
-      "return_pct": 0.67,
-      "close": 180500.0,
+      "return_pct": 1.86,
+      "close": 180300.0,
       "quote_url": "https://finance.yahoo.com/quote/196170.KQ/history/"
     },
     {
@@ -5844,14 +5728,14 @@
       "source": "https://finance.yahoo.com/quote/237690.KQ/history/",
       "category": "바이오",
       "daily": {
-        "2026-12-16": -2.71,
         "2026-12-17": -0.12,
         "2026-12-18": 1.7,
         "2026-12-21": -2.26,
-        "2026-12-22": 2.44
+        "2026-12-22": 2.44,
+        "2026-12-23": -0.48
       },
-      "return_pct": -1.06,
-      "close": 84000.0,
+      "return_pct": 1.21,
+      "close": 83600.0,
       "quote_url": "https://finance.yahoo.com/quote/237690.KQ/history/"
     },
     {
@@ -5863,14 +5747,14 @@
       "source": "https://m.samsungfund.com/sheet/20261002/2ETFH5_20260930.pdf",
       "category": "로봇",
       "daily": {
-        "2026-12-16": -3.61,
         "2026-12-17": 1.32,
         "2026-12-18": -0.8,
         "2026-12-21": 4.16,
-        "2026-12-22": -2.42
+        "2026-12-22": -2.42,
+        "2026-12-23": -0.71
       },
-      "return_pct": -1.53,
-      "close": 29050.0,
+      "return_pct": 1.44,
+      "close": 28845.0,
       "quote_url": "https://finance.yahoo.com/quote/445290.KS/history/"
     },
     {
@@ -5882,14 +5766,14 @@
       "source": "https://finance.yahoo.com/quote/277810.KQ/history/",
       "category": "로봇",
       "daily": {
-        "2026-12-16": -8.05,
         "2026-12-17": -1.43,
         "2026-12-18": -4.53,
         "2026-12-21": 3.98,
-        "2026-12-22": -4.74
+        "2026-12-22": -4.74,
+        "2026-12-23": 0.57
       },
-      "return_pct": -14.29,
-      "close": 522000.0,
+      "return_pct": -6.25,
+      "close": 525000.0,
       "quote_url": "https://finance.yahoo.com/quote/277810.KQ/history/"
     },
     {
@@ -5901,14 +5785,14 @@
       "source": "https://finance.yahoo.com/quote/108490.KQ/history/",
       "category": "로봇",
       "daily": {
-        "2026-12-16": -6.06,
         "2026-12-17": 0.37,
         "2026-12-18": -1.65,
         "2026-12-21": 1.68,
-        "2026-12-22": -3.3
+        "2026-12-22": -3.3,
+        "2026-12-23": -1.14
       },
-      "return_pct": -8.82,
-      "close": 263500.0,
+      "return_pct": -4.05,
+      "close": 260500.0,
       "quote_url": "https://finance.yahoo.com/quote/108490.KQ/history/"
     },
     {
@@ -5920,14 +5804,14 @@
       "source": "https://finance.yahoo.com/quote/058610.KQ/history/",
       "category": "로봇",
       "daily": {
-        "2026-12-16": -5.51,
         "2026-12-17": 0.18,
         "2026-12-18": -3.18,
         "2026-12-21": -0.56,
-        "2026-12-22": 0.66
+        "2026-12-22": 0.66,
+        "2026-12-23": -2.54
       },
-      "return_pct": -8.27,
-      "close": 106500.0,
+      "return_pct": -5.38,
+      "close": 103800.0,
       "quote_url": "https://finance.yahoo.com/quote/058610.KQ/history/"
     },
     {
@@ -5939,14 +5823,14 @@
       "source": "https://finance.yahoo.com/quote/454910.KS/history/",
       "category": "로봇",
       "daily": {
-        "2026-12-16": -4.7,
         "2026-12-17": 2.92,
         "2026-12-18": -0.53,
         "2026-12-21": 3.57,
-        "2026-12-22": -1.72
+        "2026-12-22": -1.72,
+        "2026-12-23": 1.4
       },
-      "return_pct": -0.7,
-      "close": 57100.0,
+      "return_pct": 5.66,
+      "close": 57900.0,
       "quote_url": "https://finance.yahoo.com/quote/454910.KS/history/"
     },
     {
@@ -5958,14 +5842,14 @@
       "source": "https://www.tigeretf.com/upload/etf/20240417082828002410.pdf",
       "category": "화장품",
       "daily": {
-        "2026-12-16": -3.11,
         "2026-12-17": 0.0,
         "2026-12-18": -1.8,
         "2026-12-21": -1.18,
-        "2026-12-22": -0.26
+        "2026-12-22": -0.26,
+        "2026-12-23": 1.46
       },
-      "return_pct": -6.23,
-      "close": 3765.0,
+      "return_pct": -1.8,
+      "close": 3820.0,
       "quote_url": "https://finance.yahoo.com/quote/228790.KS/history/"
     },
     {
@@ -5977,14 +5861,14 @@
       "source": "https://finance.yahoo.com/quote/090430.KS/history/",
       "category": "화장품",
       "daily": {
-        "2026-12-16": -1.91,
         "2026-12-17": -0.58,
         "2026-12-18": -0.8,
         "2026-12-21": -2.26,
-        "2026-12-22": 2.02
+        "2026-12-22": 2.02,
+        "2026-12-23": 0.81
       },
-      "return_pct": -3.53,
-      "close": 136600.0,
+      "return_pct": -0.86,
+      "close": 137700.0,
       "quote_url": "https://finance.yahoo.com/quote/090430.KS/history/"
     },
     {
@@ -5996,14 +5880,14 @@
       "source": "https://finance.yahoo.com/quote/192820.KS/history/",
       "category": "화장품",
       "daily": {
-        "2026-12-16": -1.83,
         "2026-12-17": 1.15,
         "2026-12-18": -1.28,
         "2026-12-21": -1.01,
-        "2026-12-22": 1.74
+        "2026-12-22": 1.74,
+        "2026-12-23": 0.29
       },
-      "return_pct": -1.27,
-      "close": 350500.0,
+      "return_pct": 0.86,
+      "close": 351500.0,
       "quote_url": "https://finance.yahoo.com/quote/192820.KS/history/"
     },
     {
@@ -6015,14 +5899,14 @@
       "source": "https://finance.yahoo.com/quote/161890.KS/history/",
       "category": "화장품",
       "daily": {
-        "2026-12-16": -1.99,
         "2026-12-17": 0.36,
         "2026-12-18": -1.95,
         "2026-12-21": -2.94,
-        "2026-12-22": 0.0
+        "2026-12-22": 0.0,
+        "2026-12-23": 0.68
       },
-      "return_pct": -6.38,
-      "close": 132000.0,
+      "return_pct": -3.84,
+      "close": 132900.0,
       "quote_url": "https://finance.yahoo.com/quote/161890.KS/history/"
     },
     {
@@ -6034,14 +5918,14 @@
       "source": "https://finance.yahoo.com/quote/257720.KQ/history/",
       "category": "화장품",
       "daily": {
-        "2026-12-16": -5.12,
         "2026-12-17": -0.98,
         "2026-12-18": -1.98,
         "2026-12-21": -2.36,
-        "2026-12-22": -1.9
+        "2026-12-22": -1.9,
+        "2026-12-23": 1.23
       },
-      "return_pct": -11.8,
-      "close": 28400.0,
+      "return_pct": -5.89,
+      "close": 28750.0,
       "quote_url": "https://finance.yahoo.com/quote/257720.KQ/history/"
     },
     {
@@ -6053,14 +5937,14 @@
       "source": "https://www.samsungfund.com/etf/product/view.do?id=2ETFB1",
       "category": "이차전지",
       "daily": {
-        "2026-12-16": 1.79,
         "2026-12-17": -1.05,
         "2026-12-18": -0.38,
         "2026-12-21": -0.11,
-        "2026-12-22": -2.24
+        "2026-12-22": -2.24,
+        "2026-12-23": -0.58
       },
-      "return_pct": -2.01,
-      "close": 12890.0,
+      "return_pct": -4.29,
+      "close": 12815.0,
       "quote_url": "https://finance.yahoo.com/quote/305720.KS/history/"
     },
     {
@@ -6074,14 +5958,14 @@
       "source": "https://finance.yahoo.com/quote/373220.KS/history/",
       "category": "이차전지",
       "daily": {
-        "2026-12-16": 3.16,
         "2026-12-17": -0.28,
         "2026-12-18": -1.67,
         "2026-12-21": -0.14,
-        "2026-12-22": -0.43
+        "2026-12-22": -0.43,
+        "2026-12-23": -0.29
       },
-      "return_pct": 0.57,
-      "close": 350500.0,
+      "return_pct": -2.78,
+      "close": 349500.0,
       "quote_url": "https://finance.yahoo.com/quote/373220.KS/history/"
     },
     {
@@ -6093,14 +5977,14 @@
       "source": "https://finance.yahoo.com/quote/006400.KS/history/",
       "category": "이차전지",
       "daily": {
-        "2026-12-16": 1.78,
         "2026-12-17": -2.27,
         "2026-12-18": -0.95,
         "2026-12-21": 0.0,
-        "2026-12-22": -6.17
+        "2026-12-22": -6.17,
+        "2026-12-23": -2.15
       },
-      "return_pct": -7.55,
-      "close": 441000.0,
+      "return_pct": -11.12,
+      "close": 431500.0,
       "quote_url": "https://finance.yahoo.com/quote/006400.KS/history/"
     },
     {
@@ -6112,14 +5996,14 @@
       "source": "https://finance.yahoo.com/quote/247540.KQ/history/",
       "category": "이차전지",
       "daily": {
-        "2026-12-16": 1.98,
         "2026-12-17": 1.23,
         "2026-12-18": 0.2,
         "2026-12-21": 0.81,
-        "2026-12-22": -3.7
+        "2026-12-22": -3.7,
+        "2026-12-23": -0.83
       },
-      "return_pct": 0.42,
-      "close": 96300.0,
+      "return_pct": -2.35,
+      "close": 95500.0,
       "quote_url": "https://finance.yahoo.com/quote/247540.KQ/history/"
     },
     {
@@ -6131,14 +6015,14 @@
       "source": "https://finance.yahoo.com/quote/086520.KQ/history/",
       "category": "이차전지",
       "daily": {
-        "2026-12-16": 1.4,
         "2026-12-17": -0.83,
         "2026-12-18": 0.14,
         "2026-12-21": 0.42,
-        "2026-12-22": -1.11
+        "2026-12-22": -1.11,
+        "2026-12-23": -1.82
       },
-      "return_pct": 0.0,
-      "close": 71500.0,
+      "return_pct": -3.17,
+      "close": 70200.0,
       "quote_url": "https://finance.yahoo.com/quote/086520.KQ/history/"
     },
     {
@@ -6156,10 +6040,10 @@
         "2026-12-17": 9.44,
         "2026-12-18": 7.56,
         "2026-12-21": -1.17,
-        "2026-12-22": -4.72
+        "2026-12-22": null
       },
-      "return_pct": 26.75,
-      "close": 52.27000045776367,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/CRWV/history/"
     },
     {
@@ -6178,10 +6062,10 @@
         "2026-12-17": 9.57,
         "2026-12-18": 3.74,
         "2026-12-21": -6.4,
-        "2026-12-22": -6.38
+        "2026-12-22": null
       },
-      "return_pct": 8.72,
-      "close": 93.02999877929688,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/NBIS/history/"
     },
     {
@@ -6199,10 +6083,10 @@
         "2026-12-17": 7.32,
         "2026-12-18": 7.51,
         "2026-12-21": -4.8,
-        "2026-12-22": -8.59
+        "2026-12-22": null
       },
-      "return_pct": 4.22,
-      "close": 12.34000015258789,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/IREN/history/"
     },
     {
@@ -6221,10 +6105,10 @@
         "2026-12-17": 5.27,
         "2026-12-18": 5.96,
         "2026-12-21": -7.25,
-        "2026-12-22": -6.15
+        "2026-12-22": null
       },
-      "return_pct": 2.99,
-      "close": 10.680000305175781,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/APLD/history/"
     },
     {
@@ -6243,10 +6127,10 @@
         "2026-12-17": 2.6,
         "2026-12-18": 0.41,
         "2026-12-21": -0.25,
-        "2026-12-22": -0.76
+        "2026-12-22": null
       },
-      "return_pct": 3.84,
-      "close": 171.11000061035156,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/DLR/history/"
     },
     {
@@ -6264,10 +6148,10 @@
         "2026-12-17": 1.46,
         "2026-12-18": 0.45,
         "2026-12-21": 0.07,
-        "2026-12-22": -0.06
+        "2026-12-22": null
       },
-      "return_pct": 3.36,
-      "close": 1054.4200439453125,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/EQIX/history/"
     },
     {
@@ -6285,10 +6169,10 @@
         "2026-12-17": 5.08,
         "2026-12-18": 0.78,
         "2026-12-21": 1.7,
-        "2026-12-22": -6.85
+        "2026-12-22": null
       },
-      "return_pct": 8.02,
-      "close": 181.7100067138672,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/VRT/history/"
     },
     {
@@ -6306,10 +6190,10 @@
         "2026-12-17": 5.22,
         "2026-12-18": 1.1,
         "2026-12-21": 0.51,
-        "2026-12-22": -2.25
+        "2026-12-22": null
       },
-      "return_pct": 7.54,
-      "close": 329.44000244140625,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/ETN/history/"
     },
     {
@@ -6328,10 +6212,10 @@
         "2026-12-17": 4.97,
         "2026-12-18": 1.55,
         "2026-12-21": 0.55,
-        "2026-12-22": -2.79
+        "2026-12-22": null
       },
-      "return_pct": 13.18,
-      "close": 799.2000122070312,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/GEV/history/"
     },
     {
@@ -6350,10 +6234,10 @@
         "2026-12-17": 7.62,
         "2026-12-18": 2.97,
         "2026-12-21": 1.98,
-        "2026-12-22": -1.89
+        "2026-12-22": null
       },
-      "return_pct": 18.81,
-      "close": 226.3000030517578,
+      "return_pct": null,
+      "close": null,
       "quote_url": "https://finance.yahoo.com/quote/ANET/history/"
     },
     {
@@ -6368,14 +6252,14 @@
       "source": "https://www.hd-hyundaielectric.com/upload/elec/presentation/2026_10_27_133124_1.pdf",
       "category": "데이터센터",
       "daily": {
-        "2026-12-16": 4.34,
         "2026-12-17": 4.16,
         "2026-12-18": -0.36,
         "2026-12-21": 4.01,
-        "2026-12-22": -2.98
+        "2026-12-22": -2.98,
+        "2026-12-23": -0.72
       },
-      "return_pct": 9.27,
-      "close": 554000.0,
+      "return_pct": 3.97,
+      "close": 550000.0,
       "quote_url": "https://finance.yahoo.com/quote/267260.KS/history/"
     },
     {
@@ -6390,14 +6274,14 @@
       "source": "https://en.sedaily.com/business/2026/07/02/korean-power-equipment-makers-ride-ai-data-center-boom-to",
       "category": "데이터센터",
       "daily": {
-        "2026-12-16": 1.1,
         "2026-12-17": 2.79,
         "2026-12-18": 2.38,
         "2026-12-21": 1.16,
-        "2026-12-22": -1.72
+        "2026-12-22": -1.72,
+        "2026-12-23": 1.1
       },
       "return_pct": 5.77,
-      "close": 154000.0,
+      "close": 155700.0,
       "quote_url": "https://finance.yahoo.com/quote/010120.KS/history/"
     },
     {
@@ -6411,14 +6295,14 @@
       "source": "https://en.sedaily.com/business/2026/07/02/korean-power-equipment-makers-ride-ai-data-center-boom-to",
       "category": "데이터센터",
       "daily": {
-        "2026-12-16": 2.36,
         "2026-12-17": 2.91,
         "2026-12-18": 0.0,
         "2026-12-21": 1.6,
-        "2026-12-22": -0.76
+        "2026-12-22": -0.76,
+        "2026-12-23": 0.14
       },
-      "return_pct": 6.21,
-      "close": 2207000.0,
+      "return_pct": 3.9,
+      "close": 2210000.0,
       "quote_url": "https://finance.yahoo.com/quote/298040.KS/history/"
     }
   ],
@@ -6429,9 +6313,10 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "source_count": 208,
-  "edge_count": 578,
-  "comparison_links": 84
+  "source_count": 205,
+  "edge_count": 562,
+  "comparison_links": 81
 }

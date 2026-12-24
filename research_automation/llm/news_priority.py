@@ -67,7 +67,10 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
             topics.add(topic)
         if len(primary) == 2:
             break
-    return list(dict.fromkeys(primary + trade[:1] + market_drivers[:1] + credit[:1]))
+    drivers = {}
+    for index in market_drivers:
+        drivers.setdefault(articles[index].get("event_key") or "market", index)
+    return list(dict.fromkeys(primary + trade[:1] + list(drivers.values())[:2] + credit[:1]))
 
 
 class NewsPriority(BaseModel):

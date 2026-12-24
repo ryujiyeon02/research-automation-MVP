@@ -33,7 +33,7 @@ from research_automation.llm.audit import write_json
 from research_automation.llm.llama_cpp import LlamaCppClient
 from research_automation.llm.local_runtime import local_server
 from research_automation.llm.news_priority import rank_priority_news
-from research_automation.macro_brief import analyze_macro, macro_snapshot, render_macro
+from research_automation.macro_brief import analyze_macro, bea_news_observations, macro_snapshot, render_macro
 from research_automation.issues import macro_issue_title
 from research_automation.sector_commentary import draft_commentary
 
@@ -116,7 +116,8 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
             news = collect_news(region, cutoff, directory / "news",
                                 covered_through=previous_covered_cutoff(root, region, args.session_date, cutoff))
             market = ({"series": []} if args.skip_market else
-                      collect_market(region, cutoff, directory / "market"))
+                      collect_market(region, cutoff, directory / "market",
+                                     snapshots=root / "data" / "daily_briefs"))
         if (args.scheduled and not args.collect_only and not news["articles"] and news.get("feeds")
                 and all(feed.get("error_type") == "ConnectError" for feed in news["feeds"])
                 and market.get("series") and all(row.get("status") != "ok" for row in market["series"])):
@@ -251,8 +252,10 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
             snapshot = macro_snapshot(market, args.session_date.isoformat())
             releases = (context or {}).get("calendar", {}).get("releases", [])
             accepted = {item["source_id"]: item for item in summaries.get("accepted", [])}
-            recent_sources = []
+            recent_sources = bea_news_observations(news["articles"])
             for article in selected:
+                if len(recent_sources) >= 2:
+                    break
                 if not macro_issue_title(article["title"], region) or article["id"] not in accepted:
                     continue
                 facts = accepted[article["id"]].get("facts", [])

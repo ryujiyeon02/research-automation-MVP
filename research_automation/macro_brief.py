@@ -158,6 +158,37 @@ def macro_observations(snapshot: dict) -> dict[str, str]:
     return notes
 
 
+def bea_news_observations(articles: list[dict]) -> list[dict]:
+    """Use the published BEA release text when the economic-calendar provider has no values."""
+    measurements = {}
+    for article in articles:
+        url = article["url"]
+        if article.get("source_kind") != "official" or not url.startswith("https://www.bea.gov/news/"):
+            continue
+        body = article.get("article_body") or ""
+        if "/personal-income-and-outlays-" in url:
+            match = re.search(
+                r"From the same month one year ago,[^.]+(?:\d+\.\d+)[^.]+percent\s*\.\s*"
+                r"Excluding food and energy,[^.]+(?:\d+\.\d+)[^.]+percent[^.]*\.", body, re.I)
+            label = "미국 PCE·근원 PCE (전년 대비)"
+        elif "/gdp-" in url or "/gross-domestic-product-" in url:
+            match = re.search(r"Real gross domestic product \(GDP\) (?:increased|decreased) at an annual rate of "
+                              r"\d+(?:\.\d+)? percent[^.]{0,210}?(?=, according to|\.)", body, re.I)
+            label = "미국 GDP 성장률 (전기 대비 연율)"
+        else:
+            continue
+        if match:
+            fact = match[0]
+            if label.startswith("미국 GDP"):
+                previous = re.search(r"In the \w+ quarter, real GDP (?:increased|decreased) \d+(?:\.\d+)? percent\.",
+                                     body[match.end():match.end() + 300])
+                if previous:
+                    fact += ". " + previous[0]
+            measurements.setdefault(label, {"label": label, "url": url,
+                                            "fact": f"{label}: {fact}"})
+    return list(measurements.values())
+
+
 def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, releases: list[dict],
                   *, recent_sources: list[dict] | None = None) -> dict:
     day = snapshot["session_date"]
@@ -207,7 +238,7 @@ def analyze_macro(client: LlamaCppClient, snapshot: dict, directory: Path, relea
                 evidence = {key: row for key, row in evidence.items()
                             if row.get("release") or row.get("symbol") in keep}
             focus_prompt = (
-                f"첫 해석에서는 성장률({growth})과 근원 물가({inflation})의 실제·이전 수치를 비교하고, "
+                f"첫 해석에서는 성장률({growth})과 근원 물가({inflation})의 실제 수치를 함께 보고, 이전 값이 있을 때 비교한 뒤 "
                 "금리 판단에 어떤 의미인지 조건부로 쓰세요. evidence_ids에 이 두 근거 번호를 포함하세요. "
             ) if focus else ""
             draft = client.generate_json(

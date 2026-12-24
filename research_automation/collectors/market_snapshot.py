@@ -1,6 +1,7 @@
 """Public supplementary daily series, never substitute ETFs or invent missing levels."""
 from __future__ import annotations
 
+import json
 import math
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, time, timedelta, timezone
@@ -97,7 +98,26 @@ def naver_index_record(client, symbol: str, cutoff: datetime, directory: Path) -
             "status_note": "Yahoo 당일 종가 미제공 시 보조 출처 · 과거 시점의 원본 스냅샷 아님"}
 
 
-def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
+def saved_yahoo_close(snapshots: Path, region: str, symbol: str, day: str,
+                     cutoff: datetime) -> tuple[float, str] | None:
+    for path in sorted((snapshots / day).glob(f"*/{region}/market/market.json"), reverse=True):
+        try:
+            saved = json.loads(path.read_text())
+            if not datetime.fromisoformat(saved["cutoff"]) < cutoff:
+                continue
+            for row in saved["series"]:
+                close = row.get("close")
+                if (row.get("symbol") == symbol and row.get("date") == day
+                        and row.get("provider") == "Yahoo Finance" and row.get("status") == "ok"
+                        and isinstance(close, (int, float)) and math.isfinite(close) and close > 0):
+                    return close, saved["cutoff"]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return None
+
+
+def collect_market(region: str, cutoff: datetime, directory: Path,
+                   *, snapshots: Path | None = None) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     result = {"collected_at": datetime.now(timezone.utc).isoformat(), "cutoff": cutoff.isoformat(),
               "point_in_time_archive": False, "series": []}
@@ -130,7 +150,17 @@ def collect_market(region: str, cutoff: datetime, directory: Path) -> dict:
                               change_pct=(last["close"] / previous - 1) * 100 if previous else None,
                               status_note="보조 데이터, 과거 시점의 원본 스냅샷 아님")
                 if previous_row and previous is None:
-                    record["status_note"] += f" · {previous_row['date']} 종가 누락으로 직전 거래일 대비 미표시"
+                    day = previous_row["date"]
+                    saved = (saved_yahoo_close(snapshots, region, symbol, day, cutoff)
+                             if snapshots is not None and symbol in EQUITY_INDICES | {MARKET_YIELD} else None)
+                    if saved:
+                        previous, saved_cutoff = saved
+                        record.update(change_pct=(last["close"] / previous - 1) * 100,
+                                      previous_date=day, previous_close=previous,
+                                      previous_close_snapshot_cutoff=saved_cutoff)
+                        record["status_note"] += f" · {day} 종가는 이전 실행의 Yahoo 저장값"
+                    else:
+                        record["status_note"] += f" · {day} 종가 누락으로 직전 거래일 대비 미표시"
                 if symbol == MARKET_YIELD and previous is not None:
                     record.update(change_pct=None, change_bp=round((last["close"] - previous) * 100, 1),
                                   previous_date=previous_row["date"])

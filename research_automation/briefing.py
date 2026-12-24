@@ -70,7 +70,7 @@ KOREAN_PUBLIC_BUYER = re.compile(r"국방과학연구소|방위사업청|한국�
 US_LINK = re.compile(r"미국|미\s*국방부|\bU\.?S\.?(?!\w)|\bAmerican\b", re.IGNORECASE)
 KOREAN_INDEX_HEADLINE = re.compile(r"코스피|코스닥|국내\s*증시")
 US_INDEX_HEADLINE = re.compile(r"뉴욕\s*증시|미국\s*증시|월가|나스닥|\b(?:wall street|s&p 500|nasdaq)\b", re.I)
-MARKET_DRIVER_TERMS = re.compile(r"긴축|금리|물가|유동성|자금\s*조달|투자\s*불안|실적|관세|공시|순매수|순매도|수급|수출규제|수출통제|"
+MARKET_DRIVER_TERMS = re.compile(r"긴축|금리|물가|유동성|자금\s*조달|투자\s*불안|실적|관세|공시|순매수|순매도|수급|수출규제|수출통제|(?:반도체|기술주).{0,8}(?:강세|약세|반등|급락)|(?:chipmakers?|tech stocks?).{0,20}(?:rebound|rally|rise|fall)|"
                                  r"\b(?:Fed|rates?|inflation|liquidity|funding|financing|earnings|tariffs?)\b", re.I)
 MARKET_MOVE_WORDS = re.compile(r"급락|급등|반등|일제히\s*(?:하락|상승)|"
                                r"\b(?:tumbles?|slumps?|plunges?|surges?|rallies|selloff|sell-off)\b", re.I)
@@ -281,7 +281,7 @@ def translation_problem(source: str, translation: str):
 
 def mark_market_driver_news(news: dict, market: dict, region: str, session_date: str) -> None:
     thresholds = ({"^KS11": 2.0, "^KQ11": 2.0} if region == "kr" else
-                  {"^GSPC": 2.5, "^DJI": 2.5, "^IXIC": 2.5, "^SOX": 4.0})
+                  {"^GSPC": 1.0, "^DJI": 1.0, "^IXIC": 1.0, "^SOX": 4.0})
     unusual_move = any(row.get("status") == "ok" and row.get("date") == session_date
                        and row.get("symbol") in thresholds and row.get("change_pct") is not None
                        and abs(row["change_pct"]) >= thresholds[row["symbol"]] for row in market["series"])
@@ -855,6 +855,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             "미국 증시·거시·정책이나 미국 기업에 확인된 변화가 있는 사건을 main으로 고른다. "
             "발표된 고용·물가와 예상 또는 추세의 차이, AI 매출·수요에 대한 새 숫자, 공시가 밝힌 내부통제 문제를 중요도에 따라 평가한다. "
             "당일 미국 시장과 관련이 큰 사건을 분야별로 검토한다. 공시로 확인된 사실과 보도 단계의 전망을 구별한다. "
+            "같은 물가 발표를 반복하는 금리 기사는 별도 이슈로 세지 않는다. GDP는 연율·전년 대비를 구분한다. "
+            "확인된 통상 합의와 당일 업종 주도의 지수 반등을 우선한다. 위성 서비스의 군사 운용 기사는 시장 또는 실적 변화의 근거가 없으면 단신 또는 제외다. "
             "정책 집행이나 회사 결정이 수반되지 않은 인물 지지 발언은 짧은 소식 또는 제외로 판단한다. "
             "reason에는 인용한 문장에 확인된 사건만 적고 파급효과를 추정하지 않는다. "
             "한국 기업의 국내 계약은 미국 수요나 매출과 직접 연결되는 근거가 있을 때만 검토한다. "

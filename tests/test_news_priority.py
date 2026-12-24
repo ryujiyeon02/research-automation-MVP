@@ -216,3 +216,12 @@ def test_headline_roundup_is_not_a_body_candidate():
     items = [article(1, '[연합뉴스 이 시각 헤드라인] - 14:30'), article(2, 'Parliament passes vehicle import law')]
     picks, _, _ = run(RankingClient(), items)
     assert [item['id'] for item in picks] == ['2']
+
+
+def test_trade_truce_and_pce_use_cross_language_event_keys():
+    from research_automation.issues import news_event
+
+    assert news_event(article(1, "U.S., China extend trade truce by six months"), "us") == news_event(
+        article(2, "미·중 무역휴전 6개월 연장…다우 5만선 탈환"), "us")
+    assert news_event(article(1, "U.S., China extend trade truce by six months"), "us") is not None
+    assert news_event(article(3, "Canada and Mexico extend trade truce"), "us") is None

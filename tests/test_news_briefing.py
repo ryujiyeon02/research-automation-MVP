@@ -1226,3 +1226,43 @@ def test_current_macro_headlines_and_oil_driver():
     mark_market_driver_news({'articles': [article]}, market, 'us', '2026-12-22')
     assert article['market_driver_report']
     assert article['event_key'] == 'us_oil_drivers:2026-12-22'
+
+
+def test_saved_close_matches_date_provider_and_cutoff(tmp_path):
+    import json
+    from research_automation.collectors.market_snapshot import saved_yahoo_close
+
+    cutoff = datetime.fromisoformat("2026-12-24T07:00:00+09:00")
+    snapshots = tmp_path / "2026-12-22"
+    row = {"date": "2026-12-22", "symbol": "^IXIC", "provider": "Yahoo Finance",
+           "status": "ok", "close": 24745.98}
+    for run, saved_cutoff, saved_row in (
+        ("1", "2026-12-23T07:00:00+09:00", row),
+        ("2", "2026-12-24T07:00:00+09:00", {**row, "close": 25028.96}),
+        ("3", "2026-12-23T07:00:00+09:00", {**row, "provider": "Other"}),
+    ):
+        dest = snapshots / run / "us/market/market.json"
+        dest.parent.mkdir(parents=True)
+        dest.write_text(json.dumps({"cutoff": saved_cutoff, "series": [saved_row]}))
+    assert saved_yahoo_close(tmp_path, "us", "^IXIC", "2026-12-22", cutoff) == (
+        24745.98, "2026-12-23T07:00:00+09:00")
+    assert saved_yahoo_close(tmp_path, "us", "^IXIC", "2026-12-23", cutoff) is None
+
+
+def test_bea_pce_and_gdp_are_direct_macro_evidence():
+    from research_automation.issues import macro_issue_title, news_event
+    from research_automation.macro_brief import bea_news_observations
+
+    pce = {"title": "Personal Income and Outlays, November 2026", "source_kind": "official",
+           "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026",
+           "article_body": "From the same month one year ago, the PCE price index for November increased 3.8 percent . "
+                           "Excluding food and energy, the PCE price index increased 3.4 percent from one year ago."}
+    gdp = {"title": "GDP (Third Estimate), 3rd Quarter 2026", "source_kind": "official",
+           "url": "https://www.bea.gov/news/2026/gdp-third-estimate",
+           "article_body": "Real gross domestic product (GDP) increased at an annual rate of 4.3 percent in the third "
+                           "quarter of 2026, according to the BEA. In the second quarter, real GDP increased 2.2 percent."}
+    assert all(macro_issue_title(a["title"], "us") for a in (pce, gdp))
+    assert news_event(pce, "us") == news_event({"title": "미국 11월 PCE 물가 전년 대비 3.8% 상승"}, "us")
+    a, b = bea_news_observations([pce, gdp])
+    assert "3.4 percent" in a["fact"]
+    assert "4.3 percent" in b["fact"] and "2.2 percent" in b["fact"]

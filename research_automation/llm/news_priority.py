@@ -13,18 +13,20 @@ from research_automation.briefing import (
     US_INDEX_HEADLINE, editorial_sentences, select_news,
 )
 from research_automation.collectors.articles import source_excerpt
-from research_automation.issues import korean_editorial_exclusion, news_event, news_topic
+from research_automation.issues import (
+    US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, news_event, news_topic,
+)
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 from research_automation.news_duplicates import clean_rss_excerpt, group_near_duplicates
 
 BATCH_SIZE = 28
 HEADLINE_BATCH_SIZE = 40
-VERSION = "news-priority-v12"
+VERSION = "news-priority-v13"
 
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
                          "獨": "독일", "歐": "유럽", "法": "프랑스"}
-MACRO_DATA_TOPICS = {"물가 지표", "생산자물가 지표", "고용·경기 지표", "수출입 지표", "소비자신뢰 지표", "경제 성장률 전망", "미 민간고용"}
+MACRO_DATA_TOPICS = {US_PCE_TOPIC, US_GDP_TOPIC, "물가 지표", "생산자물가 지표", "고용·경기 지표", "수출입 지표", "소비자신뢰 지표", "경제 성장률 전망", "미 민간고용"}
 
 
 def model_headline(title: str) -> str:
@@ -35,9 +37,11 @@ def model_headline(title: str) -> str:
 
 def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> list[int]:
     """Protect a small number of primary releases and contemporaneous measured macro reports."""
-    official, measured, credit, market_drivers = [], [], [], []
+    official, measured, credit, market_drivers, trade = [], [], [], [], []
     for index, article in articles.items():
         title = article["title"]
+        if scores.get(article["id"], -1) >= 3 and news_topic(title) == US_TRADE_TRUCE_TOPIC:
+            trade.append(index)
         if scores.get(article["id"], -1) >= 4 and news_topic(title) == "기업 신용등급":
             credit.append(index)
         if scores.get(article["id"], -1) >= 3 and article.get("market_driver_report"):
@@ -52,18 +56,18 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
                             title + " " + article.get("text", "")[:240])
               and not re.search(r"발표\s*(?:예정|앞두|전망)|\b(?:preview|ahead of)\b", title, re.I)):
             measured.append(index)
-    for group in (official, measured, credit, market_drivers):
+    for group in (official, measured, credit, market_drivers, trade):
         group.sort(key=lambda index: articles[index]["published_at"], reverse=True)
     primary = []
     topics = set()
-    for index in official[:1] + measured + official[1:]:
+    for index in official + measured:
         topic = news_topic(articles[index]["title"]) or index
         if topic not in topics:
             primary.append(index)
             topics.add(topic)
         if len(primary) == 2:
             break
-    return list(dict.fromkeys(primary + credit[:1] + market_drivers[:1]))
+    return list(dict.fromkeys(primary + trade[:1] + market_drivers[:1] + credit[:1]))
 
 
 class NewsPriority(BaseModel):
@@ -320,18 +324,29 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                                    "limit": BATCH_SIZE,
                                    "selected_ids": [articles[index]["id"] for index in merged]})
                     pool = merged
-            if body_candidates and initial_scores:
+            if initial_scores:
                 protected = reserve_source_review(articles, initial_scores)
             missing_protected = [index for index in protected if index not in pool]
             if missing_protected:
                 pool = pool[:BATCH_SIZE - len(missing_protected)] + missing_protected
             chosen = compare(pool, limit, "final")
-            if body_candidates and not protected:
+            if not protected:
                 protected = reserve_source_review(articles, initial_scores)
+            if not body_candidates:
+                protected = [index for index in protected
+                             if news_topic(articles[index]["title"]) in {US_PCE_TOPIC, US_GDP_TOPIC, US_TRADE_TRUCE_TOPIC}
+                             or articles[index].get("market_driver_report")][:min(4, limit)]
             if protected:
                 original = list(chosen)
                 head = chosen[:min(4, max(0, limit - len(protected)))]
-                chosen = list(dict.fromkeys(head + protected + chosen))[:limit]
+                combined = list(dict.fromkeys(head + protected + chosen))
+                if not body_candidates:
+                    by_event = {}
+                    for index in protected + combined:
+                        by_event.setdefault(news_event(articles[index], region) or index, index)
+                    combined = list(dict.fromkeys(by_event[news_event(articles[index], region) or index]
+                                                  for index in combined))
+                chosen = combined[:limit]
                 rounds.append({"stage": "source_review_reserve", "status": "protected_source_review",
                                "candidate_ids": [articles[index]["id"] for index in original],
                                "protected_ids": [articles[index]["id"] for index in protected],
@@ -352,15 +367,33 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
         chosen = distinct + alternates
     ranks = {articles[index]["id"]: rank for rank, index in enumerate(chosen, 1)}
     protected_ids = {articles[index]["id"] for index in protected}
+    trade_alternates = {}
+    if body_candidates:
+        for index in chosen:
+            article = articles[index]
+            if news_event(article, region) != US_TRADE_TRUCE_TOPIC or article["id"] in groups:
+                continue
+            alternate = next((other for other in sorted(candidates.values(),
+                             key=lambda other: other["published_at"], reverse=True)
+                              if other["id"] not in ranks and other["publisher"] != article["publisher"]
+                              and other["id"] not in duplicate_of
+                              and news_event(other, region) == US_TRADE_TRUCE_TOPIC), None)
+            if alternate:
+                trade_alternates[article["id"]] = alternate
+                duplicate_of[alternate["id"]] = article["id"]
     alternate_ids = {alternates[0]["id"] for representative, alternates in groups.items()
                      if representative in ranks}
+    trade_alternate_ids = {other["id"] for other in trade_alternates.values()}
+    alternate_ids.update(trade_alternate_ids)
     for article in news["articles"]:
         ident = article["id"]
         selected = ident in ranks
         reason = ("priority_rank" if selected else reasons.get(ident, "not_shortlisted_by_model"))
         if selected and ident in protected_ids:
             reason = "formal_source_review_reserve"
-        if ident in duplicate_of:
+        if ident in trade_alternate_ids:
+            reason = "same_trade_event_alternate"
+        elif ident in duplicate_of:
             reason = "near_duplicate_alternate" if ident in alternate_ids else "near_duplicate"
         elif fallback_used and ident in candidates and not selected:
             reason = "not_shortlisted_model_or_fallback"
@@ -372,8 +405,11 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
     for index in chosen:
         article = dict(articles[index])
         event = news_event(article, region)
-        if body_candidates and event in RELEASE_BODY_EVENTS:
+        if body_candidates and event in RELEASE_BODY_EVENTS | {US_PCE_TOPIC, US_GDP_TOPIC, US_TRADE_TRUCE_TOPIC}:
             article["body_alternate_event"] = event
+        if alternate := trade_alternates.get(article["id"]):
+            result.extend((article, dict(alternate, body_alternate_event=event)))
+            continue
         if not body_candidates:
             article["input_text"] = source_excerpt(article["title"], article["article_body"],
                                                     budget=ARTICLE_EXCERPT_BUDGET)

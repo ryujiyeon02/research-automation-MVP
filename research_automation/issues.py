@@ -13,7 +13,17 @@ HEARING_RESULT = re.compile(
 HEARING_PREVIEW = re.compile(r"예정|앞두|전망|\b(?:will|set to|due to|faces?|preview)\b", re.I)
 
 # Families used for coverage and for keeping multiple rewrites out of the lead news list.
+US_TRADE_TRUCE_TOPIC = "미중 무역휴전 연장"
+US_PCE_TOPIC = "미국 PCE 물가"
+US_GDP_TOPIC = "미국 GDP 발표"
+
 LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
+    (US_TRADE_TRUCE_TOPIC, r"^(?=.*(?:미[·ㆍ\s-]?중|중국|\bchina\b|베선트|bessent)).*?(?:(?:무역|관세)\s*휴전.{0,26}연장|연장.{0,26}(?:무역|관세)\s*휴전|"
+     r"(?:extends?|extended|extension).{0,36}(?:trade|tariff) truce|(?:trade|tariff) truce.{0,28}(?:extend|extension))"),
+    (US_PCE_TOPIC, r"\bpersonal income and outlays\b|\bpersonal consumption expenditures (?:price|inflation)|"
+     r"\bpce\b.{0,16}(?:물가|price index|inflation)|물가.{0,12}\bpce\b"),
+    (US_GDP_TOPIC, r"\b(?:real )?gdp\b.{0,40}(?:third estimate|second estimate|advance estimate|성장률|확정치|잠정치)|"
+     r"(?:미국|美).{0,24}gdp.{0,16}(?:성장|발표)"),
     ("수출입 지표", r"\d{1,2}월\s*수출입\s*동향|(?:^|\]\s*)\d{1,2}월\s*수출\s*(?:\d|[0-9천조억]|사상|역대)"),
     ("생산자물가 지표", r"생산자\s*물가|producer price index|\bppi\b"),
     ("물가 지표", r"(?:소비자물가|근원물가).{0,32}(?:\d\s*%|상승률|둔화)|consumer price index|\bcpi\b"),
@@ -116,7 +126,7 @@ def news_topic(title: str) -> str | None:
 
 def macro_issue_title(title: str, region: str) -> bool:
     """Classify economic releases and standalone macro-market reports for presentation."""
-    if news_topic(title) in {"수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
+    if news_topic(title) in {US_PCE_TOPIC, US_GDP_TOPIC, "수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
                              "소비자신뢰 지표", "경제 성장률 전망", "국제유가", "미국 국채금리", "채권·자금시장 안정"}:
         return True
     if region == "us":

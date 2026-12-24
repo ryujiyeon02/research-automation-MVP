@@ -3,62 +3,61 @@
 - 정보 마감: **2026-12-24 07:00 KST**
 - 실제 수집·생성: 2026-12-24 07:06 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 자동 발행 후 Codex가 07:00 KST 이전 자료를 대조해 주요 이슈와 시장 해석을 정정했습니다. 수집 집계는 최초 실행 기준입니다.
 
 ## 한눈에 보기
 
-- **증시** S&P 500 **7,378.44** · 나스닥 종합 **25,028.96** · 다우존스 **50,106.46** · 필라델피아 반도체 **9,831.26**
+- **증시** S&P 500 **7,378.44** (+0.82%) · 나스닥 종합 **25,028.96** (+1.14%) · 다우존스 **50,106.46** (+0.65%) · 필라델피아 반도체 **9,831.26** (+1.75%)
 
 ## 주요 이슈
 
 ### 증시 이슈
 
-#### 1. 미국 11월 PCE 물가 전년 대비 3.8% 상승…전망치 상회
+#### 1. 엔비디아·반도체주 반등, 다우 5만선 회복
 
-“▲ 미국의 한 마트 미 상무부는 11월 개인소비지출(PCE) 가격지수가 전년 동월 대비 3.8% 상승했다고 23일(현지시간) 밝혔습니다.” “이는 시장 전망치(3.7%)를 웃도는 수치입니다.” 에너지 및 식료품을 제외한 근원 PCE 지수는 전년 대비 3.4% 상승, 시장 전망치(3.3%)를 초과함. [news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008907510&plink=RSSLINK&cooper=RSSREADER)
+전날 급락했던 **엔비디아** 등 반도체주가 반등하면서 나스닥은 1.14%, 필라델피아 반도체지수는 1.75% 올랐습니다. S&P 500은 0.82% 상승했고 다우는 0.65% 올라 **50,106.46**으로 마감했습니다. 예상보다 높은 PCE 발표에도 기술주가 상승을 이끌었으나, 일부 대형 기술주는 보합 또는 약세여서 반등의 확산 여부를 더 볼 필요가 있습니다. [AP 장 마감](https://apnews.com/article/e391baec6e3ee0bff2bbeaaaa1f896dd) · [로이터](https://www.marketscreener.com/news/wall-st-ends-higher-on-nvidia-but-trade-choppy-as-inflation-data-spurs-caution-ce7959dad18bf023)
 
-#### 2. SpaceX says it found ‘extensive’ unauthorized drone use by Ukraine after Starlink speed limits
+#### 2. 미·중 무역휴전 6개월 연장 합의
 
-스페이스엑스는 이러한 변화 후, 선로에 비정규 드론 사용이 매우 넓게 이루어지고 있음을 발견했다. 스페이스엑스는 10월 중순에 선로가 드론 전투를 위해 사용되고 있음을 알게 되어 우크라이나에서 스타링크 서비스를 제한했다. 그 중 대부분은 일반 소비자들이 간편하게 구입한 스타링크 '미니' 모델을 통해 이루어졌으며, 공식적으로 승인받은 군사 터미널을 통해 이루어진 것이 아니었다. [www.cnbc.com](https://www.cnbc.com/2026/12/23/spacex-starlink-ukraine-drone-use.html)
+미 재무장관과 무역대표는 기존 무역휴전을 **2027년 7월 10일**까지 연장하기로 했다고 발표했습니다. 이번 연장은 기존 합의의 만료 시점을 늦추는 조치입니다. 미 의회를 통과한 첨단 AI 칩 수출통제 법안의 서명 여부와 세부 집행은 별도로 확인할 사안입니다. 관세 긴장 완화와 첨단칩 규제 위험이 공급망 전망에 어떻게 반영되는지 구분해 볼 필요가 있습니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261224007500071) · [Axios](https://www.axios.com/2026/12/23/china-trade-truce-chips)
 
 #### 짧게 볼 소식
 
-- ["스페이스X, 내년 엔비디아칩 334조원 구매"](https://www.yna.co.kr/view/AKR20261224008200009)
-- [엔비디아 신용등급 강등…"경영진 감독체계에 결함"](https://www.hankyung.com/article/2026122387791)
+- [NYT 보도 인용: 스페이스X의 대규모 엔비디아 칩 구매 전망](https://www.yna.co.kr/view/AKR20261224008200009) — 보도에 근거한 전망입니다.
 
 ### 매크로 이슈
 
-#### 1. 국제유가, 트럼프 '당장 이란 공격 계획없다' 발언에 3%대 급락
+#### 1. 11월 PCE 물가 3.8%, 근원 3.4%로 예상 상회
 
-“(뉴욕=연합뉴스) 김연숙 특파원 = 도널드 트럼프 미국 대통령이 당장 이란에 대한 추가 공격 계획은 없다고 밝히면서 국제유가가 23일(현지시간) 3% 넘게 하락, 전날의 상승분을 반납했다.” 브렌트유 선물은 전장보다 3.46% 내린 배럴당 90.65달러에 마감했다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261224006000072)
+미 경제분석국(BEA)에 따르면 11월 PCE 물가지수는 전년 대비 **3.8%**, 근원 지수는 **3.4%** 올랐습니다. 시장 예상치인 3.7%, 3.3%를 각각 웃돌았습니다. 전월 대비 상승률은 각각 0.1%, 0.2%였고, 실질 소비는 0.3% 증가했습니다. 전년 대비 물가가 여전히 높은 가운데 월간 상승폭은 10월보다 줄었으므로 두 시간 구간을 함께 볼 필요가 있습니다. [BEA 원문](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026) · [SBS](https://news.sbs.co.kr/news/endPage.do?news_id=N1008907510)
 
-#### 2. 10-year Treasury yield rises to 5.02% as inflation remains elevated
+#### 2. 3분기 미국 실질 GDP 성장률 연율 4.3% 유지
 
-**요약 일부 검토 보류** 11월 개인소비지출가격지수는 연간 3.8% 상승했으며, 다우존스 평균 예측치인 3.7%보다 높았다. [www.cnbc.com](https://www.cnbc.com/2026/12/23/treasury-yields-bonds-fed.html)
+3분기 실질 GDP 성장률 3차 추정치는 **전기 대비 연율 4.3%**로 2차 추정치와 같았습니다. 2분기 성장률은 2.2%였습니다. 3분기 투자와 수출 추정치의 상향을 소비지출 하향 등이 상쇄했고, 민간 국내 최종판매 증가율도 5.8%에서 5.5%로 하향됐습니다. 성장률 수준과 함께 내수 구성의 수정도 볼 필요가 있습니다. [BEA 원문](https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd)
 
-#### 짧게 볼 소식
+#### 3. 추가 이란 공격 계획이 없다는 발언 뒤 국제유가 하락
 
-- [GDP, (Third Estimate), Industries, Corporate Profits, State GDP, and State Personal Income, 3rd Quarter 2026](https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd)
-- [美 11월 PCE 물가 전년 대비 3.8%↑…근원물가는 3.4%↑](https://www.yna.co.kr/view/AKR20261223183500072)
+트럼프 대통령이 당장 이란을 추가 공격할 계획이 없다고 밝힌 뒤 브렌트유 선물은 **3.46% 하락한 배럴당 90.65달러**에 마감했습니다. WTI 근월 연속선물도 3.64% 하락했습니다. 전날 공급 차질 우려 속에 유가가 급등했던 만큼, 공급과 운송에 실제 변화가 있는지 확인할 필요가 있습니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261224006000072)
 
 ### 시장 해석과 확인할 점
 
-- **해석** 미국의 PPI 지표가 전월 대비 0.4% 상승한 것은 소비자 물가 상승 압력을 반영하며, 이는 통화정책의 방향을 결정짓는 중요한 요소입니다. 그러나 PPI가 전년 대비 상승세를 유지하고 있다는 점은 경제 전반에 긍정적인 신호로 해석될 수 있습니다. [미국 근원 PPI (전월 대비) (11월)](https://kr.investing.com/economic-calendar/core-ppi-62) [미국 PPI (전월 대비) (11월)](https://kr.investing.com/economic-calendar/ppi-238)
-  **확인할 점** PPI 지표가 지속적으로 상승할 경우, 이는 통화정책의 긴축적 방향으로 이어질 가능성이 있으며, 이에 따라 금리 상승이 예상됩니다. 따라서, 금리 변화에 대한 시장의 반응을 주의 깊게 살펴보아야 합니다.
+- **성장·물가** GDP 확정치가 전기 대비 연율 4.3%를 유지하고 11월 근원 PCE는 전년 대비 3.4%를 기록했습니다. 성장세와 목표를 웃도는 물가가 함께 관측됐으므로, 다음 물가·소비 발표에서 월간 물가 둔화가 이어지는지와 실질 소비가 유지되는지 확인합니다. 분기 GDP와 월간 PCE는 관측 기간이 다릅니다. [BEA GDP](https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd) · [BEA PCE](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026)
+- **금리·신용** 미국 국채 2년물과 10년물은 각각 4.86%, 5.03%로 모두 1bp 올라 10년−2년 차이는 **+17bp**를 유지했습니다. 회사채 OAS는 12월 22일 관측 기준 IG 97bp와 HY 358bp로 각각 1bp 확대됐습니다. 23일 주가 반등과 신용시장 흐름을 비교하려면 다음 OAS 관측치를 확인해야 합니다. [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) · [FRED IG](https://fred.stlouisfed.org/series/BAMLC0A0CM) · [FRED HY](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)
+- **다음 거래 일정** 뉴욕증권거래소는 12월 24일 오후 1시(한국시간 12월 25일 오전 3시)에 조기 폐장하고 현지 25일은 휴장합니다. [NYSE 거래 일정](https://www.nyse.com/trade/hours-calendars)
 
 ## 시장 데이터
 
-수치는 Python으로 정리했습니다. 보조 제공자의 현재 역사 데이터이며 수정 전 자료·당시 이용 가능 시각을 보증하지 않습니다.
+미국 주요 지수와 10년물 시장 시세의 직전 관측 대비는 전날 발행 실행에 저장된 동일 Yahoo 시계열의 12월 22일 종가로 계산했습니다. 보조 제공자의 일봉은 관측일과 수집 시각이 다를 수 있습니다.
 
 | 지표 | 관측일 | 값 | 직전 관측 대비 | 출처 |
 |---|---|---:|---:|---|
-| S&P 500 | 2026-12-23 | 7,378.44 points | — | [Yahoo Finance](https://finance.yahoo.com/quote/%5EGSPC/history/) |
-| 나스닥 종합 | 2026-12-23 | 25,028.96 points | — | [Yahoo Finance](https://finance.yahoo.com/quote/%5EIXIC/history/) |
-| 다우존스 | 2026-12-23 | 50,106.46 points | — | [Yahoo Finance](https://finance.yahoo.com/quote/%5EDJI/history/) |
-| 필라델피아 반도체 | 2026-12-23 | 9,831.26 points | — | [Yahoo Finance](https://finance.yahoo.com/quote/%5ESOX/history/) |
+| S&P 500 | 2026-12-23 | 7,378.44 points | +0.82% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EGSPC/history/) |
+| 나스닥 종합 | 2026-12-23 | 25,028.96 points | +1.14% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EIXIC/history/) |
+| 다우존스 | 2026-12-23 | 50,106.46 points | +0.65% | [Yahoo Finance](https://finance.yahoo.com/quote/%5EDJI/history/) |
+| 필라델피아 반도체 | 2026-12-23 | 9,831.26 points | +1.75% | [Yahoo Finance](https://finance.yahoo.com/quote/%5ESOX/history/) |
 | 달러인덱스 | 2026-12-21 | 106.16 points | — | [Yahoo Finance](https://finance.yahoo.com/quote/DX-Y.NYB/history/) |
 | 원/달러 | 2026-12-22 | 1,331.51 KRW/USD | -0.81% | [Yahoo Finance](https://finance.yahoo.com/quote/KRW%3DX/history/) |
-| 미국 10년물 시장 시세 | 2026-12-23 | 5.028 % | — | [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/) |
+| 미국 10년물 시장 시세 | 2026-12-23 | 5.028 % | +1.7bp (2026-12-22) | [Yahoo Finance](https://finance.yahoo.com/quote/%5ETNX/history/) |
 | WTI 근월 연속선물 | 2026-12-23 | 81.27 USD/bbl | -3.64% | [Yahoo Finance](https://finance.yahoo.com/quote/CL%3DF/history/) |
 | 미국 10년물 | 2026-12-23 | 5.03 % | +1bp (2026-12-22) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
 | 미국 3년물 | 2026-12-23 | 4.86 % | +1bp (2026-12-22) | [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) |
@@ -124,7 +123,13 @@ OAS는 옵션 영향을 조정한 국채 대비 신용스프레드입니다. FRE
 
 직전 24시간의 주요 한국·미국 지표입니다. 시각은 캘린더 기준이며, 실제·예상·이전 값은 조회 당시 표시된 값입니다. 사후 수정값이 포함될 수 있습니다.
 
-Investing.com 자료의 시간 또는 값을 확인하지 못했습니다.
+Investing.com 조회 실패로 예상치는 확인한 언론 보도에 한해 싣고, 실제치는 BEA 원문에서 확인했습니다.
+
+| 발표 시각(KST) | 지표 | 실제 | 예상 | 출처 |
+|---|---|---:|---:|---|
+| 12-23 22:30 | 11월 PCE 물가 (전년 대비) | 3.8% | 3.7% | [BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026) · [SBS](https://news.sbs.co.kr/news/endPage.do?news_id=N1008907510) |
+| 12-23 22:30 | 11월 근원 PCE 물가 (전년 대비) | 3.4% | 3.3% | [BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026) · [SBS](https://news.sbs.co.kr/news/endPage.do?news_id=N1008907510) |
+| 12-23 22:30 | 3분기 실질 GDP 3차 추정치 (전기 대비 연율) | 4.3% | — | [BEA](https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd) |
 
 ## 앞으로의 경제 발표 일정
 
@@ -264,7 +269,7 @@ Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시�
 
 - 변동 점검: [WTI 근월 연속선물](https://finance.yahoo.com/quote/CL%3DF/history/) 2026-12-23 -3.64% (초기 알림 기준 ±2%). 원인 설명을 자동으로 붙이지 않았습니다.
 
-## 수집 범위와 누락
+## 수집 범위와 누락 (최초 실행)
 
 - 24시간 창 안의 기사·공식 발표 후보: 720개. 주요 이슈 후보 4건, 짧게 볼 소식 후보 4건.
 - 시간창 밖에서 제외한 RSS 항목: 450개. 수집 실패 피드: 1개.

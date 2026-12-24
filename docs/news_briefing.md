@@ -64,6 +64,10 @@ Korean sector commentary uses one local call to select stocks, a news quotation,
 
 The two daily editions include effective rates and recent decisions for six central banks, dated official policy guidance and available market expectations, the Fed's SEP dot distribution and median, and US investment-grade/high-yield option-adjusted credit spreads from FRED. Future effective dates and unavailable updates are marked explicitly. Source snapshots are compressed and shared across runs. No extra inference calls are required.
 
+미국판은 동일한 PCE·GDP 발표와 미중 무역합의의 여러 보도를 사건별로 묶어 중복 후보를 줄입니다. 본문 확인 한도 안에서 통상 합의의 대체 원문을 검토합니다. 시장 해석에는 당일 BEA 발표의 확인 가능한 문장을 사용합니다. Yahoo의 직전 일봉 값이 비어 있으면 앞선 실행에 저장된 동일 날짜·동일 시계열의 종가로 등락률을 계산하고 사용한 정보 마감 시각을 보존합니다.
+
+The US edition groups coverage of the same PCE/GDP release or US–China trade decision and can try a separate publisher within the existing body-fetch budget. It also passes the verified BEA release text to the market analysis. When Yahoo returns an empty comparison bar, a saved close for the same provider, symbol and date can restore the change, with the source snapshot cutoff recorded.
+
 ## 저장과 재생 / Storage and replay
 
 `data/daily_briefs/<session>/<run>/<region>/`에 RSS XML, 기사 HTML, 시장·추가 항목 JSON, 선택 결과와 모델 감사 기록을 보존합니다. `reports/`에는 발행 Markdown을 씁니다. 같은 이름이 있으면 시각을 붙여 덮어쓰지 않습니다.

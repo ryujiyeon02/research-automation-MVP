@@ -14,12 +14,14 @@ from zoneinfo import ZoneInfo
 import httpx
 from bs4 import BeautifulSoup
 
-from research_automation.collectors.news import KST, news_record
+from research_automation.collectors.news import KST, news_record, parse_feed
 from research_automation.collectors.sec_edgar import SECEdgarClient, parse_recent_filings
 from research_automation.disclosure_facts import is_query_disclosure_reply
 from research_automation.llm.audit import write_json
 
 MOTIR_LIST = "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/"
+BOK_STATISTICS = "https://www.bok.or.kr/portal/bbs/B0000501/news.rss"
+BOK_MACRO_TITLE = re.compile(r"^\d{4}년.{0,30}(?:국민소득|국내총생산|국제수지|수출입물가|생산자물가|소비자동향조사|금융시장 동향)")
 TRADE_TITLE = re.compile(r"^\d{4}년\s*\d{1,2}월\s*수출입\s*동향$")
 TRADE_CLOCK = re.compile(r"보도시점\s*:?\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?"
                          r"\s*(?:\([가-힣]+\))?\s*(\d{1,2}):(\d{2})")
@@ -48,6 +50,36 @@ def trade_release(raw: bytes) -> tuple[datetime, str]:
     if not excerpt:
         raise ValueError("No release summary paragraphs")
     return published, excerpt[:2200]
+
+
+def collect_bok_macro(start: datetime, cutoff: datetime, directory: Path, *, transport=None) -> dict:
+    result = {"articles": [], "errors": []}
+    try:
+        with httpx.Client(timeout=8, transport=transport) as client:
+            response = client.get(BOK_STATISTICS)
+            response.raise_for_status()
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "bok-statistics.xml").write_bytes(response.content)
+        for article in parse_feed(response.content, BOK_STATISTICS, datetime.now(timezone.utc)):
+            published = datetime.fromisoformat(article["published_at"])
+            if not start < published <= cutoff or not BOK_MACRO_TITLE.search(article["title"]):
+                continue
+            if urlsplit(article["url"]).hostname != "www.bok.or.kr":
+                continue
+            raw_excerpt = article["text"].partition("\n")[2]
+            excerpt = " ".join(BeautifulSoup(raw_excerpt, "html.parser").stripped_strings)
+            excerpt = "\n".join(" ".join(line.split()) for line in re.split(r"[□◈―]", excerpt.partition("※")[0])
+                                if line.strip())
+            if not excerpt:
+                continue
+            record = news_record(article["title"], article["url"], "한국은행", published,
+                                 datetime.now(timezone.utc), BOK_STATISTICS, excerpt)
+            record.update(source_kind="official", macro_release=True, article_body=excerpt,
+                          content_level="article_excerpt", article_published_at=article["published_at"])
+            result["articles"].append(record)
+    except (httpx.HTTPError, ET.ParseError, ValueError) as error:
+        result["errors"].append(type(error).__name__)
+    return result
 
 
 def collect_motir(start: datetime, cutoff: datetime, directory: Path, *, transport=None) -> dict:
@@ -253,6 +285,9 @@ def official_news(region: str, start: datetime, cutoff: datetime, directory: Pat
                   sec_user_agent: str) -> dict:
     result = collect_motir(start, cutoff, directory) if region == "kr" else collect_sec(start, cutoff, directory, sec_user_agent)
     if region == "kr":
+        bok = collect_bok_macro(start, cutoff, directory)
+        result["articles"].extend(bok.pop("articles"))
+        result["bok_statistics"] = bok
         result["articles"].extend(dart_news(start, cutoff, context))
     else:
         employment = collect_us_employment(start, cutoff, directory)

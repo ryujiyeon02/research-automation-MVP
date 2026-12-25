@@ -14,14 +14,14 @@ from research_automation.briefing import (
 )
 from research_automation.collectors.articles import source_excerpt
 from research_automation.issues import (
-    US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, news_event, news_topic,
+    CAPITAL_COMMITMENT_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, news_event, news_topic,
 )
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 from research_automation.news_duplicates import clean_rss_excerpt, group_near_duplicates
 
 BATCH_SIZE = 28
 HEADLINE_BATCH_SIZE = 40
-VERSION = "news-priority-v13"
+VERSION = "news-priority-v14"
 
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
@@ -37,10 +37,15 @@ def model_headline(title: str) -> str:
 
 def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> list[int]:
     """Protect a small number of primary releases and contemporaneous measured macro reports."""
-    official, measured, credit, market_drivers, trade = [], [], [], [], []
+    official, measured, credit, market_drivers, trade, closing, capital = [], [], [], [], [], [], []
     for index, article in articles.items():
         title = article["title"]
-        if scores.get(article["id"], -1) >= 3 and news_topic(title) == US_TRADE_TRUCE_TOPIC:
+        if scores.get(article["id"], -1) >= 4 and news_topic(title) == CAPITAL_COMMITMENT_TOPIC:
+            capital.append(index)
+        if article.get("session_close_report") and scores.get(article["id"], -1) >= 2:
+            closing.append(index)
+        if (scores.get(article["id"], -1) >= 2 and news_topic(title) == US_TRADE_TRUCE_TOPIC
+                and not OPENING_HEADLINE.search(title)):
             trade.append(index)
         if scores.get(article["id"], -1) >= 4 and news_topic(title) == "기업 신용등급":
             credit.append(index)
@@ -56,7 +61,7 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
                             title + " " + article.get("text", "")[:240])
               and not re.search(r"발표\s*(?:예정|앞두|전망)|\b(?:preview|ahead of)\b", title, re.I)):
             measured.append(index)
-    for group in (official, measured, credit, market_drivers, trade):
+    for group in (official, measured, credit, market_drivers, trade, closing, capital):
         group.sort(key=lambda index: articles[index]["published_at"], reverse=True)
     primary = []
     topics = set()
@@ -68,9 +73,9 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
         if len(primary) == 2:
             break
     drivers = {}
-    for index in market_drivers:
+    for index in closing[:1] + market_drivers:
         drivers.setdefault(articles[index].get("event_key") or "market", index)
-    return list(dict.fromkeys(primary + trade[:1] + list(drivers.values())[:2] + credit[:1]))
+    return list(dict.fromkeys(closing[:1] + primary + capital[:1] + trade[:1] + list(drivers.values())[:2] + credit[:1]))
 
 
 class NewsPriority(BaseModel):
@@ -337,8 +342,10 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                 protected = reserve_source_review(articles, initial_scores)
             if not body_candidates:
                 protected = [index for index in protected
-                             if news_topic(articles[index]["title"]) in {US_PCE_TOPIC, US_GDP_TOPIC, US_TRADE_TRUCE_TOPIC}
-                             or articles[index].get("market_driver_report")][:min(4, limit)]
+                             if news_topic(articles[index]["title"]) in {US_PCE_TOPIC, US_GDP_TOPIC, US_TRADE_TRUCE_TOPIC, CAPITAL_COMMITMENT_TOPIC}
+                             or articles[index].get("macro_release")
+                             or articles[index].get("market_driver_report")
+                             or articles[index].get("session_close_report")][:min(4, limit)]
             if protected:
                 original = list(chosen)
                 head = chosen[:min(4, max(0, limit - len(protected)))]

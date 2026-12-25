@@ -68,6 +68,8 @@ The two daily editions include effective rates and recent decisions for six cent
 
 The US edition groups coverage of the same PCE/GDP release or US–China trade decision and can try a separate publisher within the existing body-fetch budget. It also passes the verified BEA release text to the market analysis. When Yahoo returns an empty comparison bar, a saved close for the same provider, symbol and date can restore the change, with the source snapshot cutoff recorded.
 
+당일 지수 종가와 거래소 정규장 종료 시각이 확인되면 장 마감 보도 한 건을 기존 본문 조회 한도 안에서 우선 검토합니다. 중요도 4점을 받은 대규모 펀드 출자도 본문 확인 대상으로 보완합니다. 한국은행 통계 RSS의 소비자동향조사 결과는 발표 시각과 본문을 확인해 매크로 후보에 전달합니다.
+
 ## 저장과 재생 / Storage and replay
 
 `data/daily_briefs/<session>/<run>/<region>/`에 RSS XML, 기사 HTML, 시장·추가 항목 JSON, 선택 결과와 모델 감사 기록을 보존합니다. `reports/`에는 발행 Markdown을 씁니다. 같은 이름이 있으면 시각을 붙여 덮어쓰지 않습니다.

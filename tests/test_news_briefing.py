@@ -1266,3 +1266,39 @@ def test_bea_pce_and_gdp_are_direct_macro_evidence():
     a, b = bea_news_observations([pce, gdp])
     assert "3.4 percent" in a["fact"]
     assert "4.3 percent" in b["fact"] and "2.2 percent" in b["fact"]
+
+
+def test_reserve_current_close_not_an_opening_wrap_on_christmas_eve():
+    from research_automation.briefing import mark_market_driver_news
+    from research_automation.llm.news_priority import reserve_source_review
+
+    market = {"series": [{"symbol": "^GSPC", "date": "2026-12-24", "status": "ok", "change_pct": 0.71}]}
+    opening = {"id": "open", "title": "뉴욕증시, 미·중 무역휴전 연장에 상승 출발",
+               "published_at": "2026-12-24T14:45:00+00:00"}
+    previous = {"id": "old", "title": "뉴욕증시 전거래일 상승 마감",
+                "published_at": "2026-12-23T21:30:00+00:00"}
+    closing = {"id": "close", "title": "뉴욕증시, 일제히 상승 마감",
+               "published_at": "2026-12-24T18:30:00+00:00"}
+    items = {0: opening, 1: previous, 2: closing}
+    mark_market_driver_news({"articles": list(items.values())}, market, "us", "2026-12-24")
+    assert closing["session_close_report"]
+    assert previous["prior_session_market_wrap"]
+    assert not opening.get("session_close_report")
+    assert reserve_source_review(items, {"open": 4, "old": 4, "close": 3}) == [2]
+
+
+def test_bok_consumer_confidence_official_release_stays_eligible(tmp_path):
+    import httpx
+    from research_automation.collectors.release_news import collect_bok_macro
+    from research_automation.issues import macro_issue_title
+
+    payload = """<rss><channel><item><title>2026년 12월 소비자동향조사 결과</title>
+    <link>https://www.bok.or.kr/portal/stats</link><pubDate>Thu, 24 Dec 2026 06:00:00 +0900</pubDate>
+    <description>소비자심리지수는 102.0으로 전월 대비 1.1p 하락했습니다.</description>
+    </item></channel></rss>"""
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, text=payload))
+    result = collect_bok_macro(datetime.fromisoformat("2026-12-23T16:00:00+09:00"),
+                               datetime.fromisoformat("2026-12-24T16:00:00+09:00"), tmp_path, transport=transport)
+    release, = result["articles"]
+    assert release["macro_release"] and "102.0" in release["article_body"]
+    assert macro_issue_title(release["title"], "kr")

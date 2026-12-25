@@ -30,7 +30,8 @@ SYMBOLS = {
 def us_close(day: date) -> datetime:
     thanksgiving = date(day.year, 11, 1)
     thanksgiving += timedelta(days=(3 - thanksgiving.weekday()) % 7 + 21)
-    early = day == thanksgiving + timedelta(days=1)
+    # NYSE 2026 holiday calendar: Christmas Eve is a 13:00 equity close.
+    early = day in {thanksgiving + timedelta(days=1), date(2026, 12, 24)}
     return datetime.combine(day, time(13 if early else 16), ZoneInfo("America/New_York"))
 
 

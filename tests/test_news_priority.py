@@ -225,3 +225,14 @@ def test_trade_truce_and_pce_use_cross_language_event_keys():
         article(2, "미·중 무역휴전 6개월 연장…다우 5만선 탈환"), "us")
     assert news_event(article(1, "U.S., China extend trade truce by six months"), "us") is not None
     assert news_event(article(3, "Canada and Mexico extend trade truce"), "us") is None
+
+
+def test_large_fund_commitment_with_high_model_score_gets_body_review():
+    from research_automation.llm.news_priority import reserve_source_review
+    from research_automation.issues import news_event
+
+    source = article(1, "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정")
+    follow_up = article(2, "SK하이닉스, 내년 AI·반도체 펀드에 13조4000억원 출자 결정")
+    routine = article(3, "제조사, 내년 펀드에 10억원 출자 결정")
+    assert news_event(source, "kr") == news_event(follow_up, "kr")
+    assert reserve_source_review({1: source, 2: routine}, {"1": 4, "3": 4}) == [1]

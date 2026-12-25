@@ -16,10 +16,19 @@ HEARING_PREVIEW = re.compile(r"예정|앞두|전망|\b(?:will|set to|due to|face
 US_TRADE_TRUCE_TOPIC = "미중 무역휴전 연장"
 US_PCE_TOPIC = "미국 PCE 물가"
 US_GDP_TOPIC = "미국 GDP 발표"
+CAPITAL_COMMITMENT_TOPIC = "대규모 펀드 출자"
+LARGE_FUND_COMMITMENT = re.compile(
+    r"(?:펀드|\bfund\b).{0,30}(?:[1-9]\d*(?:[.,]\d+)?\s*조|[1-9]\d{1,}억\s*달러|\$[1-9]\d*(?:\.\d+)?\s*billion).{0,22}"
+    r"(?:출자|투자|commit|invest)|(?:펀드|\bfund\b).{0,25}(?:출자|commit).{0,14}"
+    r"(?:[1-9]\d*(?:[.,]\d+)?\s*조|[1-9]\d{1,}억\s*달러|\$[1-9]\d*(?:\.\d+)?\s*billion)",
+    re.I,
+)
+
 
 LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     (US_TRADE_TRUCE_TOPIC, r"^(?=.*(?:미[·ㆍ\s-]?중|중국|\bchina\b|베선트|bessent)).*?(?:(?:무역|관세)\s*휴전.{0,26}연장|연장.{0,26}(?:무역|관세)\s*휴전|"
      r"(?:extends?|extended|extension).{0,36}(?:trade|tariff) truce|(?:trade|tariff) truce.{0,28}(?:extend|extension))"),
+    (CAPITAL_COMMITMENT_TOPIC, LARGE_FUND_COMMITMENT.pattern),
     (US_PCE_TOPIC, r"\bpersonal income and outlays\b|\bpersonal consumption expenditures (?:price|inflation)|"
      r"\bpce\b.{0,16}(?:물가|price index|inflation)|물가.{0,12}\bpce\b"),
     (US_GDP_TOPIC, r"\b(?:real )?gdp\b.{0,40}(?:third estimate|second estimate|advance estimate|성장률|확정치|잠정치)|"
@@ -42,7 +51,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("휴머노이드", r"휴머노이드|humanoid"),
     ("통신 인프라", r"광통신|통신장비|위성통신망|optical network|(?:spacex|스페이스x).{0,25}5g"),
     ("경제 성장률 전망", r"(?:경제성장률|경제\s*성장률|GDP\s*성장률|정부.{0,25}성장률).{0,40}(?:전망|상향|하향)|경제정책방향"),
-    ("소비자신뢰 지표", r"소비자\s*신뢰지수|consumer confidence (?:index|drops?|falls?|retreats?|slumps?|rises?)|consumer confidence$"),
+    ("소비자신뢰 지표", r"소비자\s*(?:신뢰지수|심리지수|동향조사)|consumer confidence (?:index|drops?|falls?|retreats?|slumps?|rises?)|consumer confidence$"),
     ("국제유가", r"^(?:\[[^\]]+\]\s*)?(?:국제유가|유가[, ]|원유 가격|(?:global )?oil prices|brent crude|wti crude)"),
     ("기업 신용등급", r"신용등급.{0,18}(?:강등|하향|상향|격상)|credit rating.{0,24}(?:downgrad|upgrad|cut|lower|rais)|(?:downgrad|upgrad|cut|lower|rais).{0,35}credit rating"),
     ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
@@ -360,6 +369,9 @@ def news_event(article: dict, region: str) -> str | None:
         if priority == "미국 공시·내부통제" and re.search(r"nvidia|엔비디아", title, re.I):
             return "filing_delay:nvidia"
     topic = news_topic(title)
+    if topic == CAPITAL_COMMITMENT_TOPIC:
+        issuer, separator, _ = title.partition(",")
+        return f"capital_commitment:{issuer.strip().casefold()}" if separator and len(issuer) <= 32 else None
     if region == "kr":
         focus = article.get("article_body") or article.get("text", "")
         priority = kr_priority_topic(title)

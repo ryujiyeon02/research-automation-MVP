@@ -2,8 +2,9 @@
 
 - 정보 마감: **2026-12-25 07:00 KST**
 - 실제 수집·생성: 2026-12-25 12:43 KST
+- 최초 RSS 수집 시작은 07:02 KST였으며 Mac이 잠에서 깬 뒤 생성이 완료됐습니다.
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- GitHub 게시 후 Codex가 정보 마감 전 원문을 대조해 주요 이슈와 시장 해석을 정정했습니다. 수집 건수는 최초 실행의 집계입니다.
 
 ## 한눈에 보기
 
@@ -13,35 +14,30 @@
 
 ### 증시 이슈
 
-#### 1. 뉴욕증시, 미-중 무역휴전 연장에 상승 출발
+#### 1. 미국 조기 폐장서 3대 지수 상승, 반도체지수는 하락
 
-뉴욕증시의 3대 주가지수는 미국과 중국 간 무역휴전 연장에 따라 상승 출발했다. 다우존스30산업평균지수는 전장보다 140.91포인트(0.28%) 상승한 50,247.37을 기록했다. 스탠더드앤드푸어스 500지수는 25.75포인트(0.35%) 상승한 7,404.19를 기록했다. 미국과 중국이 무역 전쟁 휴전을 6개월 연장하기로 했다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261224176000009)
+성탄절 전날 미국 증시는 오후 1시(한국시간 25일 오전 3시)에 조기 폐장했습니다. S&P 500은 **0.71%**, 나스닥은 **0.63%**, 다우는 **0.86%** 올랐습니다. 대형 기술주가 강세였지만 필라델피아 반도체지수는 **0.90% 하락**했습니다. 연합뉴스는 장 막판 트럼프 대통령이 대중 반도체 수출통제 법안에 서명할 뜻을 밝혔다는 보도 이후 반도체주가 상승 폭을 반납했다고 전했습니다. 법안은 당시 서명 의사가 보도된 단계였습니다. [연합뉴스 장 마감](https://www.yna.co.kr/view/AKR20261225004151072) · [AP 종가](https://apnews.com/article/dcbd87ad2f33878336d558458af1d023)
 
-#### 2. '33년 우군서 짐으로'…엔비디아칩 밀수출 통로된 슈퍼마이크로
+#### 2. SK하이닉스, AI·반도체 펀드에 100억달러 출자 결정
 
-슈퍼마이크로는 엔비디아와의 오랜 동맹 관계를 바탕으로 중국 칩 밀반출에 핵심적인 역할을 했다. 슈퍼마이크로는 동남아시아 위장 기업에 물량을 대는 핵심 고리 역할을 했다. 슈퍼마이크로는 2006년 이란 시장 진출로 미 연방정부 제재를 받았고, 2020년대에는 미국 수출통제를 우회해 중국으로 제품을 팔았다. 2024년 랴오는 태국 기업 '원 벨트 원 네트워크'(OBON)와 접촉했다. 슈퍼마이크로는 엔비디아의 블랙웰·호퍼 칩을 탑재한 서버를 제작하고 대만을 거쳐 태국으로 옮겼다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261225007100075)
-
-#### 3. Tom Lee defends $188 million Bitmine pay package as shares and ether suffer steep losses
-
-**요약 일부 검토 보류** **원문 근거** “The payout, disclosed in a Securities and Exchange Commission filing on Tuesday, has drawn scrutiny as Bitmine shares have tumbled about 51% this year.” 톰 리는 비트마인의 보상 패키지가 5년 기간 내 성과 기반으로 설계되었음을 설명했다. 톰 리의 보상 패키지는 75%가 성과 기반으로 5년 간 지급된다. [www.cnbc.com](https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html)
-
-#### 4. 앤트로픽 상장후 최고가…스페이스X 시총 턱밑 추격
-
-“시가총액 집계 사이트 컴퍼니즈마켓캡에 따르면 앤트로픽의 시총은 2조990억달러(약 2천803조원)로 세계 7위다.” 앤트로픽은 현지시간 24일 157.05달러로 종전 최고가를 넘어섰다. 앤트로픽 주가는 IPO 공모가보다 89.2% 상승했다. 앤트로픽은 내년 1월 5일 최대 3억 300만 주의 매도가 가능해진다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261225005300009)
+**SK하이닉스**는 2027년 외부 AI·반도체 펀드에 약 **13조4,000억원(100억달러)**을 출자하기로 했습니다. 펀드를 설립한 뒤 분할 납입할 계획입니다. 24일 뉴욕 거래에서 SK하이닉스 ADR은 2.40% 하락했습니다. 출자 집행 시점과 투자 대상이 구체화되면 자금 배분에 미치는 영향을 확인할 수 있습니다. [연합뉴스 공시 보도](https://www.yna.co.kr/view/AKR20261224018051003) · [연합뉴스 미국 장 마감](https://www.yna.co.kr/view/AKR20261225004151072)
 
 #### 짧게 볼 소식
 
-- [삼성전자만 8000억 쓸어담았다…증권가 주목한 '큰손' 정체](https://www.hankyung.com/article/2026122413131)
-- ["사생활 침해 우려"…메타 스마트 안경 판매 금지](https://news.sbs.co.kr/news/endPage.do?news_id=N1008909362&plink=RSSLINK&cooper=RSSREADER)
+- [앤트로픽, 장 마감 기준 상장 이후 최고가](https://www.yna.co.kr/view/AKR20261225005300009)
+- [NYT 취재 인용 보도: 슈퍼마이크로와 대중 AI 칩 우회 유통](https://www.yna.co.kr/view/AKR20261225007100075)
 
 ### 매크로 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+#### 중국도 미·중 무역휴전 6개월 연장 확인
+
+중국 측도 기존 무역휴전을 **2027년 7월 10일**까지 연장하기로 한 합의를 확인했습니다. 현지 23일 미국 측 발표에 이은 후속 확인입니다. 관세 조치의 적용 기간이 늘어났으며 첨단 반도체 수출통제 법안의 처리는 별도 일정입니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261224094800083)
 
 ### 시장 해석과 확인할 점
 
-- **해석** S&P 500, 나스닥, 다우존스 등 주요 주가지수 모두 상승세를 보였습니다. 이는 시장의 전반적인 긍정적인 전망을 반영하며, 기업 실적 개선이나 경기 회복 기대감이 높아졌음을 나타냅니다. [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/) [나스닥 종합](https://finance.yahoo.com/quote/%5EIXIC/history/) [다우존스](https://finance.yahoo.com/quote/%5EDJI/history/)
-  **확인할 점** 주가지수의 상승은 기업의 실적 개선이나 소비자 수요 증가와 관련이 있을 수 있습니다. 특히, 기술주와 소비재 관련 업종이 긍정적인 영향을 받을 가능성이 높습니다. 따라서, 기업 실적 발표와 소비자 신뢰지수를 지속적으로 모니터링해야 합니다.
+- **증시** 조기 폐장일 3대 지수 상승과 반도체지수 하락이 동시에 나타났습니다. 연휴 뒤 정상 거래에서 반도체의 상대 약세가 이어지는지와 수출통제 법안 처리 상황을 확인합니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261225004151072)
+- **금리와 신용** 미국 10년물은 1bp 오른 5.04%, 2년물은 1bp 내린 4.85%였습니다. 이에 따라 10년−2년 차이는 **+19bp**로 전일보다 2bp 확대됐습니다. 회사채 OAS는 23일 관측 기준 IG 96bp, HY 355bp로 각각 1bp, 3bp 축소됐습니다. [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) · [FRED IG](https://fred.stlouisfed.org/series/BAMLC0A0CM) · [FRED HY](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)
+- **거래 일정** 현지 12월 25일은 성탄절 휴장입니다. [NYSE](https://www.nyse.com/trade/hours-calendars)
 
 ## 시장 데이터
 
@@ -268,7 +264,7 @@ Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시�
 - 12-24 11:49 [【TMGM Financial Recap】Gold Rebounds Despite Persistent PCE Inflation, Strong US Dollar and Treasury Yields, but Beware of a False Christmas Rally! - www.tmgm.com](https://news.google.com/rss/articles/CBMijwFBVV95cUxPUXpjQ2xFaW16US1nSGFFZ2xCYlVNMS1CYkFWR2ZZTlZHWnVhVWxWeXJDdFpSd1NOWXlPNnhialdCV0JhWkhlTWo5cnVMazcyN3lzZGVOZ3BwNnBfbWdGV3JxaklIWDd5WTJubVNZUWdJc25XMkFjVUxrTXg1ODluT0xuSHhzaWs2bWdia1Bidw?oc=5) (www.tmgm.com)
 
 
-## 수집 범위와 누락
+## 수집 범위와 누락 (최초 실행)
 
 - 24시간 창 안의 기사·공식 발표 후보: 707개. 주요 이슈 후보 4건, 짧게 볼 소식 후보 2건.
 - 시간창 밖에서 제외한 RSS 항목: 433개. 수집 실패 피드: 0개.

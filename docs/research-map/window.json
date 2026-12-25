@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-25T12:43+09:00",
+  "refreshed": "2026-12-25T13:02+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -366,12 +366,462 @@
         },
         {
           "source": "news_3bae369a485c539a",
+          "target": "news_381f45c891fd0256",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ZQUdQSGdNbGNCQ2VnMXpYaW56SGNXcUxuNHBna3A2dHJHOTF3NUdYR3RQYXlaTzN0YkV5dFJlZE5nX0ZuazdQOGhKY0lHR0pkd2xZbWZ6Rm91Vk40OFVjWGJpb2loY0xrZTdyOHhSZkE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_3a6310282ac2a5a3",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "인천 전략산업에 3년간 3조원 금융지원…시·수출입은행 협약",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "인천 전략산업에 3년간 3조원 금융지원…시·수출입은행 협약",
+          "url": "https://www.yna.co.kr/view/AKR20261224073300065",
+          "id": "source_3a6310282ac2a5a3"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_3eaca7eb4739a876",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "“토큰증권 시장 선점하자”…KB·한화·삼성·유진투자증권 손잡았다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "“토큰증권 시장 선점하자”…KB·한화·삼성·유진투자증권 손잡았다",
+          "url": "https://www.mk.co.kr/news/stock/12242241",
+          "id": "source_3eaca7eb4739a876"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_f755bc3773c79113",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "코스피, 기관 1.5조원 매수에 상승 마감…코스닥은 하락",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "코스피, 기관 1.5조원 매수에 상승 마감…코스닥은 하락",
+          "url": "https://www.hankyung.com/article/2026122410406",
+          "id": "source_f755bc3773c79113"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_f50cfc9bee898bca",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "춘천 수열클러스터에 3조9천억원 규모 데이터센터 조성 추진",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "춘천 수열클러스터에 3조9천억원 규모 데이터센터 조성 추진",
+          "url": "https://www.yna.co.kr/view/AKR20261224066500062",
+          "id": "source_f50cfc9bee898bca"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_45f55d37882e219e",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스, AI·반도체펀드에 13.4조…산업 전반 중장기 투자(종합)",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "SK하이닉스, AI·반도체펀드에 13.4조…산업 전반 중장기 투자(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20261224018051003",
+          "id": "source_45f55d37882e219e"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_45f55d37882e219e",
+          "target": "news_b210e3c47363f4c0",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261224018000003"
+        }
+      ]
+    },
+    {
+      "id": "news_b210e3c47363f4c0",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정",
+          "url": "https://www.yna.co.kr/view/AKR20261224018000003",
+          "id": "source_b210e3c47363f4c0"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_45f55d37882e219e",
+          "target": "news_b210e3c47363f4c0",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261224018000003"
+        },
+        {
+          "source": "news_b210e3c47363f4c0",
+          "target": "news_bfceacbc78c83c06",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261223037651008"
+        }
+      ]
+    },
+    {
+      "id": "news_8315e9220dd368bb",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "반도체",
+      "title": "레인보우로보틱스 | 삼성전자와의 협력 강화, 개발 용역에서 로봇 양산으로 전환 - 네이버 프리미엄콘텐츠",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "네이버 프리미엄콘텐츠",
+          "kind": "기사",
+          "note": "레인보우로보틱스 | 삼성전자와의 협력 강화, 개발 용역에서 로봇 양산으로 전환 - 네이버 프리미엄콘텐츠",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5",
+          "id": "source_8315e9220dd368bb"
+        }
+      ],
+      "stocks": [
+        "005930.KS",
+        "277810.KQ"
+      ],
+      "links": [
+        {
+          "source": "news_8315e9220dd368bb",
+          "target": "news_124b32f1b1da2a10",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026122413131"
+        }
+      ]
+    },
+    {
+      "id": "news_4961e54f3654dc9c",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "현대차그룹 새만금 AI 데이터센터 내년 3월 착공 - 전북제일신문",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "전북제일신문",
+          "kind": "기사",
+          "note": "현대차그룹 새만금 AI 데이터센터 내년 3월 착공 - 전북제일신문",
+          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1NVDNsVVFJc1YwbEgzUDZ6ejN4QklhektHVm5CZUJqNHVVSEJDOEtqTjBjbkRoWDBQX2w4MkdvVEJhaW51LVNnMWRVZ3otcFE0WjNEZ0k5RmxfVmFIclpBSWo4LUlyMnBhUkE?oc=5",
+          "id": "source_4961e54f3654dc9c"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_2590e5c8a82e16b0",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "혜인, 카카오엔터프라이즈와 안산 데이터센터 295억원 계약 - 한스경제",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "한스경제",
+          "kind": "기사",
+          "note": "혜인, 카카오엔터프라이즈와 안산 데이터센터 295억원 계약 - 한스경제",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9kSHdRZDRublBMM201Y0hxODg2T2g5bHM5dmtQd1pCOE0wQzc4UDVXUW5BbFNtcE1aekltckdDZXkwdmVJNUtwYmZkME5MMXluRnUzNWxfYTdpZ2RieFBFUE9ZN25mcUlyOWZn0gFvQVVfeXFMTnprdlh0R0Q4ekFDMS03SHVpaUpWR2I5OWlRN1ZMUVd3bzZkUUFIc09LQjZWaGZpSldveUhkTjVkMC1JMXlMZTZVbkxCT045cWhRdGE1dGZja2ZBaFVKTE9GMkdPUjFsVU15NDJQaHow?oc=5",
+          "id": "source_2590e5c8a82e16b0"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_9d47bdb7c2ce1eb0",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "바이오",
+      "title": "알테오젠, 고용량 아일리아 바이오시밀러 신규 제형 국제특허 출원",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "알테오젠, 고용량 아일리아 바이오시밀러 신규 제형 국제특허 출원",
+          "url": "https://www.hankyung.com/article/202612240257i",
+          "id": "source_9d47bdb7c2ce1eb0"
+        }
+      ],
+      "stocks": [
+        "196170.KQ"
+      ],
+      "links": [
+        {
+          "source": "news_9d47bdb7c2ce1eb0",
+          "target": "news_666a9507a40dcbe8",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12239046"
+        }
+      ]
+    },
+    {
+      "id": "news_381f45c891fd0256",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "\"엔비디아·코어위브 주가, 무시하기엔 너무 싸…재매수\" - 연합인포맥스",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "연합인포맥스",
+          "kind": "기사",
+          "note": "\"엔비디아·코어위브 주가, 무시하기엔 너무 싸…재매수\" - 연합인포맥스",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ZQUdQSGdNbGNCQ2VnMXpYaW56SGNXcUxuNHBna3A2dHJHOTF3NUdYR3RQYXlaTzN0YkV5dFJlZE5nX0ZuazdQOGhKY0lHR0pkd2xZbWZ6Rm91Vk40OFVjWGJpb2loY0xrZTdyOHhSZkE?oc=5",
+          "id": "source_381f45c891fd0256"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_3bae369a485c539a",
+          "target": "news_381f45c891fd0256",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ZQUdQSGdNbGNCQ2VnMXpYaW56SGNXcUxuNHBna3A2dHJHOTF3NUdYR3RQYXlaTzN0YkV5dFJlZE5nX0ZuazdQOGhKY0lHR0pkd2xZbWZ6Rm91Vk40OFVjWGJpb2loY0xrZTdyOHhSZkE?oc=5"
+        },
+        {
+          "source": "news_381f45c891fd0256",
+          "target": "news_a9ac23f97ff29d0a",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVU1nMW1vZW9mdGdVQVdLMFBkVUJJcmhlMjNkVDNIUHdJTVo2UFQtSDJmLU1abFRwdF9XLWo3dnRHZkxIY1FUdTdZWVFxSVRQbm1jN0dtRjRrUE9XRFB1SWdTeVloaUYzNTNZTVIyZTg0cjZJdVI1cDdSRkpUeHNOSQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_a9ac23f97ff29d0a",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "[美특징주]코어위브, 알티미터 캐피털 투자 재개…주가 5%↑ - 이데일리",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "이데일리",
+          "kind": "기사",
+          "note": "[美특징주]코어위브, 알티미터 캐피털 투자 재개…주가 5%↑ - 이데일리",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVU1nMW1vZW9mdGdVQVdLMFBkVUJJcmhlMjNkVDNIUHdJTVo2UFQtSDJmLU1abFRwdF9XLWo3dnRHZkxIY1FUdTdZWVFxSVRQbm1jN0dtRjRrUE9XRFB1SWdTeVloaUYzNTNZTVIyZTg0cjZJdVI1cDdSRkpUeHNOSQ?oc=5",
+          "id": "source_a9ac23f97ff29d0a"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_381f45c891fd0256",
+          "target": "news_a9ac23f97ff29d0a",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOVU1nMW1vZW9mdGdVQVdLMFBkVUJJcmhlMjNkVDNIUHdJTVo2UFQtSDJmLU1abFRwdF9XLWo3dnRHZkxIY1FUdTdZWVFxSVRQbm1jN0dtRjRrUE9XRFB1SWdTeVloaUYzNTNZTVIyZTg0cjZJdVI1cDdSRkpUeHNOSQ?oc=5"
+        },
+        {
+          "source": "news_a9ac23f97ff29d0a",
           "target": "news_3e921ae5437778bc",
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQWWtEZHN6c0FCNVFXM0RSZTJDRFNrVXZVZW83ZWlDTHNKelJLZDhHc2V6Qzc5Y2IyekhvZVVLTXA3QzNLdFZzWlh1R1NWR1Ezd1VrWk44RWZoY2lxNHluTkpNc3RRUElnTXYzcVk3OFNOOVdZMF9IanlZYk5OdnBrWkJkNXgtTy16OEx5SUFWaDk0aW5KOGV6ZnVhamxZajdzZ1E?oc=5"
         }
       ]
+    },
+    {
+      "id": "dart_de16fa9960d389fa",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "이차전지",
+      "title": "에코프로비엠 전환사채(해외전환사채포함)발행후만기전사채취득",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "에코프로비엠 전환사채(해외전환사채포함)발행후만기전사채취득",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900411",
+          "id": "source_c00fd865fe9e1617"
+        }
+      ],
+      "stocks": [
+        "086520.KQ",
+        "247540.KQ"
+      ],
+      "links": [
+        {
+          "source": "dart_de16fa9960d389fa",
+          "target": "dart_fc71758d296794f5",
+          "relation": "같은 종목 언급",
+          "note": "086520.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000135"
+        }
+      ]
+    },
+    {
+      "id": "dart_fc71758d296794f5",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "이차전지",
+      "title": "에코프로 주요사항보고서(자본으로인정되는채무증권발행결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "에코프로 주요사항보고서(자본으로인정되는채무증권발행결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000135",
+          "id": "source_f90deb7d9f138591"
+        }
+      ],
+      "stocks": [
+        "086520.KQ"
+      ],
+      "links": [
+        {
+          "source": "dart_de16fa9960d389fa",
+          "target": "dart_fc71758d296794f5",
+          "relation": "같은 종목 언급",
+          "note": "086520.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000135"
+        },
+        {
+          "source": "dart_fc71758d296794f5",
+          "target": "news_abc446110bbc2fd8",
+          "relation": "같은 종목 언급",
+          "note": "086520.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67321"
+        }
+      ]
+    },
+    {
+      "id": "dart_4240e4b389b6b0d3",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "SK디스커버리 [기재정정]타법인주식및출자증권취득결정(자회사의 주요경영사항)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "SK디스커버리 [기재정정]타법인주식및출자증권취득결정(자회사의 주요경영사항)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224800527",
+          "id": "source_09696347a783419c"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_1bbb1366449c2da5",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "KCC건설 [기재정정]단일판매ㆍ공급계약체결",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "KCC건설 [기재정정]단일판매ㆍ공급계약체결",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224900566",
+          "id": "source_d5ebed78730bd1eb"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "dart_aa0fce50f810e404",
+      "day": "2026-12-24",
+      "market": "kr",
+      "category": "기업·섹터",
+      "title": "KS인더스트리 [기재정정]주요사항보고서(전환사채권발행결정)",
+      "note": "브리핑에서 원문을 수집한 DART 공시입니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "DART",
+          "kind": "한국 공시",
+          "note": "KS인더스트리 [기재정정]주요사항보고서(전환사채권발행결정)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261224000394",
+          "id": "source_664211c4dd941e70"
+        }
+      ],
+      "stocks": [],
+      "links": []
     },
     {
       "id": "news_fafd6bf46d066239",
@@ -414,73 +864,6 @@
       "links": []
     },
     {
-      "id": "news_45f55d37882e219e",
-      "day": "2026-12-24",
-      "market": "us",
-      "category": "반도체",
-      "title": "SK하이닉스, AI·반도체펀드에 13.4조…산업 전반 중장기 투자(종합)",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-24",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "SK하이닉스, AI·반도체펀드에 13.4조…산업 전반 중장기 투자(종합)",
-          "url": "https://www.yna.co.kr/view/AKR20261224018051003",
-          "id": "source_45f55d37882e219e"
-        }
-      ],
-      "stocks": [
-        "000660.KS"
-      ],
-      "links": [
-        {
-          "source": "news_45f55d37882e219e",
-          "target": "news_b210e3c47363f4c0",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261224018000003"
-        }
-      ]
-    },
-    {
-      "id": "news_b210e3c47363f4c0",
-      "day": "2026-12-24",
-      "market": "us",
-      "category": "반도체",
-      "title": "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정",
-      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
-      "sources": [
-        {
-          "day": "2026-12-24",
-          "publisher": "www.yna.co.kr",
-          "kind": "기사",
-          "note": "SK하이닉스, 내년 AI·반도체 펀드에 13조4천억 출자 결정",
-          "url": "https://www.yna.co.kr/view/AKR20261224018000003",
-          "id": "source_b210e3c47363f4c0"
-        }
-      ],
-      "stocks": [
-        "000660.KS"
-      ],
-      "links": [
-        {
-          "source": "news_45f55d37882e219e",
-          "target": "news_b210e3c47363f4c0",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261224018000003"
-        },
-        {
-          "source": "news_b210e3c47363f4c0",
-          "target": "news_bfceacbc78c83c06",
-          "relation": "같은 종목 언급",
-          "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261223037651008"
-        }
-      ]
-    },
-    {
       "id": "news_124b32f1b1da2a10",
       "day": "2026-12-24",
       "market": "us",
@@ -502,7 +885,51 @@
       ],
       "links": [
         {
+          "source": "news_8315e9220dd368bb",
+          "target": "news_124b32f1b1da2a10",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026122413131"
+        },
+        {
           "source": "news_124b32f1b1da2a10",
+          "target": "news_23c8be989bcfb415",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612240157i"
+        }
+      ]
+    },
+    {
+      "id": "news_23c8be989bcfb415",
+      "day": "2026-12-24",
+      "market": "us",
+      "category": "반도체",
+      "title": "삼성전자 180조 투자…AI 인프라 수주 쓸어담을 '이곳' 뜬다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-24",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "삼성전자 180조 투자…AI 인프라 수주 쓸어담을 '이곳' 뜬다",
+          "url": "https://www.hankyung.com/article/202612240157i",
+          "id": "source_23c8be989bcfb415"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_124b32f1b1da2a10",
+          "target": "news_23c8be989bcfb415",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612240157i"
+        },
+        {
+          "source": "news_23c8be989bcfb415",
           "target": "news_85bb2501ff5ed523",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
@@ -612,7 +1039,7 @@
       ],
       "links": [
         {
-          "source": "news_3bae369a485c539a",
+          "source": "news_a9ac23f97ff29d0a",
           "target": "news_3e921ae5437778bc",
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
@@ -863,7 +1290,7 @@
       ],
       "links": [
         {
-          "source": "news_124b32f1b1da2a10",
+          "source": "news_23c8be989bcfb415",
           "target": "news_85bb2501ff5ed523",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
@@ -1091,6 +1518,78 @@
       ],
       "stocks": [],
       "links": []
+    },
+    {
+      "id": "news_a4be25d5567a3829",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "엔비디아 신용등급 강등…\"경영진 감독체계에 결함\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "엔비디아 신용등급 강등…\"경영진 감독체계에 결함\"",
+          "url": "https://www.hankyung.com/article/2026122387791",
+          "id": "source_a4be25d5567a3829"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_266b732996754c6f",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "이차전지",
+      "title": "LG엔솔 해킹 불똥 튄 전력망…정부·ESS 업계 보안체계 점검",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.thelec.kr",
+          "kind": "기사",
+          "note": "LG엔솔 해킹 불똥 튄 전력망…정부·ESS 업계 보안체계 점검",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67324",
+          "id": "source_266b732996754c6f"
+        }
+      ],
+      "stocks": [
+        "373220.KS"
+      ],
+      "links": []
+    },
+    {
+      "id": "news_abc446110bbc2fd8",
+      "day": "2026-12-23",
+      "market": "kr",
+      "category": "이차전지",
+      "title": "에코프로에이치엔, 마이크론에 허니컴 촉매 첫 공급",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-23",
+          "publisher": "www.thelec.kr",
+          "kind": "기사",
+          "note": "에코프로에이치엔, 마이크론에 허니컴 촉매 첫 공급",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67321",
+          "id": "source_abc446110bbc2fd8"
+        }
+      ],
+      "stocks": [
+        "086520.KQ"
+      ],
+      "links": [
+        {
+          "source": "dart_fc71758d296794f5",
+          "target": "news_abc446110bbc2fd8",
+          "relation": "같은 종목 언급",
+          "note": "086520.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67321"
+        }
+      ]
     },
     {
       "id": "news_70e4a4348a46e529",
@@ -2304,6 +2803,13 @@
         "196170.KQ"
       ],
       "links": [
+        {
+          "source": "news_9d47bdb7c2ce1eb0",
+          "target": "news_666a9507a40dcbe8",
+          "relation": "같은 종목 언급",
+          "note": "196170.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12239046"
+        },
         {
           "source": "news_666a9507a40dcbe8",
           "target": "news_57a84a6854903268",
@@ -5538,7 +6044,7 @@
     "2026-12-23",
     "2026-12-24"
   ],
-  "source_count": 179,
-  "edge_count": 482,
-  "comparison_links": 66
+  "source_count": 198,
+  "edge_count": 531,
+  "comparison_links": 73
 }

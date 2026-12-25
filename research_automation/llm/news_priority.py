@@ -14,14 +14,14 @@ from research_automation.briefing import (
 )
 from research_automation.collectors.articles import source_excerpt
 from research_automation.issues import (
-    CAPITAL_COMMITMENT_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, news_event, news_topic,
+    CAPITAL_COMMITMENT_TOPIC, PENSION_MARKET_POLICY_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, news_event, news_topic,
 )
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 from research_automation.news_duplicates import clean_rss_excerpt, group_near_duplicates
 
 BATCH_SIZE = 28
 HEADLINE_BATCH_SIZE = 40
-VERSION = "news-priority-v14"
+VERSION = "news-priority-v15"
 
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
@@ -65,7 +65,10 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
         group.sort(key=lambda index: articles[index]["published_at"], reverse=True)
     primary = []
     topics = set()
-    for index in official + measured:
+    policy = [index for index, article in articles.items()
+              if scores.get(article["id"], -1) >= 4 and news_topic(article["title"]) == PENSION_MARKET_POLICY_TOPIC]
+    policy.sort(key=lambda index: articles[index]["published_at"], reverse=True)
+    for index in official + policy[:1] + measured:
         topic = news_topic(articles[index]["title"]) or index
         if topic not in topics:
             primary.append(index)
@@ -342,7 +345,8 @@ def rank_priority_news(client, news: dict, region: str, limit: int, *, session_d
                 protected = reserve_source_review(articles, initial_scores)
             if not body_candidates:
                 protected = [index for index in protected
-                             if news_topic(articles[index]["title"]) in {US_PCE_TOPIC, US_GDP_TOPIC, US_TRADE_TRUCE_TOPIC, CAPITAL_COMMITMENT_TOPIC}
+                             if news_topic(articles[index]["title"]) in {US_PCE_TOPIC, US_GDP_TOPIC, US_TRADE_TRUCE_TOPIC, CAPITAL_COMMITMENT_TOPIC,
+                                                                    PENSION_MARKET_POLICY_TOPIC}
                              or articles[index].get("macro_release")
                              or articles[index].get("market_driver_report")
                              or articles[index].get("session_close_report")][:min(4, limit)]

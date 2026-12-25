@@ -1302,3 +1302,23 @@ def test_bok_consumer_confidence_official_release_stays_eligible(tmp_path):
     release, = result["articles"]
     assert release["macro_release"] and "102.0" in release["article_body"]
     assert macro_issue_title(release["title"], "kr")
+
+
+def test_christmas_brief_marks_closure_and_excludes_prior_domestic_wrap():
+    from research_automation.briefing import mark_market_driver_news, render_issue_opening
+    from research_automation.collectors.market_snapshot import session_closure
+
+    day = date(2026, 12, 25)
+    assert session_closure("kr", day) == session_closure("us", day) == "성탄절 휴장"
+    assert session_closure("kr", date(2026, 12, 24)) is None
+    previous_close = {"title": "미중 무역휴전 연장 소식에…코스피 이틀 연속 상승",
+                      "published_at": "2026-12-24T06:50:00+00:00"}
+    new_policy = {"title": "국민연금, 내년 국내주식 비중 상한 24.8%…환헤지 1년 연장",
+                  "published_at": "2026-12-24T12:10:00+00:00"}
+    market = {"series": [{"symbol": "^KS11", "date": "2026-12-24", "status": "ok", "change_pct": 0.44}]}
+    mark_market_driver_news({"articles": [previous_close, new_policy]}, market, "kr", day.isoformat())
+    assert previous_close["prior_session_market_wrap"]
+    assert not new_policy.get("prior_session_market_wrap")
+    lines = render_issue_opening("kr", day.isoformat(), market, {}, [], {"accepted": []})
+    assert any("성탄절 휴장" in line for line in lines)
+    assert all("당일 종가와 주요 경제지표를 확인하지 못했습니다" not in line for line in lines)

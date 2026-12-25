@@ -17,6 +17,7 @@ US_TRADE_TRUCE_TOPIC = "미중 무역휴전 연장"
 US_PCE_TOPIC = "미국 PCE 물가"
 US_GDP_TOPIC = "미국 GDP 발표"
 CAPITAL_COMMITMENT_TOPIC = "대규모 펀드 출자"
+PENSION_MARKET_POLICY_TOPIC = "연기금 자산배분·외환정책"
 LARGE_FUND_COMMITMENT = re.compile(
     r"(?:펀드|\bfund\b).{0,30}(?:[1-9]\d*(?:[.,]\d+)?\s*조|[1-9]\d{1,}억\s*달러|\$[1-9]\d*(?:\.\d+)?\s*billion).{0,22}"
     r"(?:출자|투자|commit|invest)|(?:펀드|\bfund\b).{0,25}(?:출자|commit).{0,14}"
@@ -28,6 +29,9 @@ LARGE_FUND_COMMITMENT = re.compile(
 LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     (US_TRADE_TRUCE_TOPIC, r"^(?=.*(?:미[·ㆍ\s-]?중|중국|\bchina\b|베선트|bessent)).*?(?:(?:무역|관세)\s*휴전.{0,26}연장|연장.{0,26}(?:무역|관세)\s*휴전|"
      r"(?:extends?|extended|extension).{0,36}(?:trade|tariff) truce|(?:trade|tariff) truce.{0,28}(?:extend|extension))"),
+    (PENSION_MARKET_POLICY_TOPIC,
+     r"(?:연기금|국민연금).{0,55}(?:환\s*헤지|외환\s*스(?:와프|왑)|"
+     r"국내주식.{0,15}(?:상한|한도|허용범위|비중))"),
     (CAPITAL_COMMITMENT_TOPIC, LARGE_FUND_COMMITMENT.pattern),
     (US_PCE_TOPIC, r"\bpersonal income and outlays\b|\bpersonal consumption expenditures (?:price|inflation)|"
      r"\bpce\b.{0,16}(?:물가|price index|inflation)|물가.{0,12}\bpce\b"),
@@ -135,7 +139,7 @@ def news_topic(title: str) -> str | None:
 
 def macro_issue_title(title: str, region: str) -> bool:
     """Classify economic releases and standalone macro-market reports for presentation."""
-    if news_topic(title) in {US_PCE_TOPIC, US_GDP_TOPIC, "수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
+    if news_topic(title) in {US_PCE_TOPIC, US_GDP_TOPIC, PENSION_MARKET_POLICY_TOPIC, "수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
                              "소비자신뢰 지표", "경제 성장률 전망", "국제유가", "미국 국채금리", "채권·자금시장 안정"}:
         return True
     if region == "us":

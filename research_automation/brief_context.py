@@ -8,6 +8,7 @@ from research_automation.collectors.calendar import collect_calendar
 from research_automation.collectors.dart import collect_disclosures, is_earnings_release
 from research_automation.collectors.earnings_calendar import collect_earnings
 from research_automation.collectors.flows import collect_flows
+from research_automation.collectors.market_snapshot import session_closure
 from research_automation.collectors.sector_board import collect_sector_board
 from research_automation.credentials import brief_credentials
 from research_automation.issues import scan_issues
@@ -26,9 +27,10 @@ def collect_context(root: Path, region: str, cutoff: datetime, news: dict, marke
     context["earnings"] = collect_earnings(region, cutoff, directory / "earnings",
                                            dart_key=credentials["DART_API_KEY"])
     if region == "kr":
-        context["sector_board"] = collect_sector_board(credentials, config, cutoff, news, directory / "sectors")
-        watchlist = watchlist + context["sector_board"]["dynamic_securities"]
-        context["flows"] = collect_flows(credentials, watchlist, cutoff.date(), directory / "flows")
+        if session_closure(region, cutoff.date()) is None:
+            context["sector_board"] = collect_sector_board(credentials, config, cutoff, news, directory / "sectors")
+            watchlist = watchlist + context["sector_board"]["dynamic_securities"]
+            context["flows"] = collect_flows(credentials, watchlist, cutoff.date(), directory / "flows")
         context["dart"] = collect_disclosures(credentials["DART_API_KEY"], watchlist, cutoff, directory / "dart")
     write_json(directory / "context.json", context)
     return context

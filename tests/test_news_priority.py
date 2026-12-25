@@ -236,3 +236,12 @@ def test_large_fund_commitment_with_high_model_score_gets_body_review():
     routine = article(3, "제조사, 내년 펀드에 10억원 출자 결정")
     assert news_event(source, "kr") == news_event(follow_up, "kr")
     assert reserve_source_review({1: source, 2: routine}, {"1": 4, "3": 4}) == [1]
+
+
+def test_measured_pension_allocation_and_hedging_decision_reaches_body_review():
+    from research_automation.issues import macro_issue_title
+    from research_automation.llm.news_priority import reserve_source_review
+
+    policy = article(1, "국민연금, 내년 국내주식 비중 상한 24.8%…환헤지 1년 연장")
+    assert macro_issue_title(policy["title"], "kr")
+    assert reserve_source_review({1: policy, 2: article(2, "증권사 본부장 인사")}, {"1": 4, "2": 4}) == [1]

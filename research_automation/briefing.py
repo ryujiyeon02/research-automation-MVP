@@ -290,7 +290,7 @@ def mark_market_driver_news(news: dict, market: dict, region: str, session_date:
                        and abs(row["change_pct"]) >= thresholds[row["symbol"]] for row in market["series"])
     oil_move = any(row.get("symbol") == "CL=F" and row.get("status") == "ok" and row.get("date") == session_date
                    and row.get("change_pct") is not None and abs(row["change_pct"]) >= 2.0 for row in market["series"])
-    from research_automation.collectors.market_snapshot import us_close
+    from research_automation.collectors.market_snapshot import session_closure, us_close
 
     index = KOREAN_INDEX_HEADLINE if region == "kr" else US_INDEX_HEADLINE
     symbols = {"^KS11", "^KQ11"} if region == "kr" else {"^GSPC", "^DJI", "^IXIC", "^SOX"}
@@ -298,11 +298,17 @@ def mark_market_driver_news(news: dict, market: dict, region: str, session_date:
                     and row.get("symbol") in symbols for row in market["series"])
     day = date.fromisoformat(session_date)
     close = datetime.combine(day, time(15, 30), KST) if region == "kr" else us_close(day)
+    closed = session_closure(region, day) is not None
     for article in news["articles"]:
         title = article["title"]
         if oil_move and news_topic(title) == "국제유가" and re.search(r"공급|공격|충돌|감산|수급|제재|supply|attack|sanction", title, re.I):
             article.setdefault("market_driver_report", True)
             article.setdefault("event_key", f"{region}_oil_drivers:{session_date}")
+        if closed and index.search(title) and (
+                CLOSING_HEADLINE.search(title) or news_topic(title) == "지수 마감"
+                or re.search(r"(?:상승|하락|강세|약세|보합)\s*$", title)):
+            article["prior_session_market_wrap"] = True
+            continue
         if not index.search(title) or OPENING_HEADLINE.search(title):
             continue
         if region == "us" and news_topic(title) == "지수 마감":
@@ -442,6 +448,9 @@ def select_news(news: dict, region: str, limit: int = 4, diversify: bool = True,
     candidates = []
     discovery = []
     for article in news["articles"]:
+        if article.get("prior_session_market_wrap"):
+            record(article, "excluded", "prior_session_market_wrap", 0)
+            continue
         title = article["title"]
         title_topic = news_topic(title)
         current_cash_close = False
@@ -861,6 +870,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             "국내 업종과 연결되는 해외 반도체 핵심 기업의 신규 정식 공시를 단순 주가 해설보다 우선 평가한다. "
             "brief_only가 true이면 main에 고르지 않는다. 예고와 시장 관측은 실제 발표·공시와 구별한다. "
             "실제로 발동한 장중 사이드카나 서킷브레이커, 확정된 정책 변화, 금융시장·업종에 새 정보를 주는 사건을 우선한다. "
+            "한국 반도체 공급망을 바꿀 수출통제 절차의 새 변화와 대형 연기금의 외환·자산배분 결정을 우선한다. "
+            "동일 금융그룹의 인사와 계열사 조직개편에 별도 주요 이슈 자리를 주지 않는다. "
             "종목의 주간 등락을 돌아보는 기사는, 당일 새로 확인된 업종 수요·공급이나 기업 결정이 없으면 brief 또는 제외다. "
             "업종 전체의 집계 실적이나 규모가 바뀐 정책을 통상적인 인사·지원 연장보다 높게 평가한다. "
             "개별 수주·인수·매각은 큰 금액이나 계약 체결 자체만으로 main에 고르지 않는다. "
@@ -1715,14 +1726,17 @@ def render_issue_opening(region: str, session_date: str, market: dict, context: 
     index_rows = [row for row in market["series"] if row.get("symbol") in symbols
                   and row.get("status") == "ok" and row["date"] == session_date]
     lines = ["## 한눈에 보기", ""]
-    if index_rows:
+    from research_automation.collectors.market_snapshot import session_closure
+
+    closure = session_closure(region, date.fromisoformat(session_date))
+    if closure:
+        market_name = "한국" if region == "kr" else "미국"
+        lines.append(f"- **{market_name} 증시** {closure}. 시장 데이터 표에 마지막 거래일의 관측일을 표시합니다.")
+    elif index_rows:
         indices = [f"{row['name']} **{row['close']:,.2f}**"
                    + (f" ({row['change_pct']:+.2f}%)" if row.get("change_pct") is not None else "")
                    for row in index_rows]
         lines.append("- **증시** " + " · ".join(indices))
-    elif datetime.fromisoformat(session_date).weekday() >= 5:
-        market_name = "한국" if region == "kr" else "미국"
-        lines.append(f"- **{market_name} 증시** 주말 휴장. 시장 데이터 표에 직전 거래일의 관측일을 표시합니다.")
     country = {"한국", "대한민국"} if region == "kr" else {"미국"}
     releases = [r for r in context.get("calendar", {}).get("releases", [])
                 if r["country"] in country and r["importance"] >= 2 and r.get("actual")]
@@ -1813,13 +1827,17 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
                   selected: list[dict], summary: dict, generated_at: datetime,
                   historical: bool = True, context: dict | None = None,
                   macro_lines: list[str] | None = None) -> str:
+    from research_automation.collectors.market_snapshot import session_closure
+
+    closure = session_closure(region, date.fromisoformat(session_date))
     title = "한국 장 마감" if region == "kr" else "미국 장 마감"
     main_symbols = {"^KS11", "^KQ11"} if region == "kr" else {"^GSPC", "^IXIC", "^DJI"}
     main_rows = [x for x in market["series"] if x.get("symbol") in main_symbols and x.get("status") == "ok"]
-    if not any(x.get("date") == session_date for x in main_rows):
-        title = ("한국" if region == "kr" else "미국") + " 시장 점검(당일 종가 자료 없음)"
-        if datetime.fromisoformat(session_date).weekday() >= 5:
-            title = ("한국" if region == "kr" else "미국") + " 시장 점검(주말 휴장)"
+    market_name = "한국" if region == "kr" else "미국"
+    if closure:
+        title = f"{market_name} 시장 점검({closure})"
+    elif not any(x.get("date") == session_date for x in main_rows):
+        title = f"{market_name} 시장 점검(당일 종가 자료 없음)"
     edition = "사후 재현 시험본" if historical else "자동 브리핑"
     detailed_issues = summary.get("method") == "reviewed_issue_paragraph"
     lines = [f"# {session_date} {title} — {edition}", "",
@@ -1932,7 +1950,10 @@ def render_report(region: str, session_date: str, cutoff: datetime, news: dict, 
         lines.append("")
     if context is not None:
         from research_automation.brief_context import render_context
-        lines += render_context(context, show_discovery=region != "kr")
+        display_context = ({key: value for key, value in context.items()
+                            if key not in {"flows", "sector_board", "sector_commentary"}}
+                           if closure else context)
+        lines += render_context(display_context, show_discovery=region != "kr")
     failures = [x for x in news["feeds"] if "error_type" in x]
     excluded = sum(x.get("excluded_outside_window", 0) for x in news["feeds"])
     window_start = news.get("window_start")

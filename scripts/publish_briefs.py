@@ -118,7 +118,9 @@ def refresh_preview(root: Path, miffy_paths: list[str] | None = None) -> None:
             indicator = _market_metrics(body, session, region, language)
             detail = f"{ko} 브리핑 자세히 보기" if korean else f"Read the {en} briefing (Korean)"
             heading = body.splitlines()[0]
-            if "휴장" in heading:
+            if "성탄절 휴장" in heading:
+                indicator += " · 성탄절 휴장" if korean else " · Christmas market closure"
+            elif "휴장" in heading:
                 indicator += " · 주말 휴장" if korean else " · Weekend closure"
             elif "당일 종가 자료 없음" in heading:
                 indicator += " · 당일 종가 자료 없음" if korean else " · No same-session closing data"

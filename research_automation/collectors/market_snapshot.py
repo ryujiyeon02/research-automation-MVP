@@ -27,6 +27,19 @@ SYMBOLS = {
 }
 
 
+# KRX and NYSE 2026 holiday schedules. NYSE also publishes the 2027 observed date.
+CHRISTMAS_CLOSURES = {"kr": {date(2026, 12, 25)},
+                     "us": {date(2026, 12, 25), date(2027, 12, 24), date(2028, 12, 25)}}
+
+
+def session_closure(region: str, day: date) -> str | None:
+    if day in CHRISTMAS_CLOSURES[region]:
+        return "성탄절 휴장"
+    if day.weekday() >= 5:
+        return "주말 휴장"
+    return None
+
+
 def us_close(day: date) -> datetime:
     thanksgiving = date(day.year, 11, 1)
     thanksgiving += timedelta(days=(3 - thanksgiving.weekday()) % 7 + 21)

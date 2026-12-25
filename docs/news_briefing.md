@@ -70,6 +70,8 @@ The US edition groups coverage of the same PCE/GDP release or US–China trade d
 
 당일 지수 종가와 거래소 정규장 종료 시각이 확인되면 장 마감 보도 한 건을 기존 본문 조회 한도 안에서 우선 검토합니다. 중요도 4점을 받은 대규모 펀드 출자도 본문 확인 대상으로 보완합니다. 한국은행 통계 RSS의 소비자동향조사 결과는 발표 시각과 본문을 확인해 매크로 후보에 전달합니다.
 
+공식 일정으로 확인한 성탄절에는 휴장 브리핑을 발행합니다. 지수는 마지막 거래일 관측일을 표시하고 국내 당일 업종·수급 조회는 생략합니다. 직전 국내장 마감 보도는 주요 이슈 후보에서 제외합니다.
+
 ## 저장과 재생 / Storage and replay
 
 `data/daily_briefs/<session>/<run>/<region>/`에 RSS XML, 기사 HTML, 시장·추가 항목 JSON, 선택 결과와 모델 감사 기록을 보존합니다. `reports/`에는 발행 Markdown을 씁니다. 같은 이름이 있으면 시각을 붙여 덮어쓰지 않습니다.

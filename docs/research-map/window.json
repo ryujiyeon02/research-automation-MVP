@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-25T16:06+09:00",
+  "refreshed": "2026-12-26T07:04+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -23,6 +23,183 @@
     }
   },
   "events": [
+    {
+      "id": "news_25686d8414aae5fd",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "\"美 칩수출통제법, 中과의 AI 기술 격차 2개월 더 벌릴 것\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "\"美 칩수출통제법, 中과의 AI 기술 격차 2개월 더 벌릴 것\"",
+          "url": "https://www.yna.co.kr/view/AKR20261226003800071",
+          "id": "source_25686d8414aae5fd"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_864847d7791f9e65",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "New York extends data-center moratorium through 2027, lowers power threshold - dukagjini.com",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "dukagjini.com",
+          "kind": "기사",
+          "note": "New York extends data-center moratorium through 2027, lowers power threshold - dukagjini.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNclJBMGh1ejdzaUpfdjMxUGFVcV9jVXpFWko0OThYQlZGSHBjRHlqSXRMbUg3SE9vYkFMYk44eUo3cVNXTXJ4dVFqSjZyN0dZWjNuRXNlUmtsaHVVVnUzZlA4TEx1ZmlkU2pYNUMwT3dGa2QweVFFMGdDdjh3Q2tQTUFQVzE0V0pSQUNIZTNZNjkyWGFVQW1IclJLUkxJQ2JmWGY1MEs5RWx4dEpReVdxaFBIMA?oc=5",
+          "id": "source_864847d7791f9e65"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_faf3f3387fc050cf",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Anthropic joins Nasdaq-100 in annual reshuffle that drops CoreWeave - Crypto Briefing",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "Crypto Briefing",
+          "kind": "기사",
+          "note": "Anthropic joins Nasdaq-100 in annual reshuffle that drops CoreWeave - Crypto Briefing",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEZ1JGMi1PNGxNVjFqVFktQlFadDVJcFE5S2NRb2dOcVVVZGtwRC1CSnp0bWlxbkhiTzh5UDNkU2Nwd0xHWlhQb1NaTmI1YzFDdWhVWnNybGMtNDgzWDJIajJSSERCYkdNdGhETkJvTFlfSkRUdWRCb1lWV1A?oc=5",
+          "id": "source_faf3f3387fc050cf"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_faf3f3387fc050cf",
+          "target": "news_92113b3fb506decd",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPenFVRy01ZENDd2FhRDYtR3VXTF9BWlU3SkxCbGFNR2Q2LUVfZEVkQmRSR0VQeElDdmIwSXlZd3ZObUZqdkExQlVFZFRJOXhoNGt5UGtJMXFUOTdETWhNVEY2NG02UXNrUUhWVUxHdE5YcXJiR21xQXNYc2cyV1dQdk15YnZwaG94VjdVdzhmQ25fMVk?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_92113b3fb506decd",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "A 2x Bet Against CoreWeave Lost 95% Even Though the Stock Fell - Startup Fortune",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "Startup Fortune",
+          "kind": "기사",
+          "note": "A 2x Bet Against CoreWeave Lost 95% Even Though the Stock Fell - Startup Fortune",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPenFVRy01ZENDd2FhRDYtR3VXTF9BWlU3SkxCbGFNR2Q2LUVfZEVkQmRSR0VQeElDdmIwSXlZd3ZObUZqdkExQlVFZFRJOXhoNGt5UGtJMXFUOTdETWhNVEY2NG02UXNrUUhWVUxHdE5YcXJiR21xQXNYc2cyV1dQdk15YnZwaG94VjdVdzhmQ25fMVk?oc=5",
+          "id": "source_92113b3fb506decd"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_faf3f3387fc050cf",
+          "target": "news_92113b3fb506decd",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPenFVRy01ZENDd2FhRDYtR3VXTF9BWlU3SkxCbGFNR2Q2LUVfZEVkQmRSR0VQeElDdmIwSXlZd3ZObUZqdkExQlVFZFRJOXhoNGt5UGtJMXFUOTdETWhNVEY2NG02UXNrUUhWVUxHdE5YcXJiR21xQXNYc2cyV1dQdk15YnZwaG94VjdVdzhmQ25fMVk?oc=5"
+        },
+        {
+          "source": "news_92113b3fb506decd",
+          "target": "news_67475c215cf30f9c",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOYlBRdi0wTFNfTEMybHlJUFdoVEJRUjMzNmNwTWFvLU5BLW00NUdFQW8tZnoxQk9vMWc3Rjg3YkdIWTVXRVgzdllXTmVXZDQzVkExeEE4T01HZFdfS1NvS3VIYkE5TUVpNjJKSEl2YS00SFF3MTNuc0hRcEFVVXMtSmppUFB5R0xtcXphelpSeE1QeFNrdE1LT3puUjE1TEY2cHB2eG83ZkxFeUZFUWY5QUdfYmNmSzBCTHo4UWdzM010bTZSV21wZVJrd05lZGhjLVZ6dkVDdnE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_dfce8412d3a758a0",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "AI Data Center Growth Might Change The Case For Investing In Amphenol (APH) - Simply Wall St",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "Simply Wall St",
+          "kind": "기사",
+          "note": "AI Data Center Growth Might Change The Case For Investing In Amphenol (APH) - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMFlRQUNMMXlCYklKckFqQ19SaXZKOUhXeDhXWUV2S2hiQ01qZk0wbDY3a3R3Tm5RaDFZRFpIbnoxM09VZ3NHVWtxXzRsVzVVMXVuSzdYNjRpWU44OERRSTA4TWxDSV8xeWFtbUtaSWNWMXZvY3RxcWNnUlpkV0Jqc0VjUlV6YVVWX3g2eUtzTW5TbFUtSDJqcEladmE5THNOV2M3TzRueWlDNE81clFzNWNEWHIzLWtYaW5iejJ2Y9IBxAFBVV95cUxPUE5LT1FjMWl2bWVxRlZpOXJRMEJ3YU0yclpQZl93WlU0RzAxY05fWVI5OWc0X3BTaWVkbjBOR1A5a1hZQUc0eTNZS1BESVpyZXFIMEl3bk1mOGlhOExMRUNrNzJVTno2OFh6Q21FTzVyNHNNQllFVThQREtEYVRRR1UxZUs0UWw0dklJYlAyVnhFdVFoZENiaThuWFRVOWYtSjVDRFctcXEtRVRqVFc5N1dTQm84bUhaaGlKeHVVbnRaazFF?oc=5",
+          "id": "source_dfce8412d3a758a0"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_eea2dda4f332244f",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Nebius Is Down 68% From Its June High. What Will It Take to Get Back to $290? - TIKR.com",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "TIKR.com",
+          "kind": "기사",
+          "note": "Nebius Is Down 68% From Its June High. What Will It Take to Get Back to $290? - TIKR.com",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPb0pvOWgxVWl6Q1NkVE1RNVdyS2ZTTHRmOHl6VGdkOWo4MG8wTzZwa21CTFFVNFlUR19qbFNlWlAwX2ItZVdZamppNndtZGdkdGpqT0JjdTJLYlRQak96N2xqeWNYckx1cmxLWUpuRktnQzV2Z2tVSXpTNkhoSWdSUUdCdzRaaVktM0xFbkF5VkZ1UGRuMEJzS2xhRVhlSUlV?oc=5",
+          "id": "source_eea2dda4f332244f"
+        }
+      ],
+      "stocks": [
+        "NBIS"
+      ],
+      "links": [
+        {
+          "source": "news_eea2dda4f332244f",
+          "target": "news_50acae390f8c98d2",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQV2R5MVhNczkzVW9DbkZDdHNVNzJuaF8yUGxnaU5QQ1RYeU1remVGcE02RHJxRTBXZ29hSXhERHNVZ2JXdlhCWDNxTTdTS0sxSTlwNTE4b2x0UkJOZzJLUG5Odk9ibFI0RFI0aG5mTTgzSThPS1NwU1RCaDdFMlhmNDJrUzlGMl92VFVqS21MYlo3ekdwT0pXUi1OSUUzY2MxZy1WWHV0YktRWFE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_4a00f362dd02586a",
+      "day": "2026-12-26",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "SoftBank’s $500B Ohio data center bet tested by unit IPO pause: Bloomberg (SFTBY) - Seeking Alpha",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-26",
+          "publisher": "Seeking Alpha",
+          "kind": "기사",
+          "note": "SoftBank’s $500B Ohio data center bet tested by unit IPO pause: Bloomberg (SFTBY) - Seeking Alpha",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPQWhXR1dxWGdrYktJNkdMMDRPV29mUU83TXF1dW5PbHg3ckpUYnF3dHl6MzhOWE9KVW92MjR4MFg1RkdyMF9vVlZYSkNucDNxNGgwbGVyZkR0ODFBd0Y5cW5pUFdrTF9rYkVRYkh5X080U0dja2NjVTdDX2hJelhfQWlXS1N4YlJfWkZKQWU1NVpiRjVOMWExOVZVU211Vk8xcVl6YlYtVDdjRHN4?oc=5",
+          "id": "source_4a00f362dd02586a"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
     {
       "id": "news_a25f23ced6532604",
       "day": "2026-12-25",
@@ -176,6 +353,13 @@
         "CRWV"
       ],
       "links": [
+        {
+          "source": "news_92113b3fb506decd",
+          "target": "news_67475c215cf30f9c",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOYlBRdi0wTFNfTEMybHlJUFdoVEJRUjMzNmNwTWFvLU5BLW00NUdFQW8tZnoxQk9vMWc3Rjg3YkdIWTVXRVgzdllXTmVXZDQzVkExeEE4T01HZFdfS1NvS3VIYkE5TUVpNjJKSEl2YS00SFF3MTNuc0hRcEFVVXMtSmppUFB5R0xtcXphelpSeE1QeFNrdE1LT3puUjE1TEY2cHB2eG83ZkxFeUZFUWY5QUdfYmNmSzBCTHo4UWdzM010bTZSV21wZVJrd05lZGhjLVZ6dkVDdnE?oc=5"
+        },
         {
           "source": "news_67475c215cf30f9c",
           "target": "news_d5701d8f52b24b6e",
@@ -422,10 +606,10 @@
         },
         {
           "source": "news_dd792b0637e1af5e",
-          "target": "news_45f55d37882e219e",
+          "target": "news_33874ec08e3ec58e",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261224018051003"
+          "url": "https://www.hankyung.com/article/202612241223i"
         }
       ]
     },
@@ -452,10 +636,10 @@
       "links": [
         {
           "source": "news_4dc5912e850e0c26",
-          "target": "news_8315e9220dd368bb",
+          "target": "news_e4186f6822ed0537",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5"
+          "url": "https://www.hankyung.com/article/2026122523481"
         }
       ]
     },
@@ -523,6 +707,192 @@
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
           "url": "https://www.cnbc.com/2026/12/23/nvidia-and-coreweave-too-cheap-to-ignore-says-altimeters-gerstner.html"
+        }
+      ]
+    },
+    {
+      "id": "news_a507b162e88fb6b1",
+      "day": "2026-12-25",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "\"미중 무역휴전 연장, 협상 결렬될 뻔…中 '장기 갱신' 요구\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-25",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "\"미중 무역휴전 연장, 협상 결렬될 뻔…中 '장기 갱신' 요구\"",
+          "url": "https://www.yna.co.kr/view/AKR20261225031900089",
+          "id": "source_a507b162e88fb6b1"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_8ae9d19bb01e63ea",
+      "day": "2026-12-25",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "AI is accelerating cyberattacks. The playbook looks familiar",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-25",
+          "publisher": "www.cnbc.com",
+          "kind": "기사",
+          "note": "AI is accelerating cyberattacks. The playbook looks familiar",
+          "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
+          "id": "source_8ae9d19bb01e63ea"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_88680592bbb595e0",
+      "day": "2026-12-25",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "기승전결 모두 반도체…조·방·원은 내려왔다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-25",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "기승전결 모두 반도체…조·방·원은 내려왔다",
+          "url": "https://www.hankyung.com/article/2026122523741",
+          "id": "source_88680592bbb595e0"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_e4186f6822ed0537",
+      "day": "2026-12-25",
+      "market": "us",
+      "category": "반도체",
+      "title": "삼성전자만 오른 줄 알았는데…시총 52조 불어난 '이 회사'",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-25",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "삼성전자만 오른 줄 알았는데…시총 52조 불어난 '이 회사'",
+          "url": "https://www.hankyung.com/article/2026122523481",
+          "id": "source_e4186f6822ed0537"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_4dc5912e850e0c26",
+          "target": "news_e4186f6822ed0537",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026122523481"
+        },
+        {
+          "source": "news_e4186f6822ed0537",
+          "target": "news_9bfb6e1a44575b6b",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612241222i"
+        }
+      ]
+    },
+    {
+      "id": "news_9bfb6e1a44575b6b",
+      "day": "2026-12-25",
+      "market": "us",
+      "category": "반도체",
+      "title": "개미들 '삼성전자' 살 때, 외국인은 '이 종목' 샀다",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-25",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "개미들 '삼성전자' 살 때, 외국인은 '이 종목' 샀다",
+          "url": "https://www.hankyung.com/article/202612241222i",
+          "id": "source_9bfb6e1a44575b6b"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_e4186f6822ed0537",
+          "target": "news_9bfb6e1a44575b6b",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612241222i"
+        },
+        {
+          "source": "news_9bfb6e1a44575b6b",
+          "target": "news_33874ec08e3ec58e",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612241223i"
+        }
+      ]
+    },
+    {
+      "id": "news_33874ec08e3ec58e",
+      "day": "2026-12-25",
+      "market": "us",
+      "category": "반도체",
+      "title": "삼성전자는 팔고 SK하이닉스는 샀다…반도체 투톱 경영진의 엇갈린 선택",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-25",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "삼성전자는 팔고 SK하이닉스는 샀다…반도체 투톱 경영진의 엇갈린 선택",
+          "url": "https://www.hankyung.com/article/202612241223i",
+          "id": "source_33874ec08e3ec58e"
+        }
+      ],
+      "stocks": [
+        "000660.KS",
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_dd792b0637e1af5e",
+          "target": "news_33874ec08e3ec58e",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612241223i"
+        },
+        {
+          "source": "news_33874ec08e3ec58e",
+          "target": "news_45f55d37882e219e",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261224018051003"
+        },
+        {
+          "source": "news_9bfb6e1a44575b6b",
+          "target": "news_33874ec08e3ec58e",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612241223i"
+        },
+        {
+          "source": "news_33874ec08e3ec58e",
+          "target": "news_8315e9220dd368bb",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5"
         }
       ]
     },
@@ -779,7 +1149,7 @@
       ],
       "links": [
         {
-          "source": "news_dd792b0637e1af5e",
+          "source": "news_33874ec08e3ec58e",
           "target": "news_45f55d37882e219e",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -854,7 +1224,7 @@
       ],
       "links": [
         {
-          "source": "news_4dc5912e850e0c26",
+          "source": "news_33874ec08e3ec58e",
           "target": "news_8315e9220dd368bb",
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
@@ -1632,6 +2002,13 @@
         "NBIS"
       ],
       "links": [
+        {
+          "source": "news_eea2dda4f332244f",
+          "target": "news_50acae390f8c98d2",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQV2R5MVhNczkzVW9DbkZDdHNVNzJuaF8yUGxnaU5QQ1RYeU1remVGcE02RHJxRTBXZ29hSXhERHNVZ2JXdlhCWDNxTTdTS0sxSTlwNTE4b2x0UkJOZzJLUG5Odk9ibFI0RFI0aG5mTTgzSThPS1NwU1RCaDdFMlhmNDJrUzlGMl92VFVqS21MYlo3ekdwT0pXUi1OSUUzY2MxZy1WWHV0YktRWFE?oc=5"
+        },
         {
           "source": "news_50acae390f8c98d2",
           "target": "news_e4613cdd514a467e",
@@ -6579,7 +6956,7 @@
     "2026-12-24",
     "2026-12-25"
   ],
-  "source_count": 218,
-  "edge_count": 578,
-  "comparison_links": 81
+  "source_count": 231,
+  "edge_count": 614,
+  "comparison_links": 88
 }

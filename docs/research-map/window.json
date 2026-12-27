@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-27T07:04+09:00",
+  "refreshed": "2026-12-27T16:05+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -46,10 +46,10 @@
       "links": [
         {
           "source": "news_d18b3aa686f3200a",
-          "target": "news_acd127a8de96eb8f",
+          "target": "news_47bd1ceb292b60b0",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hbjN4bVI3OGtJTFJWcWxsYURxMWRUYzRfOUlJTHNvVXlzYjVzTmE1S09jdllCTXFhSWJGMnlXNk5naG05Y0RkbnY0dEhRaHE2M0prdmpublVRZmdCMnJuU3BpcXlyMDdoOGZBcDg1eDhNbXhhdllB?oc=5"
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911131&plink=RSSLINK&cooper=RSSREADER"
         }
       ]
     },
@@ -192,10 +192,10 @@
         },
         {
           "source": "news_6593d89d4e135b44",
-          "target": "news_faf3f3387fc050cf",
+          "target": "news_4655b6ddba26536f",
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEZ1JGMi1PNGxNVjFqVFktQlFadDVJcFE5S2NRb2dOcVVVZGtwRC1CSnp0bWlxbkhiTzh5UDNkU2Nwd0xHWlhQb1NaTmI1YzFDdWhVWnNybGMtNDgzWDJIajJSSERCYkdNdGhETkJvTFlfSkRUdWRCb1lWV1A?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQd0xHaFVGdzUxUHE3RU5GaS1BLXlhNHJEQnVKV2xfN1hfV1RGa2dXa3BQdEw5T0NGTU1uekpMYjEtOVJibEExWm5tMlhoTTJDMDl3RllvZ3QwQldUZW1HVG9IekZSZmxYbmJMZFRTSmZzUVZUUk44U19SdFg3a0xNcG1rRmE0SklfSklxRHN1b2FxaklQQlRTVUc5OEVoWERfMll0X2dicUotNkRYWUpiZEJSeUQwcG1CLU5teHRiencxaVJoazlUUUdxQzJvNE1ua0o2ZFk4RTFGRTlIR1d6UU53eUFJbXhwU2RYOWVvNDNvb2pUcG1NZExRaw?oc=5"
         }
       ]
     },
@@ -218,6 +218,254 @@
       ],
       "stocks": [],
       "links": []
+    },
+    {
+      "id": "news_47bd1ceb292b60b0",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스, 7세대 HBM4E 8단 개발 완료…양산 돌입",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "SK하이닉스, 7세대 HBM4E 8단 개발 완료…양산 돌입",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911131&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_47bd1ceb292b60b0"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_d18b3aa686f3200a",
+          "target": "news_47bd1ceb292b60b0",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911131&plink=RSSLINK&cooper=RSSREADER"
+        },
+        {
+          "source": "news_47bd1ceb292b60b0",
+          "target": "news_783b5db47163f964",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12243524"
+        }
+      ]
+    },
+    {
+      "id": "news_783b5db47163f964",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "반도체",
+      "title": "하이닉스·엔비디아 ‘역대 최대 자사주 매입’의 함정, 주식은 거의 안 줄었다 [매플 인뎁스]",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "하이닉스·엔비디아 ‘역대 최대 자사주 매입’의 함정, 주식은 거의 안 줄었다 [매플 인뎁스]",
+          "url": "https://www.mk.co.kr/news/stock/12243524",
+          "id": "source_783b5db47163f964"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_47bd1ceb292b60b0",
+          "target": "news_783b5db47163f964",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.mk.co.kr/news/stock/12243524"
+        },
+        {
+          "source": "news_783b5db47163f964",
+          "target": "news_856ddac98b9c5dd8",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67410"
+        }
+      ]
+    },
+    {
+      "id": "news_e72525e53be1b365",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "벤처기업 작년 매출 251조원…고용 84만명으로 4대 그룹 웃돌아",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "벤처기업 작년 매출 251조원…고용 84만명으로 4대 그룹 웃돌아",
+          "url": "https://www.yna.co.kr/view/AKR20261224144700030",
+          "id": "source_e72525e53be1b365"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_25d9548142641846",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "[단독] ‘긍정왕’ 노무라의 변심?…“새해 반도체 랠리는 어렵다”",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.mk.co.kr",
+          "kind": "기사",
+          "note": "[단독] ‘긍정왕’ 노무라의 변심?…“새해 반도체 랠리는 어렵다”",
+          "url": "https://www.mk.co.kr/news/stock/12243534",
+          "id": "source_25d9548142641846"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_856ddac98b9c5dd8",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스 \"8단 HBM4E 조기 양산\"…삼성 대비 성능 우위 강조",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.thelec.kr",
+          "kind": "기사",
+          "note": "SK하이닉스 \"8단 HBM4E 조기 양산\"…삼성 대비 성능 우위 강조",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67410",
+          "id": "source_856ddac98b9c5dd8"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_783b5db47163f964",
+          "target": "news_856ddac98b9c5dd8",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67410"
+        },
+        {
+          "source": "news_856ddac98b9c5dd8",
+          "target": "news_acd127a8de96eb8f",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hbjN4bVI3OGtJTFJWcWxsYURxMWRUYzRfOUlJTHNvVXlzYjVzTmE1S09jdllCTXFhSWJGMnlXNk5naG05Y0RkbnY0dEhRaHE2M0prdmpublVRZmdCMnJuU3BpcXlyMDdoOGZBcDg1eDhNbXhhdllB?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_8dee06b8e32b0fb4",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "[신년인터뷰] ⑩ 우상호 강원지사 \"강원을 AI 데이터센터 특구로 육성\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "[신년인터뷰] ⑩ 우상호 강원지사 \"강원을 AI 데이터센터 특구로 육성\"",
+          "url": "https://www.yna.co.kr/view/AKR20261224157500062",
+          "id": "source_8dee06b8e32b0fb4"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_462d6ebe8b2307c0",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "美 이어 日서도 ‘데이터센터 갈등’… 도쿄 주민, 첫 건설 중단 소송 - 조선일보",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "조선일보",
+          "kind": "기사",
+          "note": "美 이어 日서도 ‘데이터센터 갈등’… 도쿄 주민, 첫 건설 중단 소송 - 조선일보",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbl9vaVRuSGhnRlN3NnBHdm85ZzFSMi1pNGtaT1haUzBnMk9iTHZiZU9NVXAzWVZYYWc4ano4M1JCeHZ6ZFM2cXExVXFxTERZOFEyMnExUV9FeFhhenBPcE44d3BOY1R4NVZLWGc4NVV2My1sUVRyTkJHN2xfSjFBR3B5OA?oc=5",
+          "id": "source_462d6ebe8b2307c0"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_e32f800303653e40",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "크래프톤, 올해 투자처 살펴보니…모빌리티부터 AI 데이터센터까지 - 지디넷코리아",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "지디넷코리아",
+          "kind": "기사",
+          "note": "크래프톤, 올해 투자처 살펴보니…모빌리티부터 AI 데이터센터까지 - 지디넷코리아",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9WTXJVT3JFN1RuQXA5M3dDV0hoZzQwQWNReGtTY0FxZ0lZZmRTMkxpbmtoaFIyNnFfRGJyV1dIVVNqUjZHb2NNekd0SUNvTW1yYzcxckJB?oc=5",
+          "id": "source_e32f800303653e40"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_4655b6ddba26536f",
+      "day": "2026-12-27",
+      "market": "kr",
+      "category": "네오클라우드",
+      "title": "CoreWeave는 좋은 투자처인가? AI 인프라주의 부채, 계약 및 Nvidia 지분 분석 - TradingKey",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "TradingKey",
+          "kind": "기사",
+          "note": "CoreWeave는 좋은 투자처인가? AI 인프라주의 부채, 계약 및 Nvidia 지분 분석 - TradingKey",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQd0xHaFVGdzUxUHE3RU5GaS1BLXlhNHJEQnVKV2xfN1hfV1RGa2dXa3BQdEw5T0NGTU1uekpMYjEtOVJibEExWm5tMlhoTTJDMDl3RllvZ3QwQldUZW1HVG9IekZSZmxYbmJMZFRTSmZzUVZUUk44U19SdFg3a0xNcG1rRmE0SklfSklxRHN1b2FxaklQQlRTVUc5OEVoWERfMll0X2dicUotNkRYWUpiZEJSeUQwcG1CLU5teHRiencxaVJoazlUUUdxQzJvNE1ua0o2ZFk4RTFGRTlIR1d6UU53eUFJbXhwU2RYOWVvNDNvb2pUcG1NZExRaw?oc=5",
+          "id": "source_4655b6ddba26536f"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_6593d89d4e135b44",
+          "target": "news_4655b6ddba26536f",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQd0xHaFVGdzUxUHE3RU5GaS1BLXlhNHJEQnVKV2xfN1hfV1RGa2dXa3BQdEw5T0NGTU1uekpMYjEtOVJibEExWm5tMlhoTTJDMDl3RllvZ3QwQldUZW1HVG9IekZSZmxYbmJMZFRTSmZzUVZUUk44U19SdFg3a0xNcG1rRmE0SklfSklxRHN1b2FxaklQQlRTVUc5OEVoWERfMll0X2dicUotNkRYWUpiZEJSeUQwcG1CLU5teHRiencxaVJoazlUUUdxQzJvNE1ua0o2ZFk4RTFGRTlIR1d6UU53eUFJbXhwU2RYOWVvNDNvb2pUcG1NZExRaw?oc=5"
+        },
+        {
+          "source": "news_4655b6ddba26536f",
+          "target": "news_faf3f3387fc050cf",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEZ1JGMi1PNGxNVjFqVFktQlFadDVJcFE5S2NRb2dOcVVVZGtwRC1CSnp0bWlxbkhiTzh5UDNkU2Nwd0xHWlhQb1NaTmI1YzFDdWhVWnNybGMtNDgzWDJIajJSSERCYkdNdGhETkJvTFlfSkRUdWRCb1lWV1A?oc=5"
+        }
+      ]
     },
     {
       "id": "news_25686d8414aae5fd",
@@ -281,7 +529,7 @@
       ],
       "links": [
         {
-          "source": "news_6593d89d4e135b44",
+          "source": "news_4655b6ddba26536f",
           "target": "news_faf3f3387fc050cf",
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
@@ -773,7 +1021,7 @@
       ],
       "links": [
         {
-          "source": "news_d18b3aa686f3200a",
+          "source": "news_856ddac98b9c5dd8",
           "target": "news_acd127a8de96eb8f",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -7605,9 +7853,10 @@
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
-    "2026-12-26"
+    "2026-12-26",
+    "2026-12-27"
   ],
-  "source_count": 254,
-  "edge_count": 677,
-  "comparison_links": 99
+  "source_count": 263,
+  "edge_count": 701,
+  "comparison_links": 103
 }

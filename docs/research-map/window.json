@@ -1,5 +1,5 @@
 {
-  "refreshed": "2026-12-27T16:05+09:00",
+  "refreshed": "2026-12-28T07:04+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -23,6 +23,210 @@
     }
   },
   "events": [
+    {
+      "id": "news_050a1c40abd5e915",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "美밴스·베선트, 이란에 직접협상 제안 서한…이란은 무응답",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "美밴스·베선트, 이란에 직접협상 제안 서한…이란은 무응답",
+          "url": "https://www.yna.co.kr/view/AKR20261228006600071",
+          "id": "source_050a1c40abd5e915"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_6b2a6043dde4db76",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "쿠바 연안에 군함·군용기…전쟁 반발 확산",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "쿠바 연안에 군함·군용기…전쟁 반발 확산",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008911659&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_6b2a6043dde4db76"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_4b3f5194ef9a36a7",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "MARA & IREN Stock Forecast: Can AI Offset Falling Bitcoin Mining Revenue? - Coinpaper",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "Coinpaper",
+          "kind": "기사",
+          "note": "MARA & IREN Stock Forecast: Can AI Offset Falling Bitcoin Mining Revenue? - Coinpaper",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQkx1VVZrMTRiUkNac1FiSmtvZkFUMmI3RkJTVFM3cmVILUxSbWtJbnhRZzg4VkpzSzlrQVA2SEFINGFwVGZlOUlxS3NkS3ZXOW13bmZpR21Sb19PME5tUFhaU1hXMHdRbFBwSDV3NTdQbU9JWV80MHNHQWE1RUpzeW5USl9NdFAwM3hqaS14aDAxdzI1VWtNdmdlZV9yalA5Nldv?oc=5",
+          "id": "source_4b3f5194ef9a36a7"
+        }
+      ],
+      "stocks": [
+        "IREN"
+      ],
+      "links": [
+        {
+          "source": "news_4b3f5194ef9a36a7",
+          "target": "news_e167fafff4b6be1f",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBCLTd2Wjc3V1FjQkRYeHI0Z2g4bUlmcndrcWJBeXYxNUEzbDJIWXdJcjFIMzdYcFBINjQ2Ylc5dXRjSndkbzZzSVhSZWFkVC12TEp0Qk93?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_e167fafff4b6be1f",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "IREN Earnings Date 2027: No Date Yet; Was Feb. 5, 2026 - FourWeekMBA",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "FourWeekMBA",
+          "kind": "기사",
+          "note": "IREN Earnings Date 2027: No Date Yet; Was Feb. 5, 2026 - FourWeekMBA",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBCLTd2Wjc3V1FjQkRYeHI0Z2g4bUlmcndrcWJBeXYxNUEzbDJIWXdJcjFIMzdYcFBINjQ2Ylc5dXRjSndkbzZzSVhSZWFkVC12TEp0Qk93?oc=5",
+          "id": "source_e167fafff4b6be1f"
+        }
+      ],
+      "stocks": [
+        "IREN"
+      ],
+      "links": [
+        {
+          "source": "news_4b3f5194ef9a36a7",
+          "target": "news_e167fafff4b6be1f",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBCLTd2Wjc3V1FjQkRYeHI0Z2g4bUlmcndrcWJBeXYxNUEzbDJIWXdJcjFIMzdYcFBINjQ2Ylc5dXRjSndkbzZzSVhSZWFkVC12TEp0Qk93?oc=5"
+        },
+        {
+          "source": "news_e167fafff4b6be1f",
+          "target": "news_45d78c1b1e486628",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOaWJ0M296V2Zuem9sY0xrU251MXZzM0UxcUJBMWowUHVPUWxuZnJXbmhPSWNycFBGNzl4dlNzVlhDdHRXQTBBVnRvMkh5RUd6QWtfZ3cyLTF3Y2p4SHhzckVTbXM2ZTFQX2tmSlloUk1hMXJNNVJUVTFYZTg0dy1xcktkaFFBWnlId0UxTm56d1NzTkFPYVJNYlgxLTNJaDloWmlhYVNRQWxoSjg2bDhmOFljc2ZUcEV0bDJjdGd3WDk3emxhVnpwQmcyZmFUMkZCQXM5MkxfUWFfVnliMGJOOWYtQVp3YkRuNWFLbzdpOGp2amFjVDUtR2F6S3R2UXNGUGZOenR3?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_938a13de0648127d",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "McAlester data center developer seeks DEQ permit - Oklahoma Energy Today",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "Oklahoma Energy Today",
+          "kind": "기사",
+          "note": "McAlester data center developer seeks DEQ permit - Oklahoma Energy Today",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQm0ycXlaYjNMT2tTQlIyY0pUZW5QcGRSaDVFT19pSFNITkVkOXdOdVB6dTVRbWFuUEVoajFFbFI1dFJ4N0d2UVVweDItY3gtbl9FUXJXTEJ4dDk1aEZKdUUxMHh0YXdUdWZnMVg2aWZ0Y2tFOFU2U1NTU3QzTThvalpXQlROOTB4TGc0?oc=5",
+          "id": "source_938a13de0648127d"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_45d78c1b1e486628",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Nvidia Will “Retain Ownership” of Chips Wherever There Are Questions. Bad News for IREN, Which Sells It GPU Time - TIKR.com",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "TIKR.com",
+          "kind": "기사",
+          "note": "Nvidia Will “Retain Ownership” of Chips Wherever There Are Questions. Bad News for IREN, Which Sells It GPU Time - TIKR.com",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOaWJ0M296V2Zuem9sY0xrU251MXZzM0UxcUJBMWowUHVPUWxuZnJXbmhPSWNycFBGNzl4dlNzVlhDdHRXQTBBVnRvMkh5RUd6QWtfZ3cyLTF3Y2p4SHhzckVTbXM2ZTFQX2tmSlloUk1hMXJNNVJUVTFYZTg0dy1xcktkaFFBWnlId0UxTm56d1NzTkFPYVJNYlgxLTNJaDloWmlhYVNRQWxoSjg2bDhmOFljc2ZUcEV0bDJjdGd3WDk3emxhVnpwQmcyZmFUMkZCQXM5MkxfUWFfVnliMGJOOWYtQVp3YkRuNWFLbzdpOGp2amFjVDUtR2F6S3R2UXNGUGZOenR3?oc=5",
+          "id": "source_45d78c1b1e486628"
+        }
+      ],
+      "stocks": [
+        "IREN"
+      ],
+      "links": [
+        {
+          "source": "news_e167fafff4b6be1f",
+          "target": "news_45d78c1b1e486628",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOaWJ0M296V2Zuem9sY0xrU251MXZzM0UxcUJBMWowUHVPUWxuZnJXbmhPSWNycFBGNzl4dlNzVlhDdHRXQTBBVnRvMkh5RUd6QWtfZ3cyLTF3Y2p4SHhzckVTbXM2ZTFQX2tmSlloUk1hMXJNNVJUVTFYZTg0dy1xcktkaFFBWnlId0UxTm56d1NzTkFPYVJNYlgxLTNJaDloWmlhYVNRQWxoSjg2bDhmOFljc2ZUcEV0bDJjdGd3WDk3emxhVnpwQmcyZmFUMkZCQXM5MkxfUWFfVnliMGJOOWYtQVp3YkRuNWFLbzdpOGp2amFjVDUtR2F6S3R2UXNGUGZOenR3?oc=5"
+        },
+        {
+          "source": "news_45d78c1b1e486628",
+          "target": "news_16bb02df988b2a71",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdG1QZTkzdkJxODVoZVdpRHZwX2xVa0RyTTNkWGFDUG5oRXJEYzR4c3NNVDVlWmdpRzNzSUtZTFhOUDhhRHFLYmdhQlhHN0NJT1U0dXpJendESWlhTWtGczhCdFNZQURZUm1HZ045TFd0QVVDRk8tUGVvd3FZWFlYUlNvSWgydDBXVmh3a1hQRDdFc3RqQjJWREFKWXVsUmV5REdyYWxqcVRWLWxobUVSRUNEYWtjOFZldkg3YTJVc05hU1l0RXNQVW1nUkQ?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_fc4826aa1418924e",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "Japanese Residents Sue Data Center Developer Over Construction Halt - 조선일보",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "조선일보",
+          "kind": "기사",
+          "note": "Japanese Residents Sue Data Center Developer Over Construction Halt - 조선일보",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNb2c1TzBsSzRhcF8xal9fcHZKOXVZVGp2aXh5cGtIMEFfNDVJb2UyeEVaeHNlbHpHZjNFdDZKbGVQN0pnMS15cFZlNk5HV1BJNXhwS2VvOGp2WGtRV0NXNGtaUEw4S2NDODZka08xNlBPdVBsaHZkUW1LeVdSX3dDcVc4bjZ1QXlt?oc=5",
+          "id": "source_fc4826aa1418924e"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_c39047b918e1cf64",
+      "day": "2026-12-28",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "AMD’s Data Center Opportunity Could Be Bigger Than Its CPU Business - 24/7 Wall St.",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-28",
+          "publisher": "24/7 Wall St.",
+          "kind": "기사",
+          "note": "AMD’s Data Center Opportunity Could Be Bigger Than Its CPU Business - 24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRVlaUG8yMzhjV3ZFa3M3RmN0M3pPazE1Vi03eUtBVlBUaXdNSDdkbEJuMTRKTHdNMnJuM3ItS0gzRHhLV1BhSFRHN3RlWTVXNHhoZ3pZMnBNTGhXSFBraDhhUXh5eWUtN19FZFdkYVRzVkQyZVNvM1l4cFBTVEJaQ1BaQkFQdXUzU2dCai1kS0ZHd1p0bFBfSEFON0NpVDZ1d3VHU0sxMFcxcjRtR1ZR?oc=5",
+          "id": "source_c39047b918e1cf64"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
     {
       "id": "news_d18b3aa686f3200a",
       "day": "2026-12-27",
@@ -363,10 +567,10 @@
         },
         {
           "source": "news_856ddac98b9c5dd8",
-          "target": "news_acd127a8de96eb8f",
+          "target": "news_15f26922993eb52d",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hbjN4bVI3OGtJTFJWcWxsYURxMWRUYzRfOUlJTHNvVXlzYjVzTmE1S09jdllCTXFhSWJGMnlXNk5naG05Y0RkbnY0dEhRaHE2M0prdmpublVRZmdCMnJuU3BpcXlyMDdoOGZBcDg1eDhNbXhhdllB?oc=5"
+          "url": "https://www.hankyung.com/article/2026122741311"
         }
       ]
     },
@@ -464,6 +668,120 @@
           "relation": "같은 종목 언급",
           "note": "CRWV이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBEZ1JGMi1PNGxNVjFqVFktQlFadDVJcFE5S2NRb2dOcVVVZGtwRC1CSnp0bWlxbkhiTzh5UDNkU2Nwd0xHWlhQb1NaTmI1YzFDdWhVWnNybGMtNDgzWDJIajJSSERCYkdNdGhETkJvTFlfSkRUdWRCb1lWV1A?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_e11ce152617f9496",
+      "day": "2026-12-27",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "\"매그니피센트7은 잊어라\"…월가, 내년 AI 초대형 기술주 주목",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "\"매그니피센트7은 잊어라\"…월가, 내년 AI 초대형 기술주 주목",
+          "url": "https://www.yna.co.kr/view/AKR20261227045700009",
+          "id": "source_e11ce152617f9496"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_37a875f50ecebb10",
+      "day": "2026-12-27",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "\"中기업들, 美앤트로픽의 中소프트웨어·자료 접근 잇따라 제한\"(종합)",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "\"中기업들, 美앤트로픽의 中소프트웨어·자료 접근 잇따라 제한\"(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20261227055951083",
+          "id": "source_37a875f50ecebb10"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_15f26922993eb52d",
+      "day": "2026-12-27",
+      "market": "us",
+      "category": "반도체",
+      "title": "환율·채권, 하이닉스 분기 배당…원·달러 환율 변수",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "환율·채권, 하이닉스 분기 배당…원·달러 환율 변수",
+          "url": "https://www.hankyung.com/article/2026122741311",
+          "id": "source_15f26922993eb52d"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_856ddac98b9c5dd8",
+          "target": "news_15f26922993eb52d",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026122741311"
+        },
+        {
+          "source": "news_15f26922993eb52d",
+          "target": "news_4c18eee6ca5e4d36",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612273686i"
+        }
+      ]
+    },
+    {
+      "id": "news_4c18eee6ca5e4d36",
+      "day": "2026-12-27",
+      "market": "us",
+      "category": "반도체",
+      "title": "SK하이닉스에 엔비디아까지…반도체 허브된 멕시코",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-27",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "SK하이닉스에 엔비디아까지…반도체 허브된 멕시코",
+          "url": "https://www.hankyung.com/article/202612273686i",
+          "id": "source_4c18eee6ca5e4d36"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_15f26922993eb52d",
+          "target": "news_4c18eee6ca5e4d36",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612273686i"
+        },
+        {
+          "source": "news_4c18eee6ca5e4d36",
+          "target": "news_acd127a8de96eb8f",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9hbjN4bVI3OGtJTFJWcWxsYURxMWRUYzRfOUlJTHNvVXlzYjVzTmE1S09jdllCTXFhSWJGMnlXNk5naG05Y0RkbnY0dEhRaHE2M0prdmpublVRZmdCMnJuU3BpcXlyMDdoOGZBcDg1eDhNbXhhdllB?oc=5"
         }
       ]
     },
@@ -1021,7 +1339,7 @@
       ],
       "links": [
         {
-          "source": "news_856ddac98b9c5dd8",
+          "source": "news_4c18eee6ca5e4d36",
           "target": "news_acd127a8de96eb8f",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -1139,6 +1457,13 @@
         "IREN"
       ],
       "links": [
+        {
+          "source": "news_45d78c1b1e486628",
+          "target": "news_16bb02df988b2a71",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdG1QZTkzdkJxODVoZVdpRHZwX2xVa0RyTTNkWGFDUG5oRXJEYzR4c3NNVDVlWmdpRzNzSUtZTFhOUDhhRHFLYmdhQlhHN0NJT1U0dXpJendESWlhTWtGczhCdFNZQURZUm1HZ045TFd0QVVDRk8tUGVvd3FZWFlYUlNvSWgydDBXVmh3a1hQRDdFc3RqQjJWREFKWXVsUmV5REdyYWxqcVRWLWxobUVSRUNEYWtjOFZldkg3YTJVc05hU1l0RXNQVW1nUkQ?oc=5"
+        },
         {
           "source": "news_16bb02df988b2a71",
           "target": "news_34081a3650085c68",
@@ -7856,7 +8181,7 @@
     "2026-12-26",
     "2026-12-27"
   ],
-  "source_count": 263,
-  "edge_count": 701,
-  "comparison_links": 103
+  "source_count": 275,
+  "edge_count": 731,
+  "comparison_links": 108
 }

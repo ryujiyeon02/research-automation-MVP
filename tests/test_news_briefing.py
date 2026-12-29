@@ -1322,3 +1322,42 @@ def test_christmas_brief_marks_closure_and_excludes_prior_domestic_wrap():
     lines = render_issue_opening("kr", day.isoformat(), market, {}, [], {"accepted": []})
     assert any("성탄절 휴장" in line for line in lines)
     assert all("당일 종가와 주요 경제지표를 확인하지 못했습니다" not in line for line in lines)
+
+
+def test_large_korean_close_promotes_grounded_market_wrap_and_keeps_model_decision(tmp_path):
+    from types import SimpleNamespace
+
+    from research_automation.briefing import mark_market_driver_news, rank_news
+
+    market = {"series": [{"symbol": "^KS11", "date": "2026-12-28", "status": "ok", "change_pct": -2.05}]}
+    close = {"id": "close", "title": "코스피 5200선 내줘…반도체 수출통제 우려",
+             "published_at": "2026-12-28T06:44:00+00:00",
+             "article_body": "코스피는 전장보다 2.05% 하락한 5139.09에 장을 마쳤습니다."}
+    korea_in_us = {**close, "title": "미중 반도체 전운에 코스피 2%↓…美수출통제 강화"}
+    mark_market_driver_news({"articles": [close]}, market, "kr", "2026-12-28")
+
+    class Client:
+        last_audit_path = tmp_path / "audit.json"
+
+        def __init__(self, decision):
+            self.decision = decision
+
+        def use_base_model(self):
+            return []
+
+        def restore_adapters(self, adapters):
+            pass
+
+        def generate_json(self, prompt, payload, schema, operation, *args, **kwargs):
+            return SimpleNamespace(parsed=schema.model_validate({"items": [{
+                "id": 1, "decision": self.decision, "evidence": "A", "reason": "당일 종가",
+            }]}))
+
+    korean = rank_news(Client("brief"), [close], 3, tmp_path, region="kr")
+    assert korean["main"][0]["sources"][0]["source_id"] == "close"
+    assert not korean["brief"]
+    assert korean["promoted_session_close_id"] == 1
+
+    foreign = rank_news(Client("main"), [korea_in_us], 3, tmp_path, region="us")
+    assert not foreign["main"]
+    assert foreign["rejected"] == [{"id": 1, "reason": "foreign_market_close"}]

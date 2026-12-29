@@ -279,7 +279,7 @@ def translation_problem(source: str, translation: str):
     return None
 
 
-CLOSING_HEADLINE = re.compile(r"마감|폐장|\bclos(?:e[ds]?|ing)\b|\b(?:ends?|finishe[ds])\b", re.I)
+CLOSING_HEADLINE = re.compile(r"마감|폐장|(?:[\d,]+)선\s*내줘|\bclos(?:e[ds]?|ing)\b|\b(?:ends?|finishe[ds])\b", re.I)
 
 
 def mark_market_driver_news(news: dict, market: dict, region: str, session_date: str) -> None:
@@ -321,6 +321,8 @@ def mark_market_driver_news(news: dict, market: dict, region: str, session_date:
             if published >= close and published.astimezone(close.tzinfo).date() == day:
                 article["session_close_report"] = True
                 article.setdefault("event_key", f"{region}_session_drivers:{session_date}")
+                if unusual_move:
+                    article["market_driver_report"] = True
         if (unusual_move and MARKET_MOVE_WORDS.search(title) and MARKET_DRIVER_TERMS.search(title)
                 and not article.get("event_key")):
             article.update(market_driver_report=True, event_key=f"{region}_session_drivers:{session_date}")
@@ -793,6 +795,8 @@ def editorial_decision_log(candidates: list[dict], article_index: dict, model_de
             final_reason = "model_failed" if result["status"] == "model_failed" else "model_decision_missing"
         elif review.decision == "exclude":
             final_reason = "model_excluded"
+        elif index == result.get("promoted_session_close_id"):
+            final_reason = "large_session_move_with_source_evidence"
         elif review.decision == placement:
             final_reason = "as_ranked"
         else:
@@ -830,7 +834,14 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 row["session_close_report"] = True
             if article.get("disclosure_stage"):
                 row["disclosure_stage"] = article["disclosure_stage"]
-            if region == "kr" and korean_policy_background(article):
+            if (region == "us" and KOREAN_INDEX_HEADLINE.search(article["title"])
+                    and (CLOSING_HEADLINE.search(article["title"])
+                         or news_topic(article["title"]) == "지수 마감"
+                         or re.search(r"코스피[^….,]{0,15}[\d.]+%\s*[↑↓]|코스닥[^….,]{0,15}[\d.]+%\s*[↑↓]",
+                                      article["title"]))
+                    and not US_INDEX_HEADLINE.search(article["title"])):
+                brief_only_reasons[index] = "foreign_market_close"
+            elif region == "kr" and korean_policy_background(article):
                 brief_only_reasons[index] = "policy_background_only"
             elif region == "kr" and re.search(r"\bETF\s*\d+\s*종.{0,28}상장", article["title"], re.I):
                 brief_only_reasons[index] = "routine_etf_listing"
@@ -951,6 +962,13 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                                     if index not in model_decisions]
         main_picks = [decision for decision in model_decisions.values()
                       if decision.decision == "main" and decision.evidence != "NONE"]
+        promoted_close_id = next((decision.id for decision in model_decisions.values()
+                                  if decision.decision == "brief" and decision.id not in brief_only_reasons
+                                  and articles[decision.id].get("session_close_report")
+                                  and articles[decision.id].get("market_driver_report")
+                                  and decision.evidence in inputs[decision.id - 1]["sentences"]), None)
+        if promoted_close_id is not None:
+            main_picks.append(model_decisions[promoted_close_id])
         if region == "kr":
             # A reply assessed on retry should not lose its place to lower-priority news
             # simply because its model response arrived in the second batch.
@@ -998,6 +1016,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             elif len(result["main"]) < limit:
                 item = {"sources": [ref], "topic": None}
                 result["main"].append(item)
+                if pick.id == promoted_close_id:
+                    result["promoted_session_close_id"] = pick.id
                 main_contract_used = main_contract_used or contract
                 if is_supply:
                     supply_group = item
@@ -1006,6 +1026,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 result["rejected"].append({"id": pick.id, "reason": "main_slot_limit"})
         for index, decision in model_decisions.items():
             sentences = inputs[index - 1]["sentences"]
+            if index == result.get("promoted_session_close_id"):
+                continue
             if decision.decision == "brief" or (decision.decision == "main" and decision.evidence not in sentences):
                 if decision.decision == "main" and decision.evidence == "NONE":
                     result["rejected"].append({"id": index, "reason": "invalid_or_reused_evidence"})

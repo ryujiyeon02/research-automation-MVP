@@ -4,6 +4,7 @@
 - 실제 수집·생성: 2026-12-01 07:18 KST
 - 실행 성격: 현재 조회한 과거 기사를 게시 시각으로 거른 **사후 재현**. 당시 저장된 원본으로 재생한 결과가 아닙니다.
 - 한국어는 원문 문장을 선택해 그대로 표시합니다. 영어 번역은 숫자·부호·비교기간 검사와 로컬 모델 재검토를 거칩니다. 보도의 사실성이나 인과관계를 입증한 것은 아닙니다.
+- 이 판은 최초 발행본을 바탕으로 정보 마감 전 공개 자료를 사후 대조했습니다. 수집 집계는 최초 실행 기준입니다.
 
 ## 미국 시장 한눈에 보기
 
@@ -50,33 +51,18 @@
 - 연방기금 목표금리 상단 공식 페이지 갱신: 2026-11-30 22:01 KST
 ## 뉴스
 
-### 1. [은행 건전성 — 24/7 Wall St.](https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbklMd3RPRWN5OUNLUjQ4QV9TWUZ6ZlpySXczeldJdmprY0phVnhjWExoQUFLcGZnbVFWQnEtb05CdnNXQ0FhcGR2V2Q4aXl3Z1NTNndyeUdUTlVKS3RCZkJDMnlERUpXc2Ntc29NaWpYZzM1Zm9mSGl3N3h0T0xidkpTRWQ5TlhsMTd5QzJYY0ZrdHFtTlZEWGgzZ3FRakE1S0VoVVFRQlpZR196WjhKN1AzSTVMTTNTZ0hmdnZaNzgydkE?oc=5)
+### 기술주 강세에 미국 증시 상승 마감
 
-24/7 Wall St. · 게시 12-01 01:07 KST · 제목만 확보
+S&P 500은 **+0.65%**, 나스닥은 **+1.45%**, 다우는 **+0.10%**였습니다. AP는 브로드컴과 마이크론 등 기술주 강세를 짚었습니다. 장 초반 상승을 다룬 기존 SBS 기사 대신 같은 세션 종가를 보도한 자료를 연결했습니다. [AP 마감](https://www.wral.com/news/ap/01d37-how-major-us-stock-indexes-fared-monday-11-30-2026/)
 
-**원문 문장(자동 번역 보류):** A $5.9 Billion Bank Failed on Black Friday, the Biggest U.S. Bank Failure Since 2024 - 24/7 Wall St.
+### 사이버먼데이 지출은 마감 당시 전망치
 
-### 2. [소비·유통 — 6abc Philadelphia](https://news.google.com/rss/articles/CBMimwFBVV95cUxOaE1uejdUQkVpRF81aGc1NWVsZlNVaGtST3o3OV9yUENqdzBwUlN5TmtXcEhESV9MVms2eXk5Z1NHWDZ5R1RONmdIWGhFNFVxQzB3ZlRJVWhJaGZTeGZGMHA1UjZSUVhzR1pPUHNhdkFqN0gxbGlPWGpOeEhxS3UtTElrdGduS1BiY1ZfNzBwNkExQ1B2cENPYmxYc9IBmwFBVV95cUxOaE1uejdUQkVpRF81aGc1NWVsZlNVaGtST3o3OV9yUENqdzBwUlN5TmtXcEhESV9MVms2eXk5Z1NHWDZ5R1RONmdIWGhFNFVxQzB3ZlRJVWhJaGZTeGZGMHA1UjZSUVhzR1pPUHNhdkFqN0gxbGlPWGpOeEhxS3UtTElrdGduS1BiY1ZfNzBwNkExQ1B2cENPYmxYcw?oc=5)
+6abc의 마감 전 보도는 사이버먼데이 온라인 지출이 약 **150억 달러**에 이를 것이라는 전망을 소개했습니다. 다음 날 발행본에 실린 실제 집계와 구분합니다.
 
-6abc Philadelphia · 게시 12-01 06:26 KST · 제목만 확보
+### 짧게 볼 소식
 
-**원문 문장(자동 번역 보류):** Cyber Monday expected to set record with $15 billion in online spending - 6abc Philadelphia
-
-### 3. [기업 소송 — The Verge](https://news.google.com/rss/articles/CBMinwFBVV95cUxNWFg3eUpFZldnVXl0XzRhbFRSWVFKYVp5VV8zRWw0U0ViZGxpUzROUS1Gc2gyS2ZzcGJETTlIVVlDUUZqV2FyNU9SU3VwdzJ5djRFX2hvcE5ZS0pQTjhKZ3M3VEljZTZYS0lZSHpTeDRrZ1daYk43eUloTUN5dHhTcUZnQUxkY3VLV1Y5UzJ0REtzX1A4MTZpVHVhSWxxbTQ?oc=5)
-
-The Verge · 게시 12-01 04:14 KST · 제목만 확보
-
-**한국어 번역 초안(자동 검토 통과):** 오픈AI가 애플레가 상표 비밀 정보를 도난한 것으로 지목하며 반소송을 제기한다 - 테이버
-
-> OpenAI countersues Apple for allegedly stealing trade secrets - The Verge
-
-### 4. [지수 마감 — news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008870873&plink=RSSLINK&cooper=RSSREADER)
-
-news.sbs.co.kr · 게시 12-01 01:59 KST · 기사 본문 수집·문장 발췌
-
-본문 수정: 12-01 01:59 KST
-
-**원문에서 선택한 문장:** 현지시간 30일 오전 9시 53분 기준 뉴욕증권거래소에서 다우존스30산업평균지수는 전장보다 147.90포인트(0.29%) 상승한 50,922.84를 기록했습니다.
+- 미국 유나이티드 피델리티은행의 폐쇄일은 **11월 27일**입니다. 30일에 다시 보도된 사건입니다. [FDIC](https://banks.data.fdic.gov/bankfind-suite/failures)
+- 오픈AI가 애플의 영업비밀 탈취를 주장하며 맞소송을 제기했습니다. 소송 당사자의 주장입니다. [로이터](https://www.investing.com/news/stock-market-news/openai-countersues-apple-for-stealing-trade-secrets-ft-reports-5053798)
 
 ## 앞으로의 경제 발표 일정
 

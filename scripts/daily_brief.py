@@ -20,7 +20,7 @@ from research_automation.briefing import (
 )
 from research_automation.collectors.articles import enrich_articles, replay_articles
 from research_automation.collectors.calendar import macro_release_context
-from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market
+from research_automation.collectors.market_snapshot import EQUITY_INDICES, collect_market, session_closure
 from research_automation.collectors.news import collect_news, replay_news
 from research_automation.collectors.rates import RATE_SYMBOLS, collect_rates
 from research_automation.collectors.monetary_policy import collect_monetary_context
@@ -248,7 +248,7 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
         if region == "kr" and context and "sector_board" in context:
             context["sector_commentary"] = draft_commentary(client, context, cutoff, directory, news)
         macro, macro_lines = None, None
-        if region == "us":
+        if region == "us" and session_closure(region, args.session_date) is None:
             snapshot = macro_snapshot(market, args.session_date.isoformat())
             releases = (context or {}).get("calendar", {}).get("releases", [])
             accepted = {item["source_id"]: item for item in summaries.get("accepted", [])}
@@ -264,8 +264,10 @@ def run_brief(args, root: Path, stack: ExitStack) -> None:
                     if len(evidence) <= 320:
                         recent_sources.append({"label": article["title"], "url": article["url"],
                                                "fact": f"{article['title']} ({article['published_at'][:10]} UTC): {evidence}"})
-            macro = analyze_macro(client, snapshot, directory, macro_release_context(root, cutoff, releases),
-                                  recent_sources=recent_sources)
+            fresh_context = [row for row in macro_release_context(root, cutoff, releases)
+                             if row.get("scheduled_at")
+                             and cutoff - timedelta(days=7) <= datetime.fromisoformat(row["scheduled_at"]) <= cutoff]
+            macro = analyze_macro(client, snapshot, directory, fresh_context, recent_sources=recent_sources)
             macro_lines = render_macro(snapshot, macro)
         markdown = render_report(region, args.session_date.isoformat(), cutoff, news,
                                  market, selected, summaries, datetime.now(timezone.utc),

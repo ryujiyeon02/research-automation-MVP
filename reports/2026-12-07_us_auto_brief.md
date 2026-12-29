@@ -4,6 +4,7 @@
 - 실제 수집·생성: 2026-12-08 07:01 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
 - 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 이 판은 최초 발행본을 바탕으로 정보 마감 전 공개 자료를 사후 대조했습니다. 수집 집계는 최초 실행 기준입니다.
 
 ## 한눈에 보기
 
@@ -11,19 +12,17 @@
 
 ## 주요 이슈
 
-### 1. SpaceX and Tesla terminate merger talks after valuation clash
+### 증시 이슈
 
-스페이스엑스와 테슬라가 잠재적 합병에 대한 협상 종료를 발표했다. 테슬라의 이사회 특별위원회는 스페이스엑스와의 합병 가능성에 대해 조사했었다. 테슬라와 스페이스엑스의 특별위원회는 합병 조건에 대해 합의하지 못했다. 스페이스엑스는 합병 협상 종료 이유로 가격 문제를 언급했다. [www.cnbc.com](https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html)
+#### 빅테크 약세에 뉴욕증시 하락, 테슬라·스페이스X 합병 협상 종료
 
-### 2. 증권사 "美 고용 감소에 12월 빅스텝 우려 완화…점도표 주목"
+S&P 500은 **1.02%**, 나스닥은 **1.49%**, 필라델피아 반도체지수는 **3.96%** 하락했습니다. 양사 특별위원회는 합병 조건에 합의하지 못해 협상을 종료했습니다. AP는 테슬라와 엔비디아 등 대형 기술주의 약세를 이날 주요 지수 하락 배경으로 꼽았습니다. [AP 마감](https://apnews.com/article/d6b55f296c12d0c2611bacf28426635b) · [CNBC](https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html)
 
-“고용 감소가 금리 인상 중단보다 인상 폭 축소에 무게를 싣는 재료라는 의미다.” “현지시간 4일 발표된 미국의 11월 비농업부문 취업자 수는 전월보다 6천명 줄었다.” [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261207021200008)
+### 매크로 이슈
 
-### 짧게 볼 소식
+#### FOMC 앞두고 직전 고용 발표 재점검
 
-- [Nvidia shares fall further as Huang's affair delays financial filing](https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss)
-- [아시아 낮 시간까지 파고드는 美 증시…日·홍콩도 거래 시간 연장 검토](https://www.hankyung.com/article/202612074376i)
-- [I save £10k a year in childcare by crossing the border](https://www.bbc.co.uk/news/articles/ck0530r0j52go?at_medium=RSS&at_campaign=rss)
+4일 발표된 비농업 고용은 11월에 **6,000명 감소**했습니다. 7일 국내 증권사 분석은 이 발표가 큰 폭의 금리 인상 가능성을 낮출 재료라고 해석했습니다. [미 노동통계국](https://www.bls.gov/news.release/archives/empsit_12042026.htm) · [연합뉴스](https://www.yna.co.kr/view/AKR20261207021200008)
 
 ## 미국 시장 한눈에 보기
 
@@ -40,8 +39,7 @@
 
 ### 시장 해석과 확인할 점
 
-- **해석** 미국 ISM 제조업 가격지수는 예상보다 낮은 수치를 보였고, 이는 제조업의 물가 상승 압력이 감소했음을 나타냅니다. 또한, 근원 PCE 물가가 이전보다 상승세를 유지하긴 했지만, 실질 GDP 성장률은 예상보다 높은 수치를 기록했습니다. 이는 경제 성장의 지속 가능성을 시사하지만, 물가 상승률이 낮아지면서 금리 인상의 여지가 줄어들 수 있습니다. [미국 ISM 제조업 가격지수 (11월)](https://kr.investing.com/economic-calendar/ism-manufacturing-prices-174) [미국 근원 PCE 물가 (전년 동월 대비) (10월)](https://kr.investing.com/economic-calendar/core-pce-price-index-905) [미국 실질 GDP 성장률 (전분기 대비 연율) (3분기)](https://kr.investing.com/economic-calendar/gdp-375)
-  **확인할 점** 금리가 상승할 경우, 장기 금리가 상승하는 경향이 나타날 수 있으며, 이는 기업의 자금 조달 비용을 증가시킬 수 있습니다. 따라서, 기업의 투자 및 소비 지출에 부정적인 영향을 미칠 수 있습니다. 이를 확인하기 위해, 기업의 실적 발표와 소비자 신뢰지수를 지속적으로 모니터링해야 합니다.
+- 재무부 10년물은 **5.01%**로 전일 관측과 같고 3년물은 **4.78%**로 3bp 내렸습니다. 만기 차 확대에는 3년물 하락이 반영됐습니다. 이번 FOMC에서 점도표와 고용 판단을 확인합니다. [연준 공식 일정](https://www.federalreserve.gov/newsevents/2026-december.htm)
 
 ## 시장 데이터
 

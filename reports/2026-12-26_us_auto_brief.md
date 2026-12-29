@@ -3,7 +3,7 @@
 - 정보 마감: **2026-12-27 07:00 KST**
 - 실제 수집·생성: 2026-12-27 07:04 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 12월 29일에 각 호 마감 전 공개 자료와 최초 실행 기록을 대조해 주요 이슈를 정정했습니다. 수집 집계는 최초 실행 기준입니다.
 
 ## 한눈에 보기
 
@@ -13,31 +13,17 @@
 
 ### 증시 이슈
 
-#### 1. 테슬라 사이버캡, 개인 소유주에 첫 인도…무인으로 충전소까지
+#### 테슬라 사이버캡 첫 개인 인도 사례, 23일 공개
 
-테슬라의 자율주행 로보택시 사이버캡이 개인 소유주에게 처음 인도됐다. 테슬라 사이버캡은 텍사스주 오스틴 거주자 맷 홈에게 23일에 인도됐다. 홈이 올린 엑스 영상에 따르면 사이버캡이 자율주행으로 집 앞 골목까지 도달했다. 사이버캡은 운전대나 브레이크 페달이 없는 무인 자율주행 차량이다. 미국 도로교통안전국은 사이버캡이 자동차 안전 기준을 충족하는지 조사 중이다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261226011200075)
-
-#### 2. 자진 상폐→주가 194% 폭등…이코노미스트가 뽑은 '올해의 CEO'
-
-델의 AI 서버 매출은 전년 동기 대비 291% 급증했다. 델은 PC 기업에서 AI 인프라 기업으로 전환해 약 4년 만에 매출을 두 배 이상 늘렸다. 델의 주가는 올해 들어 193.70% 급등했다. [www.hankyung.com](https://www.hankyung.com/article/202612263100i)
-
-#### 3. 얼굴 훔치는 북한 해커들…AI로 영상통화 유도해 가상화폐 탈취
-
-북한 해커들이 AI를 활용해 특정인의 얼굴로 위장해 개인 정보와 가상화폐를 탈취했다. 해커들은 구글 제미나이, 오픈AI 챗GPT, 앤트로픽 클로드, xAI 그록을 범행에 동원했다. 피해자 유인부터 악성코드 제작까지 모든 단계에서 AI를 사용했다. 피해자로 위장해 지인을 가짜 화상통화로 유인해 악성코드를 심도록 유도했다. 화상통화 중 녹화된 피해자의 영상이 후속 범행에 활용됐다. [news.sbs.co.kr](https://news.sbs.co.kr/news/endPage.do?news_id=N1008910526&plink=RSSLINK&cooper=RSSREADER)
-
-#### 짧게 볼 소식
-
-- [하이닉스 ADR, 국내 본주보다 40% 비싸…괴리율 확대 왜?](https://www.yna.co.kr/view/AKR20261225029600008)
-- [성탄절 연휴 덮친 미 최악의 '겨울폭풍'…결항·정전 속출](https://news.sbs.co.kr/news/endPage.do?news_id=N1008910587&plink=RSSLINK&cooper=RSSREADER)
+테슬라의 첫 개인 고객 인도 사례는 **23일 현지시간**에 공개됐습니다. 26일 한국어 보도는 해당 사례와 운행 가능 지역, 미국 교통안전 당국이 안전 기준 충족 여부를 들여다보고 있다는 내용을 전했습니다. 인도 한 건에서 일반 고객 대상 공급 일정이나 규제 승인 범위를 단정하기는 어렵습니다. [TechCrunch 최초 보도](https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/) · [연합뉴스 후속 보도](https://www.yna.co.kr/view/AKR20261226011200075)
 
 ### 매크로 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+이번 주말판에서 새로 확인한 미국 주요 경제지표 발표는 제한적입니다. 마지막 거래일은 24일입니다.
 
 ### 시장 해석과 확인할 점
 
-- **해석** PPI가 전월 대비 -0.1% 하락한 것은 제조업체들이 가격 인하를 단행하고 있음을 나타내며, 이는 소비자 물가 상승에 부정적인 영향을 미칠 수 있습니다. 이는 소비자 물가 상승률이 둔화될 가능성을 시사합니다. [미국 PPI (전월 대비) (11월)](https://kr.investing.com/economic-calendar/ppi-238)
-  **확인할 점** PPI의 지속적인 하락이 지속될 경우, 소비자 물가 상승률이 더욱 둔화될 수 있으며, 이는 연방준비제도의 금리 인상 여지에 부정적인 영향을 미칠 수 있습니다. 따라서, 소비자 물가 지수(CPI)와 소비자 신뢰지수를 지속적으로 모니터링해야 합니다.
+- 다음 미국 거래일은 28일입니다. 이전 물가 지표를 휴장일의 시장 반응으로 해석하기보다 거래 재개 후 주가·금리의 실제 움직임을 확인합니다. [NYSE](https://www.nyse.com/trade/hours-calendars)
 
 ## 시장 데이터
 
@@ -248,7 +234,7 @@ Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시�
 - 12-26 12:31 [Asian stocks rise as calm returns after CoreWeave shock; Indonesia faces market downgrade - DD News](https://news.google.com/rss/articles/CBMitAFBVV95cUxNd0IxekoxZWtvQ0tXQ3I5a203dDNfVl96al82bnFlLWhIcFBxelVPMW5SMmZfMVh6Z3hjcktHT2ktaFNlUThBM3A2TW8zWUZZZXUwU0RRTzB2NXd2RHY1NTNuUGQzOXU5LS1ycXA1SjFhcmVRajY4Nk5zNTRCanJ0VXQtTHV0LUlEa3p0cUJqWDZqVnNpYjRkcFFlcFZGazRFZ2dZY0RlT1lyS2Fzc3JsX2ZKaW8?oc=5) (DD News)
 
 
-## 수집 범위와 누락
+## 수집 범위와 누락 (최초 실행)
 
 - 24시간 창 안의 기사·공식 발표 후보: 372개. 주요 이슈 후보 3건, 짧게 볼 소식 후보 2건.
 - 시간창 밖에서 제외한 RSS 항목: 671개. 수집 실패 피드: 0개.

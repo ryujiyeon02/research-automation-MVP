@@ -139,6 +139,8 @@ def news_topic(title: str) -> str | None:
 
 def macro_issue_title(title: str, region: str) -> bool:
     """Classify economic releases and standalone macro-market reports for presentation."""
+    if region == "us" and re.search(r"Texas Manufacturing Outlook Survey|(?:댈러스 연은|댈러스 연준).{0,14}제조업", title, re.I):
+        return True
     if news_topic(title) in {US_PCE_TOPIC, US_GDP_TOPIC, PENSION_MARKET_POLICY_TOPIC, "수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
                              "소비자신뢰 지표", "경제 성장률 전망", "국제유가", "미국 국채금리", "채권·자금시장 안정"}:
         return True

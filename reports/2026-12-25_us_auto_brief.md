@@ -3,7 +3,7 @@
 - 정보 마감: **2026-12-26 07:00 KST**
 - 실제 수집·생성: 2026-12-26 07:04 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 12월 29일에 각 호 마감 전 공개 자료와 최초 실행 기록을 대조해 주요 이슈를 정정했습니다. 수집 집계는 최초 실행 기준입니다.
 
 ## 한눈에 보기
 
@@ -13,36 +13,19 @@
 
 ### 증시 이슈
 
-#### 1. "美 칩수출통제법, 中과의 AI 기술 격차 2개월 더 벌릴 것"
+#### 대중 반도체 수출통제, 기술격차 추정은 분석치
 
-미국 의회가 통과한 대중국 반도체 수출통제 강화법이 AI 기술 격차를 2개월 더 벌릴 수 있다고 뉴욕타임스가 보도했다. 앤트로픽, 오픈AI, 구글 등 미국의 AI 기업은 중국 모델보다 최첨단 성능에서 약 6개월 앞서 있다. 새로운 반도체 수출통제법이 시행되면 미국의 AI 기술 우위가 최소 2개월 더 확대될 수 있다. 미국의 CIA 분석가 코너 포먼은 수출 통제가 중국의 고성능 칩 공급을 효과적으로 차단할 수 있다고 평가했다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261226003800071)
-
-#### 2. "미중 무역휴전 연장, 협상 결렬될 뻔…中 '장기 갱신' 요구"
-
-**요약 일부 검토 보류** **원문 근거** “(상하이=연합뉴스) 차병섭 특파원 = 미국과 중국이 무역 휴전을 6개월 연장하기로 했지만, 이를 둘러싼 협상이 매우 어렵게 진행됐으며 거의 결렬될 뻔했다는 보도가 나왔다.” [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261225031900089)
-
-#### 3. AI is accelerating cyberattacks. The playbook looks familiar
-
-**요약 일부 검토 보류** 사이버 공격의 기술적 수준은 변하지 않았으며, 주로 인간이 오래전부터 범했던 실수, 예를 들어 피싱 이메일과 약한 비밀번호에 기반한 공격이 사용되고 있다. 파라토 네트워크의 유닛 42 보안 지능 부서는 피싱 이메일을 이용한 공격이 발생했다고 밝혔다. 11월 평균으로 기업들이 2,332건의 사이버 공격을 받았으며, 전년 대비 16% 증가했다. [www.cnbc.com](https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html)
-
-#### 4. 기승전결 모두 반도체…조·방·원은 내려왔다
-
-유가증권시장 시가총액은 연초 3500조원에서 6월까지 7500조원대까지 급등했으나 하반기 들어 3000조~4000조원대로 다시 줄어들었다. 지난해 주도주였던 조선·방위산업·원자력(조방원)이 크게 밀려나 반도체 종목이 시장 주도권을 차지했다. HD현대중공업, 한화에어로스페이스, 두산에너빌리티 등 11개 대표 종목의 합산 시총은 작년 말 314조원에서 최근 207조원으로 감소했다. 은행과 금융지주 9개 종목의 시총은 작년 말 171조원에서 최근 180조원으로 증가했다. 이상연 신영증권 연구원은 내년 코스피 지수의 방향이 반도체 이익의 지속성에 달려 있다고 분석했다. [www.hankyung.com](https://www.hankyung.com/article/2026122523741)
-
-#### 짧게 볼 소식
-
-- [삼성전자만 오른 줄 알았는데…시총 52조 불어난 '이 회사'](https://www.hankyung.com/article/2026122523481)
-- [Copper faces a $332 billion mining investment gap even as prices slide](https://www.cnbc.com/2026/12/25/copper-prices-supply-mining.html)
-- [뉴욕 맨해튼 대저택 1천800여억원에 팔려…단독주택 역대 최고가](https://www.yna.co.kr/view/AKR20261225038400009)
+미국 의회를 통과한 반도체 수출통제 법안을 두고 뉴욕타임스는 중국의 고성능 칩 접근 제약이 AI 기술격차에 미칠 영향을 분석했습니다. 기사에서 언급한 **약 2개월**은 법안 시행 이후의 기술격차에 대한 추정입니다. 실제 수출 허가와 동맹국 장비 통제에 어떤 조건이 붙는지는 후속 절차에서 확인할 사항입니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261226003800071)
 
 ### 매크로 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+#### 미·중 무역휴전 연장 협상 후속 보도
+
+미·중 무역휴전의 6개월 연장은 앞선 거래일에 발표됐습니다. 이 호에는 협상이 난항을 겪었고 중국 측이 더 긴 갱신 기간을 요구했다는 후속 보도가 포함됐습니다. 협상 경위는 보도에 따른 설명이며, 25일에 새 연장 합의가 체결된 것은 아닙니다. [연합뉴스](https://www.yna.co.kr/view/AKR20261225031900089)
 
 ### 시장 해석과 확인할 점
 
-- **해석** PPI가 전월 대비 -0.1% 하락한 것은 제조업체들이 가격 인하를 단행하고 있음을 나타내며, 이는 소비자 물가 상승에 부정적인 영향을 미칠 수 있습니다. 이는 소비자 물가 상승률이 둔화될 가능성을 시사합니다. [미국 PPI (전월 대비) (11월)](https://kr.investing.com/economic-calendar/ppi-238)
-  **확인할 점** PPI의 지속적인 하락이 지속될 경우, 소비자 물가 상승률이 더욱 둔화될 수 있으며, 이는 연방준비제도의 금리 인상 여지에 부정적인 영향을 미칠 수 있습니다. 따라서, 소비자 물가 지수(CPI)와 소비자 신뢰지수를 지속적으로 모니터링해야 합니다.
+- 25일 성탄절 휴장으로 신규 주식 종가는 없습니다. 24일 정규장에서 S&P 500은 **0.71% 상승**, 필라델피아 반도체지수는 **0.90% 하락**했습니다. 다음 거래일에는 반도체 수출통제 후속 절차와 업종 흐름을 확인합니다. [NYSE](https://www.nyse.com/trade/hours-calendars) · [24일 마감](https://www.yna.co.kr/view/AKR20261225004151072)
 
 ## 시장 데이터
 
@@ -254,7 +237,7 @@ Nasdaq의 추정 일정입니다. 오늘부터 14일 뒤까지 미국 동부시�
 - 12-25 11:53 [Bank Holiday Today: Are Banks Open or Closed on December 25 for Christmas 2026? Check RBI Update, Three Consecutive Day Bank Closure, ATM, UPI, Online Banking Services & State-Wise Holiday List - The Sunday Guardian](https://news.google.com/rss/articles/CBMi0wJBVV95cUxOYWpxTmNmNVY4cWJGZWtZUnViUTQ3UTk4QU5wM2JSUF9fV1NScF9EcGR3YmhtQ1NXUUxLZHNyN1lzWWNCd0VlalZmQ3BHU1JiOFBHdDNCcEJPWHA1aVphdDlveEMwMTZQRWdTVUhwWWVIMG42ak1FVFNiakxxXzNHdm5Fdi1QRFdNZF9VMGRnZzFLSmJ2TWR2eHZFQTNaTFYwT0RCLUlrM2NZXzBsU3FiWGN4ZTk3RVlqOTBpZnVRMXNkcmg4VWxKNE1BUlBMRURiYzFXNlNUNGR6UmtNOFNQaFBmdXdmbTNxc0RnNkpLT0NxcUhMRS1TLXkxcnRqVzIzc3dpY3VmSGRGamNyODgwMDJZeGpIZW9sQWk4dTJNZTJsbzZ0UXVBLWdsYTV0X3lSd1lHeEh1czA1WFpfVUJpRFgtZ3R0SnZoaFhacFAxTEtCSkXSAdgCQVVfeXFMUF8wbDI4MHZDQm5ORlhtd0doX2d4dW5TeVdScTN2S3IwU3V5ODR3VEtxY1RYSlJPc0hXSDVWRzhLZ2c1dTJTamZZZ01BNVJPc1F6SmViWm9SUlZULWRweDFwZkJNM1BlclhZdklwQlY0ZnA4aF9Ybzc2Ym5UV2FnR2YwNjVOX0l6NDhueHZuaUhuN0ZrX0VneGQ5b0VrNzlINDV3bVlSenhhSjh3QzlIdmljR2xLQnA3RDhSTExRVW9ZR1FvaDRpZjB4Q0FIMU12U202QnVFR1ZjZE9RRFhwOWZnLU9XTGkwaTB4cUFZSjVFQUYxUGgyWEo0NlJWaGw5NThpQmxwOTRzY3ZPWXpYSk1pU2p0R05TdXN5UnVuNG45THlnZFlRVy1idUtvMWZXaVdRWkJpa0czbmhNWXlIUm1RQ3BjaVFjZ1BZWDd3bkFNUl83YnhuUzY?oc=5) (The Sunday Guardian)
 
 
-## 수집 범위와 누락
+## 수집 범위와 누락 (최초 실행)
 
 - 24시간 창 안의 기사·공식 발표 후보: 441개. 주요 이슈 후보 4건, 짧게 볼 소식 후보 3건.
 - 시간창 밖에서 제외한 RSS 항목: 655개. 수집 실패 피드: 0개.

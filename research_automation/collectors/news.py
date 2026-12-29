@@ -37,7 +37,9 @@ BLOOMBERG_FEEDS = (
 CNBC_TOP_NEWS = "https://www.cnbc.com/id/100003114/device/rss/rss.html"
 US_MAJOR_NEWS_FEEDS = {*BLOOMBERG_FEEDS, CNBC_TOP_NEWS}
 
+DALLAS_FED_FEED = "https://www.dallasfed.org/rss/dallasfed.aspx"
 OFFICIAL_FEEDS = {
+    DALLAS_FED_FEED: "Dallas Fed",
     "https://apps.bea.gov/rss/rss.xml": "BEA",
     "https://www.federalreserve.gov/feeds/press_monetary.xml": "Federal Reserve",
     "https://mediacenter.adp.com/press-releases?pagetemplate=rss": "ADP",
@@ -85,6 +87,9 @@ def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]
         url = (item.findtext("link") or "").strip()
         if not title or urlparse(url).scheme not in {"http", "https"}:
             continue
+        if feed_url == DALLAS_FED_FEED and not re.fullmatch(
+                r"https://www\.dallasfed\.org/research/surveys/tmos/\d{4}/\d{4}/?", url):
+            continue
         if feed_url == CUSTOMS_FEED and not re.search(r"^\d{4}년\s*\d{1,2}월.{0,40}수출입\s*현황", title):
             continue
         try:
@@ -107,6 +112,8 @@ def parse_feed(data: bytes, feed_url: str, collected_at: datetime) -> list[dict]
         publisher_name = (publisher.text if publisher is not None else None) or urlparse(url).hostname
         description = clean_html(item.findtext("description") or "")
         record = news_record(title, url, str(publisher_name or ""), published, collected_at, feed_url, description)
+        if feed_url == DALLAS_FED_FEED:
+            record.update(macro_release=True)
         if feed_url == CUSTOMS_FEED and description:
             # The agency publishes the actual release summary in its timestamped RSS item.
             summary = re.split(r"\s+1\s*\.\s*총\s*괄", description, maxsplit=1)[0]

@@ -279,7 +279,7 @@ def translation_problem(source: str, translation: str):
     return None
 
 
-CLOSING_HEADLINE = re.compile(r"마감|폐장|(?:[\d,]+)선\s*내줘|\bclos(?:e[ds]?|ing)\b|\b(?:ends?|finishe[ds])\b", re.I)
+CLOSING_HEADLINE = re.compile(r"마감|폐장|(?:[\d,]+)선\s*(?:내줘|회복|탈환)|\bclos(?:e[ds]?|ing)\b|\b(?:ends?|finishe[ds])\b", re.I)
 
 
 def mark_market_driver_news(news: dict, market: dict, region: str, session_date: str) -> None:
@@ -309,6 +309,13 @@ def mark_market_driver_news(news: dict, market: dict, region: str, session_date:
                 or re.search(r"(?:상승|하락|강세|약세|보합)\s*$", title)):
             article["prior_session_market_wrap"] = True
             continue
+        if region == "kr":
+            if re.match(r"^\s*\[특징주\]", title):
+                continue
+            if (unusual_move and MARKET_MOVE_WORDS.search(title)
+                    and re.search(r"(?:업종|관련주|ETF)", title, re.I)
+                    and re.search(r"여파|영향|\S+에\s+(?:\S+\s+){0,2}(?:업종|관련주|ETF)", title)):
+                article.setdefault("market_driver_report", True)
         if not index.search(title) or OPENING_HEADLINE.search(title):
             continue
         if region == "us" and news_topic(title) == "지수 마감":

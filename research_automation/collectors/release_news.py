@@ -21,7 +21,7 @@ from research_automation.llm.audit import write_json
 
 MOTIR_LIST = "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/"
 BOK_STATISTICS = "https://www.bok.or.kr/portal/bbs/B0000501/news.rss"
-BOK_MACRO_TITLE = re.compile(r"^\d{4}년.{0,30}(?:국민소득|국내총생산|국제수지|수출입물가|생산자물가|소비자동향조사|금융시장 동향)")
+BOK_MACRO_TITLE = re.compile(r"^\d{4}년.{0,30}(?:국민소득|국내총생산|국제수지|수출입물가|생산자물가|소비자동향조사|금융시장 동향|금융기관 가중평균금리|기업경기조사)")
 TRADE_TITLE = re.compile(r"^\d{4}년\s*\d{1,2}월\s*수출입\s*동향$")
 TRADE_CLOCK = re.compile(r"보도시점\s*:?\s*(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?"
                          r"\s*(?:\([가-힣]+\))?\s*(\d{1,2}):(\d{2})")

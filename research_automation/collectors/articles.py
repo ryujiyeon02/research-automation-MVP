@@ -8,7 +8,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Optional
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -68,6 +68,8 @@ def parse_article(html: str) -> dict:
         body = soup.select_one(selector)
         if body is not None:
             break
+    if body is None and (minutes_link := soup.find("a", href=re.compile(r"^/monetarypolicy/fomcminutes\d{8}\.htm$"))):
+        body = minutes_link.find_parent("div", class_="col-sm-8")
     if body:
         for node in body.select("script, style, aside, figure, figcaption, nav, footer, header, form, button, iframe, .img_desc, [class*='imageEmbedCaption'], [class*='imageEmbedCredit']"):
             node.decompose()
@@ -110,6 +112,29 @@ def attach_body(record: dict, parsed: dict, cutoff: datetime, window_start: date
                       version_status="updated_before_cutoff" if parsed.get("article_modified_at") else "modification_time_unknown")
 
 
+def fed_minutes_policy_text(html: str) -> str:
+    paragraphs = BeautifulSoup(html, "html.parser").find_all("p")
+    policy = ("In their consideration of monetary policy at this meeting",
+              "With regard to the outlook for monetary policy beyond the current meeting",
+              "Some participants noted that a 25 basis point")
+    sentences = []
+    for node in paragraphs:
+        text = " ".join(node.get_text(" ", strip=True).split())
+        if text.startswith(policy):
+            sentences.append(text)
+    return "\n".join(sentences)
+
+
+def fed_minutes_url(url: str, html: str) -> str | None:
+    page = urlparse(url)
+    if page.hostname != "www.federalreserve.gov" or not page.path.startswith("/newsevents/pressreleases/"):
+        return None
+    for a in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        if re.fullmatch(r"/monetarypolicy/fomcminutes\d{8}\.htm", a["href"]):
+            return urljoin(url, a["href"])
+    return None
+
+
 def replay_articles(directory: Path, cutoff: datetime, window_start: datetime | None = None) -> dict[str, dict]:
     records = json.loads((directory / "articles.json").read_text(encoding="utf-8"))
     for record in records.values():
@@ -119,7 +144,15 @@ def replay_articles(directory: Path, cutoff: datetime, window_start: datetime | 
         if hashlib.sha256(raw).hexdigest() != record["raw_sha256"]:
             raise ValueError("Saved article snapshot hash mismatch")
         try:
-            attach_body(record, parse_article(raw.decode("utf-8")), cutoff, window_start)
+            parsed = parse_article(raw.decode("utf-8"))
+            if record.get("minutes_raw_file"):
+                parsed["article_published_at"] = parsed.get("article_published_at") or record["article_published_at"]
+                minutes = Path(record["minutes_raw_file"]).read_bytes()
+                if hashlib.sha256(minutes).hexdigest() != record["minutes_sha256"]:
+                    raise ValueError("Saved minutes snapshot hash mismatch")
+                if policy := fed_minutes_policy_text(minutes.decode("utf-8")):
+                    parsed["body"] = policy
+            attach_body(record, parsed, cutoff, window_start)
         except ValueError as exc:
             record.pop("body", None)
             record.update(status="body_unavailable", reason=str(exc))
@@ -160,6 +193,26 @@ def enrich_articles(candidates: list[dict], cutoff: datetime, directory: Path,
                 path.write_bytes(response.content)
                 record.update(raw_file=str(path), raw_sha256=hashlib.sha256(response.content).hexdigest())
                 parsed = parse_article(response.text)
+                is_minutes = article.get("title", "").startswith("Minutes of the Federal Open Market Committee")
+                if is_minutes and not parsed["article_published_at"]:
+                    parsed["article_published_at"] = article.get("published_at")
+                if (is_minutes and parsed["article_published_at"]
+                        and (minutes_url := fed_minutes_url(url, response.text))
+                        and article_time_status(parsed, cutoff, window_start) == "body_available"):
+                    try:
+                        minutes = client.get(minutes_url)
+                        minutes.raise_for_status()
+                        if len(minutes.content) > 3_000_000:
+                            raise ValueError("Minutes exceed download budget")
+                        if policy := fed_minutes_policy_text(minutes.text):
+                            minutes_path = directory / (article["id"] + "-minutes.html")
+                            minutes_path.write_bytes(minutes.content)
+                            record.update(minutes_raw_file=str(minutes_path),
+                                          minutes_sha256=hashlib.sha256(minutes.content).hexdigest(),
+                                          minutes_url=minutes_url)
+                            parsed["body"] = policy
+                    except (httpx.HTTPError, ValueError) as error:
+                        record["minutes_error"] = type(error).__name__
                 attach_body(record, parsed, cutoff, window_start)
             except (httpx.HTTPError, ValueError) as exc:
                 record.update(status="body_unavailable", error_type=type(exc).__name__)

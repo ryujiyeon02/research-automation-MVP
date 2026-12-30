@@ -19,6 +19,7 @@ from research_automation.collectors.news import KR_ECONOMY_FEEDS, US_MAJOR_NEWS_
 from research_automation.collectors.stock_discovery import company_patterns, company_spans
 from research_automation.issues import (
     BROKER_INDUSTRY_RESULTS,
+    FOMC_MINUTES_TITLE,
     CONTRACT_SPECULATION,
     ISSUE_ACTION,
     KOREAN_POLICY_TOPICS,
@@ -320,7 +321,8 @@ def mark_market_driver_news(news: dict, market: dict, region: str, session_date:
         if region == "kr":
             if re.match(r"^\s*\[특징주\]", title):
                 continue
-            if (unusual_move and MARKET_MOVE_WORDS.search(title)
+            if (unusual_move and datetime.fromisoformat(article["published_at"]).astimezone(KST).date() == day
+                    and MARKET_MOVE_WORDS.search(title)
                     and re.search(r"(?:업종|관련주|ETF)", title, re.I)
                     and re.search(r"여파|영향|\S+에\s+(?:\S+\s+){0,2}(?:업종|관련주|ETF)", title)):
                 article.setdefault("market_driver_report", True)
@@ -823,10 +825,10 @@ def editorial_decision_log(candidates: list[dict], article_index: dict, model_de
             final_reason = "no_usable_body_evidence"
         elif not review:
             final_reason = "model_failed" if result["status"] == "model_failed" else "model_decision_missing"
-        elif review.decision == "exclude":
-            final_reason = "model_excluded"
         elif index == result.get("promoted_session_close_id"):
             final_reason = "large_session_move_with_source_evidence"
+        elif review.decision == "exclude":
+            final_reason = "model_excluded"
         elif review.decision == placement:
             final_reason = "as_ranked"
         else:
@@ -995,10 +997,14 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
         main_picks = [decision for decision in model_decisions.values()
                       if decision.decision == "main" and decision.evidence != "NONE"]
         promoted_close_id = next((decision.id for decision in model_decisions.values()
-                                  if decision.decision == "brief" and decision.id not in brief_only_reasons
+                                  if decision.decision in {"brief", "exclude"}
+                                  and decision.id not in brief_only_reasons
                                   and articles[decision.id].get("session_close_report")
                                   and articles[decision.id].get("market_driver_report")
-                                  and decision.evidence in inputs[decision.id - 1]["sentences"]), None)
+                                  and decision.evidence in inputs[decision.id - 1]["sentences"]
+                                  and (decision.decision == "brief" or re.search(
+                                      r"마감|마쳤|폐장|종료|\bclos(?:ed|e)\b",
+                                      inputs[decision.id - 1]["sentences"][decision.evidence], re.I))), None)
         if promoted_close_id is not None:
             main_picks.append(model_decisions[promoted_close_id])
         if region == "kr":
@@ -1007,8 +1013,12 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             main_picks.sort(key=lambda pick: not (
                 articles[pick.id].get("source_kind") == "filing"
                 and inputs[pick.id - 1].get("topic") == "기업 주요 조회공시 답변"))
-        main_picks.sort(key=lambda pick: (not articles[pick.id].get("session_close_report"),
-                                         not articles[pick.id].get("market_driver_report")))
+        main_picks.sort(key=lambda pick: (
+            not articles[pick.id].get("session_close_report"),
+            not (region == "us" and articles[pick.id].get("source_kind") == "official"
+                 and FOMC_MINUTES_TITLE.search(articles[pick.id]["title"])),
+            not articles[pick.id].get("market_driver_report"),
+        ))
         retries = retry_earnings_evidence(client, main_picks, inputs, result)
         supply_group = None
         gemini_breach_group = None

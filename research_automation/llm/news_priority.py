@@ -14,7 +14,7 @@ from research_automation.briefing import (
 )
 from research_automation.collectors.articles import source_excerpt
 from research_automation.issues import (
-    CAPITAL_COMMITMENT_TOPIC, PENSION_MARKET_POLICY_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, news_event, news_topic,
+    CAPITAL_COMMITMENT_TOPIC, PENSION_MARKET_POLICY_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, kr_priority_topic, news_event, news_topic,
 )
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 from research_automation.news_duplicates import clean_rss_excerpt, group_near_duplicates
@@ -26,7 +26,7 @@ VERSION = "news-priority-v15"
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
                          "獨": "독일", "歐": "유럽", "法": "프랑스"}
-MACRO_DATA_TOPICS = {US_PCE_TOPIC, US_GDP_TOPIC, "물가 지표", "생산자물가 지표", "고용·경기 지표", "수출입 지표", "소비자신뢰 지표", "경제 성장률 전망", "미 민간고용"}
+MACRO_DATA_TOPICS = {"한국 산업활동 지표", US_PCE_TOPIC, US_GDP_TOPIC, "물가 지표", "생산자물가 지표", "고용·경기 지표", "수출입 지표", "소비자신뢰 지표", "경제 성장률 전망", "미 민간고용"}
 
 
 def model_headline(title: str) -> str:
@@ -37,9 +37,11 @@ def model_headline(title: str) -> str:
 
 def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> list[int]:
     """Protect a small number of primary releases and contemporaneous measured macro reports."""
-    official, measured, credit, market_drivers, trade, closing, capital = [], [], [], [], [], [], []
+    official, measured, credit, market_drivers, trade, closing, capital, regulatory = [], [], [], [], [], [], [], []
     for index, article in articles.items():
         title = article["title"]
+        if scores.get(article["id"], -1) >= 4 and kr_priority_topic(title) == "기업결합 금지 결정":
+            regulatory.append(index)
         if scores.get(article["id"], -1) >= 4 and news_topic(title) == CAPITAL_COMMITMENT_TOPIC:
             capital.append(index)
         if article.get("session_close_report") and (
@@ -69,7 +71,8 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
     policy = [index for index, article in articles.items()
               if scores.get(article["id"], -1) >= 4 and news_topic(article["title"]) == PENSION_MARKET_POLICY_TOPIC]
     policy.sort(key=lambda index: articles[index]["published_at"], reverse=True)
-    for index in official + policy[:1] + measured:
+    measured_activity = [index for index in measured if news_topic(articles[index]["title"]) == "한국 산업활동 지표"]
+    for index in measured_activity[:1] + official + policy[:1] + measured:
         topic = news_topic(articles[index]["title"]) or index
         if topic not in topics:
             primary.append(index)
@@ -79,7 +82,7 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
     drivers = {}
     for index in closing[:1] + market_drivers:
         drivers.setdefault(articles[index].get("event_key") or "market", index)
-    return list(dict.fromkeys(closing[:1] + primary + capital[:1] + trade[:1] + list(drivers.values())[:2] + credit[:1]))
+    return list(dict.fromkeys(closing[:1] + primary + regulatory[:1] + capital[:1] + trade[:1] + list(drivers.values())[:2] + credit[:1]))
 
 
 class NewsPriority(BaseModel):

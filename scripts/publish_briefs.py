@@ -120,6 +120,8 @@ def refresh_preview(root: Path, miffy_paths: list[str] | None = None) -> None:
             heading = body.splitlines()[0]
             if "성탄절 휴장" in heading:
                 indicator += " · 성탄절 휴장" if korean else " · Christmas market closure"
+            elif "연말 휴장" in heading:
+                indicator += " · 연말 휴장" if korean else " · Year-end closure"
             elif "휴장" in heading:
                 indicator += " · 주말 휴장" if korean else " · Weekend closure"
             elif "당일 종가 자료 없음" in heading:

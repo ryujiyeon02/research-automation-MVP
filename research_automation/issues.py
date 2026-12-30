@@ -44,6 +44,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("기업 소송", r"countersu|counterclaim|맞소송|영업비밀.{0,18}소송|trade secrets.{0,30}lawsuit"),
     ("기업 인수·합병", r"경영권.{0,12}인수|인수[·\s]*(?:합병|결정)|타법인주식.{0,12}취득결정|"
      r"\b(?:acquires?|acquisition|merger)\b"),
+    ("한국 산업활동 지표", r"산업활동동향|\d{1,2}월.{0,12}(?:전산업\s*생산|산업\s*생산|생산).{0,30}(?:증가|감소|\d)|\d{1,2}월.{0,15}(?:생산|소매판매).{0,38}설비투자"),
     ("소비·유통", r"black friday|cyber monday|블랙프라이데이|사이버먼데이|retail sales|소매판매"),
     ("시장 안정 발언", r"대통령.{0,30}(?:증시|증안펀드|시장 안정)|(?:증시|시장) 변동성이 비정상"),
     ("증시 안정 정책", r"증안펀드|증권시장안정펀드|시장안정.{0,5}점검회의"),
@@ -145,7 +146,9 @@ def macro_issue_title(title: str, region: str) -> bool:
                              "소비자신뢰 지표", "경제 성장률 전망", "국제유가", "미국 국채금리", "채권·자금시장 안정"}:
         return True
     if region == "us":
-        return us_priority_topic(title) in {US_PPI_TOPIC, US_RETAIL_TOPIC, "미국 월간 고용"}
+        return bool(FOMC_MINUTES_TITLE.search(title)) or us_priority_topic(title) in {US_PPI_TOPIC, US_RETAIL_TOPIC, "미국 월간 고용"}
+    if news_topic(title) == "한국 산업활동 지표":
+        return True
     return bool(re.search(r"경제정책방향|경제성장전략|정부.{0,25}성장률|한국은행.{0,35}생산자물가|\d{1,2}월\s*생산자물가", title))
 
 
@@ -237,7 +240,13 @@ def us_priority_topic(title: str) -> str | None:
 KR_FISCAL_POLICY = re.compile(r"예산.{0,32}조기\s*집행|조기\s*집행.{0,24}(?:정부|재정|예산)")
 
 
+KR_MERGER_BLOCK = re.compile(r"공정위|공정거래위원회")
+FOMC_MINUTES_TITLE = re.compile(r"^Minutes of the Federal Open Market Committee\b", re.I)
+
+
 def kr_priority_topic(title: str) -> str | None:
+    if KR_MERGER_BLOCK.search(title) and re.search(r"기업결합|합병", title) and re.search(r"불허|금지", title):
+        return "기업결합 금지 결정"
     if KR_GREENBOOK.search(title):
         return KR_GREENBOOK_TOPIC
     if KR_EMPLOYMENT.search(title) and not re.search(r"전망|예상|예정", title):

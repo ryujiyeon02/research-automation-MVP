@@ -42,7 +42,8 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
         title = article["title"]
         if scores.get(article["id"], -1) >= 4 and news_topic(title) == CAPITAL_COMMITMENT_TOPIC:
             capital.append(index)
-        if article.get("session_close_report") and scores.get(article["id"], -1) >= 2:
+        if article.get("session_close_report") and (
+                article.get("verified_close_move") or scores.get(article["id"], -1) >= 2):
             closing.append(index)
         if (scores.get(article["id"], -1) >= 2 and news_topic(title) == US_TRADE_TRUCE_TOPIC
                 and not OPENING_HEADLINE.search(title)):

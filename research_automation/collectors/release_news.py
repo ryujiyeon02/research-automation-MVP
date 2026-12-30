@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
@@ -218,6 +219,47 @@ def collect_us_employment(start: datetime, cutoff: datetime, directory: Path, *,
     return result
 
 
+def collect_fhfa_housing(start: datetime, cutoff: datetime, directory: Path, *, transport=None) -> dict:
+    eastern = ZoneInfo("America/New_York")
+    day = cutoff.astimezone(eastern)
+    url = f"https://www.fhfa.gov/reports/house-price-index/{day:%Y/%m}"
+    result = {"articles": [], "url": url, "status": "outside_window"}
+    if day.day < 22:  # The official schedule releases the index late each month.
+        return result
+    try:
+        with httpx.Client(timeout=6, transport=transport) as client:
+            response = client.get(url)
+        if response.status_code == 404:
+            return result
+        response.raise_for_status()
+        soup = BeautifulSoup(response.text, "html.parser")
+        for node in soup.select('script[type="application/ld+json"]'):
+            metadata = json.loads(node.get_text())
+            for report in metadata.get("@graph", []):
+                if report.get("@type") != "Report" or report.get("@id") != url:
+                    continue
+                posted = datetime.strptime(report["datePublished"], "%Y-%m-%dT%H:%M:%S%z").astimezone(eastern)
+                # The FHFA schedule publishes at 9 a.m. ET. Page metadata can be earlier.
+                published = max(posted, posted.replace(hour=9, minute=0, second=0, microsecond=0))
+                if not start < published <= cutoff:
+                    return result
+                body = soup.select_one(".field--name-body")
+                paragraph = body.find("p") if body else None
+                summary = paragraph.get_text(" ", strip=True) if paragraph else ""
+                if "house prices" not in summary.lower() or "percent" not in summary.lower():
+                    raise ValueError("FHFA housing release summary missing")
+                directory.mkdir(parents=True, exist_ok=True)
+                (directory / "fhfa-hpi.html").write_bytes(response.content)
+                article = news_record(report["headline"], url, "FHFA", published,
+                                      datetime.now(timezone.utc), url, summary)
+                article.update(source_kind="official", macro_release=True, content_level="article_excerpt",
+                               article_body=summary, article_published_at=published.isoformat())
+                return {**result, "articles": [article], "status": "collected"}
+        raise ValueError("FHFA report metadata missing")
+    except (httpx.HTTPError, KeyError, ValueError) as error:
+        return {**result, "status": "failed", "error_type": type(error).__name__}
+
+
 def material_supply_evidence(title: str, facts: list[dict]) -> list[dict]:
     if "공급계약" not in title or re.search(r"정정|해지|해제", title):
         return []
@@ -293,5 +335,8 @@ def official_news(region: str, start: datetime, cutoff: datetime, directory: Pat
         employment = collect_us_employment(start, cutoff, directory)
         result["articles"].extend(employment.pop("articles"))
         result["employment_release"] = employment
+        housing = collect_fhfa_housing(start, cutoff, directory)
+        result["articles"].extend(housing.pop("articles"))
+        result["housing_release"] = housing
     write_json(directory / "official.json", result)
     return result

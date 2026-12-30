@@ -3,7 +3,7 @@
 - 정보 마감: **2026-12-30 07:00 KST**
 - 실제 수집·생성: 2026-12-30 07:06 KST
 - 실행 성격: 이번 실행의 RSS·본문 스냅샷을 게시·수정 시각으로 필터링한 자동 브리핑입니다.
-- 주요 이슈는 원문 근거를 대조한 한국어 요약입니다.
+- 12월 30일 최초 발행본을 검토해 07시 이전에 공개된 원문으로 주요 이슈를 정정했습니다. 하단 집계는 최초 실행 기준입니다.
 
 ## 한눈에 보기
 
@@ -13,36 +13,27 @@
 
 ### 증시 이슈
 
-#### 1. Google says attacker stole code of Gemini AI models in cyber breach
+#### 기술주·반도체 약세에 뉴욕증시 이틀 연속 하락
 
-**요약 일부 검토 보류** **원문 근거** “Alphabet said Tuesday that an attacker last week stole code from versions of two of Google's Gemini models by breaking into a cloud testing environment.” 구글의 보안 팀이 공격자의 테스트 환경에 대한 접근을 차단했다. 모델 조작, 내부인 관여, 고객이나 사용자 또는 훈련 데이터에 대한 불법 접근의 징후는 없다. [www.cnbc.com](https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html)
+S&P 500은 **−0.34%**, 나스닥은 **−0.61%**, 필라델피아 반도체지수는 **−1.94%**였습니다. AP는 마이크론 **−4.5%**, 엔비디아 **−1.2%** 등 반도체주 약세와 대형 기술주의 하락을 짚었습니다. 로이터는 AI 투자에 대한 우려와 미 국채금리 상승, 쿠바 공습 이후의 경계감이 겹쳤다고 보도했습니다. [AP 마감](https://apnews.com/article/a258be904578b15928e8122c9aebd531) · [연합뉴스 06:18](https://www.yna.co.kr/view/AKR20261230009600072) · [로이터](https://www.lse.co.uk/news/us-stocks-wall-st-eases-as-ai-worries-rising-yields-spur-caution-sqx8vvqzb91pf4k.html)
 
-#### 2. 구글, 성탄절 해킹으로 '제미나이 4' 코드 유출…FBI 수사 착수
+#### 알파벳, 제미나이 모델 두 종의 코드 유출 공시
 
-**요약 일부 검토 보류** **원문 근거** “(샌프란시스코=연합뉴스) 권영전 특파원 = 구글의 인공지능(AI) 모델 '제미나이'의 코드 일부가 성탄절 연휴 기간 해킹으로 유출돼 미 연방수사국(FBI)이 수사에 나섰다.” [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261230006600091)
+알파벳은 SEC 8-K에서 12월 24~25일 구글의 시험 환경에서 공개된 제미나이 모델 두 종의 코드가 유출됐다고 밝혔습니다. 회사는 접근을 차단했고, 공시 시점까지 고객·사용자·학습 데이터 접근이나 다른 모델 접근의 징후를 발견하지 못했다고 설명했습니다. 알파벳 주가는 이날 **약 1.6%** 하락했습니다. [SEC 8-K](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm) · [AP 증시 보도](https://apnews.com/article/8073a570b4d5bb0bf674b10c9cfafad6)
 
-#### 3. 위기 넘겼더니 또 160조 '빚 폭탄'…기업들 공포 휩싸인 까닭
+#### 쿠바 공습 이후 크루즈 관련주 약세 이어져
 
-2028년까지 1170억달러(약 160조원) 규모의 대출 만기가 몰리는 상황에서 고금리 여파로 기업들이 빚을 갚지 못하고 있다. 소비재, 헬스케어, 제조업 등 전방위 산업에서 이자 부담을 견디지 못하는 기업들이 속출하고 있다. 시장조사업체 피치북이 2028년 말까지 만기가 돌아오는 BDC 보유 대출 규모를 1170억달러로 분석했다. 차입 기업의 대주주인 사모펀드 운용사가 추가 자금을 투입하지 않으면 차환이 어려워질 가능성이 있다. [www.hankyung.com](https://www.hankyung.com/article/2026122991471)
-
-#### 4. 국고채 금리 일제히 상승…3년물 연 3.511%
-
-“(서울=연합뉴스) 29일 국고채 금리가 일제히 상승했다.” 10년물 국고채 금리는 연 3.688%로 6.1bp 상승했다. 20년물 국고채 금리는 연 3.950%로 7.4bp 상승했다. 30년물과 50년물 국고채 금리는 각각 9.9bp, 8.0bp 상승해 연 3.964%, 연 3.905%를 기록했다. 국고채권의 금리 상승은 1년물부터 50년물까지 전 기간에 걸쳐 일관되게 나타났다. [www.yna.co.kr](https://www.yna.co.kr/view/AKR20261229149600008)
-
-#### 짧게 볼 소식
-
-- ['월가 신중론자'들이 찜한 브로드컴·시놉시스](https://www.hankyung.com/article/2026122991251)
+Axios에 따르면 주요 크루즈 4개사의 시가총액은 28~29일 합산 약 **36억 달러** 줄었습니다. 로열캐리비언은 29일 일부 반등했습니다. 투자자들은 긴장 장기화가 카리브해 노선과 여행 수요에 미칠 영향을 살폈습니다. [Axios](https://www.axios.com/2026/12/29/cruise-line-cuba)
 
 ### 매크로 이슈
 
-주요 이슈로 싣기에 충분한 본문 근거를 확보하지 못했습니다.
+#### 미국 10월 주택가격 상승세 둔화
+
+FHFA의 10월 주택가격지수는 **전월 대비 0.6% 하락**, **전년 동월 대비 1.5% 상승**했습니다. 같은 날 나온 케이스실러 전국지수는 **전년 대비 1.9% 상승**해 9월 **2.1%**에서 둔화했습니다. 집계 방식이 다른 두 지표 모두를 보면 주택가격의 연간 상승세는 이어졌지만 모멘텀은 약해졌습니다. [FHFA](https://www.fhfa.gov/reports/house-price-index/2026/12) · [S&P DJI](https://www.spglobal.com/spdji/en/index-announcements/article/sp-cotality-case-shiller-index-reports-annual-gains-in-october-2026/)
 
 ### 시장 해석과 확인할 점
 
-- **해석** S&P 500, 나스닥 종합, 다우존스 지수 모두 하락세를 보였으며, 특히 나스닥 종합이 가장 큰 하락폭을 기록했습니다. 이는 반도체 관련 기업들의 부진이 시장에 부정적인 영향을 미쳤음을 나타냅니다. [S&P 500](https://finance.yahoo.com/quote/%5EGSPC/history/) [나스닥 종합](https://finance.yahoo.com/quote/%5EIXIC/history/) [다우존스](https://finance.yahoo.com/quote/%5EDJI/history/)
-  **확인할 점** 반도체 및 기술주에 대한 투자자들의 신뢰가 저하될 경우, 해당 업종의 추가 하락이 우려됩니다. 반도체 관련 기업들의 실적 발표와 글로벌 수요 동향을 지속적으로 모니터링해야 합니다.
-- **해석** 연방기금 목표금리가 변동 없었고, 단기 금리가 상승세를 보였습니다. 이는 시장의 금리 상승 기대감이 지속되고 있음을 나타냅니다. [연방기금 목표금리 상단](https://fred.stlouisfed.org/series/DFEDTARU) [미국 3년물](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv)
-  **확인할 점** 금리 상승이 지속될 경우, 기업의 차입 비용이 증가할 수 있으며, 이는 기업 실적에 부정적인 영향을 미칠 수 있습니다. 특히, 고금리 환경에서의 자금 조달이 어려워질 수 있습니다.
+- 미 재무부 기준 **10년물 5.07%(+3bp)**, **2년물 4.85%(보합)**로 10년−2년 금리차가 **+19bp에서 +22bp**로 확대됐습니다. 이날 금리차 변화는 장기물 상승에 따른 것입니다. 12월 31일 **04:00 KST** 공개 예정인 FOMC 의사록 전후로 2년물과 10년물의 반응을 비교합니다. [미 재무부](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rate-archives/par-yield-curve-rates-2026.csv) · [연준 발표 일정](https://www.federalreserve.gov/newsevents/2026-december.htm)
 
 ## 시장 데이터
 
@@ -120,7 +111,12 @@ OAS는 옵션 영향을 조정한 국채 대비 신용스프레드입니다. FRE
 
 직전 24시간의 주요 한국·미국 지표입니다. 시각은 캘린더 기준이며, 실제·예상·이전 값은 조회 당시 표시된 값입니다. 사후 수정값이 포함될 수 있습니다.
 
-Investing.com 자료의 시간 또는 값을 확인하지 못했습니다.
+Investing.com 캘린더 조회가 실패해, 07시 이전 공개를 확인한 공식 원문에서 발표값을 보완했습니다.
+
+| 발표 시각(KST) | 지표 | 실제 | 출처 |
+|---|---|---:|---|
+| 12-29 23:00 | 10월 FHFA 주택가격지수 | 전월 −0.6%, 전년 +1.5% | [FHFA](https://www.fhfa.gov/reports/house-price-index/2026/12) |
+| 12-29 23:00 | 10월 케이스실러 전국 주택가격지수 | 전년 +1.9% (9월 +2.1%) | [S&P DJI](https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261229-1486180/1486180_cshomeprice-release-1229.pdf) |
 
 ## 앞으로의 경제 발표 일정
 

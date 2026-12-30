@@ -282,6 +282,14 @@ def translation_problem(source: str, translation: str):
 CLOSING_HEADLINE = re.compile(r"마감|폐장|(?:[\d,]+)선\s*(?:내줘|회복|탈환)|\bclos(?:e[ds]?|ing)\b|\b(?:ends?|finishe[ds])\b", re.I)
 
 
+US_INDEX_CHANGE = re.compile(
+    r"(나스닥|다우(?:존스)?|S\s*&\s*P\s*500)\s*[,，]?\s*(\d+(?:\.\d+)?)\s*%\s*([↑↓])",
+    re.I,
+)
+US_INDEX_SYMBOL = {"나스닥": "^IXIC", "다우": "^DJI", "다우존스": "^DJI", "S&P500": "^GSPC"}
+KOREAN_BOND_CLOSE = re.compile(r"^\s*(?:\[[^\]]+\]\s*)?국고채\s*금리.{0,20}(?:상승|하락|보합)")
+
+
 def mark_market_driver_news(news: dict, market: dict, region: str, session_date: str) -> None:
     thresholds = ({"^KS11": 2.0, "^KQ11": 2.0} if region == "kr" else
                   {"^GSPC": 1.0, "^DJI": 1.0, "^IXIC": 1.0, "^SOX": 4.0})
@@ -323,10 +331,25 @@ def mark_market_driver_news(news: dict, market: dict, region: str, session_date:
             if published.date().isoformat() < session_date:
                 article["prior_session_market_wrap"] = True
                 continue
-        if has_close and CLOSING_HEADLINE.search(title):
+        verified_move = False
+        if region == "us" and has_close and not re.search(r"장중|선물|장\s*후반", title):
+            for match in US_INDEX_CHANGE.finditer(title):
+                name = re.sub(r"\s+", "", match[1]).upper()
+                headline_change = float(match[2]) * (-1 if match[3] == "↓" else 1)
+                verified_move = any(row.get("status") == "ok" and row.get("date") == session_date
+                                    and row.get("symbol") == US_INDEX_SYMBOL[name]
+                                    and row.get("change_pct") is not None
+                                    and row["change_pct"] * headline_change > 0
+                                    and abs(row["change_pct"] - headline_change) < 0.08
+                                    for row in market["series"])
+                if verified_move:
+                    break
+        if has_close and (CLOSING_HEADLINE.search(title) or verified_move):
             published = datetime.fromisoformat(article["published_at"])
             if published >= close and published.astimezone(close.tzinfo).date() == day:
                 article["session_close_report"] = True
+                if verified_move:
+                    article["verified_close_move"] = True
                 article.setdefault("event_key", f"{region}_session_drivers:{session_date}")
                 if unusual_move:
                     article["market_driver_report"] = True
@@ -848,6 +871,8 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                                       article["title"]))
                     and not US_INDEX_HEADLINE.search(article["title"])):
                 brief_only_reasons[index] = "foreign_market_close"
+            elif region == "us" and KOREAN_BOND_CLOSE.search(article["title"]):
+                brief_only_reasons[index] = "foreign_bond_close"
             elif region == "kr" and korean_policy_background(article):
                 brief_only_reasons[index] = "policy_background_only"
             elif region == "kr" and re.search(r"\bETF\s*\d+\s*종.{0,28}상장", article["title"], re.I):
@@ -986,6 +1011,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                                          not articles[pick.id].get("market_driver_report")))
         retries = retry_earnings_evidence(client, main_picks, inputs, result)
         supply_group = None
+        gemini_breach_group = None
         main_contract_used = False
         for original in main_picks:
             pick = retries.get(original.id, original)
@@ -1014,7 +1040,13 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 continue
             is_supply = news_topic(article["title"]) == "데이터센터 공급 계약"
             contract = region == "kr" and korean_contract(article["title"])
-            if is_supply and supply_group and len(supply_group["sources"]) < 2:
+            gemini_breach = news_event(article, region) == "us_gemini_code_breach"
+            if gemini_breach and gemini_breach_group:
+                if len(gemini_breach_group["sources"]) < 2:
+                    gemini_breach_group["sources"].append(ref)
+                else:
+                    result["rejected"].append({"id": pick.id, "reason": "duplicate_event"})
+            elif is_supply and supply_group and len(supply_group["sources"]) < 2:
                 supply_group["sources"].append(ref)
                 supply_group["topic"] = "AI 데이터센터 공급 계약"
             elif contract and main_contract_used:
@@ -1028,6 +1060,9 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 main_contract_used = main_contract_used or contract
                 if is_supply:
                     supply_group = item
+                if gemini_breach:
+                    item["topic"] = "알파벳 제미나이 모델 코드 유출"
+                    gemini_breach_group = item
             else:
                 result["brief"].append({"sources": [ref]})
                 result["rejected"].append({"id": pick.id, "reason": "main_slot_limit"})

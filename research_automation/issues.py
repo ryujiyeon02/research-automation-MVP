@@ -358,6 +358,10 @@ def news_event(article: dict, region: str) -> str | None:
     if event := article.get("event_key"):
         return event
     title = article["title"]
+    if (region == "us" and re.search(r"Gemini|제미나이", title, re.I)
+            and re.search(r"코드|\bcode\b", title, re.I)
+            and re.search(r"유출|탈취|해킹|breach|stole|stolen|leak|hack", title, re.I)):
+        return "us_gemini_code_breach"
     if region == "us" and (priority := us_priority_topic(title)):
         if priority == US_TRADE_RESTRICTION_TOPIC and re.search(
                 r"자동차|중국차|중국車|커넥티드\s*차량|\b(?:cars?|vehicles?|autos?)\b", title, re.I):

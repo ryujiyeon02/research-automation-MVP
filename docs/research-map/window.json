@@ -1,5 +1,5 @@
 {
-  "refreshed": "2027-01-01T15:52+09:00",
+  "refreshed": "2027-01-01T23:54+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -23,6 +23,216 @@
     }
   },
   "events": [
+    {
+      "id": "news_65445918466d8ab7",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "뉴욕증시, 나흘 연속 하락 마감…나스닥 1.0%↓",
+          "url": "https://www.yna.co.kr/view/AKR20270101011600072",
+          "id": "source_65445918466d8ab7"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_222f8c256667c6ad",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "잇단 드론 출몰에…美, 핵시설에 드론 방어용 레이저 도입 추진",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "잇단 드론 출몰에…美, 핵시설에 드론 방어용 레이저 도입 추진",
+          "url": "https://www.yna.co.kr/view/AKR20270101006100071",
+          "id": "source_222f8c256667c6ad"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_4a03f796b39d8dc5",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "트럼프 이란 공습 재개 검토설에 국제유가 급등…WTI 5.9%↑",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "트럼프 이란 공습 재개 검토설에 국제유가 급등…WTI 5.9%↑",
+          "url": "https://www.yna.co.kr/view/AKR20270101010800072",
+          "id": "source_4a03f796b39d8dc5"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_2d8dd05a3cb6bdb3",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "美FCC, 스페이스X 이어 스타클라우드 우주 데이터센터 승인",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "美FCC, 스페이스X 이어 스타클라우드 우주 데이터센터 승인",
+          "url": "https://www.yna.co.kr/view/AKR20270101004900091",
+          "id": "source_2d8dd05a3cb6bdb3"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_4856b28fe7f4d238",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "CoreWeave shares fall on last trading day of 2026 - StreetInsider",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "StreetInsider",
+          "kind": "기사",
+          "note": "CoreWeave shares fall on last trading day of 2026 - StreetInsider",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcVJ4ZHU0X0ZuZldlMlM1TXN2a0ZYUUYtUHkzTFgyY2pnS1ptWG9QSktfNkpEWDVzRm9BM0h5R2ZLRER3ZWc4bENQMGw3R09MeDdPUEtJanAwYXUxYjRTQnpzaHdPRGc2ek1lVDlzVUJNSzlPaVRaZldWLW5pakdmQ0RzelNpOThsaklRZnlMVHBwSGtMRlRJVWFLRnA1S1RfREJYQ21B?oc=5",
+          "id": "source_4856b28fe7f4d238"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_4856b28fe7f4d238",
+          "target": "news_5982961e5117137f",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNlFZWF9LQklfdnBKWlZkV21VR0pUdXNudlBIZUlFc0N1eVNmSHVxdHp6S0x1UzRheDlMbGtwMXA4T1dveU5XbFl6M2tvZ2x2QVNzNHdHN05mLV9KRDJXUHpmQzlBZ1dWYlRjc0VzX2hFWDdta1RVQkdwdnllYlFlZkx0TGVrZVUwLTgtX2ZaYU5VcTdDUEw2UnJpSTlBNFhBRUpjZThySnZ6VnRuQnpQMTR4bE9qOUU?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_3488fa98b044bd7d",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "UTC large load policy aims to protect customers from data center costs - Lynnwood Times",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "Lynnwood Times",
+          "kind": "기사",
+          "note": "UTC large load policy aims to protect customers from data center costs - Lynnwood Times",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5HSmxCdjNjQ0wxYlg0M01TRHR4YmQ2aXQtM2x0M0FjNk9NSGFqN2g2UmU2REFnY21wQ0xKVkZqbVI1am1PUG5NckFQUjBMZTJibno3eW5yNmJtcVdxNTlwZ2o1NHVFdTNkSk1J?oc=5",
+          "id": "source_3488fa98b044bd7d"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_58dcedb9d188b42c",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "Xcel Energy signs 20-year power deal to support US hyperscale data center with $8 billion investment - Construction Review",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "Construction Review",
+          "kind": "기사",
+          "note": "Xcel Energy signs 20-year power deal to support US hyperscale data center with $8 billion investment - Construction Review",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPaHN6LXNIVUQ5eGdyeEdmM0hGYmtuVzd1aEY5NmJXQk1yZ05fVktjb3dDNFo4XzlCaVVPbFFBa052eG1JMlNlVlcxWlQxZW1JNXdKQWRTd0YxVTNUcm5LSzJQYVpKZTR0a25LVDhySzhLejBqaXRPN2RGNllBTy0zUXctRkpyOU82SjA1My1aM1NCTzJGdF9BaTdFSG5vUU1PQ2tVRTd2QlRYekZaUU80d1BwVHZuNkVNdWItNmxIcTgxMHpXa2Eza0ZEUUd5azE2TVlF?oc=5",
+          "id": "source_58dcedb9d188b42c"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_99859be3f58ef25d",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "What to Know About the Texas Grid Dispute Pressuring IREN Stock Heading into 2027 - Yahoo Finance",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "Yahoo Finance",
+          "kind": "기사",
+          "note": "What to Know About the Texas Grid Dispute Pressuring IREN Stock Heading into 2027 - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM2RRMXYtYkxWdmJ5YnF1NXNOaDdEcC05amN3SkhzT2VJRmpad1d4ajRENlBYblBtWWhKSTZabUVpdTFhUVVzaDlhZU5qdV9DU2xWZUZWVEZySGttczVhTURENjBwM0tQQXBBd1FIQldvTHQ1MWJXTVVOUmw3ckttRlBNQVFlZ0pfSlV6RDN1aXhvZjVLOEs0cm1KUWFCTlE?oc=5",
+          "id": "source_99859be3f58ef25d"
+        }
+      ],
+      "stocks": [
+        "IREN"
+      ],
+      "links": [
+        {
+          "source": "news_99859be3f58ef25d",
+          "target": "news_6de4e674515124f5",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNM1F4UTg4NTdmNVdRNGdFYXRPY3AwTGZBaWUxelVraTk3bldXbmEzSTduQjQzaTdQRmlPRGtVeTJQQlVXOEtPRGxZcjYwUHQwN0Y0aTB3X2JybVpUeExpUlNrNmJHRl9haGlQVHlQd3hIcjJwUnpySVN3OGZDVlZrT3YwWGdHNHJvTjhMWUVmcFRwWjFlZG0yVTVueS1pRWE2Rm1KUC00enE2em83NXBNWTg3UDlaT3N6dkJRLVJHLUFNNTNZMUxiekpJZVF0ZlM2RXFXamdJeUpnZklvZmNKbEZfNXZzc2JFYnBoSmpzakg5MXZuaU5GMmFZZGtSVlVSWExLTG1DMmJScGdrZkRReUhVWlFrdnV6N1JMVWZ3?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_93fc03f781e45de3",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Nebius (NBIS) Sold 17.4M Shares at About $225; Now Near $91 - FourWeekMBA",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "FourWeekMBA",
+          "kind": "기사",
+          "note": "Nebius (NBIS) Sold 17.4M Shares at About $225; Now Near $91 - FourWeekMBA",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOOGRlY3N3b041VktZbmJPMXpnMzRQNV83SzBWWlk4X2h1RHVxUWRScXVtSnpMMFJvTWxQdS16NUFPRlJYUEZPZjJwc3Bwd1RqQ195X3pySldGZzZaTjB3ZklxSFIzMGNhb2RzdWtudVluRnhQV010ZDFvQjlZT0ZHOEJrNFQ1VTdJQU5wLQ?oc=5",
+          "id": "source_93fc03f781e45de3"
+        }
+      ],
+      "stocks": [
+        "NBIS"
+      ],
+      "links": [
+        {
+          "source": "news_93fc03f781e45de3",
+          "target": "news_4033dd0dab4b14d7",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMnZSWFFrZ2NqaWdmdmtISTNuSU5fbFlkM1JkekNvSmtqT3pjRlVRQmQ5SXFZakJHNWNBS01GQ19BSVpnVUNheUVGZFkzZmc5ZUY3TWFDVG9BM3ZQUUVsU1g5aTlBV0U3djZmS2VoQThILVlSdEphMmdid1pqUTFMazVGUjZfTEsweHpnaTRwNjVBRnZmSnRGRHdwbkM4c0hZQnN3RUdR?oc=5"
+        }
+      ]
+    },
     {
       "id": "news_e3d44c726fa43900",
       "day": "2026-12-31",
@@ -105,6 +315,13 @@
         "CRWV"
       ],
       "links": [
+        {
+          "source": "news_4856b28fe7f4d238",
+          "target": "news_5982961e5117137f",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNNlFZWF9LQklfdnBKWlZkV21VR0pUdXNudlBIZUlFc0N1eVNmSHVxdHp6S0x1UzRheDlMbGtwMXA4T1dveU5XbFl6M2tvZ2x2QVNzNHdHN05mLV9KRDJXUHpmQzlBZ1dWYlRjc0VzX2hFWDdta1RVQkdwdnllYlFlZkx0TGVrZVUwLTgtX2ZaYU5VcTdDUEw2UnJpSTlBNFhBRUpjZThySnZ6VnRuQnpQMTR4bE9qOUU?oc=5"
+        },
         {
           "source": "news_5982961e5117137f",
           "target": "news_3a2b2a7d9ce95887",
@@ -324,10 +541,10 @@
       "links": [
         {
           "source": "news_f24b41843ad62d54",
-          "target": "news_31283b3af0bc37f0",
+          "target": "news_7ac65532811c0c6a",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.yna.co.kr/view/AKR20261230089400003"
+          "url": "https://www.hankyung.com/article/2026123139641"
         }
       ]
     },
@@ -554,6 +771,13 @@
       ],
       "links": [
         {
+          "source": "news_99859be3f58ef25d",
+          "target": "news_6de4e674515124f5",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNM1F4UTg4NTdmNVdRNGdFYXRPY3AwTGZBaWUxelVraTk3bldXbmEzSTduQjQzaTdQRmlPRGtVeTJQQlVXOEtPRGxZcjYwUHQwN0Y0aTB3X2JybVpUeExpUlNrNmJHRl9haGlQVHlQd3hIcjJwUnpySVN3OGZDVlZrT3YwWGdHNHJvTjhMWUVmcFRwWjFlZG0yVTVueS1pRWE2Rm1KUC00enE2em83NXBNWTg3UDlaT3N6dkJRLVJHLUFNNTNZMUxiekpJZVF0ZlM2RXFXamdJeUpnZklvZmNKbEZfNXZzc2JFYnBoSmpzakg5MXZuaU5GMmFZZGtSVlVSWExLTG1DMmJScGdrZkRReUhVWlFrdnV6N1JMVWZ3?oc=5"
+        },
+        {
           "source": "news_6de4e674515124f5",
           "target": "news_357b9b8c8c3fac10",
           "relation": "같은 종목 언급",
@@ -724,6 +948,71 @@
           "relation": "같은 종목 언급",
           "note": "207940.KS이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9HQU1DclA1clgtQUxCZWlOT0JOamhCVHcweDlJWEl1NEdHd0dWaDA3T3F5R0x4YTU2NFEyRm5uaU0xdGlJRWdBTWJrWU9xc0NoYktaOHFMYzF1NjRlZTdXaTl3Zzc?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_ab0cd11eebcea818",
+      "day": "2026-12-31",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "\"이스라엘군 경계태세 격상…美와 대이란 연합 공격 계획 준비\"",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-31",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "\"이스라엘군 경계태세 격상…美와 대이란 연합 공격 계획 준비\"",
+          "url": "https://www.yna.co.kr/view/AKR20261231166300099",
+          "id": "source_ab0cd11eebcea818"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_7ac65532811c0c6a",
+      "day": "2026-12-31",
+      "market": "us",
+      "category": "반도체",
+      "title": "삼성전자 2배, 하이닉스 3배 간다?…증권가의 새해 전망",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2026-12-31",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "삼성전자 2배, 하이닉스 3배 간다?…증권가의 새해 전망",
+          "url": "https://www.hankyung.com/article/2026123139641",
+          "id": "source_7ac65532811c0c6a"
+        }
+      ],
+      "stocks": [
+        "000660.KS",
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_f24b41843ad62d54",
+          "target": "news_7ac65532811c0c6a",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026123139641"
+        },
+        {
+          "source": "news_7ac65532811c0c6a",
+          "target": "news_31283b3af0bc37f0",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261230089400003"
+        },
+        {
+          "source": "news_7ac65532811c0c6a",
+          "target": "news_f84b100a32094cb3",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67593"
         }
       ]
     },
@@ -923,6 +1212,13 @@
       ],
       "links": [
         {
+          "source": "news_93fc03f781e45de3",
+          "target": "news_4033dd0dab4b14d7",
+          "relation": "같은 종목 언급",
+          "note": "NBIS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMnZSWFFrZ2NqaWdmdmtISTNuSU5fbFlkM1JkekNvSmtqT3pjRlVRQmQ5SXFZakJHNWNBS01GQ19BSVpnVUNheUVGZFkzZmc5ZUY3TWFDVG9BM3ZQUUVsU1g5aTlBV0U3djZmS2VoQThILVlSdEphMmdid1pqUTFMazVGUjZfTEsweHpnaTRwNjVBRnZmSnRGRHdwbkM4c0hZQnN3RUdR?oc=5"
+        },
+        {
           "source": "news_4033dd0dab4b14d7",
           "target": "news_1f3a3f2fb5e73c2c",
           "relation": "같은 종목 언급",
@@ -1053,7 +1349,7 @@
       ],
       "links": [
         {
-          "source": "news_f24b41843ad62d54",
+          "source": "news_7ac65532811c0c6a",
           "target": "news_31283b3af0bc37f0",
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
@@ -1089,6 +1385,13 @@
         "005930.KS"
       ],
       "links": [
+        {
+          "source": "news_7ac65532811c0c6a",
+          "target": "news_f84b100a32094cb3",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67593"
+        },
         {
           "source": "news_f84b100a32094cb3",
           "target": "news_1b847be7ad6959be",
@@ -7902,7 +8205,7 @@
     "2026-12-30",
     "2026-12-31"
   ],
-  "source_count": 254,
-  "edge_count": 725,
-  "comparison_links": 116
+  "source_count": 265,
+  "edge_count": 753,
+  "comparison_links": 121
 }

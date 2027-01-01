@@ -14,7 +14,8 @@ from research_automation.briefing import (
 )
 from research_automation.collectors.articles import source_excerpt
 from research_automation.issues import (
-    CAPITAL_COMMITMENT_TOPIC, PENSION_MARKET_POLICY_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion, kr_priority_topic, news_event, news_topic,
+    CAPITAL_COMMITMENT_TOPIC, PENSION_MARKET_POLICY_TOPIC, US_GDP_TOPIC, US_PCE_TOPIC, US_TRADE_RESTRICTION_TOPIC, US_TRADE_TRUCE_TOPIC, korean_editorial_exclusion,
+    kr_priority_topic, news_event, news_topic, us_priority_topic,
 )
 from research_automation.llm.llama_cpp import LlamaCppOutputLimitError
 from research_automation.news_duplicates import clean_rss_excerpt, group_near_duplicates
@@ -26,7 +27,7 @@ VERSION = "news-priority-v15"
 
 COUNTRY_ABBREVIATIONS = {"美": "미국", "中": "중국", "日": "일본", "韓": "한국", "英": "영국",
                          "獨": "독일", "歐": "유럽", "法": "프랑스"}
-MACRO_DATA_TOPICS = {"한국 산업활동 지표", US_PCE_TOPIC, US_GDP_TOPIC, "물가 지표", "생산자물가 지표", "고용·경기 지표", "수출입 지표", "소비자신뢰 지표", "경제 성장률 전망", "미 민간고용"}
+MACRO_DATA_TOPICS = {"한국 산업활동 지표", US_PCE_TOPIC, US_GDP_TOPIC, "물가 지표", "생산자물가 지표", "고용·경기 지표", "미국 주간 실업수당", "수출입 지표", "소비자신뢰 지표", "경제 성장률 전망", "미 민간고용"}
 
 
 def model_headline(title: str) -> str:
@@ -47,7 +48,8 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
         if article.get("session_close_report") and (
                 article.get("verified_close_move") or scores.get(article["id"], -1) >= 2):
             closing.append(index)
-        if (scores.get(article["id"], -1) >= 2 and news_topic(title) == US_TRADE_TRUCE_TOPIC
+        if (scores.get(article["id"], -1) >= 2
+                and (news_topic(title) == US_TRADE_TRUCE_TOPIC or us_priority_topic(title) == US_TRADE_RESTRICTION_TOPIC)
                 and not OPENING_HEADLINE.search(title)):
             trade.append(index)
         if scores.get(article["id"], -1) >= 4 and news_topic(title) == "기업 신용등급":
@@ -60,7 +62,7 @@ def reserve_source_review(articles: dict[int, dict], scores: dict[str, int]) -> 
         ):
             official.append(index)
         elif (news_topic(title) in MACRO_DATA_TOPICS
-              and re.search(r"\d+(?:[.,]\d+)?\s*(?:%|％|bp|포인트|조|억|만|천|명)|\d+\.\d+",
+              and re.search(r"\d+(?:[.,]\d+)?\s*(?:%|％|bp|포인트|조|억|만|천|명)|\d+\.\d+|\b\d{1,3},\d{3}\b",
                             title + " " + article.get("text", "")[:240])
               and not re.search(r"발표\s*(?:예정|앞두|전망)|\b(?:preview|ahead of)\b", title, re.I)):
             measured.append(index)

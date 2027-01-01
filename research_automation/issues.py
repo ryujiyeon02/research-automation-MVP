@@ -39,7 +39,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
      r"(?:미국|美).{0,24}gdp.{0,16}(?:성장|발표)"),
     ("수출입 지표", r"\d{1,2}월\s*수출입\s*동향|(?:^|\]\s*)\d{1,2}월\s*수출\s*(?:\d|[0-9천조억]|사상|역대)"),
     ("생산자물가 지표", r"생산자\s*물가|producer price index|\bppi\b"),
-    ("물가 지표", r"(?:소비자물가|근원물가).{0,32}(?:\d\s*%|상승률|둔화)|consumer price index|\bcpi\b"),
+    ("물가 지표", r"(?:소비자\s*물가|근원물가|(?:올해|연간)\s*물가).{0,32}(?:\d\s*%|상승률|둔화)|consumer price index|\bcpi\b"),
     ("은행 건전성", r"(?:bank|은행).{0,50}(?:failur|closed|seized|receivership|폐쇄|파산)|fdic.{0,35}receiver|bank failure"),
     ("기업 소송", r"countersu|counterclaim|맞소송|영업비밀.{0,18}소송|trade secrets.{0,30}lawsuit"),
     ("기업 인수·합병", r"경영권.{0,12}인수|인수[·\s]*(?:합병|결정)|타법인주식.{0,12}취득결정|"
@@ -59,6 +59,7 @@ LEAD_TOPICS = tuple((label, re.compile(pattern, re.I)) for label, pattern in (
     ("소비자신뢰 지표", r"소비자\s*(?:신뢰지수|심리지수|동향조사)|consumer confidence (?:index|drops?|falls?|retreats?|slumps?|rises?)|consumer confidence$"),
     ("국제유가", r"^(?:\[[^\]]+\]\s*)?(?:국제유가|유가[, ]|원유 가격|(?:global )?oil prices|brent crude|wti crude)"),
     ("기업 신용등급", r"신용등급.{0,18}(?:강등|하향|상향|격상)|credit rating.{0,24}(?:downgrad|upgrad|cut|lower|rais)|(?:downgrad|upgrad|cut|lower|rais).{0,35}credit rating"),
+    ("미국 주간 실업수당", r"\b(?:initial )?jobless claims\b|\bunemployment (?:insurance )?(?:weekly |initial )?claims\b|실업\s*수당.{0,6}(?:청구|신청)"),
     ("고용·경기 지표", r"job openings|\bjolts\b|\bism\b.{0,18}(?:pmi|manufacturing)|제조업.{0,8}pmi|구인 건수"),
     ("기업 실적", r"(?:reports?|posts?|beats?|misses?).{0,50}(?:earnings|financial results)|earnings.{0,16}(?:beat|miss|forecast)|"
      r"(?:upbeat|record|weak|strong) earnings|\bQ[1-4]\b.{0,28}(?:revenue|earnings)|"
@@ -142,7 +143,7 @@ def macro_issue_title(title: str, region: str) -> bool:
     """Classify economic releases and standalone macro-market reports for presentation."""
     if region == "us" and re.search(r"Texas Manufacturing Outlook Survey|(?:댈러스 연은|댈러스 연준).{0,14}제조업", title, re.I):
         return True
-    if news_topic(title) in {US_PCE_TOPIC, US_GDP_TOPIC, PENSION_MARKET_POLICY_TOPIC, "수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미 민간고용",
+    if news_topic(title) in {US_PCE_TOPIC, US_GDP_TOPIC, PENSION_MARKET_POLICY_TOPIC, "수출입 지표", "물가 지표", "생산자물가 지표", "고용·경기 지표", "미국 주간 실업수당", "미 민간고용",
                              "소비자신뢰 지표", "경제 성장률 전망", "국제유가", "미국 국채금리", "채권·자금시장 안정"}:
         return True
     if region == "us":

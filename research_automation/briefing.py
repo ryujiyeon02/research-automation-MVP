@@ -929,7 +929,7 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
             "발표된 고용·물가와 예상 또는 추세의 차이, AI 매출·수요에 대한 새 숫자, 공시가 밝힌 내부통제 문제를 중요도에 따라 평가한다. "
             "당일 미국 시장과 관련이 큰 사건을 분야별로 검토한다. 공시로 확인된 사실과 보도 단계의 전망을 구별한다. "
             "같은 물가 발표를 반복하는 금리 기사는 별도 이슈로 세지 않는다. GDP는 연율·전년 대비를 구분한다. "
-            "확인된 통상 합의와 당일 업종 주도의 지수 반등을 우선한다. 위성 서비스의 군사 운용 기사는 시장 또는 실적 변화의 근거가 없으면 단신 또는 제외다. "
+            "확정된 통상 정책과 그날 업종 주도의 지수 움직임을 검토한다. 군사·외교 후속 보도는 당일 가격·공급이나 기업 실적과의 연결이 본문에서 확인될 때만 main으로 고른다. "
             "정책 집행이나 회사 결정이 수반되지 않은 인물 지지 발언은 짧은 소식 또는 제외로 판단한다. "
             "reason에는 인용한 문장에 확인된 사건만 적고 파급효과를 추정하지 않는다. "
             "한국 기업의 국내 계약은 미국 수요나 매출과 직접 연결되는 근거가 있을 때만 검토한다. "
@@ -1015,8 +1015,12 @@ def rank_news(client: LlamaCppClient, candidates: list[dict], limit: int, direct
                 and inputs[pick.id - 1].get("topic") == "기업 주요 조회공시 답변"))
         main_picks.sort(key=lambda pick: (
             not articles[pick.id].get("session_close_report"),
-            not (region == "us" and articles[pick.id].get("source_kind") == "official"
-                 and FOMC_MINUTES_TITLE.search(articles[pick.id]["title"])),
+            not ((region == "us" and articles[pick.id].get("source_kind") == "official"
+                  and FOMC_MINUTES_TITLE.search(articles[pick.id]["title"]))
+                 or (region == "kr" and (articles[pick.id].get("macro_release")
+                      or (news_topic(articles[pick.id]["title"]) == "물가 지표"
+                          and not re.search(r"전망|예상|관측|발표\s*예정", articles[pick.id]["title"])
+                          and re.search(r"\d\s*%", articles[pick.id]["title"]))))),
             not articles[pick.id].get("market_driver_report"),
         ))
         retries = retry_earnings_evidence(client, main_picks, inputs, result)

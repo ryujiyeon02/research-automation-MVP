@@ -33,6 +33,8 @@ CHRISTMAS_CLOSURES = {"kr": {date(2026, 12, 25)},
 
 
 def session_closure(region: str, day: date) -> str | None:
+    if day == date(2027, 1, 1):
+        return "신정 휴장"
     # KRX year-end operating notice for 2026.
     if region == "kr" and day == date(2026, 12, 31):
         return "연말 휴장"

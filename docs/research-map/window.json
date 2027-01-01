@@ -1,5 +1,5 @@
 {
-  "refreshed": "2027-01-01T23:54+09:00",
+  "refreshed": "2027-01-02T07:04+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -23,6 +23,146 @@
     }
   },
   "events": [
+    {
+      "id": "news_c891775933a14b49",
+      "day": "2027-01-02",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "시민들 일상 위협하는 AI해킹…미국 5개주서 '사이버 비상사태' 선포",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "시민들 일상 위협하는 AI해킹…미국 5개주서 '사이버 비상사태' 선포",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919848&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_c891775933a14b49"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_b30a79d1666689d0",
+      "day": "2027-01-02",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "'글로벌 금융위기 도화선' AI 사이버 사고…월가 새해 비상 시나리오",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "'글로벌 금융위기 도화선' AI 사이버 사고…월가 새해 비상 시나리오",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919855&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_b30a79d1666689d0"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_3e01091c0a32c9ce",
+      "day": "2027-01-02",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "CoreWeave (CRWV) Valuation Stays In Focus As AI Capacity Shortages Meet Funding Questions - Simply Wall St",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "Simply Wall St",
+          "kind": "기사",
+          "note": "CoreWeave (CRWV) Valuation Stays In Focus As AI Capacity Shortages Meet Funding Questions - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWVNTT2hIN1BkN0NScF9kcm5mdktJYkdIZEVidU9aLWhSMFVlTFZoM1lGb08wRGZHQjRydEpXUUNsWTBiQ2tIamxPX0gtS0Y1ZHhDdXZxY2JpZjF5SXcyakZncUotdXFlZUVmRERod1k2d2E2MTVBVVkyUHFrRVF2cHJ6R3RqUUVKWVdqYTVjMHJFckpGbG55RFpkV1FXenU2dUVFRHdBa0hHS19WMUdBV28zdnMwU3oxQV9ZWHVxb0dBVGJVeG9z0gHMAUFVX3lxTE9NNGkxeEpGdmQ4Q0Rsb2RtZGpoOGhSTGgzbi1yRlp2RE15YlBYbkhMRkZ6amxOUHdGbTF3WEJRdGRoVXRBZS1FaFlwV2ZCQ0pOVV9SSzcycmZIakI4djZOdUNPS0xPNm1YSC1WVHA4WjN5UzBZT056dUIwWkVHaWh4V0thRmxCc1dsOWpNTXkwaExZQjUtR0JrZlhJdEpfYmFyR3Z2VXVJb0hkX1lzWnRHMzFSZ1NhQV84VElKdEJqQjN0d0tOMTlKVEFyWA?oc=5",
+          "id": "source_3e01091c0a32c9ce"
+        }
+      ],
+      "stocks": [
+        "CRWV"
+      ],
+      "links": [
+        {
+          "source": "news_3e01091c0a32c9ce",
+          "target": "news_4856b28fe7f4d238",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcVJ4ZHU0X0ZuZldlMlM1TXN2a0ZYUUYtUHkzTFgyY2pnS1ptWG9QSktfNkpEWDVzRm9BM0h5R2ZLRER3ZWc4bENQMGw3R09MeDdPUEtJanAwYXUxYjRTQnpzaHdPRGc2ek1lVDlzVUJNSzlPaVRaZldWLW5pakdmQ0RzelNpOThsaklRZnlMVHBwSGtMRlRJVWFLRnA1S1RfREJYQ21B?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_1ac2ccb9b6fbc441",
+      "day": "2027-01-02",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "IREN Plunges 70% in 2026 — Here’s Why Analysts Are Still Backing the Stock - TipRanks",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "TipRanks",
+          "kind": "기사",
+          "note": "IREN Plunges 70% in 2026 — Here’s Why Analysts Are Still Backing the Stock - TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORGpBUnY0eDZEX2h4MnhtcXkxbXJYaWR5bmFyZG5vcXg0eGtWYWNYMXFZTXNwaHdSS3BtU2t2SFBxaWhmaFpuN2taeW5qYnZPVlBqWHZOdVdUZW80d2RPZWV6WWJlR3Z4dHduZlNGd1B0WGZIaWxvZXpzaUZXYjI0QWFrRUk3UWtlRlpKQXZIMkw2eGU2V0o3ZlplY2N3Wm9HeVE?oc=5",
+          "id": "source_1ac2ccb9b6fbc441"
+        }
+      ],
+      "stocks": [
+        "IREN"
+      ],
+      "links": [
+        {
+          "source": "news_1ac2ccb9b6fbc441",
+          "target": "news_99859be3f58ef25d",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM2RRMXYtYkxWdmJ5YnF1NXNOaDdEcC05amN3SkhzT2VJRmpad1d4ajRENlBYblBtWWhKSTZabUVpdTFhUVVzaDlhZU5qdV9DU2xWZUZWVEZySGttczVhTURENjBwM0tQQXBBd1FIQldvTHQ1MWJXTVVOUmw3ckttRlBNQVFlZ0pfSlV6RDN1aXhvZjVLOEs0cm1KUWFCTlE?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_cc19a474e3ccbf1d",
+      "day": "2027-01-02",
+      "market": "us",
+      "category": "네오클라우드",
+      "title": "Exclusive: Elon Musk Predicted a Neocloud Bloodbath, But Wall Street Veteran Says 2027 Survivors May Surp - Benzinga",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "Benzinga",
+          "kind": "기사",
+          "note": "Exclusive: Elon Musk Predicted a Neocloud Bloodbath, But Wall Street Veteran Says 2027 Survivors May Surp - Benzinga",
+          "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOblQ1R3BJR203enNIaDVpS0pyblQzSzdHVUlKRDM1OG5oVWxzaXo0cWdjenJWakhCUkZ2MGJobXRPYVRWdXRyMnZiaFNyVnNMQmwwWE1IYkZZc096b1Q1ZHBudUJfdlFCcE41NmdfbTh0VlpkZEJER1VoazRwMVZpbkFtUE9pVjM5d0hTZXYzTDFFTkJFYUNEV1FlLThjOVNKWmQwRUJ6dE9CdWpxQ3FOMmFqelU4ZE84enpmaFJsdnQyUDMzdmd5OHgta2YzZThVX1NtbXhuVEhyVnppMVlEeWRkVWlPRVd5cG8zR1dSMi1Md1pfby0tT0llUmNpcDlOcGNVTWtTVUQ3SG9uWjd1d0lnSVhCV2p5V2lhSVhXSUpFcTdHRnRV?oc=5",
+          "id": "source_cc19a474e3ccbf1d"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_c81f51abb97f84a6",
+      "day": "2027-01-02",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "Xcel Energy agrees to power cloud giant's data center for 20 years - The Tech Buzz",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "The Tech Buzz",
+          "kind": "기사",
+          "note": "Xcel Energy agrees to power cloud giant's data center for 20 years - The Tech Buzz",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQdklEZUhjZjBCTFRTNkl2OU1tMWhORERmeG53ZHowa21RQTVrVUhqcUdZWkFfZWlKVEtUNEpkcTNLYXlzbWtwWjhQNVdIaXJzZFJfYk5iMW5uOFhOYnZpaUZGOXpYbFBNVzRlLWhqeGxEWjNkbDd6NmpjamZndkZETy1yZlJncTNUY01WUFB5S0FHeDlFd3hHV0dELWtERlE?oc=5",
+          "id": "source_c81f51abb97f84a6"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
     {
       "id": "news_65445918466d8ab7",
       "day": "2027-01-01",
@@ -125,6 +265,13 @@
       ],
       "links": [
         {
+          "source": "news_3e01091c0a32c9ce",
+          "target": "news_4856b28fe7f4d238",
+          "relation": "같은 종목 언급",
+          "note": "CRWV이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPcVJ4ZHU0X0ZuZldlMlM1TXN2a0ZYUUYtUHkzTFgyY2pnS1ptWG9QSktfNkpEWDVzRm9BM0h5R2ZLRER3ZWc4bENQMGw3R09MeDdPUEtJanAwYXUxYjRTQnpzaHdPRGc2ek1lVDlzVUJNSzlPaVRaZldWLW5pakdmQ0RzelNpOThsaklRZnlMVHBwSGtMRlRJVWFLRnA1S1RfREJYQ21B?oc=5"
+        },
+        {
           "source": "news_4856b28fe7f4d238",
           "target": "news_5982961e5117137f",
           "relation": "같은 종목 언급",
@@ -195,6 +342,13 @@
       ],
       "links": [
         {
+          "source": "news_1ac2ccb9b6fbc441",
+          "target": "news_99859be3f58ef25d",
+          "relation": "같은 종목 언급",
+          "note": "IREN이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQM2RRMXYtYkxWdmJ5YnF1NXNOaDdEcC05amN3SkhzT2VJRmpad1d4ajRENlBYblBtWWhKSTZabUVpdTFhUVVzaDlhZU5qdV9DU2xWZUZWVEZySGttczVhTURENjBwM0tQQXBBd1FIQldvTHQ1MWJXTVVOUmw3ckttRlBNQVFlZ0pfSlV6RDN1aXhvZjVLOEs0cm1KUWFCTlE?oc=5"
+        },
+        {
           "source": "news_99859be3f58ef25d",
           "target": "news_6de4e674515124f5",
           "relation": "같은 종목 언급",
@@ -230,6 +384,183 @@
           "relation": "같은 종목 언급",
           "note": "NBIS이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMnZSWFFrZ2NqaWdmdmtISTNuSU5fbFlkM1JkekNvSmtqT3pjRlVRQmQ5SXFZakJHNWNBS01GQ19BSVpnVUNheUVGZFkzZmc5ZUY3TWFDVG9BM3ZQUUVsU1g5aTlBV0U3djZmS2VoQThILVlSdEphMmdid1pqUTFMazVGUjZfTEsweHpnaTRwNjVBRnZmSnRGRHdwbkM4c0hZQnN3RUdR?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_64f3354d631cb18c",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "트럼프, 미국에 車공장 신·증설하는 기업에 '10% 우대관세'",
+          "url": "https://www.yna.co.kr/view/AKR20270101067500009",
+          "id": "source_64f3354d631cb18c"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_8e5c763ac80654f0",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "미국 증시",
+      "title": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.cnbc.com",
+          "kind": "기사",
+          "note": "OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under New York's RAISE Act, which goes into effect Jan. 1",
+          "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+          "id": "source_8e5c763ac80654f0"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_3bd432301437c7d8",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "Adani Eyes AI, Compute Services to Expand Beyond Data Centers",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "Bloomberg",
+          "kind": "기사",
+          "note": "Adani Eyes AI, Compute Services to Expand Beyond Data Centers",
+          "url": "https://www.bloomberg.com/news/articles/2027-01-01/adani-eyes-ai-compute-services-to-expand-beyond-data-centers",
+          "id": "source_3bd432301437c7d8"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_31bfe9141e11e8ba",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "데이터센터",
+      "title": "미, 우주 AI 데이터센터 추가 승인…스페이스X 대항마 등장?",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "news.sbs.co.kr",
+          "kind": "기사",
+          "note": "미, 우주 AI 데이터센터 추가 승인…스페이스X 대항마 등장?",
+          "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008919658&plink=RSSLINK&cooper=RSSREADER",
+          "id": "source_31bfe9141e11e8ba"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_28a41acfac3381e8",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "반도체",
+      "title": "SK하이닉스 하루 만에 1조 넘게 팔더니…개미들 돌연 '변심' [한경우의 돈 되는 데이터]",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "SK하이닉스 하루 만에 1조 넘게 팔더니…개미들 돌연 '변심' [한경우의 돈 되는 데이터]",
+          "url": "https://www.hankyung.com/article/2026123130196",
+          "id": "source_28a41acfac3381e8"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_28a41acfac3381e8",
+          "target": "news_f24b41843ad62d54",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67630"
+        }
+      ]
+    },
+    {
+      "id": "news_a6abd5c19ff12678",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "반도체",
+      "title": "삼성전자 주가 '53만 VS 27만'…과연 어떻게 될까",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "삼성전자 주가 '53만 VS 27만'…과연 어떻게 될까",
+          "url": "https://www.hankyung.com/article/202612313642i",
+          "id": "source_a6abd5c19ff12678"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_a6abd5c19ff12678",
+          "target": "news_ee122b99bd5dd840",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612313947i"
+        }
+      ]
+    },
+    {
+      "id": "news_ee122b99bd5dd840",
+      "day": "2027-01-01",
+      "market": "us",
+      "category": "반도체",
+      "title": "CES 개막·美 고용보고서·삼성전자 실적 주목 [다음주 주요변수 미리보기]",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-01",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "CES 개막·美 고용보고서·삼성전자 실적 주목 [다음주 주요변수 미리보기]",
+          "url": "https://www.hankyung.com/article/202612313947i",
+          "id": "source_ee122b99bd5dd840"
+        }
+      ],
+      "stocks": [
+        "005930.KS"
+      ],
+      "links": [
+        {
+          "source": "news_a6abd5c19ff12678",
+          "target": "news_ee122b99bd5dd840",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/202612313947i"
+        },
+        {
+          "source": "news_ee122b99bd5dd840",
+          "target": "news_7ac65532811c0c6a",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026123139641"
         }
       ]
     },
@@ -539,6 +870,13 @@
         "000660.KS"
       ],
       "links": [
+        {
+          "source": "news_28a41acfac3381e8",
+          "target": "news_f24b41843ad62d54",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.thelec.kr/news/articleView.html?idxno=67630"
+        },
         {
           "source": "news_f24b41843ad62d54",
           "target": "news_7ac65532811c0c6a",
@@ -1006,6 +1344,13 @@
           "relation": "같은 종목 언급",
           "note": "000660.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.yna.co.kr/view/AKR20261230089400003"
+        },
+        {
+          "source": "news_ee122b99bd5dd840",
+          "target": "news_7ac65532811c0c6a",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026123139641"
         },
         {
           "source": "news_7ac65532811c0c6a",
@@ -6423,20 +6768,6 @@
       ],
       "links": [
         {
-          "source": "news_fd3ac0ad25aa319a",
-          "target": "news_8315e9220dd368bb",
-          "relation": "같은 종목 언급",
-          "note": "277810.KQ이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5"
-        },
-        {
-          "source": "news_8315e9220dd368bb",
-          "target": "news_5d968727b1c62839",
-          "relation": "같은 종목 언급",
-          "note": "277810.KQ이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90ZEdMa3RsVDBwTkpFZ041akN0Z21RV2RpYVFSWlFnT3hkZU84aFZKYWtvMkxPSzdfUWRPTVZ0WFRwN3B2X2Z5V0d2RjRRSVNkV0dXZmhYeHZDVVFRYUFoZWZaa0lTUjFwdGRHNkp0dHVpMDA?oc=5"
-        },
-        {
           "source": "news_33874ec08e3ec58e",
           "target": "news_8315e9220dd368bb",
           "relation": "같은 종목 언급",
@@ -6449,6 +6780,20 @@
           "relation": "같은 종목 언급",
           "note": "005930.KS이 두 자료에 언급됐습니다.",
           "url": "https://www.hankyung.com/article/2026122413131"
+        },
+        {
+          "source": "news_fd3ac0ad25aa319a",
+          "target": "news_8315e9220dd368bb",
+          "relation": "같은 종목 언급",
+          "note": "277810.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5"
+        },
+        {
+          "source": "news_8315e9220dd368bb",
+          "target": "news_5d968727b1c62839",
+          "relation": "같은 종목 언급",
+          "note": "277810.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90ZEdMa3RsVDBwTkpFZ041akN0Z21RV2RpYVFSWlFnT3hkZU84aFZKYWtvMkxPSzdfUWRPTVZ0WFRwN3B2X2Z5V0d2RjRRSVNkV0dXZmhYeHZDVVFRYUFoZWZaa0lTUjFwdGRHNkp0dHVpMDA?oc=5"
         }
       ]
     },
@@ -8203,9 +8548,10 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
-  "source_count": 265,
-  "edge_count": 753,
-  "comparison_links": 121
+  "source_count": 278,
+  "edge_count": 785,
+  "comparison_links": 126
 }

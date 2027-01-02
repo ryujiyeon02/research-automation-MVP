@@ -1,5 +1,5 @@
 {
-  "refreshed": "2027-01-02T07:04+09:00",
+  "refreshed": "2027-01-02T16:09+09:00",
   "windows": {
     "kr": {
       "days": [
@@ -162,6 +162,260 @@
       ],
       "stocks": [],
       "links": []
+    },
+    {
+      "id": "news_806a3da6abb2db9d",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "반도체",
+      "title": "\"다시 긴장의 끈 조일 때\"…SK하이닉스 곽노정의 새해 주문",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "\"다시 긴장의 끈 조일 때\"…SK하이닉스 곽노정의 새해 주문",
+          "url": "https://www.hankyung.com/article/2027010256967",
+          "id": "source_806a3da6abb2db9d"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_806a3da6abb2db9d",
+          "target": "news_947bb06d56179436",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261231151700003"
+        }
+      ]
+    },
+    {
+      "id": "news_0bde66ed001a81a2",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "호남 반도체산단 북측에 44만평 규모 배후도시 구상",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "호남 반도체산단 북측에 44만평 규모 배후도시 구상",
+          "url": "https://www.yna.co.kr/view/AKR20261231122600054",
+          "id": "source_0bde66ed001a81a2"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_9a468715add8035a",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "휘발유 최고가격제 풀자마자 이란 공습…정부 '비상'",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "www.hankyung.com",
+          "kind": "기사",
+          "note": "휘발유 최고가격제 풀자마자 이란 공습…정부 '비상'",
+          "url": "https://www.hankyung.com/article/2027010259177",
+          "id": "source_9a468715add8035a"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_e2c8d3fa1632d05d",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "한국 증시",
+      "title": "공격설에만 7% 뛰었는데 실제 이란 공습까지…국제유가 '비상'",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "한국경제",
+          "kind": "기사",
+          "note": "공격설에만 7% 뛰었는데 실제 이란 공습까지…국제유가 '비상'",
+          "url": "https://www.hankyung.com/article/2027010258417",
+          "id": "source_e2c8d3fa1632d05d"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_947bb06d56179436",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "반도체",
+      "title": "SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "www.yna.co.kr",
+          "kind": "기사",
+          "note": "SK하이닉스, 그룹 본사에 전략·영업 모은다…강남엔 신사옥",
+          "url": "https://www.yna.co.kr/view/AKR20261231151700003",
+          "id": "source_947bb06d56179436"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_806a3da6abb2db9d",
+          "target": "news_947bb06d56179436",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.yna.co.kr/view/AKR20261231151700003"
+        },
+        {
+          "source": "news_947bb06d56179436",
+          "target": "news_596971a966eebea4",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9LY0NJOVBKLU43TTREUVRub2hXWG9XRlN5SWszOV9zTWRhTGhSc28zOHowTzlORFpRbHVoaTEwQjRJRXMtc0otb0o1MG1XU0M0UVlidVBRWWhPWlhpM0pISldEV2dVSWR2MkMxWHNNemRNbHc?oc=5"
+        }
+      ]
+    },
+    {
+      "id": "news_1365b8ae1f5d19eb",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "현대오토에버, 그룹 보안·AI 데이터센터까지…2027년 기업가치 달라진다 - 핀포인트뉴스",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "핀포인트뉴스",
+          "kind": "기사",
+          "note": "현대오토에버, 그룹 보안·AI 데이터센터까지…2027년 기업가치 달라진다 - 핀포인트뉴스",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5EbmZjeXlTbnZ2MDJfQW9US1B6TUVQZDFoVVVPcWdOMG5QbFk4eVlTSW5YNlhEQXZsWmZ6dDJMSUdiaXdDTDRmTFd5d2Y4NkRMMTZMaGRxRXJuM3Z2a2tEQlF6OWNhSk1TLVJlQUU1X2laWEk?oc=5",
+          "id": "source_1365b8ae1f5d19eb"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_8612a6c448b14fdf",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "AMD, CES 2027서 AI 기술 경쟁력 과시…로봇·데이터센터로 사업 영역 확대 - 제민일보",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "제민일보",
+          "kind": "기사",
+          "note": "AMD, CES 2027서 AI 기술 경쟁력 과시…로봇·데이터센터로 사업 영역 확대 - 제민일보",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9lNVhfWWFwSG9TQmlLU0lpS0RYSEZqMmRGdTFwMFVuOVo0aGhnV2Y3NUhsblZoWTZBT0JSOU9RRkVYemx2WGJXR1ZlTWl4M3NKOGFiOXhVOGF4YnVwTXFWRjkzY3NsMGM?oc=5",
+          "id": "source_8612a6c448b14fdf"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_45d910f9524ed21e",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "데이터센터",
+      "title": "One Nation, NSW 데이터센터 입지 제한 공약 - remio",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "remio",
+          "kind": "기사",
+          "note": "One Nation, NSW 데이터센터 입지 제한 공약 - remio",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOTHhVbVAzVkEwY2hnRms5bHlnZGh2cXp4TXEtSnZkTkVJMlFPNWlUYktrR0xUalFuTXVtQ1daVi1BNHJTX0lRVWxFNmlob3pzZ0F2NmFabUdRYW1lSmdHNWlKU1VUOTVvdUNyRzZBOGp1WVh1UzdIVEdSbFZvX0VyRXVkVXBrdw?oc=5",
+          "id": "source_45d910f9524ed21e"
+        }
+      ],
+      "stocks": [],
+      "links": []
+    },
+    {
+      "id": "news_596971a966eebea4",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "반도체",
+      "title": "HBM 공급 부족 다시 오나…SK하이닉스 목표주가 190만원 - 핀포인트뉴스",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "핀포인트뉴스",
+          "kind": "기사",
+          "note": "HBM 공급 부족 다시 오나…SK하이닉스 목표주가 190만원 - 핀포인트뉴스",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9LY0NJOVBKLU43TTREUVRub2hXWG9XRlN5SWszOV9zTWRhTGhSc28zOHowTzlORFpRbHVoaTEwQjRJRXMtc0otb0o1MG1XU0M0UVlidVBRWWhPWlhpM0pISldEV2dVSWR2MkMxWHNNemRNbHc?oc=5",
+          "id": "source_596971a966eebea4"
+        }
+      ],
+      "stocks": [
+        "000660.KS"
+      ],
+      "links": [
+        {
+          "source": "news_947bb06d56179436",
+          "target": "news_596971a966eebea4",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9LY0NJOVBKLU43TTREUVRub2hXWG9XRlN5SWszOV9zTWRhTGhSc28zOHowTzlORFpRbHVoaTEwQjRJRXMtc0otb0o1MG1XU0M0UVlidVBRWWhPWlhpM0pISldEV2dVSWR2MkMxWHNNemRNbHc?oc=5"
+        },
+        {
+          "source": "news_596971a966eebea4",
+          "target": "news_28a41acfac3381e8",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026123130196"
+        }
+      ]
+    },
+    {
+      "id": "news_88ff6adb09d36278",
+      "day": "2027-01-02",
+      "market": "kr",
+      "category": "로봇",
+      "title": "외국기업 최초로 美 안보 규제 넘은 레인보우로보틱스… 휴머노이드 공급 확대 ‘기대감’ - Chosunbiz",
+      "note": "브리핑에서 수집한 기사 제목입니다. 종목 연결은 문서의 언급을 나타냅니다.",
+      "sources": [
+        {
+          "day": "2027-01-02",
+          "publisher": "Chosunbiz",
+          "kind": "기사",
+          "note": "외국기업 최초로 美 안보 규제 넘은 레인보우로보틱스… 휴머노이드 공급 확대 ‘기대감’ - Chosunbiz",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPV2FQRG9RT0tpd3VlSENGWkJFSlprQThwR3VfM1VqRnVwdFhmMTV2UVJkR1l2RW9qTkZfQ2RWSTV1VTB2elNKNVZJUEtHNEtsUEp4bXRWWnE0c3Znb21xNllxTi1kTUU4WkRZRi02NGFYdTdiRk82SWpvcnNWV3ZOMlpJb3rSAZgBQVVfeXFMT25FWVk2RjU0cDFCdS1ubkFWWXR2QzBjbDBnVzZoSlRTTl9LZFJLaDFla0xxU2xJU0FHVnlVd0lGa3FPYzV6SkdaZmNQNEN4di1HSkhtMFB5NkI3UTBuRk1EQlA3YWg5OHVWT0cwcFBLdmpzMVpCUGs5NHdPQklXQk5YZEpXZ2JSRjFfR2lPRU9rVzJYOXVFRWo?oc=5",
+          "id": "source_88ff6adb09d36278"
+        }
+      ],
+      "stocks": [
+        "277810.KQ"
+      ],
+      "links": [
+        {
+          "source": "news_88ff6adb09d36278",
+          "target": "news_fd3ac0ad25aa319a",
+          "relation": "같은 종목 언급",
+          "note": "277810.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE43VHJIbG5JdTBMSDdmZVB4TTQtRFl3MWJNcGktZ2NFVEpqcUpDWHVnSnNyQVVyYkExbEwzbzk1anRnOTlkSGtKODk5ZG5EUTQ3MWMzYzh4LVAxbE5lMGV2eTZLNHptRU5GMWZiYlhVOGhGMHc?oc=5"
+        }
+      ]
     },
     {
       "id": "news_65445918466d8ab7",
@@ -488,6 +742,13 @@
         "000660.KS"
       ],
       "links": [
+        {
+          "source": "news_596971a966eebea4",
+          "target": "news_28a41acfac3381e8",
+          "relation": "같은 종목 언급",
+          "note": "000660.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026123130196"
+        },
         {
           "source": "news_28a41acfac3381e8",
           "target": "news_f24b41843ad62d54",
@@ -1146,6 +1407,13 @@
         "454910.KS"
       ],
       "links": [
+        {
+          "source": "news_88ff6adb09d36278",
+          "target": "news_fd3ac0ad25aa319a",
+          "relation": "같은 종목 언급",
+          "note": "277810.KQ이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE43VHJIbG5JdTBMSDdmZVB4TTQtRFl3MWJNcGktZ2NFVEpqcUpDWHVnSnNyQVVyYkExbEwzbzk1anRnOTlkSGtKODk5ZG5EUTQ3MWMzYzh4LVAxbE5lMGV2eTZLNHptRU5GMWZiYlhVOGhGMHc?oc=5"
+        },
         {
           "source": "news_fd3ac0ad25aa319a",
           "target": "news_8315e9220dd368bb",
@@ -6768,20 +7036,6 @@
       ],
       "links": [
         {
-          "source": "news_33874ec08e3ec58e",
-          "target": "news_8315e9220dd368bb",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5"
-        },
-        {
-          "source": "news_8315e9220dd368bb",
-          "target": "news_124b32f1b1da2a10",
-          "relation": "같은 종목 언급",
-          "note": "005930.KS이 두 자료에 언급됐습니다.",
-          "url": "https://www.hankyung.com/article/2026122413131"
-        },
-        {
           "source": "news_fd3ac0ad25aa319a",
           "target": "news_8315e9220dd368bb",
           "relation": "같은 종목 언급",
@@ -6794,6 +7048,20 @@
           "relation": "같은 종목 언급",
           "note": "277810.KQ이 두 자료에 언급됐습니다.",
           "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE90ZEdMa3RsVDBwTkpFZ041akN0Z21RV2RpYVFSWlFnT3hkZU84aFZKYWtvMkxPSzdfUWRPTVZ0WFRwN3B2X2Z5V0d2RjRRSVNkV0dXZmhYeHZDVVFRYUFoZWZaa0lTUjFwdGRHNkp0dHVpMDA?oc=5"
+        },
+        {
+          "source": "news_33874ec08e3ec58e",
+          "target": "news_8315e9220dd368bb",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQanE2dFRsSXVkelo5Q3ZQa3ZNOVkxOHgtcnBMSUJOdkdEUUYzZTBucGQ1Y053RVdZQ2I2ZkdfN3lEUDB1X2stbFA2QnlIUl8tM1paR0RhcUhhczVZcm45QnNnam43MG01WnhOWHUxU3NtZ1lSelJfSVBCMEFtQVN6RjdXNGt2S2Q0?oc=5"
+        },
+        {
+          "source": "news_8315e9220dd368bb",
+          "target": "news_124b32f1b1da2a10",
+          "relation": "같은 종목 언급",
+          "note": "005930.KS이 두 자료에 언급됐습니다.",
+          "url": "https://www.hankyung.com/article/2026122413131"
         }
       ]
     },
@@ -8549,9 +8817,10 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
-  "source_count": 278,
-  "edge_count": 785,
-  "comparison_links": 126
+  "source_count": 288,
+  "edge_count": 810,
+  "comparison_links": 130
 }
